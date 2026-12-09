@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strict preorders</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="strict-preorders">Strict preorders</h1>
+<pre class="Agda"><a id="29" class="Keyword">module</a> <a id="36" href="order-theory.strict-preorders.html" class="Module">order-theory.strict-preorders</a> <a id="66" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="122" class="Keyword">open</a> <a id="127" class="Keyword">import</a> <a id="134" href="foundation.binary-relations.html" class="Module">foundation.binary-relations</a>
+<a id="162" class="Keyword">open</a> <a id="167" class="Keyword">import</a> <a id="174" href="foundation.cartesian-product-types.html" class="Module">foundation.cartesian-product-types</a>
+<a id="209" class="Keyword">open</a> <a id="214" class="Keyword">import</a> <a id="221" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="253" class="Keyword">open</a> <a id="258" class="Keyword">import</a> <a id="265" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="308" class="Keyword">open</a> <a id="313" class="Keyword">import</a> <a id="320" href="foundation.empty-types.html" class="Module">foundation.empty-types</a>
+<a id="343" class="Keyword">open</a> <a id="348" class="Keyword">import</a> <a id="355" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="379" class="Keyword">open</a> <a id="384" class="Keyword">import</a> <a id="391" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>strict preorder</strong> consists of a type $A$, a
+<a href="foundation.binary-relations.html">binary relation</a> $&lt;$ on $A$ valued in the
+<a href="foundation-core.propositions.html">propositions</a>, such that the relation $&lt;$ is
+irreflexive and transitive:</p>
+<ul>
+<li>For any $x:A$ we have $x ≮ x$.</li>
+<li>For any $x,y,z:A$ we have $(y&lt;z) → (x&lt;y) → (x&lt;z)$.</li>
+</ul>
+<p>Note that strict preorders satisfy antisymmetry by irreflexivity and
+transitivity, but this is not the correct extensionality principle for strict
+preorders. The correct extensionality principle is considered on the page on
+<a href="order-theory.strict-orders.html">strict orders</a>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-type-of-strict-preorders">The type of strict preorders</h3>
+<pre class="Agda"><a id="Strict-Preorder"></a><a id="1125" href="order-theory.strict-preorders.html#1125" class="Function">Strict-Preorder</a> <a id="1141" class="Symbol">:</a> <a id="1143" class="Symbol">(</a><a id="1144" href="order-theory.strict-preorders.html#1144" class="Bound">l1</a> <a id="1147" href="order-theory.strict-preorders.html#1147" class="Bound">l2</a> <a id="1150" class="Symbol">:</a> <a id="1152" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1157" class="Symbol">)</a> <a id="1159" class="Symbol">→</a> <a id="1161" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1164" class="Symbol">(</a><a id="1165" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1170" href="order-theory.strict-preorders.html#1144" class="Bound">l1</a> <a id="1173" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1175" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1180" href="order-theory.strict-preorders.html#1147" class="Bound">l2</a><a id="1182" class="Symbol">)</a>
+<a id="1184" href="order-theory.strict-preorders.html#1125" class="Function">Strict-Preorder</a> <a id="1200" href="order-theory.strict-preorders.html#1200" class="Bound">l1</a> <a id="1203" href="order-theory.strict-preorders.html#1203" class="Bound">l2</a> <a id="1206" class="Symbol">=</a>
+  <a id="1210" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1212" class="Symbol">(</a> <a id="1214" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1217" href="order-theory.strict-preorders.html#1200" class="Bound">l1</a><a id="1219" class="Symbol">)</a>
+    <a id="1225" class="Symbol">(</a> <a id="1227" class="Symbol">λ</a> <a id="1229" href="order-theory.strict-preorders.html#1229" class="Bound">A</a> <a id="1231" class="Symbol">→</a>
+      <a id="1239" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1241" class="Symbol">(</a> <a id="1243" href="foundation.binary-relations.html#1600" class="Function">Relation-Prop</a> <a id="1257" href="order-theory.strict-preorders.html#1203" class="Bound">l2</a> <a id="1260" href="order-theory.strict-preorders.html#1229" class="Bound">A</a><a id="1261" class="Symbol">)</a>
+        <a id="1271" class="Symbol">(</a> <a id="1273" class="Symbol">λ</a> <a id="1275" href="order-theory.strict-preorders.html#1275" class="Bound">R</a> <a id="1277" class="Symbol">→</a> <a id="1279" href="foundation.binary-relations.html#5797" class="Function">is-irreflexive-Relation-Prop</a> <a id="1308" href="order-theory.strict-preorders.html#1275" class="Bound">R</a> <a id="1310" href="foundation-core.cartesian-product-types.html#585" class="Function Operator">×</a> <a id="1312" href="foundation.binary-relations.html#5026" class="Function">is-transitive-Relation-Prop</a> <a id="1340" href="order-theory.strict-preorders.html#1275" class="Bound">R</a><a id="1341" class="Symbol">))</a>
+
+<a id="1345" class="Keyword">module</a> <a id="1352" href="order-theory.strict-preorders.html#1352" class="Module">_</a>
+  <a id="1356" class="Symbol">{</a><a id="1357" href="order-theory.strict-preorders.html#1357" class="Bound">l1</a> <a id="1360" href="order-theory.strict-preorders.html#1360" class="Bound">l2</a> <a id="1363" class="Symbol">:</a> <a id="1365" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1370" class="Symbol">}</a> <a id="1372" class="Symbol">(</a><a id="1373" href="order-theory.strict-preorders.html#1373" class="Bound">A</a> <a id="1375" class="Symbol">:</a> <a id="1377" href="order-theory.strict-preorders.html#1125" class="Function">Strict-Preorder</a> <a id="1393" href="order-theory.strict-preorders.html#1357" class="Bound">l1</a> <a id="1396" href="order-theory.strict-preorders.html#1360" class="Bound">l2</a><a id="1398" class="Symbol">)</a>
+  <a id="1402" class="Keyword">where</a>
+
+  <a id="1411" href="order-theory.strict-preorders.html#1411" class="Function">type-Strict-Preorder</a> <a id="1432" class="Symbol">:</a>
+    <a id="1438" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1441" href="order-theory.strict-preorders.html#1357" class="Bound">l1</a>
+  <a id="1446" href="order-theory.strict-preorders.html#1411" class="Function">type-Strict-Preorder</a> <a id="1467" class="Symbol">=</a>
+    <a id="1473" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1477" href="order-theory.strict-preorders.html#1373" class="Bound">A</a>
+
+  <a id="1482" href="order-theory.strict-preorders.html#1482" class="Function">le-prop-Strict-Preorder</a> <a id="1506" class="Symbol">:</a>
+    <a id="1512" href="foundation.binary-relations.html#1600" class="Function">Relation-Prop</a> <a id="1526" href="order-theory.strict-preorders.html#1360" class="Bound">l2</a> <a id="1529" href="order-theory.strict-preorders.html#1411" class="Function">type-Strict-Preorder</a>
+  <a id="1552" href="order-theory.strict-preorders.html#1482" class="Function">le-prop-Strict-Preorder</a> <a id="1576" class="Symbol">=</a>
+    <a id="1582" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1586" class="Symbol">(</a><a id="1587" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1591" href="order-theory.strict-preorders.html#1373" class="Bound">A</a><a id="1592" class="Symbol">)</a>
+
+  <a id="1597" href="order-theory.strict-preorders.html#1597" class="Function">le-Strict-Preorder</a> <a id="1616" class="Symbol">:</a>
+    <a id="1622" href="foundation.binary-relations.html#1309" class="Function">Relation</a> <a id="1631" href="order-theory.strict-preorders.html#1360" class="Bound">l2</a> <a id="1634" href="order-theory.strict-preorders.html#1411" class="Function">type-Strict-Preorder</a>
+  <a id="1657" href="order-theory.strict-preorders.html#1597" class="Function">le-Strict-Preorder</a> <a id="1676" class="Symbol">=</a>
+    <a id="1682" href="foundation.binary-relations.html#1710" class="Function">type-Relation-Prop</a> <a id="1701" href="order-theory.strict-preorders.html#1482" class="Function">le-prop-Strict-Preorder</a>
+
+  <a id="1728" href="order-theory.strict-preorders.html#1728" class="Function">is-prop-le-Strict-Preorder</a> <a id="1755" class="Symbol">:</a>
+    <a id="1761" class="Symbol">(</a><a id="1762" href="order-theory.strict-preorders.html#1762" class="Bound">x</a> <a id="1764" href="order-theory.strict-preorders.html#1764" class="Bound">y</a> <a id="1766" class="Symbol">:</a> <a id="1768" href="order-theory.strict-preorders.html#1411" class="Function">type-Strict-Preorder</a><a id="1788" class="Symbol">)</a> <a id="1790" class="Symbol">→</a>
+    <a id="1796" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1804" class="Symbol">(</a><a id="1805" href="order-theory.strict-preorders.html#1597" class="Function">le-Strict-Preorder</a> <a id="1824" href="order-theory.strict-preorders.html#1762" class="Bound">x</a> <a id="1826" href="order-theory.strict-preorders.html#1764" class="Bound">y</a><a id="1827" class="Symbol">)</a>
+  <a id="1831" href="order-theory.strict-preorders.html#1728" class="Function">is-prop-le-Strict-Preorder</a> <a id="1858" class="Symbol">=</a>
+    <a id="1864" href="foundation.binary-relations.html#1838" class="Function">is-prop-type-Relation-Prop</a> <a id="1891" href="order-theory.strict-preorders.html#1482" class="Function">le-prop-Strict-Preorder</a>
+
+  <a id="1918" href="order-theory.strict-preorders.html#1918" class="Function">is-irreflexive-le-Strict-Preorder</a> <a id="1952" class="Symbol">:</a>
+    <a id="1958" href="foundation.binary-relations.html#5654" class="Function">is-irreflexive</a> <a id="1973" href="order-theory.strict-preorders.html#1597" class="Function">le-Strict-Preorder</a>
+  <a id="1994" href="order-theory.strict-preorders.html#1918" class="Function">is-irreflexive-le-Strict-Preorder</a> <a id="2028" class="Symbol">=</a>
+    <a id="2034" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2038" class="Symbol">(</a><a id="2039" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2043" class="Symbol">(</a><a id="2044" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2048" href="order-theory.strict-preorders.html#1373" class="Bound">A</a><a id="2049" class="Symbol">))</a>
+
+  <a id="2055" href="order-theory.strict-preorders.html#2055" class="Function">is-transitive-le-Strict-Preorder</a> <a id="2088" class="Symbol">:</a>
+    <a id="2094" href="foundation.binary-relations.html#4570" class="Function">is-transitive</a> <a id="2108" href="order-theory.strict-preorders.html#1597" class="Function">le-Strict-Preorder</a>
+  <a id="2129" href="order-theory.strict-preorders.html#2055" class="Function">is-transitive-le-Strict-Preorder</a> <a id="2162" class="Symbol">=</a>
+    <a id="2168" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2172" class="Symbol">(</a><a id="2173" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2177" class="Symbol">(</a><a id="2178" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2182" href="order-theory.strict-preorders.html#1373" class="Bound">A</a><a id="2183" class="Symbol">))</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-ordering-of-a-strict-preorder-is-antisymmetric">The ordering of a strict preorder is antisymmetric</h3>
+<pre class="Agda"><a id="2270" class="Keyword">module</a> <a id="2277" href="order-theory.strict-preorders.html#2277" class="Module">_</a>
+  <a id="2281" class="Symbol">{</a><a id="2282" href="order-theory.strict-preorders.html#2282" class="Bound">l1</a> <a id="2285" href="order-theory.strict-preorders.html#2285" class="Bound">l2</a> <a id="2288" class="Symbol">:</a> <a id="2290" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2295" class="Symbol">}</a> <a id="2297" class="Symbol">(</a><a id="2298" href="order-theory.strict-preorders.html#2298" class="Bound">A</a> <a id="2300" class="Symbol">:</a> <a id="2302" href="order-theory.strict-preorders.html#1125" class="Function">Strict-Preorder</a> <a id="2318" href="order-theory.strict-preorders.html#2282" class="Bound">l1</a> <a id="2321" href="order-theory.strict-preorders.html#2285" class="Bound">l2</a><a id="2323" class="Symbol">)</a>
+  <a id="2327" class="Keyword">where</a>
+
+  <a id="2336" href="order-theory.strict-preorders.html#2336" class="Function">is-antisymmetric-le-Strict-Preorder</a> <a id="2372" class="Symbol">:</a>
+    <a id="2378" href="foundation.binary-relations.html#6525" class="Function">is-antisymmetric</a> <a id="2395" class="Symbol">(</a><a id="2396" href="order-theory.strict-preorders.html#1597" class="Function">le-Strict-Preorder</a> <a id="2415" href="order-theory.strict-preorders.html#2298" class="Bound">A</a><a id="2416" class="Symbol">)</a>
+  <a id="2420" href="order-theory.strict-preorders.html#2336" class="Function">is-antisymmetric-le-Strict-Preorder</a> <a id="2456" href="order-theory.strict-preorders.html#2456" class="Bound">x</a> <a id="2458" href="order-theory.strict-preorders.html#2458" class="Bound">y</a> <a id="2460" href="order-theory.strict-preorders.html#2460" class="Bound">H</a> <a id="2462" href="order-theory.strict-preorders.html#2462" class="Bound">K</a> <a id="2464" class="Symbol">=</a>
+    <a id="2470" href="foundation-core.empty-types.html#904" class="Function">ex-falso</a>
+      <a id="2485" class="Symbol">(</a> <a id="2487" href="order-theory.strict-preorders.html#1918" class="Function">is-irreflexive-le-Strict-Preorder</a> <a id="2521" href="order-theory.strict-preorders.html#2298" class="Bound">A</a> <a id="2523" href="order-theory.strict-preorders.html#2456" class="Bound">x</a>
+        <a id="2533" class="Symbol">(</a> <a id="2535" href="order-theory.strict-preorders.html#2055" class="Function">is-transitive-le-Strict-Preorder</a> <a id="2568" href="order-theory.strict-preorders.html#2298" class="Bound">A</a> <a id="2570" href="order-theory.strict-preorders.html#2456" class="Bound">x</a> <a id="2572" href="order-theory.strict-preorders.html#2458" class="Bound">y</a> <a id="2574" href="order-theory.strict-preorders.html#2456" class="Bound">x</a> <a id="2576" href="order-theory.strict-preorders.html#2462" class="Bound">K</a> <a id="2578" href="order-theory.strict-preorders.html#2460" class="Bound">H</a><a id="2579" class="Symbol">))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

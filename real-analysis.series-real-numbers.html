@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Series in the real numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="series-in-the-real-numbers">Series in the real numbers</h1>
+<pre class="Agda"><a id="39" class="Keyword">module</a> <a id="46" href="real-analysis.series-real-numbers.html" class="Module">real-analysis.series-real-numbers</a> <a id="80" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="136" class="Keyword">open</a> <a id="141" class="Keyword">import</a> <a id="148" href="analysis.series-complete-metric-abelian-groups.html" class="Module">analysis.series-complete-metric-abelian-groups</a>
+<a id="195" class="Keyword">open</a> <a id="200" class="Keyword">import</a> <a id="207" href="analysis.series-metric-abelian-groups.html" class="Module">analysis.series-metric-abelian-groups</a>
+
+<a id="246" class="Keyword">open</a> <a id="251" class="Keyword">import</a> <a id="258" href="elementary-number-theory.addition-natural-numbers.html" class="Module">elementary-number-theory.addition-natural-numbers</a>
+<a id="308" class="Keyword">open</a> <a id="313" class="Keyword">import</a> <a id="320" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="362" class="Keyword">open</a> <a id="367" class="Keyword">import</a> <a id="374" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="406" class="Keyword">open</a> <a id="411" class="Keyword">import</a> <a id="418" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="444" class="Keyword">open</a> <a id="449" class="Keyword">import</a> <a id="456" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="482" class="Keyword">open</a> <a id="487" class="Keyword">import</a> <a id="494" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="518" class="Keyword">open</a> <a id="523" class="Keyword">import</a> <a id="530" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="558" class="Keyword">open</a> <a id="563" class="Keyword">import</a> <a id="570" href="lists.sequences.html" class="Module">lists.sequences</a>
+
+<a id="587" class="Keyword">open</a> <a id="592" class="Keyword">import</a> <a id="599" href="order-theory.increasing-sequences-posets.html" class="Module">order-theory.increasing-sequences-posets</a>
+
+<a id="641" class="Keyword">open</a> <a id="646" class="Keyword">import</a> <a id="653" href="real-numbers.absolute-value-real-numbers.html" class="Module">real-numbers.absolute-value-real-numbers</a>
+<a id="694" class="Keyword">open</a> <a id="699" class="Keyword">import</a> <a id="706" href="real-numbers.addition-nonnegative-real-numbers.html" class="Module">real-numbers.addition-nonnegative-real-numbers</a>
+<a id="753" class="Keyword">open</a> <a id="758" class="Keyword">import</a> <a id="765" href="real-numbers.dedekind-real-numbers.html" class="Module">real-numbers.dedekind-real-numbers</a>
+<a id="800" class="Keyword">open</a> <a id="805" class="Keyword">import</a> <a id="812" href="real-numbers.difference-real-numbers.html" class="Module">real-numbers.difference-real-numbers</a>
+<a id="849" class="Keyword">open</a> <a id="854" class="Keyword">import</a> <a id="861" href="real-numbers.inequality-real-numbers.html" class="Module">real-numbers.inequality-real-numbers</a>
+<a id="898" class="Keyword">open</a> <a id="903" class="Keyword">import</a> <a id="910" href="real-numbers.metric-additive-group-of-real-numbers.html" class="Module">real-numbers.metric-additive-group-of-real-numbers</a>
+<a id="961" class="Keyword">open</a> <a id="966" class="Keyword">import</a> <a id="973" href="real-numbers.nonnegative-real-numbers.html" class="Module">real-numbers.nonnegative-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>series</strong> in the
+<a href="real-numbers.dedekind-real-numbers.html">real numbers</a> is a
+<a href="analysis.series-metric-abelian-groups.html">series</a> in the
+<a href="real-numbers.metric-additive-group-of-real-numbers.html">metric additive group of real numbers</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="series-ℝ"></a><a id="1352" href="real-analysis.series-real-numbers.html#1352" class="Function">series-ℝ</a> <a id="1361" class="Symbol">:</a> <a id="1363" class="Symbol">(</a><a id="1364" href="real-analysis.series-real-numbers.html#1364" class="Bound">l</a> <a id="1366" class="Symbol">:</a> <a id="1368" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1373" class="Symbol">)</a> <a id="1375" class="Symbol">→</a> <a id="1377" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1380" class="Symbol">(</a><a id="1381" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1386" href="real-analysis.series-real-numbers.html#1364" class="Bound">l</a><a id="1387" class="Symbol">)</a>
+<a id="1389" href="real-analysis.series-real-numbers.html#1352" class="Function">series-ℝ</a> <a id="1398" href="real-analysis.series-real-numbers.html#1398" class="Bound">l</a> <a id="1400" class="Symbol">=</a> <a id="1402" href="analysis.series-metric-abelian-groups.html#1320" class="Record">series-Metric-Ab</a> <a id="1419" class="Symbol">(</a><a id="1420" href="real-numbers.metric-additive-group-of-real-numbers.html#1057" class="Function">metric-ab-add-ℝ</a> <a id="1436" href="real-analysis.series-real-numbers.html#1398" class="Bound">l</a><a id="1437" class="Symbol">)</a>
+
+<a id="series-terms-ℝ"></a><a id="1440" href="real-analysis.series-real-numbers.html#1440" class="Function">series-terms-ℝ</a> <a id="1455" class="Symbol">:</a> <a id="1457" class="Symbol">{</a><a id="1458" href="real-analysis.series-real-numbers.html#1458" class="Bound">l</a> <a id="1460" class="Symbol">:</a> <a id="1462" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1467" class="Symbol">}</a> <a id="1469" class="Symbol">→</a> <a id="1471" href="lists.sequences.html#865" class="Function">sequence</a> <a id="1480" class="Symbol">(</a><a id="1481" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="1483" href="real-analysis.series-real-numbers.html#1458" class="Bound">l</a><a id="1484" class="Symbol">)</a> <a id="1486" class="Symbol">→</a> <a id="1488" href="real-analysis.series-real-numbers.html#1352" class="Function">series-ℝ</a> <a id="1497" href="real-analysis.series-real-numbers.html#1458" class="Bound">l</a>
+<a id="1499" href="real-analysis.series-real-numbers.html#1440" class="Function">series-terms-ℝ</a> <a id="1514" class="Symbol">=</a> <a id="1516" href="analysis.series-metric-abelian-groups.html#1403" class="InductiveConstructor">series-terms-Metric-Ab</a>
+
+<a id="term-series-ℝ"></a><a id="1540" href="real-analysis.series-real-numbers.html#1540" class="Function">term-series-ℝ</a> <a id="1554" class="Symbol">:</a> <a id="1556" class="Symbol">{</a><a id="1557" href="real-analysis.series-real-numbers.html#1557" class="Bound">l</a> <a id="1559" class="Symbol">:</a> <a id="1561" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1566" class="Symbol">}</a> <a id="1568" class="Symbol">→</a> <a id="1570" href="real-analysis.series-real-numbers.html#1352" class="Function">series-ℝ</a> <a id="1579" href="real-analysis.series-real-numbers.html#1557" class="Bound">l</a> <a id="1581" class="Symbol">→</a> <a id="1583" href="lists.sequences.html#865" class="Function">sequence</a> <a id="1592" class="Symbol">(</a><a id="1593" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="1595" href="real-analysis.series-real-numbers.html#1557" class="Bound">l</a><a id="1596" class="Symbol">)</a>
+<a id="1598" href="real-analysis.series-real-numbers.html#1540" class="Function">term-series-ℝ</a> <a id="1612" class="Symbol">=</a> <a id="1614" href="analysis.series-metric-abelian-groups.html#1438" class="Field">term-series-Metric-Ab</a>
+
+<a id="partial-sum-series-ℝ"></a><a id="1637" href="real-analysis.series-real-numbers.html#1637" class="Function">partial-sum-series-ℝ</a> <a id="1658" class="Symbol">:</a> <a id="1660" class="Symbol">{</a><a id="1661" href="real-analysis.series-real-numbers.html#1661" class="Bound">l</a> <a id="1663" class="Symbol">:</a> <a id="1665" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1670" class="Symbol">}</a> <a id="1672" class="Symbol">→</a> <a id="1674" href="real-analysis.series-real-numbers.html#1352" class="Function">series-ℝ</a> <a id="1683" href="real-analysis.series-real-numbers.html#1661" class="Bound">l</a> <a id="1685" class="Symbol">→</a> <a id="1687" href="lists.sequences.html#865" class="Function">sequence</a> <a id="1696" class="Symbol">(</a><a id="1697" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="1699" href="real-analysis.series-real-numbers.html#1661" class="Bound">l</a><a id="1700" class="Symbol">)</a>
+<a id="1702" href="real-analysis.series-real-numbers.html#1637" class="Function">partial-sum-series-ℝ</a> <a id="1723" class="Symbol">{</a><a id="1724" href="real-analysis.series-real-numbers.html#1724" class="Bound">l</a><a id="1725" class="Symbol">}</a> <a id="1727" class="Symbol">=</a> <a id="1729" href="analysis.series-metric-abelian-groups.html#2339" class="Function">partial-sum-series-Metric-Ab</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-series-of-absolute-values">The series of absolute values</h3>
+<pre class="Agda"><a id="1821" class="Keyword">module</a> <a id="1828" href="real-analysis.series-real-numbers.html#1828" class="Module">_</a>
+  <a id="1832" class="Symbol">{</a><a id="1833" href="real-analysis.series-real-numbers.html#1833" class="Bound">l</a> <a id="1835" class="Symbol">:</a> <a id="1837" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1842" class="Symbol">}</a>
+  <a id="1846" class="Symbol">(</a><a id="1847" href="real-analysis.series-real-numbers.html#1847" class="Bound">σ</a> <a id="1849" class="Symbol">:</a> <a id="1851" href="real-analysis.series-real-numbers.html#1352" class="Function">series-ℝ</a> <a id="1860" href="real-analysis.series-real-numbers.html#1833" class="Bound">l</a><a id="1861" class="Symbol">)</a>
+  <a id="1865" class="Keyword">where</a>
+
+  <a id="1874" href="real-analysis.series-real-numbers.html#1874" class="Function">map-abs-series-ℝ</a> <a id="1891" class="Symbol">:</a> <a id="1893" href="real-analysis.series-real-numbers.html#1352" class="Function">series-ℝ</a> <a id="1902" href="real-analysis.series-real-numbers.html#1833" class="Bound">l</a>
+  <a id="1906" href="real-analysis.series-real-numbers.html#1874" class="Function">map-abs-series-ℝ</a> <a id="1923" class="Symbol">=</a> <a id="1925" href="real-analysis.series-real-numbers.html#1440" class="Function">series-terms-ℝ</a> <a id="1940" class="Symbol">(</a><a id="1941" href="real-numbers.absolute-value-real-numbers.html#2542" class="Function">abs-ℝ</a> <a id="1947" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="1949" href="real-analysis.series-real-numbers.html#1540" class="Function">term-series-ℝ</a> <a id="1963" href="real-analysis.series-real-numbers.html#1847" class="Bound">σ</a><a id="1964" class="Symbol">)</a>
+</pre>
+<h3 id="dropping-terms-from-a-series">Dropping terms from a series</h3>
+<pre class="Agda"><a id="2013" class="Keyword">module</a> <a id="2020" href="real-analysis.series-real-numbers.html#2020" class="Module">_</a>
+  <a id="2024" class="Symbol">{</a><a id="2025" href="real-analysis.series-real-numbers.html#2025" class="Bound">l</a> <a id="2027" class="Symbol">:</a> <a id="2029" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2034" class="Symbol">}</a>
+  <a id="2038" class="Keyword">where</a>
+
+  <a id="2047" href="real-analysis.series-real-numbers.html#2047" class="Function">drop-series-ℝ</a> <a id="2061" class="Symbol">:</a> <a id="2063" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="2065" class="Symbol">→</a> <a id="2067" href="real-analysis.series-real-numbers.html#1352" class="Function">series-ℝ</a> <a id="2076" href="real-analysis.series-real-numbers.html#2025" class="Bound">l</a> <a id="2078" class="Symbol">→</a> <a id="2080" href="real-analysis.series-real-numbers.html#1352" class="Function">series-ℝ</a> <a id="2089" href="real-analysis.series-real-numbers.html#2025" class="Bound">l</a>
+  <a id="2093" href="real-analysis.series-real-numbers.html#2047" class="Function">drop-series-ℝ</a> <a id="2107" class="Symbol">=</a> <a id="2109" href="analysis.series-metric-abelian-groups.html#4250" class="Function">drop-series-Metric-Ab</a>
+</pre>
+<h3 id="the-partial-sums-of-a-series-after-dropping-terms">The partial sums of a series after dropping terms</h3>
+<pre class="Agda"><a id="2199" class="Keyword">module</a> <a id="2206" href="real-analysis.series-real-numbers.html#2206" class="Module">_</a>
+  <a id="2210" class="Symbol">{</a><a id="2211" href="real-analysis.series-real-numbers.html#2211" class="Bound">l</a> <a id="2213" class="Symbol">:</a> <a id="2215" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2220" class="Symbol">}</a>
+  <a id="2224" class="Keyword">where</a>
+
+  <a id="2233" class="Keyword">abstract</a>
+    <a id="2246" href="real-analysis.series-real-numbers.html#2246" class="Function">partial-sum-drop-series-ℝ</a> <a id="2272" class="Symbol">:</a>
+      <a id="2280" class="Symbol">(</a><a id="2281" href="real-analysis.series-real-numbers.html#2281" class="Bound">n</a> <a id="2283" class="Symbol">:</a> <a id="2285" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="2286" class="Symbol">)</a> <a id="2288" class="Symbol">(</a><a id="2289" href="real-analysis.series-real-numbers.html#2289" class="Bound">σ</a> <a id="2291" class="Symbol">:</a> <a id="2293" href="real-analysis.series-real-numbers.html#1352" class="Function">series-ℝ</a> <a id="2302" href="real-analysis.series-real-numbers.html#2211" class="Bound">l</a><a id="2303" class="Symbol">)</a> <a id="2305" class="Symbol">(</a><a id="2306" href="real-analysis.series-real-numbers.html#2306" class="Bound">i</a> <a id="2308" class="Symbol">:</a> <a id="2310" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="2311" class="Symbol">)</a> <a id="2313" class="Symbol">→</a>
+      <a id="2321" href="real-analysis.series-real-numbers.html#1637" class="Function">partial-sum-series-ℝ</a> <a id="2342" class="Symbol">(</a><a id="2343" href="real-analysis.series-real-numbers.html#2047" class="Function">drop-series-ℝ</a> <a id="2357" href="real-analysis.series-real-numbers.html#2281" class="Bound">n</a> <a id="2359" href="real-analysis.series-real-numbers.html#2289" class="Bound">σ</a><a id="2360" class="Symbol">)</a> <a id="2362" href="real-analysis.series-real-numbers.html#2306" class="Bound">i</a> <a id="2364" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+      <a id="2372" href="real-analysis.series-real-numbers.html#1637" class="Function">partial-sum-series-ℝ</a> <a id="2393" href="real-analysis.series-real-numbers.html#2289" class="Bound">σ</a> <a id="2395" class="Symbol">(</a><a id="2396" href="real-analysis.series-real-numbers.html#2281" class="Bound">n</a> <a id="2398" href="elementary-number-theory.addition-natural-numbers.html#806" class="Primitive Operator">+ℕ</a> <a id="2401" href="real-analysis.series-real-numbers.html#2306" class="Bound">i</a><a id="2402" class="Symbol">)</a> <a id="2404" href="real-numbers.difference-real-numbers.html#1191" class="Function Operator">-ℝ</a> <a id="2407" href="real-analysis.series-real-numbers.html#1637" class="Function">partial-sum-series-ℝ</a> <a id="2428" href="real-analysis.series-real-numbers.html#2289" class="Bound">σ</a> <a id="2430" href="real-analysis.series-real-numbers.html#2281" class="Bound">n</a>
+    <a id="2436" href="real-analysis.series-real-numbers.html#2246" class="Function">partial-sum-drop-series-ℝ</a> <a id="2462" class="Symbol">=</a> <a id="2464" href="analysis.series-metric-abelian-groups.html#4555" class="Function">partial-sum-drop-series-Metric-Ab</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

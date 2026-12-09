@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Archimedean property of the natural numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-archimedean-property-of-the-natural-numbers">The Archimedean property of the natural numbers</h1>
+<pre class="Agda"><a id="60" class="Keyword">module</a> <a id="67" href="elementary-number-theory.archimedean-property-natural-numbers.html" class="Module">elementary-number-theory.archimedean-property-natural-numbers</a> <a id="129" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="185" class="Keyword">open</a> <a id="190" class="Keyword">import</a> <a id="197" href="elementary-number-theory.euclidean-division-natural-numbers.html" class="Module">elementary-number-theory.euclidean-division-natural-numbers</a>
+<a id="257" class="Keyword">open</a> <a id="262" class="Keyword">import</a> <a id="269" href="elementary-number-theory.multiplication-natural-numbers.html" class="Module">elementary-number-theory.multiplication-natural-numbers</a>
+<a id="325" class="Keyword">open</a> <a id="330" class="Keyword">import</a> <a id="337" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+<a id="378" class="Keyword">open</a> <a id="383" class="Keyword">import</a> <a id="390" href="elementary-number-theory.strict-inequality-natural-numbers.html" class="Module">elementary-number-theory.strict-inequality-natural-numbers</a>
+
+<a id="450" class="Keyword">open</a> <a id="455" class="Keyword">import</a> <a id="462" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="494" class="Keyword">open</a> <a id="499" class="Keyword">import</a> <a id="506" href="foundation.existential-quantification.html" class="Module">foundation.existential-quantification</a>
+<a id="544" class="Keyword">open</a> <a id="549" class="Keyword">import</a> <a id="556" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="593" class="Keyword">open</a> <a id="598" class="Keyword">import</a> <a id="605" href="foundation.transport-along-identifications.html" class="Module">foundation.transport-along-identifications</a>
+</pre>
+
+
+</details>
+
+<h2 id="definition">Definition</h2>
+<p>The
+<strong>Archimedean property</strong>
+of the <a href="elementary-number-theory.natural-numbers.html">natural numbers</a> is that
+for any nonzero natural number <code>x</code> and any natural number <code>y</code>, there is an
+<code>n : ℕ</code> such that <code>y &lt; n *ℕ x</code>.</p>
+<pre class="Agda"><a id="975" class="Keyword">abstract</a>
+  <a id="bound-archimedean-property-ℕ"></a><a id="986" href="elementary-number-theory.archimedean-property-natural-numbers.html#986" class="Function">bound-archimedean-property-ℕ</a> <a id="1015" class="Symbol">:</a>
+    <a id="1021" class="Symbol">(</a><a id="1022" href="elementary-number-theory.archimedean-property-natural-numbers.html#1022" class="Bound">x</a> <a id="1024" href="elementary-number-theory.archimedean-property-natural-numbers.html#1024" class="Bound">y</a> <a id="1026" class="Symbol">:</a> <a id="1028" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="1029" class="Symbol">)</a> <a id="1031" class="Symbol">→</a> <a id="1033" href="elementary-number-theory.natural-numbers.html#1482" class="Function">is-nonzero-ℕ</a> <a id="1046" href="elementary-number-theory.archimedean-property-natural-numbers.html#1022" class="Bound">x</a> <a id="1048" class="Symbol">→</a> <a id="1050" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1052" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="1054" class="Symbol">(λ</a> <a id="1057" href="elementary-number-theory.archimedean-property-natural-numbers.html#1057" class="Bound">n</a> <a id="1059" class="Symbol">→</a> <a id="1061" href="elementary-number-theory.strict-inequality-natural-numbers.html#2022" class="Function">le-ℕ</a> <a id="1066" href="elementary-number-theory.archimedean-property-natural-numbers.html#1024" class="Bound">y</a> <a id="1068" class="Symbol">(</a><a id="1069" href="elementary-number-theory.archimedean-property-natural-numbers.html#1057" class="Bound">n</a> <a id="1071" href="elementary-number-theory.multiplication-natural-numbers.html#1383" class="Primitive Operator">*ℕ</a> <a id="1074" href="elementary-number-theory.archimedean-property-natural-numbers.html#1022" class="Bound">x</a><a id="1075" class="Symbol">))</a>
+  <a id="1080" href="elementary-number-theory.archimedean-property-natural-numbers.html#986" class="Function">bound-archimedean-property-ℕ</a> <a id="1109" href="elementary-number-theory.archimedean-property-natural-numbers.html#1109" class="Bound">x</a> <a id="1111" href="elementary-number-theory.archimedean-property-natural-numbers.html#1111" class="Bound">y</a> <a id="1113" href="elementary-number-theory.archimedean-property-natural-numbers.html#1113" class="Bound">nonzero-x</a> <a id="1123" class="Symbol">=</a>
+    <a id="1129" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="1136" class="Symbol">(</a><a id="1137" href="elementary-number-theory.euclidean-division-natural-numbers.html#3730" class="Function">quotient-euclidean-division-ℕ</a> <a id="1167" href="elementary-number-theory.archimedean-property-natural-numbers.html#1109" class="Bound">x</a> <a id="1169" href="elementary-number-theory.archimedean-property-natural-numbers.html#1111" class="Bound">y</a><a id="1170" class="Symbol">)</a> <a id="1172" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="1178" href="foundation-core.transport-along-identifications.html#908" class="Function">tr</a>
+      <a id="1187" class="Symbol">(</a> <a id="1189" class="Symbol">λ</a> <a id="1191" href="elementary-number-theory.archimedean-property-natural-numbers.html#1191" class="Bound">z</a> <a id="1193" class="Symbol">→</a> <a id="1195" href="elementary-number-theory.archimedean-property-natural-numbers.html#1191" class="Bound">z</a> <a id="1197" href="elementary-number-theory.strict-inequality-natural-numbers.html#2207" class="Function Operator">&lt;-ℕ</a> <a id="1201" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="1208" class="Symbol">(</a><a id="1209" href="elementary-number-theory.euclidean-division-natural-numbers.html#3730" class="Function">quotient-euclidean-division-ℕ</a> <a id="1239" href="elementary-number-theory.archimedean-property-natural-numbers.html#1109" class="Bound">x</a> <a id="1241" href="elementary-number-theory.archimedean-property-natural-numbers.html#1111" class="Bound">y</a><a id="1242" class="Symbol">)</a> <a id="1244" href="elementary-number-theory.multiplication-natural-numbers.html#1383" class="Primitive Operator">*ℕ</a> <a id="1247" href="elementary-number-theory.archimedean-property-natural-numbers.html#1109" class="Bound">x</a><a id="1248" class="Symbol">)</a>
+      <a id="1256" class="Symbol">(</a> <a id="1258" href="elementary-number-theory.euclidean-division-natural-numbers.html#4125" class="Function">eq-euclidean-division-ℕ</a> <a id="1282" href="elementary-number-theory.archimedean-property-natural-numbers.html#1109" class="Bound">x</a> <a id="1284" href="elementary-number-theory.archimedean-property-natural-numbers.html#1111" class="Bound">y</a><a id="1285" class="Symbol">)</a>
+      <a id="1293" class="Symbol">(</a> <a id="1295" href="elementary-number-theory.strict-inequality-natural-numbers.html#12164" class="Function">preserves-le-left-add-ℕ</a>
+        <a id="1327" class="Symbol">(</a> <a id="1329" href="elementary-number-theory.euclidean-division-natural-numbers.html#3730" class="Function">quotient-euclidean-division-ℕ</a> <a id="1359" href="elementary-number-theory.archimedean-property-natural-numbers.html#1109" class="Bound">x</a> <a id="1361" href="elementary-number-theory.archimedean-property-natural-numbers.html#1111" class="Bound">y</a> <a id="1363" href="elementary-number-theory.multiplication-natural-numbers.html#1383" class="Primitive Operator">*ℕ</a> <a id="1366" href="elementary-number-theory.archimedean-property-natural-numbers.html#1109" class="Bound">x</a><a id="1367" class="Symbol">)</a>
+        <a id="1377" class="Symbol">(</a> <a id="1379" href="elementary-number-theory.euclidean-division-natural-numbers.html#3231" class="Function">remainder-euclidean-division-ℕ</a> <a id="1410" href="elementary-number-theory.archimedean-property-natural-numbers.html#1109" class="Bound">x</a> <a id="1412" href="elementary-number-theory.archimedean-property-natural-numbers.html#1111" class="Bound">y</a><a id="1413" class="Symbol">)</a>
+        <a id="1423" class="Symbol">(</a> <a id="1425" href="elementary-number-theory.archimedean-property-natural-numbers.html#1109" class="Bound">x</a><a id="1426" class="Symbol">)</a>
+        <a id="1436" class="Symbol">(</a> <a id="1438" href="elementary-number-theory.euclidean-division-natural-numbers.html#3507" class="Function">strict-upper-bound-remainder-euclidean-division-ℕ</a> <a id="1488" href="elementary-number-theory.archimedean-property-natural-numbers.html#1109" class="Bound">x</a> <a id="1490" href="elementary-number-theory.archimedean-property-natural-numbers.html#1111" class="Bound">y</a> <a id="1492" href="elementary-number-theory.archimedean-property-natural-numbers.html#1113" class="Bound">nonzero-x</a><a id="1501" class="Symbol">))</a>
+
+  <a id="archimedean-property-ℕ"></a><a id="1507" href="elementary-number-theory.archimedean-property-natural-numbers.html#1507" class="Function">archimedean-property-ℕ</a> <a id="1530" class="Symbol">:</a>
+    <a id="1536" class="Symbol">(</a><a id="1537" href="elementary-number-theory.archimedean-property-natural-numbers.html#1537" class="Bound">x</a> <a id="1539" href="elementary-number-theory.archimedean-property-natural-numbers.html#1539" class="Bound">y</a> <a id="1541" class="Symbol">:</a> <a id="1543" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="1544" class="Symbol">)</a> <a id="1546" class="Symbol">→</a> <a id="1548" href="elementary-number-theory.natural-numbers.html#1482" class="Function">is-nonzero-ℕ</a> <a id="1561" href="elementary-number-theory.archimedean-property-natural-numbers.html#1537" class="Bound">x</a> <a id="1563" class="Symbol">→</a> <a id="1565" href="foundation.existential-quantification.html#4081" class="Function">exists</a> <a id="1572" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="1574" class="Symbol">(λ</a> <a id="1577" href="elementary-number-theory.archimedean-property-natural-numbers.html#1577" class="Bound">n</a> <a id="1579" class="Symbol">→</a> <a id="1581" href="elementary-number-theory.strict-inequality-natural-numbers.html#1870" class="Function">le-prop-ℕ</a> <a id="1591" href="elementary-number-theory.archimedean-property-natural-numbers.html#1539" class="Bound">y</a> <a id="1593" class="Symbol">(</a><a id="1594" href="elementary-number-theory.archimedean-property-natural-numbers.html#1577" class="Bound">n</a> <a id="1596" href="elementary-number-theory.multiplication-natural-numbers.html#1383" class="Primitive Operator">*ℕ</a> <a id="1599" href="elementary-number-theory.archimedean-property-natural-numbers.html#1537" class="Bound">x</a><a id="1600" class="Symbol">))</a>
+  <a id="1605" href="elementary-number-theory.archimedean-property-natural-numbers.html#1507" class="Function">archimedean-property-ℕ</a> <a id="1628" href="elementary-number-theory.archimedean-property-natural-numbers.html#1628" class="Bound">x</a> <a id="1630" href="elementary-number-theory.archimedean-property-natural-numbers.html#1630" class="Bound">y</a> <a id="1632" href="elementary-number-theory.archimedean-property-natural-numbers.html#1632" class="Bound">nonzero-x</a> <a id="1642" class="Symbol">=</a>
+    <a id="1648" href="foundation.propositional-truncations.html#1825" class="Function">unit-trunc-Prop</a> <a id="1664" class="Symbol">(</a><a id="1665" href="elementary-number-theory.archimedean-property-natural-numbers.html#986" class="Function">bound-archimedean-property-ℕ</a> <a id="1694" href="elementary-number-theory.archimedean-property-natural-numbers.html#1628" class="Bound">x</a> <a id="1696" href="elementary-number-theory.archimedean-property-natural-numbers.html#1630" class="Bound">y</a> <a id="1698" href="elementary-number-theory.archimedean-property-natural-numbers.html#1632" class="Bound">nonzero-x</a><a id="1707" class="Symbol">)</a>
+</pre>
+<h2 id="external-links">External links</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Archimedean_property">Archimedean property</a> at
+  Wikipedia</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

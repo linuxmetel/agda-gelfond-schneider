@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spans of types</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="spans-of-types">Spans of types</h1>
+<pre class="Agda"><a id="27" class="Keyword">module</a> <a id="34" href="foundation.spans.html" class="Module">foundation.spans</a> <a id="51" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="107" class="Keyword">open</a> <a id="112" class="Keyword">import</a> <a id="119" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="151" class="Keyword">open</a> <a id="156" class="Keyword">import</a> <a id="163" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="191" class="Keyword">open</a> <a id="196" class="Keyword">import</a> <a id="203" href="foundation-core.cartesian-product-types.html" class="Module">foundation-core.cartesian-product-types</a>
+<a id="243" class="Keyword">open</a> <a id="248" class="Keyword">import</a> <a id="255" href="foundation-core.function-types.html" class="Module">foundation-core.function-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>binary span</strong> from <code>A</code> to <code>B</code> consists of a
+<strong>spanning type</strong>
+<code>S</code> and a <a href="foundation.dependent-pair-types.html">pair</a> of functions <code>f : S → A</code>
+and <code>g : S → B</code>. The types <code>A</code> and <code>B</code> in the specification of a binary span are
+also referred to as the <strong>domain</strong> and
+<strong>codomain</strong> of the span, respectively.</p>
+<p>In <a href="https://unimath.github.io/agda-unimath/foundation.binary-type-duality.html"><code>foundation.binary-type-duality</code></a> we show
+that <a href="foundation.binary-relations.html">binary relations</a> are equivalently
+described as spans of types.</p>
+<p>We disambiguate between spans and <a href="foundation.span-diagrams.html">span diagrams</a>.
+We consider spans from <code>A</code> to <code>B</code> to be <em>morphisms</em> from <code>A</code> to <code>B</code> in the
+category of types and spans between them, whereas we consider span diagrams to
+be <em>objects</em> in the category of diagrams of types of the form
+<code>* &lt;---- * ----&gt; *</code>. Conceptually there is a subtle, but important distinction
+between spans and span diagrams. As mentioned previously, a span from <code>A</code> to <code>B</code>
+is equivalently described as a binary relation from <code>A</code> to <code>B</code>. On the other
+hand, span diagrams are more suitable for functorial operations that take
+"spans" as input, but for which the functorial action takes a natural
+transformation, i.e., a morphism of span diagrams, as input. Examples of this
+kind include <a href="synthetic-homotopy-theory.pushouts.html">pushouts</a>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="binary-spans">(Binary) spans</h3>
+<pre class="Agda"><a id="span"></a><a id="1830" href="foundation.spans.html#1830" class="Function">span</a> <a id="1835" class="Symbol">:</a>
+  <a id="1839" class="Symbol">{</a><a id="1840" href="foundation.spans.html#1840" class="Bound">l1</a> <a id="1843" href="foundation.spans.html#1843" class="Bound">l2</a> <a id="1846" class="Symbol">:</a> <a id="1848" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1853" class="Symbol">}</a> <a id="1855" class="Symbol">(</a><a id="1856" href="foundation.spans.html#1856" class="Bound">l</a> <a id="1858" class="Symbol">:</a> <a id="1860" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1865" class="Symbol">)</a> <a id="1867" class="Symbol">(</a><a id="1868" href="foundation.spans.html#1868" class="Bound">A</a> <a id="1870" class="Symbol">:</a> <a id="1872" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1875" href="foundation.spans.html#1840" class="Bound">l1</a><a id="1877" class="Symbol">)</a> <a id="1879" class="Symbol">(</a><a id="1880" href="foundation.spans.html#1880" class="Bound">B</a> <a id="1882" class="Symbol">:</a> <a id="1884" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1887" href="foundation.spans.html#1843" class="Bound">l2</a><a id="1889" class="Symbol">)</a> <a id="1891" class="Symbol">→</a> <a id="1893" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1896" class="Symbol">(</a><a id="1897" href="foundation.spans.html#1840" class="Bound">l1</a> <a id="1900" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1902" href="foundation.spans.html#1843" class="Bound">l2</a> <a id="1905" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1907" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1912" href="foundation.spans.html#1856" class="Bound">l</a><a id="1913" class="Symbol">)</a>
+<a id="1915" href="foundation.spans.html#1830" class="Function">span</a> <a id="1920" href="foundation.spans.html#1920" class="Bound">l</a> <a id="1922" href="foundation.spans.html#1922" class="Bound">A</a> <a id="1924" href="foundation.spans.html#1924" class="Bound">B</a> <a id="1926" class="Symbol">=</a> <a id="1928" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1930" class="Symbol">(</a><a id="1931" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1934" href="foundation.spans.html#1920" class="Bound">l</a><a id="1935" class="Symbol">)</a> <a id="1937" class="Symbol">(λ</a> <a id="1940" href="foundation.spans.html#1940" class="Bound">X</a> <a id="1942" class="Symbol">→</a> <a id="1944" class="Symbol">(</a><a id="1945" href="foundation.spans.html#1940" class="Bound">X</a> <a id="1947" class="Symbol">→</a> <a id="1949" href="foundation.spans.html#1922" class="Bound">A</a><a id="1950" class="Symbol">)</a> <a id="1952" href="foundation-core.cartesian-product-types.html#585" class="Function Operator">×</a> <a id="1954" class="Symbol">(</a><a id="1955" href="foundation.spans.html#1940" class="Bound">X</a> <a id="1957" class="Symbol">→</a> <a id="1959" href="foundation.spans.html#1924" class="Bound">B</a><a id="1960" class="Symbol">))</a>
+
+<a id="1964" class="Keyword">module</a> <a id="1971" href="foundation.spans.html#1971" class="Module">_</a>
+  <a id="1975" class="Symbol">{</a><a id="1976" href="foundation.spans.html#1976" class="Bound">l1</a> <a id="1979" href="foundation.spans.html#1979" class="Bound">l2</a> <a id="1982" href="foundation.spans.html#1982" class="Bound">l3</a> <a id="1985" class="Symbol">:</a> <a id="1987" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1992" class="Symbol">}</a> <a id="1994" class="Symbol">{</a><a id="1995" href="foundation.spans.html#1995" class="Bound">A</a> <a id="1997" class="Symbol">:</a> <a id="1999" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2002" href="foundation.spans.html#1976" class="Bound">l1</a><a id="2004" class="Symbol">}</a> <a id="2006" class="Symbol">{</a><a id="2007" href="foundation.spans.html#2007" class="Bound">B</a> <a id="2009" class="Symbol">:</a> <a id="2011" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2014" href="foundation.spans.html#1979" class="Bound">l2</a><a id="2016" class="Symbol">}</a>
+  <a id="2020" class="Symbol">(</a><a id="2021" href="foundation.spans.html#2021" class="Bound">c</a> <a id="2023" class="Symbol">:</a> <a id="2025" href="foundation.spans.html#1830" class="Function">span</a> <a id="2030" href="foundation.spans.html#1982" class="Bound">l3</a> <a id="2033" href="foundation.spans.html#1995" class="Bound">A</a> <a id="2035" href="foundation.spans.html#2007" class="Bound">B</a><a id="2036" class="Symbol">)</a>
+  <a id="2040" class="Keyword">where</a>
+
+  <a id="2049" href="foundation.spans.html#2049" class="Function">spanning-type-span</a> <a id="2068" class="Symbol">:</a> <a id="2070" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2073" href="foundation.spans.html#1982" class="Bound">l3</a>
+  <a id="2078" href="foundation.spans.html#2049" class="Function">spanning-type-span</a> <a id="2097" class="Symbol">=</a> <a id="2099" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2103" href="foundation.spans.html#2021" class="Bound">c</a>
+
+  <a id="2108" href="foundation.spans.html#2108" class="Function">left-map-span</a> <a id="2122" class="Symbol">:</a> <a id="2124" href="foundation.spans.html#2049" class="Function">spanning-type-span</a> <a id="2143" class="Symbol">→</a> <a id="2145" href="foundation.spans.html#1995" class="Bound">A</a>
+  <a id="2149" href="foundation.spans.html#2108" class="Function">left-map-span</a> <a id="2163" class="Symbol">=</a> <a id="2165" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2169" class="Symbol">(</a><a id="2170" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2174" href="foundation.spans.html#2021" class="Bound">c</a><a id="2175" class="Symbol">)</a>
+
+  <a id="2180" href="foundation.spans.html#2180" class="Function">right-map-span</a> <a id="2195" class="Symbol">:</a> <a id="2197" href="foundation.spans.html#2049" class="Function">spanning-type-span</a> <a id="2216" class="Symbol">→</a> <a id="2218" href="foundation.spans.html#2007" class="Bound">B</a>
+  <a id="2222" href="foundation.spans.html#2180" class="Function">right-map-span</a> <a id="2237" class="Symbol">=</a> <a id="2239" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2243" class="Symbol">(</a><a id="2244" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2248" href="foundation.spans.html#2021" class="Bound">c</a><a id="2249" class="Symbol">)</a>
+</pre>
+<h3 id="identity-spans">Identity spans</h3>
+<pre class="Agda"><a id="2284" class="Keyword">module</a> <a id="2291" href="foundation.spans.html#2291" class="Module">_</a>
+  <a id="2295" class="Symbol">{</a><a id="2296" href="foundation.spans.html#2296" class="Bound">l1</a> <a id="2299" class="Symbol">:</a> <a id="2301" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2306" class="Symbol">}</a> <a id="2308" class="Symbol">{</a><a id="2309" href="foundation.spans.html#2309" class="Bound">X</a> <a id="2311" class="Symbol">:</a> <a id="2313" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2316" href="foundation.spans.html#2296" class="Bound">l1</a><a id="2318" class="Symbol">}</a>
+  <a id="2322" class="Keyword">where</a>
+
+  <a id="2331" href="foundation.spans.html#2331" class="Function">id-span</a> <a id="2339" class="Symbol">:</a> <a id="2341" href="foundation.spans.html#1830" class="Function">span</a> <a id="2346" href="foundation.spans.html#2296" class="Bound">l1</a> <a id="2349" href="foundation.spans.html#2309" class="Bound">X</a> <a id="2351" href="foundation.spans.html#2309" class="Bound">X</a>
+  <a id="2355" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2359" href="foundation.spans.html#2331" class="Function">id-span</a> <a id="2367" class="Symbol">=</a> <a id="2369" href="foundation.spans.html#2309" class="Bound">X</a>
+  <a id="2373" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2377" class="Symbol">(</a><a id="2378" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2382" href="foundation.spans.html#2331" class="Function">id-span</a><a id="2389" class="Symbol">)</a> <a id="2391" class="Symbol">=</a> <a id="2393" href="foundation-core.function-types.html#307" class="Function">id</a>
+  <a id="2398" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2402" class="Symbol">(</a><a id="2403" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2407" href="foundation.spans.html#2331" class="Function">id-span</a><a id="2414" class="Symbol">)</a> <a id="2416" class="Symbol">=</a> <a id="2418" href="foundation-core.function-types.html#307" class="Function">id</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="https://unimath.github.io/agda-unimath/foundation.binary-type-duality.html">Binary type duality</a></li>
+<li><a href="https://unimath.github.io/agda-unimath/foundation.cospans.html">Cospans</a></li>
+<li><a href="foundation.span-diagrams.html">Span diagrams</a></li>
+<li><a href="https://unimath.github.io/agda-unimath/foundation.spans-families-of-types.html">Spans of families of types</a></li>
+<li><a href="https://unimath.github.io/agda-unimath/structured-types.pointed-spans.html">Spans of pointed types</a></li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

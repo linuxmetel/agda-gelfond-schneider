@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>指数型の係数列：定義</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="指数型の係数列定義">指数型の係数列：定義</h1>
+<p>Gelfond の方法の解析部分（<a href="GelfondSchneider.Gelfond.Schwarz.html"><code>GelfondSchneider.Gelfond.Schwarz</code></a>，<a href="GelfondSchneider.Gelfond.Extrapolation.html"><code>GelfondSchneider.Gelfond.Extrapolation</code></a>；STRUCTURE.md §4.2）で使う冪級数を，
+<strong>指数型の係数列</strong> $g : \mathbb{N} \to \mathbb{C}$ に限って扱う．</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>is-exponential-type-sequence-ℂ g C K</code></td>
+<td>すべての $k$ で $\lvert g_k \rvert \cdot k! \le C K^k$</td>
+</tr>
+<tr>
+<td><code>partial-sum-series-ℂ g z n</code></td>
+<td>部分和 $\sum_{k&lt;n} g_k z^k$</td>
+</tr>
+<tr>
+<td><code>is-value-series-ℂ g z w</code></td>
+<td>部分和が $w$ に収束する（$\varepsilon$–$N$ 形）</td>
+</tr>
+<tr>
+<td><code>leq-norm-series-ℂ g R X</code></td>
+<td>すべての $n$ で $\sum_{k&lt;n} \lvert g_k \rvert R^k \le X$（$\lVert g \rVert_R \le X$）</td>
+</tr>
+<tr>
+<td><code>derivative-series-ℂ g</code></td>
+<td>項ごとの微分 $(k+1)\, g_{k+1}$</td>
+</tr>
+<tr>
+<td><code>iterated-derivative-series-ℂ t g</code></td>
+<td>$t$ 回の微分 $D^t g$</td>
+</tr>
+<tr>
+<td><code>vanishes-to-order-series-ℂ g ζ T</code></td>
+<td>$k &lt; T$ のすべてで $D^k g$ の $\zeta$ での値が $0$</td>
+</tr>
+</tbody>
+</table>
+<p>値は函数ではなく「部分和がその値に収束する」という<strong>関係</strong>として定義する．
+そのため，値が存在すること・一意であることは，必要なところで補題として示す．
+ノルムも極限を取らず，部分和の上界として書く．</p>
+<p>このモジュールには定義だけを置き，証明は書かない．
+複素数・実数は宇宙レベル <code>lzero</code> のものに限る（<a href="GelfondSchneider.Analysis.Exponential.Definitions.html"><code>Analysis.Exponential.Definitions</code></a> と同じ）．</p>
+<pre class="Agda"><a id="948" class="Keyword">module</a> <a id="955" href="GelfondSchneider.Series.Definitions.html" class="Module">GelfondSchneider.Series.Definitions</a> <a id="991" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="1047" class="Keyword">open</a> <a id="1052" class="Keyword">import</a> <a id="1059" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+<a id="1086" class="Keyword">open</a> <a id="1091" class="Keyword">import</a> <a id="1098" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="1124" class="Keyword">open</a> <a id="1129" class="Keyword">import</a> <a id="1136" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="1160" class="Keyword">open</a> <a id="1165" class="Keyword">import</a> <a id="1172" href="foundation.existential-quantification.html" class="Module">foundation.existential-quantification</a>
+<a id="1210" class="Keyword">open</a> <a id="1215" class="Keyword">import</a> <a id="1222" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+
+<a id="1266" class="Keyword">open</a> <a id="1271" class="Keyword">import</a> <a id="1278" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+<a id="1319" class="Keyword">open</a> <a id="1324" class="Keyword">import</a> <a id="1331" href="elementary-number-theory.multiplication-natural-numbers.html" class="Module">elementary-number-theory.multiplication-natural-numbers</a>
+<a id="1387" class="Keyword">open</a> <a id="1392" class="Keyword">import</a> <a id="1399" href="elementary-number-theory.exponentiation-natural-numbers.html" class="Module">elementary-number-theory.exponentiation-natural-numbers</a>
+<a id="1455" class="Keyword">open</a> <a id="1460" class="Keyword">import</a> <a id="1467" href="elementary-number-theory.inequality-natural-numbers.html" class="Module">elementary-number-theory.inequality-natural-numbers</a>
+<a id="1519" class="Keyword">open</a> <a id="1524" class="Keyword">import</a> <a id="1531" href="elementary-number-theory.strict-inequality-natural-numbers.html" class="Module">elementary-number-theory.strict-inequality-natural-numbers</a>
+<a id="1590" class="Keyword">open</a> <a id="1595" class="Keyword">import</a> <a id="1602" href="elementary-number-theory.factorials.html" class="Module">elementary-number-theory.factorials</a>
+<a id="1638" class="Keyword">open</a> <a id="1643" class="Keyword">import</a> <a id="1650" href="elementary-number-theory.positive-rational-numbers.html" class="Module">elementary-number-theory.positive-rational-numbers</a>
+
+<a id="1702" class="Keyword">open</a> <a id="1707" class="Keyword">import</a> <a id="1714" href="commutative-algebra.commutative-rings.html" class="Module">commutative-algebra.commutative-rings</a>
+<a id="1752" class="Keyword">open</a> <a id="1757" class="Keyword">import</a> <a id="1764" href="commutative-algebra.powers-of-elements-commutative-rings.html" class="Module">commutative-algebra.powers-of-elements-commutative-rings</a>
+<a id="1821" class="Keyword">open</a> <a id="1826" class="Keyword">import</a> <a id="1833" href="commutative-algebra.sums-of-finite-sequences-of-elements-commutative-rings.html" class="Module">commutative-algebra.sums-of-finite-sequences-of-elements-commutative-rings</a>
+
+<a id="1909" class="Keyword">open</a> <a id="1914" class="Keyword">import</a> <a id="1921" href="real-numbers.dedekind-real-numbers.html" class="Module">real-numbers.dedekind-real-numbers</a>
+<a id="1956" class="Keyword">open</a> <a id="1961" class="Keyword">import</a> <a id="1968" href="real-numbers.rational-real-numbers.html" class="Module">real-numbers.rational-real-numbers</a>
+<a id="2003" class="Keyword">open</a> <a id="2008" class="Keyword">import</a> <a id="2015" href="real-numbers.inequality-real-numbers.html" class="Module">real-numbers.inequality-real-numbers</a>
+<a id="2052" class="Keyword">open</a> <a id="2057" class="Keyword">import</a> <a id="2064" href="real-numbers.multiplication-real-numbers.html" class="Module">real-numbers.multiplication-real-numbers</a>
+<a id="2105" class="Keyword">open</a> <a id="2110" class="Keyword">import</a> <a id="2117" href="real-numbers.powers-real-numbers.html" class="Module">real-numbers.powers-real-numbers</a>
+<a id="2150" class="Keyword">open</a> <a id="2155" class="Keyword">import</a> <a id="2162" href="real-numbers.sums-of-finite-sequences-of-real-numbers.html" class="Module">real-numbers.sums-of-finite-sequences-of-real-numbers</a>
+
+<a id="2217" class="Keyword">open</a> <a id="2222" class="Keyword">import</a> <a id="2229" href="complex-numbers.complex-numbers.html" class="Module">complex-numbers.complex-numbers</a>
+<a id="2261" class="Keyword">open</a> <a id="2266" class="Keyword">import</a> <a id="2273" href="complex-numbers.addition-complex-numbers.html" class="Module">complex-numbers.addition-complex-numbers</a>
+<a id="2314" class="Keyword">open</a> <a id="2319" class="Keyword">import</a> <a id="2326" href="complex-numbers.multiplication-complex-numbers.html" class="Module">complex-numbers.multiplication-complex-numbers</a>
+<a id="2373" class="Keyword">open</a> <a id="2378" class="Keyword">import</a> <a id="2385" href="complex-numbers.magnitude-complex-numbers.html" class="Module">complex-numbers.magnitude-complex-numbers</a>
+
+<a id="2428" class="Keyword">open</a> <a id="2433" class="Keyword">import</a> <a id="2440" href="univalent-combinatorics.standard-finite-types.html" class="Module">univalent-combinatorics.standard-finite-types</a>
+
+<a id="2487" class="Keyword">open</a> <a id="2492" class="Keyword">import</a> <a id="2499" href="GelfondSchneider.Analysis.Exponential.Definitions.html" class="Module">GelfondSchneider.Analysis.Exponential.Definitions</a>
+</pre>
+
+
+</details>
+
+<h2 id="指数型の係数列">指数型の係数列</h2>
+<p>$\lvert g_k \rvert \le C K^k / k!$ を，割り算を避けて $\lvert g_k \rvert \cdot k! \le C K^k$ と書く．</p>
+<pre class="Agda"><a id="is-exponential-type-sequence-ℂ"></a><a id="2676" href="GelfondSchneider.Series.Definitions.html#2676" class="Function">is-exponential-type-sequence-ℂ</a> <a id="2707" class="Symbol">:</a> <a id="2709" class="Symbol">(</a><a id="2710" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="2712" class="Symbol">→</a> <a id="2714" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="2716" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="2721" class="Symbol">)</a> <a id="2723" class="Symbol">→</a> <a id="2725" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="2727" class="Symbol">→</a> <a id="2729" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="2731" class="Symbol">→</a> <a id="2733" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2736" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="2742" href="GelfondSchneider.Series.Definitions.html#2676" class="Function">is-exponential-type-sequence-ℂ</a> <a id="2773" href="GelfondSchneider.Series.Definitions.html#2773" class="Bound">g</a> <a id="2775" href="GelfondSchneider.Series.Definitions.html#2775" class="Bound">C</a> <a id="2777" href="GelfondSchneider.Series.Definitions.html#2777" class="Bound">K</a> <a id="2779" class="Symbol">=</a>
+  <a id="2783" class="Symbol">(</a><a id="2784" href="GelfondSchneider.Series.Definitions.html#2784" class="Bound">k</a> <a id="2786" class="Symbol">:</a> <a id="2788" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="2789" class="Symbol">)</a> <a id="2791" class="Symbol">→</a>
+  <a id="2795" href="real-numbers.inequality-real-numbers.html#2789" class="Function">leq-ℝ</a>
+    <a id="2805" class="Symbol">(</a> <a id="2807" href="real-numbers.multiplication-real-numbers.html#23419" class="Function">mul-ℝ</a> <a id="2813" class="Symbol">(</a><a id="2814" href="complex-numbers.magnitude-complex-numbers.html#2077" class="Function">magnitude-ℂ</a> <a id="2826" class="Symbol">(</a><a id="2827" href="GelfondSchneider.Series.Definitions.html#2773" class="Bound">g</a> <a id="2829" href="GelfondSchneider.Series.Definitions.html#2784" class="Bound">k</a><a id="2830" class="Symbol">))</a> <a id="2833" class="Symbol">(</a><a id="2834" href="real-numbers.rational-real-numbers.html#2807" class="Function">real-ℕ</a> <a id="2841" class="Symbol">(</a><a id="2842" href="elementary-number-theory.factorials.html#884" class="Function">factorial-ℕ</a> <a id="2854" href="GelfondSchneider.Series.Definitions.html#2784" class="Bound">k</a><a id="2855" class="Symbol">)))</a>
+    <a id="2863" class="Symbol">(</a> <a id="2865" href="real-numbers.rational-real-numbers.html#2807" class="Function">real-ℕ</a> <a id="2872" class="Symbol">(</a><a id="2873" href="GelfondSchneider.Series.Definitions.html#2775" class="Bound">C</a> <a id="2875" href="elementary-number-theory.multiplication-natural-numbers.html#1383" class="Primitive Operator">*ℕ</a> <a id="2878" href="elementary-number-theory.exponentiation-natural-numbers.html#1017" class="Function">exp-ℕ</a> <a id="2884" href="GelfondSchneider.Series.Definitions.html#2777" class="Bound">K</a> <a id="2886" href="GelfondSchneider.Series.Definitions.html#2784" class="Bound">k</a><a id="2887" class="Symbol">))</a>
+</pre>
+<h2 id="部分和と値">部分和と値</h2>
+<p>部分和は unimath の有限和 <a href="commutative-algebra.sums-of-finite-sequences-of-elements-commutative-rings.html#sum-fin-sequence-type-Commutative-Ring"><code>sum-fin-sequence-type-Commutative-Ring</code></a> で書く．
+値の定義は <a href="GelfondSchneider.Analysis.Exponential.Definitions.html#is-limit-partial-sum-exp-prop-ℂ"><code>is-limit-partial-sum-exp-prop-ℂ</code></a>（<a href="GelfondSchneider.Analysis.Exponential.Definitions.html"><code>Analysis.Exponential.Definitions</code></a>）と同じ $\varepsilon$–$N$ 形にする．</p>
+<pre class="Agda"><a id="term-series-ℂ"></a><a id="3081" href="GelfondSchneider.Series.Definitions.html#3081" class="Function">term-series-ℂ</a> <a id="3095" class="Symbol">:</a> <a id="3097" class="Symbol">(</a><a id="3098" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="3100" class="Symbol">→</a> <a id="3102" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="3104" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="3109" class="Symbol">)</a> <a id="3111" class="Symbol">→</a> <a id="3113" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="3115" href="Agda.Primitive.html#973" class="Primitive">lzero</a> <a id="3121" class="Symbol">→</a> <a id="3123" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="3125" class="Symbol">→</a> <a id="3127" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="3129" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="3135" href="GelfondSchneider.Series.Definitions.html#3081" class="Function">term-series-ℂ</a> <a id="3149" href="GelfondSchneider.Series.Definitions.html#3149" class="Bound">g</a> <a id="3151" href="GelfondSchneider.Series.Definitions.html#3151" class="Bound">z</a> <a id="3153" href="GelfondSchneider.Series.Definitions.html#3153" class="Bound">k</a> <a id="3155" class="Symbol">=</a>
+  <a id="3159" href="complex-numbers.multiplication-complex-numbers.html#1390" class="Function">mul-ℂ</a> <a id="3165" class="Symbol">(</a><a id="3166" href="GelfondSchneider.Series.Definitions.html#3149" class="Bound">g</a> <a id="3168" href="GelfondSchneider.Series.Definitions.html#3153" class="Bound">k</a><a id="3169" class="Symbol">)</a> <a id="3171" class="Symbol">(</a><a id="3172" href="commutative-algebra.powers-of-elements-commutative-rings.html#848" class="Function">power-Commutative-Ring</a> <a id="3195" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a> <a id="3215" href="GelfondSchneider.Series.Definitions.html#3153" class="Bound">k</a> <a id="3217" href="GelfondSchneider.Series.Definitions.html#3151" class="Bound">z</a><a id="3218" class="Symbol">)</a>
+
+<a id="partial-sum-series-ℂ"></a><a id="3221" href="GelfondSchneider.Series.Definitions.html#3221" class="Function">partial-sum-series-ℂ</a> <a id="3242" class="Symbol">:</a> <a id="3244" class="Symbol">(</a><a id="3245" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="3247" class="Symbol">→</a> <a id="3249" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="3251" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="3256" class="Symbol">)</a> <a id="3258" class="Symbol">→</a> <a id="3260" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="3262" href="Agda.Primitive.html#973" class="Primitive">lzero</a> <a id="3268" class="Symbol">→</a> <a id="3270" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="3272" class="Symbol">→</a> <a id="3274" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="3276" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="3282" href="GelfondSchneider.Series.Definitions.html#3221" class="Function">partial-sum-series-ℂ</a> <a id="3303" href="GelfondSchneider.Series.Definitions.html#3303" class="Bound">g</a> <a id="3305" href="GelfondSchneider.Series.Definitions.html#3305" class="Bound">z</a> <a id="3307" href="GelfondSchneider.Series.Definitions.html#3307" class="Bound">n</a> <a id="3309" class="Symbol">=</a>
+  <a id="3313" href="commutative-algebra.sums-of-finite-sequences-of-elements-commutative-rings.html#1397" class="Function">sum-fin-sequence-type-Commutative-Ring</a> <a id="3352" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a> <a id="3372" href="GelfondSchneider.Series.Definitions.html#3307" class="Bound">n</a>
+    <a id="3378" class="Symbol">(</a> <a id="3380" class="Symbol">λ</a> <a id="3382" href="GelfondSchneider.Series.Definitions.html#3382" class="Bound">k</a> <a id="3384" class="Symbol">→</a> <a id="3386" href="GelfondSchneider.Series.Definitions.html#3081" class="Function">term-series-ℂ</a> <a id="3400" href="GelfondSchneider.Series.Definitions.html#3303" class="Bound">g</a> <a id="3402" href="GelfondSchneider.Series.Definitions.html#3305" class="Bound">z</a> <a id="3404" class="Symbol">(</a><a id="3405" href="univalent-combinatorics.standard-finite-types.html#7221" class="Function">nat-Fin</a> <a id="3413" href="GelfondSchneider.Series.Definitions.html#3307" class="Bound">n</a> <a id="3415" href="GelfondSchneider.Series.Definitions.html#3382" class="Bound">k</a><a id="3416" class="Symbol">))</a>
+
+<a id="is-value-prop-series-ℂ"></a><a id="3420" href="GelfondSchneider.Series.Definitions.html#3420" class="Function">is-value-prop-series-ℂ</a> <a id="3443" class="Symbol">:</a> <a id="3445" class="Symbol">(</a><a id="3446" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="3448" class="Symbol">→</a> <a id="3450" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="3452" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="3457" class="Symbol">)</a> <a id="3459" class="Symbol">→</a> <a id="3461" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="3463" href="Agda.Primitive.html#973" class="Primitive">lzero</a> <a id="3469" class="Symbol">→</a> <a id="3471" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="3473" href="Agda.Primitive.html#973" class="Primitive">lzero</a> <a id="3479" class="Symbol">→</a> <a id="3481" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="3486" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="3492" href="GelfondSchneider.Series.Definitions.html#3420" class="Function">is-value-prop-series-ℂ</a> <a id="3515" href="GelfondSchneider.Series.Definitions.html#3515" class="Bound">g</a> <a id="3517" href="GelfondSchneider.Series.Definitions.html#3517" class="Bound">z</a> <a id="3519" href="GelfondSchneider.Series.Definitions.html#3519" class="Bound">w</a> <a id="3521" class="Symbol">=</a>
+  <a id="3525" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a> <a id="3532" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a>
+    <a id="3539" class="Symbol">(</a> <a id="3541" class="Symbol">λ</a> <a id="3543" href="GelfondSchneider.Series.Definitions.html#3543" class="Bound">ε</a> <a id="3545" class="Symbol">→</a>
+      <a id="3553" href="foundation.existential-quantification.html#4238" class="Function">∃</a> <a id="3555" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a>
+        <a id="3565" class="Symbol">(</a> <a id="3567" class="Symbol">λ</a> <a id="3569" href="GelfondSchneider.Series.Definitions.html#3569" class="Bound">N</a> <a id="3571" class="Symbol">→</a>
+          <a id="3583" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a> <a id="3590" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a>
+            <a id="3604" class="Symbol">(</a> <a id="3606" class="Symbol">λ</a> <a id="3608" href="GelfondSchneider.Series.Definitions.html#3608" class="Bound">n</a> <a id="3610" class="Symbol">→</a>
+              <a id="3626" href="foundation.dependent-products-propositions.html#3090" class="Function">hom-Prop</a>
+                <a id="3651" class="Symbol">(</a> <a id="3653" href="elementary-number-theory.inequality-natural-numbers.html#2064" class="Function">leq-ℕ-Prop</a> <a id="3664" href="GelfondSchneider.Series.Definitions.html#3569" class="Bound">N</a> <a id="3666" href="GelfondSchneider.Series.Definitions.html#3608" class="Bound">n</a><a id="3667" class="Symbol">)</a>
+                <a id="3685" class="Symbol">(</a> <a id="3687" href="real-numbers.inequality-real-numbers.html#2980" class="Function">leq-prop-ℝ</a>
+                  <a id="3716" class="Symbol">(</a> <a id="3718" href="complex-numbers.magnitude-complex-numbers.html#2077" class="Function">magnitude-ℂ</a> <a id="3730" class="Symbol">(</a><a id="3731" href="complex-numbers.addition-complex-numbers.html#1183" class="Function">add-ℂ</a> <a id="3737" href="GelfondSchneider.Series.Definitions.html#3519" class="Bound">w</a> <a id="3739" class="Symbol">(</a><a id="3740" href="complex-numbers.complex-numbers.html#2604" class="Function">neg-ℂ</a> <a id="3746" class="Symbol">(</a><a id="3747" href="GelfondSchneider.Series.Definitions.html#3221" class="Function">partial-sum-series-ℂ</a> <a id="3768" href="GelfondSchneider.Series.Definitions.html#3515" class="Bound">g</a> <a id="3770" href="GelfondSchneider.Series.Definitions.html#3517" class="Bound">z</a> <a id="3772" href="GelfondSchneider.Series.Definitions.html#3608" class="Bound">n</a><a id="3773" class="Symbol">))))</a>
+                  <a id="3796" class="Symbol">(</a> <a id="3798" href="real-numbers.rational-real-numbers.html#2516" class="Function">real-ℚ⁺</a> <a id="3806" href="GelfondSchneider.Series.Definitions.html#3543" class="Bound">ε</a><a id="3807" class="Symbol">)))))</a>
+
+<a id="is-value-series-ℂ"></a><a id="3814" href="GelfondSchneider.Series.Definitions.html#3814" class="Function">is-value-series-ℂ</a> <a id="3832" class="Symbol">:</a> <a id="3834" class="Symbol">(</a><a id="3835" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="3837" class="Symbol">→</a> <a id="3839" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="3841" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="3846" class="Symbol">)</a> <a id="3848" class="Symbol">→</a> <a id="3850" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="3852" href="Agda.Primitive.html#973" class="Primitive">lzero</a> <a id="3858" class="Symbol">→</a> <a id="3860" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="3862" href="Agda.Primitive.html#973" class="Primitive">lzero</a> <a id="3868" class="Symbol">→</a> <a id="3870" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3873" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="3879" href="GelfondSchneider.Series.Definitions.html#3814" class="Function">is-value-series-ℂ</a> <a id="3897" href="GelfondSchneider.Series.Definitions.html#3897" class="Bound">g</a> <a id="3899" href="GelfondSchneider.Series.Definitions.html#3899" class="Bound">z</a> <a id="3901" href="GelfondSchneider.Series.Definitions.html#3901" class="Bound">w</a> <a id="3903" class="Symbol">=</a> <a id="3905" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="3915" class="Symbol">(</a><a id="3916" href="GelfondSchneider.Series.Definitions.html#3420" class="Function">is-value-prop-series-ℂ</a> <a id="3939" href="GelfondSchneider.Series.Definitions.html#3897" class="Bound">g</a> <a id="3941" href="GelfondSchneider.Series.Definitions.html#3899" class="Bound">z</a> <a id="3943" href="GelfondSchneider.Series.Definitions.html#3901" class="Bound">w</a><a id="3944" class="Symbol">)</a>
+</pre>
+<h2 id="重み付き-ℓ¹-ノルムの上界">重み付き ℓ¹ ノルムの上界</h2>
+<p>$\lVert g \rVert_R = \sum_k \lvert g_k \rvert R^k \le X$ を，極限を取らずに「すべての部分和が $X$ 以下」と書く．</p>
+<pre class="Agda"><a id="partial-norm-series-ℂ"></a><a id="4067" href="GelfondSchneider.Series.Definitions.html#4067" class="Function">partial-norm-series-ℂ</a> <a id="4089" class="Symbol">:</a> <a id="4091" class="Symbol">(</a><a id="4092" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="4094" class="Symbol">→</a> <a id="4096" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="4098" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="4103" class="Symbol">)</a> <a id="4105" class="Symbol">→</a> <a id="4107" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="4109" href="Agda.Primitive.html#973" class="Primitive">lzero</a> <a id="4115" class="Symbol">→</a> <a id="4117" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="4119" class="Symbol">→</a> <a id="4121" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="4123" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="4129" href="GelfondSchneider.Series.Definitions.html#4067" class="Function">partial-norm-series-ℂ</a> <a id="4151" href="GelfondSchneider.Series.Definitions.html#4151" class="Bound">g</a> <a id="4153" href="GelfondSchneider.Series.Definitions.html#4153" class="Bound">R</a> <a id="4155" href="GelfondSchneider.Series.Definitions.html#4155" class="Bound">n</a> <a id="4157" class="Symbol">=</a>
+  <a id="4161" href="real-numbers.sums-of-finite-sequences-of-real-numbers.html#1642" class="Function">sum-fin-sequence-ℝ</a> <a id="4180" href="GelfondSchneider.Series.Definitions.html#4155" class="Bound">n</a>
+    <a id="4186" class="Symbol">(</a> <a id="4188" class="Symbol">λ</a> <a id="4190" href="GelfondSchneider.Series.Definitions.html#4190" class="Bound">k</a> <a id="4192" class="Symbol">→</a>
+      <a id="4200" href="real-numbers.multiplication-real-numbers.html#23419" class="Function">mul-ℝ</a> <a id="4206" class="Symbol">(</a><a id="4207" href="complex-numbers.magnitude-complex-numbers.html#2077" class="Function">magnitude-ℂ</a> <a id="4219" class="Symbol">(</a><a id="4220" href="GelfondSchneider.Series.Definitions.html#4151" class="Bound">g</a> <a id="4222" class="Symbol">(</a><a id="4223" href="univalent-combinatorics.standard-finite-types.html#7221" class="Function">nat-Fin</a> <a id="4231" href="GelfondSchneider.Series.Definitions.html#4155" class="Bound">n</a> <a id="4233" href="GelfondSchneider.Series.Definitions.html#4190" class="Bound">k</a><a id="4234" class="Symbol">)))</a> <a id="4238" class="Symbol">(</a><a id="4239" href="real-numbers.powers-real-numbers.html#3733" class="Function">power-ℝ</a> <a id="4247" class="Symbol">(</a><a id="4248" href="univalent-combinatorics.standard-finite-types.html#7221" class="Function">nat-Fin</a> <a id="4256" href="GelfondSchneider.Series.Definitions.html#4155" class="Bound">n</a> <a id="4258" href="GelfondSchneider.Series.Definitions.html#4190" class="Bound">k</a><a id="4259" class="Symbol">)</a> <a id="4261" href="GelfondSchneider.Series.Definitions.html#4153" class="Bound">R</a><a id="4262" class="Symbol">))</a>
+
+<a id="leq-norm-series-ℂ"></a><a id="4266" href="GelfondSchneider.Series.Definitions.html#4266" class="Function">leq-norm-series-ℂ</a> <a id="4284" class="Symbol">:</a> <a id="4286" class="Symbol">(</a><a id="4287" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="4289" class="Symbol">→</a> <a id="4291" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="4293" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="4298" class="Symbol">)</a> <a id="4300" class="Symbol">→</a> <a id="4302" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="4304" href="Agda.Primitive.html#973" class="Primitive">lzero</a> <a id="4310" class="Symbol">→</a> <a id="4312" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="4314" href="Agda.Primitive.html#973" class="Primitive">lzero</a> <a id="4320" class="Symbol">→</a> <a id="4322" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="4325" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="4331" href="GelfondSchneider.Series.Definitions.html#4266" class="Function">leq-norm-series-ℂ</a> <a id="4349" href="GelfondSchneider.Series.Definitions.html#4349" class="Bound">g</a> <a id="4351" href="GelfondSchneider.Series.Definitions.html#4351" class="Bound">R</a> <a id="4353" href="GelfondSchneider.Series.Definitions.html#4353" class="Bound">X</a> <a id="4355" class="Symbol">=</a> <a id="4357" class="Symbol">(</a><a id="4358" href="GelfondSchneider.Series.Definitions.html#4358" class="Bound">n</a> <a id="4360" class="Symbol">:</a> <a id="4362" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="4363" class="Symbol">)</a> <a id="4365" class="Symbol">→</a> <a id="4367" href="real-numbers.inequality-real-numbers.html#2789" class="Function">leq-ℝ</a> <a id="4373" class="Symbol">(</a><a id="4374" href="GelfondSchneider.Series.Definitions.html#4067" class="Function">partial-norm-series-ℂ</a> <a id="4396" href="GelfondSchneider.Series.Definitions.html#4349" class="Bound">g</a> <a id="4398" href="GelfondSchneider.Series.Definitions.html#4351" class="Bound">R</a> <a id="4400" href="GelfondSchneider.Series.Definitions.html#4358" class="Bound">n</a><a id="4401" class="Symbol">)</a> <a id="4403" href="GelfondSchneider.Series.Definitions.html#4353" class="Bound">X</a>
+</pre>
+<h2 id="微分">微分</h2>
+<p>項ごとの微分 $D g = \sum_k (k+1) g_{k+1} z^k$ を係数列の上の操作として定義する．</p>
+<pre class="Agda"><a id="derivative-series-ℂ"></a><a id="4484" href="GelfondSchneider.Series.Definitions.html#4484" class="Function">derivative-series-ℂ</a> <a id="4504" class="Symbol">:</a> <a id="4506" class="Symbol">(</a><a id="4507" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="4509" class="Symbol">→</a> <a id="4511" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="4513" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="4518" class="Symbol">)</a> <a id="4520" class="Symbol">→</a> <a id="4522" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="4524" class="Symbol">→</a> <a id="4526" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="4528" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="4534" href="GelfondSchneider.Series.Definitions.html#4484" class="Function">derivative-series-ℂ</a> <a id="4554" href="GelfondSchneider.Series.Definitions.html#4554" class="Bound">g</a> <a id="4556" href="GelfondSchneider.Series.Definitions.html#4556" class="Bound">k</a> <a id="4558" class="Symbol">=</a> <a id="4560" href="complex-numbers.multiplication-complex-numbers.html#1390" class="Function">mul-ℂ</a> <a id="4566" class="Symbol">(</a><a id="4567" href="complex-numbers.complex-numbers.html#2131" class="Function">complex-ℕ</a> <a id="4577" class="Symbol">(</a><a id="4578" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="4585" href="GelfondSchneider.Series.Definitions.html#4556" class="Bound">k</a><a id="4586" class="Symbol">))</a> <a id="4589" class="Symbol">(</a><a id="4590" href="GelfondSchneider.Series.Definitions.html#4554" class="Bound">g</a> <a id="4592" class="Symbol">(</a><a id="4593" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="4600" href="GelfondSchneider.Series.Definitions.html#4556" class="Bound">k</a><a id="4601" class="Symbol">))</a>
+
+<a id="iterated-derivative-series-ℂ"></a><a id="4605" href="GelfondSchneider.Series.Definitions.html#4605" class="Function">iterated-derivative-series-ℂ</a> <a id="4634" class="Symbol">:</a> <a id="4636" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="4638" class="Symbol">→</a> <a id="4640" class="Symbol">(</a><a id="4641" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="4643" class="Symbol">→</a> <a id="4645" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="4647" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="4652" class="Symbol">)</a> <a id="4654" class="Symbol">→</a> <a id="4656" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="4658" class="Symbol">→</a> <a id="4660" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="4662" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="4668" href="GelfondSchneider.Series.Definitions.html#4605" class="Function">iterated-derivative-series-ℂ</a> <a id="4697" href="elementary-number-theory.natural-numbers.html#846" class="InductiveConstructor">zero-ℕ</a> <a id="4704" href="GelfondSchneider.Series.Definitions.html#4704" class="Bound">g</a> <a id="4706" class="Symbol">=</a> <a id="4708" href="GelfondSchneider.Series.Definitions.html#4704" class="Bound">g</a>
+<a id="4710" href="GelfondSchneider.Series.Definitions.html#4605" class="Function">iterated-derivative-series-ℂ</a> <a id="4739" class="Symbol">(</a><a id="4740" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="4747" href="GelfondSchneider.Series.Definitions.html#4747" class="Bound">t</a><a id="4748" class="Symbol">)</a> <a id="4750" href="GelfondSchneider.Series.Definitions.html#4750" class="Bound">g</a> <a id="4752" class="Symbol">=</a>
+  <a id="4756" href="GelfondSchneider.Series.Definitions.html#4484" class="Function">derivative-series-ℂ</a> <a id="4776" class="Symbol">(</a><a id="4777" href="GelfondSchneider.Series.Definitions.html#4605" class="Function">iterated-derivative-series-ℂ</a> <a id="4806" href="GelfondSchneider.Series.Definitions.html#4747" class="Bound">t</a> <a id="4808" href="GelfondSchneider.Series.Definitions.html#4750" class="Bound">g</a><a id="4809" class="Symbol">)</a>
+</pre>
+<h2 id="零点の位数">零点の位数</h2>
+<p>$g$ が $\zeta$ で位数 $T$ 以上の零点をもつこと：$k &lt; T$ のすべてで，$D^k g$ の $\zeta$ での値が $0$．</p>
+<pre class="Agda"><a id="vanishes-to-order-series-ℂ"></a><a id="4910" href="GelfondSchneider.Series.Definitions.html#4910" class="Function">vanishes-to-order-series-ℂ</a> <a id="4937" class="Symbol">:</a> <a id="4939" class="Symbol">(</a><a id="4940" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="4942" class="Symbol">→</a> <a id="4944" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="4946" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="4951" class="Symbol">)</a> <a id="4953" class="Symbol">→</a> <a id="4955" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="4957" href="Agda.Primitive.html#973" class="Primitive">lzero</a> <a id="4963" class="Symbol">→</a> <a id="4965" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="4967" class="Symbol">→</a> <a id="4969" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="4972" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="4978" href="GelfondSchneider.Series.Definitions.html#4910" class="Function">vanishes-to-order-series-ℂ</a> <a id="5005" href="GelfondSchneider.Series.Definitions.html#5005" class="Bound">g</a> <a id="5007" href="GelfondSchneider.Series.Definitions.html#5007" class="Bound">ζ</a> <a id="5009" href="GelfondSchneider.Series.Definitions.html#5009" class="Bound">T</a> <a id="5011" class="Symbol">=</a>
+  <a id="5015" class="Symbol">(</a><a id="5016" href="GelfondSchneider.Series.Definitions.html#5016" class="Bound">k</a> <a id="5018" class="Symbol">:</a> <a id="5020" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="5021" class="Symbol">)</a> <a id="5023" class="Symbol">→</a> <a id="5025" href="elementary-number-theory.strict-inequality-natural-numbers.html#2022" class="Function">le-ℕ</a> <a id="5030" href="GelfondSchneider.Series.Definitions.html#5016" class="Bound">k</a> <a id="5032" href="GelfondSchneider.Series.Definitions.html#5009" class="Bound">T</a> <a id="5034" class="Symbol">→</a>
+  <a id="5038" href="GelfondSchneider.Series.Definitions.html#3814" class="Function">is-value-series-ℂ</a> <a id="5056" class="Symbol">(</a><a id="5057" href="GelfondSchneider.Series.Definitions.html#4605" class="Function">iterated-derivative-series-ℂ</a> <a id="5086" href="GelfondSchneider.Series.Definitions.html#5016" class="Bound">k</a> <a id="5088" href="GelfondSchneider.Series.Definitions.html#5005" class="Bound">g</a><a id="5089" class="Symbol">)</a> <a id="5091" href="GelfondSchneider.Series.Definitions.html#5007" class="Bound">ζ</a> <a id="5093" href="complex-numbers.complex-numbers.html#2234" class="Function">zero-ℂ</a>
+</pre>
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>
+<p>重み付き ℓ¹ ノルム $\lVert g \rVert_R = \sum \lvert g_k \rvert R^k$ で冪級数を扱う方針，指数型の係数列に限ること，
+  微分を項ごとの微分として定義することは，このプロジェクトでの構成（STRUCTURE.md §4）で，特定の文献には依っていない．</p>
+</li>
+<li>
+<p><a href="GelfondSchneider.Analysis.Exponential.Definitions.html"><code>GelfondSchneider.Analysis.Exponential.Definitions</code></a> の <a href="GelfondSchneider.Analysis.Exponential.Definitions.html#is-limit-partial-sum-exp-prop-ℂ"><code>is-limit-partial-sum-exp-prop-ℂ</code></a>
+  — 値（部分和の極限）の $\varepsilon$–$N$ 形の書き方をそのまま使った（<a href="GelfondSchneider.Series.Definitions.html#is-value-prop-series-ℂ"><code>is-value-prop-series-ℂ</code></a>）．</p>
+</li>
+<li>
+<p>agda-unimath のソース（使った版は HTML 版のドキュメントに含まれている）：
+  <a href="real-numbers.sums-of-finite-sequences-of-real-numbers.html"><code>real-numbers/sums-of-finite-sequences-of-real-numbers</code></a>（<a href="real-numbers.sums-of-finite-sequences-of-real-numbers.html#sum-fin-sequence-ℝ"><code>sum-fin-sequence-ℝ</code></a>），
+  <a href="real-numbers.powers-real-numbers.html"><code>real-numbers/powers-real-numbers</code></a>（<a href="real-numbers.powers-real-numbers.html#power-ℝ"><code>power-ℝ</code></a>），
+  <a href="elementary-number-theory.factorials.html"><code>elementary-number-theory/factorials</code></a>（<a href="elementary-number-theory.factorials.html#factorial-ℕ"><code>factorial-ℕ</code></a>），
+  <a href="complex-numbers.complex-numbers.html"><code>complex-numbers/complex-numbers</code></a>（<a href="complex-numbers.complex-numbers.html#complex-ℕ"><code>complex-ℕ</code></a>）．</p>
+</li>
+</ul>
+<footer>Gelfond–Schneider の定理の構成的形式化．<a href="licenses.html#license-this-project">MIT License</a>．第三者の成果物については <a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

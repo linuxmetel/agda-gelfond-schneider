@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rational lower Dedekind real numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="rational-lower-dedekind-real-numbers">Rational lower Dedekind real numbers</h1>
+<pre class="Agda"><a id="49" class="Keyword">module</a> <a id="56" href="real-numbers.rational-lower-dedekind-real-numbers.html" class="Module">real-numbers.rational-lower-dedekind-real-numbers</a> <a id="106" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="162" class="Keyword">open</a> <a id="167" class="Keyword">import</a> <a id="174" href="elementary-number-theory.rational-numbers.html" class="Module">elementary-number-theory.rational-numbers</a>
+<a id="216" class="Keyword">open</a> <a id="221" class="Keyword">import</a> <a id="228" href="elementary-number-theory.strict-inequality-rational-numbers.html" class="Module">elementary-number-theory.strict-inequality-rational-numbers</a>
+
+<a id="289" class="Keyword">open</a> <a id="294" class="Keyword">import</a> <a id="301" href="foundation.conjunction.html" class="Module">foundation.conjunction</a>
+<a id="324" class="Keyword">open</a> <a id="329" class="Keyword">import</a> <a id="336" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="368" class="Keyword">open</a> <a id="373" class="Keyword">import</a> <a id="380" href="foundation.existential-quantification.html" class="Module">foundation.existential-quantification</a>
+<a id="418" class="Keyword">open</a> <a id="423" class="Keyword">import</a> <a id="430" href="foundation.logical-equivalences.html" class="Module">foundation.logical-equivalences</a>
+<a id="462" class="Keyword">open</a> <a id="467" class="Keyword">import</a> <a id="474" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="494" class="Keyword">open</a> <a id="499" class="Keyword">import</a> <a id="506" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="534" class="Keyword">open</a> <a id="539" class="Keyword">import</a> <a id="546" href="real-numbers.lower-dedekind-real-numbers.html" class="Module">real-numbers.lower-dedekind-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>There is a canonical mapping from the
+<a href="elementary-number-theory.rational-numbers.html">rational numbers</a> to the
+<a href="real-numbers.lower-dedekind-real-numbers.html">lower Dedekind real numbers</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="823" class="Keyword">module</a> <a id="830" href="real-numbers.rational-lower-dedekind-real-numbers.html#830" class="Module">_</a>
+  <a id="834" class="Symbol">(</a><a id="835" href="real-numbers.rational-lower-dedekind-real-numbers.html#835" class="Bound">q</a> <a id="837" class="Symbol">:</a> <a id="839" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a><a id="840" class="Symbol">)</a>
+  <a id="844" class="Keyword">where</a>
+
+  <a id="853" href="real-numbers.rational-lower-dedekind-real-numbers.html#853" class="Function">cut-lower-real-ℚ</a> <a id="870" class="Symbol">:</a> <a id="872" href="foundation-core.subtypes.html#1490" class="Function">subtype</a> <a id="880" href="Agda.Primitive.html#973" class="Primitive">lzero</a> <a id="886" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a>
+  <a id="890" href="real-numbers.rational-lower-dedekind-real-numbers.html#853" class="Function">cut-lower-real-ℚ</a> <a id="907" href="real-numbers.rational-lower-dedekind-real-numbers.html#907" class="Bound">p</a> <a id="909" class="Symbol">=</a> <a id="911" href="elementary-number-theory.strict-inequality-rational-numbers.html#3054" class="Function">le-ℚ-Prop</a> <a id="921" href="real-numbers.rational-lower-dedekind-real-numbers.html#907" class="Bound">p</a> <a id="923" href="real-numbers.rational-lower-dedekind-real-numbers.html#835" class="Bound">q</a>
+
+  <a id="928" href="real-numbers.rational-lower-dedekind-real-numbers.html#928" class="Function">is-in-cut-lower-real-ℚ</a> <a id="951" class="Symbol">:</a> <a id="953" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a> <a id="955" class="Symbol">→</a> <a id="957" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="960" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+  <a id="968" href="real-numbers.rational-lower-dedekind-real-numbers.html#928" class="Function">is-in-cut-lower-real-ℚ</a> <a id="991" href="real-numbers.rational-lower-dedekind-real-numbers.html#991" class="Bound">p</a> <a id="993" class="Symbol">=</a> <a id="995" href="elementary-number-theory.strict-inequality-rational-numbers.html#3141" class="Function">le-ℚ</a> <a id="1000" href="real-numbers.rational-lower-dedekind-real-numbers.html#991" class="Bound">p</a> <a id="1002" href="real-numbers.rational-lower-dedekind-real-numbers.html#835" class="Bound">q</a>
+
+  <a id="1007" href="real-numbers.rational-lower-dedekind-real-numbers.html#1007" class="Function">is-inhabited-cut-lower-real-ℚ</a> <a id="1037" class="Symbol">:</a> <a id="1039" href="foundation.existential-quantification.html#4081" class="Function">exists</a> <a id="1046" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a> <a id="1048" href="real-numbers.rational-lower-dedekind-real-numbers.html#853" class="Function">cut-lower-real-ℚ</a>
+  <a id="1067" href="real-numbers.rational-lower-dedekind-real-numbers.html#1007" class="Function">is-inhabited-cut-lower-real-ℚ</a> <a id="1097" class="Symbol">=</a> <a id="1099" href="elementary-number-theory.strict-inequality-rational-numbers.html#13138" class="Function">exists-lesser-ℚ</a> <a id="1115" href="real-numbers.rational-lower-dedekind-real-numbers.html#835" class="Bound">q</a>
+
+  <a id="1120" href="real-numbers.rational-lower-dedekind-real-numbers.html#1120" class="Function">is-rounded-cut-lower-real-ℚ</a> <a id="1148" class="Symbol">:</a>
+    <a id="1154" class="Symbol">(</a><a id="1155" href="real-numbers.rational-lower-dedekind-real-numbers.html#1155" class="Bound">p</a> <a id="1157" class="Symbol">:</a> <a id="1159" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a><a id="1160" class="Symbol">)</a> <a id="1162" class="Symbol">→</a>
+    <a id="1168" href="elementary-number-theory.strict-inequality-rational-numbers.html#3141" class="Function">le-ℚ</a> <a id="1173" href="real-numbers.rational-lower-dedekind-real-numbers.html#1155" class="Bound">p</a> <a id="1175" href="real-numbers.rational-lower-dedekind-real-numbers.html#835" class="Bound">q</a> <a id="1177" href="foundation-core.logical-equivalences.html#1498" class="Function Operator">↔</a> <a id="1179" href="foundation.existential-quantification.html#4081" class="Function">exists</a> <a id="1186" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a> <a id="1188" class="Symbol">(λ</a> <a id="1191" href="real-numbers.rational-lower-dedekind-real-numbers.html#1191" class="Bound">r</a> <a id="1193" class="Symbol">→</a> <a id="1195" href="elementary-number-theory.strict-inequality-rational-numbers.html#3054" class="Function">le-ℚ-Prop</a> <a id="1205" href="real-numbers.rational-lower-dedekind-real-numbers.html#1155" class="Bound">p</a> <a id="1207" href="real-numbers.rational-lower-dedekind-real-numbers.html#1191" class="Bound">r</a> <a id="1209" href="foundation.conjunction.html#2432" class="Function Operator">∧</a> <a id="1211" href="elementary-number-theory.strict-inequality-rational-numbers.html#3054" class="Function">le-ℚ-Prop</a> <a id="1221" href="real-numbers.rational-lower-dedekind-real-numbers.html#1191" class="Bound">r</a> <a id="1223" href="real-numbers.rational-lower-dedekind-real-numbers.html#835" class="Bound">q</a><a id="1224" class="Symbol">)</a>
+  <a id="1228" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1232" class="Symbol">(</a><a id="1233" href="real-numbers.rational-lower-dedekind-real-numbers.html#1120" class="Function">is-rounded-cut-lower-real-ℚ</a> <a id="1261" href="real-numbers.rational-lower-dedekind-real-numbers.html#1261" class="Bound">p</a><a id="1262" class="Symbol">)</a> <a id="1264" href="real-numbers.rational-lower-dedekind-real-numbers.html#1264" class="Bound">p&lt;q</a> <a id="1268" class="Symbol">=</a>
+    <a id="1274" href="foundation.existential-quantification.html#4412" class="Function">intro-exists</a>
+      <a id="1293" class="Symbol">(</a> <a id="1295" href="elementary-number-theory.rational-numbers.html#4412" class="Function">mediant-ℚ</a> <a id="1305" href="real-numbers.rational-lower-dedekind-real-numbers.html#1261" class="Bound">p</a> <a id="1307" href="real-numbers.rational-lower-dedekind-real-numbers.html#835" class="Bound">q</a><a id="1308" class="Symbol">)</a>
+      <a id="1316" class="Symbol">(</a> <a id="1318" href="elementary-number-theory.strict-inequality-rational-numbers.html#15407" class="Function">le-left-mediant-ℚ</a> <a id="1336" href="real-numbers.rational-lower-dedekind-real-numbers.html#1264" class="Bound">p&lt;q</a> <a id="1340" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1342" href="elementary-number-theory.strict-inequality-rational-numbers.html#15656" class="Function">le-right-mediant-ℚ</a> <a id="1361" href="real-numbers.rational-lower-dedekind-real-numbers.html#1264" class="Bound">p&lt;q</a><a id="1364" class="Symbol">)</a>
+  <a id="1368" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1372" class="Symbol">(</a><a id="1373" href="real-numbers.rational-lower-dedekind-real-numbers.html#1120" class="Function">is-rounded-cut-lower-real-ℚ</a> <a id="1401" href="real-numbers.rational-lower-dedekind-real-numbers.html#1401" class="Bound">p</a><a id="1402" class="Symbol">)</a> <a id="1404" class="Symbol">=</a>
+    <a id="1410" href="foundation.existential-quantification.html#5878" class="Function">elim-exists</a>
+      <a id="1428" class="Symbol">(</a> <a id="1430" href="elementary-number-theory.strict-inequality-rational-numbers.html#3054" class="Function">le-ℚ-Prop</a> <a id="1440" href="real-numbers.rational-lower-dedekind-real-numbers.html#1401" class="Bound">p</a> <a id="1442" href="real-numbers.rational-lower-dedekind-real-numbers.html#835" class="Bound">q</a><a id="1443" class="Symbol">)</a>
+      <a id="1451" class="Symbol">(</a> <a id="1453" class="Symbol">λ</a> <a id="1455" href="real-numbers.rational-lower-dedekind-real-numbers.html#1455" class="Bound">r</a> <a id="1457" class="Symbol">(</a><a id="1458" href="real-numbers.rational-lower-dedekind-real-numbers.html#1458" class="Bound">p&lt;r</a> <a id="1462" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1464" href="real-numbers.rational-lower-dedekind-real-numbers.html#1464" class="Bound">r&lt;q</a><a id="1467" class="Symbol">)</a> <a id="1469" class="Symbol">→</a> <a id="1471" href="elementary-number-theory.strict-inequality-rational-numbers.html#4682" class="Function">transitive-le-ℚ</a> <a id="1487" href="real-numbers.rational-lower-dedekind-real-numbers.html#1401" class="Bound">p</a> <a id="1489" href="real-numbers.rational-lower-dedekind-real-numbers.html#1455" class="Bound">r</a> <a id="1491" href="real-numbers.rational-lower-dedekind-real-numbers.html#835" class="Bound">q</a> <a id="1493" href="real-numbers.rational-lower-dedekind-real-numbers.html#1464" class="Bound">r&lt;q</a> <a id="1497" href="real-numbers.rational-lower-dedekind-real-numbers.html#1458" class="Bound">p&lt;r</a><a id="1500" class="Symbol">)</a>
+
+  <a id="1505" href="real-numbers.rational-lower-dedekind-real-numbers.html#1505" class="Function">lower-real-ℚ</a> <a id="1518" class="Symbol">:</a> <a id="1520" href="real-numbers.lower-dedekind-real-numbers.html#2448" class="Function">lower-ℝ</a> <a id="1528" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+  <a id="1536" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1540" href="real-numbers.rational-lower-dedekind-real-numbers.html#1505" class="Function">lower-real-ℚ</a> <a id="1553" class="Symbol">=</a> <a id="1555" href="real-numbers.rational-lower-dedekind-real-numbers.html#853" class="Function">cut-lower-real-ℚ</a>
+  <a id="1574" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1578" class="Symbol">(</a><a id="1579" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1583" href="real-numbers.rational-lower-dedekind-real-numbers.html#1505" class="Function">lower-real-ℚ</a><a id="1595" class="Symbol">)</a> <a id="1597" class="Symbol">=</a> <a id="1599" href="real-numbers.rational-lower-dedekind-real-numbers.html#1007" class="Function">is-inhabited-cut-lower-real-ℚ</a>
+  <a id="1631" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1635" class="Symbol">(</a><a id="1636" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1640" href="real-numbers.rational-lower-dedekind-real-numbers.html#1505" class="Function">lower-real-ℚ</a><a id="1652" class="Symbol">)</a> <a id="1654" class="Symbol">=</a> <a id="1656" href="real-numbers.rational-lower-dedekind-real-numbers.html#1120" class="Function">is-rounded-cut-lower-real-ℚ</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

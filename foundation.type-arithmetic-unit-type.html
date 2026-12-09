@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type arithmetic with the unit type</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="type-arithmetic-with-the-unit-type">Type arithmetic with the unit type</h1>
+<pre class="Agda"><a id="47" class="Keyword">module</a> <a id="54" href="foundation.type-arithmetic-unit-type.html" class="Module">foundation.type-arithmetic-unit-type</a> <a id="91" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="147" class="Keyword">open</a> <a id="152" class="Keyword">import</a> <a id="159" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="191" class="Keyword">open</a> <a id="196" class="Keyword">import</a> <a id="203" href="foundation.dependent-products-contractible-types.html" class="Module">foundation.dependent-products-contractible-types</a>
+<a id="252" class="Keyword">open</a> <a id="257" class="Keyword">import</a> <a id="264" href="foundation.unit-type.html" class="Module">foundation.unit-type</a>
+<a id="285" class="Keyword">open</a> <a id="290" class="Keyword">import</a> <a id="297" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="325" class="Keyword">open</a> <a id="330" class="Keyword">import</a> <a id="337" href="foundation-core.cartesian-product-types.html" class="Module">foundation-core.cartesian-product-types</a>
+<a id="377" class="Keyword">open</a> <a id="382" class="Keyword">import</a> <a id="389" href="foundation-core.equivalences.html" class="Module">foundation-core.equivalences</a>
+<a id="418" class="Keyword">open</a> <a id="423" class="Keyword">import</a> <a id="430" href="foundation-core.function-types.html" class="Module">foundation-core.function-types</a>
+<a id="461" class="Keyword">open</a> <a id="466" class="Keyword">import</a> <a id="473" href="foundation-core.homotopies.html" class="Module">foundation-core.homotopies</a>
+<a id="500" class="Keyword">open</a> <a id="505" class="Keyword">import</a> <a id="512" href="foundation-core.retractions.html" class="Module">foundation-core.retractions</a>
+<a id="540" class="Keyword">open</a> <a id="545" class="Keyword">import</a> <a id="552" href="foundation-core.sections.html" class="Module">foundation-core.sections</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>We prove arithmetical laws involving the unit type</p>
+<h2 id="laws">Laws</h2>
+<h3 id="left-unit-law-for-dependent-pair-types">Left unit law for dependent pair types</h3>
+<pre class="Agda"><a id="716" class="Keyword">module</a> <a id="723" href="foundation.type-arithmetic-unit-type.html#723" class="Module">_</a>
+  <a id="727" class="Symbol">{</a><a id="728" href="foundation.type-arithmetic-unit-type.html#728" class="Bound">l</a> <a id="730" class="Symbol">:</a> <a id="732" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="737" class="Symbol">}</a> <a id="739" class="Symbol">(</a><a id="740" href="foundation.type-arithmetic-unit-type.html#740" class="Bound">A</a> <a id="742" class="Symbol">:</a> <a id="744" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="749" class="Symbol">→</a> <a id="751" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="754" href="foundation.type-arithmetic-unit-type.html#728" class="Bound">l</a><a id="755" class="Symbol">)</a>
+  <a id="759" class="Keyword">where</a>
+
+  <a id="768" href="foundation.type-arithmetic-unit-type.html#768" class="Function">map-left-unit-law-Σ</a> <a id="788" class="Symbol">:</a> <a id="790" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="792" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="797" href="foundation.type-arithmetic-unit-type.html#740" class="Bound">A</a> <a id="799" class="Symbol">→</a> <a id="801" href="foundation.type-arithmetic-unit-type.html#740" class="Bound">A</a> <a id="803" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a>
+  <a id="810" href="foundation.type-arithmetic-unit-type.html#768" class="Function">map-left-unit-law-Σ</a> <a id="830" class="Symbol">(_</a> <a id="833" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="835" href="foundation.type-arithmetic-unit-type.html#835" class="Bound">a</a><a id="836" class="Symbol">)</a> <a id="838" class="Symbol">=</a> <a id="840" href="foundation.type-arithmetic-unit-type.html#835" class="Bound">a</a>
+
+  <a id="845" href="foundation.type-arithmetic-unit-type.html#845" class="Function">map-inv-left-unit-law-Σ</a> <a id="869" class="Symbol">:</a> <a id="871" href="foundation.type-arithmetic-unit-type.html#740" class="Bound">A</a> <a id="873" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a> <a id="878" class="Symbol">→</a> <a id="880" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="882" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="887" href="foundation.type-arithmetic-unit-type.html#740" class="Bound">A</a>
+  <a id="891" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="895" class="Symbol">(</a><a id="896" href="foundation.type-arithmetic-unit-type.html#845" class="Function">map-inv-left-unit-law-Σ</a> <a id="920" href="foundation.type-arithmetic-unit-type.html#920" class="Bound">a</a><a id="921" class="Symbol">)</a> <a id="923" class="Symbol">=</a> <a id="925" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a>
+  <a id="932" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="936" class="Symbol">(</a><a id="937" href="foundation.type-arithmetic-unit-type.html#845" class="Function">map-inv-left-unit-law-Σ</a> <a id="961" href="foundation.type-arithmetic-unit-type.html#961" class="Bound">a</a><a id="962" class="Symbol">)</a> <a id="964" class="Symbol">=</a> <a id="966" href="foundation.type-arithmetic-unit-type.html#961" class="Bound">a</a>
+
+  <a id="971" href="foundation.type-arithmetic-unit-type.html#971" class="Function">is-section-map-inv-left-unit-law-Σ</a> <a id="1006" class="Symbol">:</a>
+    <a id="1012" class="Symbol">(</a> <a id="1014" href="foundation.type-arithmetic-unit-type.html#768" class="Function">map-left-unit-law-Σ</a> <a id="1034" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="1036" href="foundation.type-arithmetic-unit-type.html#845" class="Function">map-inv-left-unit-law-Σ</a><a id="1059" class="Symbol">)</a> <a id="1061" href="foundation-core.homotopies.html#2535" class="Function Operator">~</a> <a id="1063" href="foundation-core.function-types.html#307" class="Function">id</a>
+  <a id="1068" href="foundation.type-arithmetic-unit-type.html#971" class="Function">is-section-map-inv-left-unit-law-Σ</a> <a id="1103" class="Symbol">=</a> <a id="1105" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a>
+
+  <a id="1118" href="foundation.type-arithmetic-unit-type.html#1118" class="Function">is-retraction-map-inv-left-unit-law-Σ</a> <a id="1156" class="Symbol">:</a>
+    <a id="1162" class="Symbol">(</a> <a id="1164" href="foundation.type-arithmetic-unit-type.html#845" class="Function">map-inv-left-unit-law-Σ</a> <a id="1188" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="1190" href="foundation.type-arithmetic-unit-type.html#768" class="Function">map-left-unit-law-Σ</a><a id="1209" class="Symbol">)</a> <a id="1211" href="foundation-core.homotopies.html#2535" class="Function Operator">~</a> <a id="1213" href="foundation-core.function-types.html#307" class="Function">id</a>
+  <a id="1218" href="foundation.type-arithmetic-unit-type.html#1118" class="Function">is-retraction-map-inv-left-unit-law-Σ</a> <a id="1256" class="Symbol">=</a> <a id="1258" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a>
+
+  <a id="1271" href="foundation.type-arithmetic-unit-type.html#1271" class="Function">is-equiv-map-left-unit-law-Σ</a> <a id="1300" class="Symbol">:</a> <a id="1302" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="1311" href="foundation.type-arithmetic-unit-type.html#768" class="Function">map-left-unit-law-Σ</a>
+  <a id="1333" href="foundation.type-arithmetic-unit-type.html#1271" class="Function">is-equiv-map-left-unit-law-Σ</a> <a id="1362" class="Symbol">=</a>
+    <a id="1368" href="foundation-core.equivalences.html#4851" class="Function">is-equiv-is-invertible</a>
+      <a id="1397" href="foundation.type-arithmetic-unit-type.html#845" class="Function">map-inv-left-unit-law-Σ</a>
+      <a id="1427" href="foundation.type-arithmetic-unit-type.html#971" class="Function">is-section-map-inv-left-unit-law-Σ</a>
+      <a id="1468" href="foundation.type-arithmetic-unit-type.html#1118" class="Function">is-retraction-map-inv-left-unit-law-Σ</a>
+
+  <a id="1509" href="foundation.type-arithmetic-unit-type.html#1509" class="Function">left-unit-law-Σ</a> <a id="1525" class="Symbol">:</a> <a id="1527" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1529" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="1534" href="foundation.type-arithmetic-unit-type.html#740" class="Bound">A</a> <a id="1536" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="1538" href="foundation.type-arithmetic-unit-type.html#740" class="Bound">A</a> <a id="1540" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a>
+  <a id="1547" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1551" href="foundation.type-arithmetic-unit-type.html#1509" class="Function">left-unit-law-Σ</a> <a id="1567" class="Symbol">=</a> <a id="1569" href="foundation.type-arithmetic-unit-type.html#768" class="Function">map-left-unit-law-Σ</a>
+  <a id="1591" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1595" href="foundation.type-arithmetic-unit-type.html#1509" class="Function">left-unit-law-Σ</a> <a id="1611" class="Symbol">=</a> <a id="1613" href="foundation.type-arithmetic-unit-type.html#1271" class="Function">is-equiv-map-left-unit-law-Σ</a>
+
+  <a id="1645" href="foundation.type-arithmetic-unit-type.html#1645" class="Function">is-equiv-map-inv-left-unit-law-Σ</a> <a id="1678" class="Symbol">:</a> <a id="1680" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="1689" href="foundation.type-arithmetic-unit-type.html#845" class="Function">map-inv-left-unit-law-Σ</a>
+  <a id="1715" href="foundation.type-arithmetic-unit-type.html#1645" class="Function">is-equiv-map-inv-left-unit-law-Σ</a> <a id="1748" class="Symbol">=</a>
+    <a id="1754" href="foundation-core.equivalences.html#4851" class="Function">is-equiv-is-invertible</a>
+      <a id="1783" href="foundation.type-arithmetic-unit-type.html#768" class="Function">map-left-unit-law-Σ</a>
+      <a id="1809" href="foundation.type-arithmetic-unit-type.html#1118" class="Function">is-retraction-map-inv-left-unit-law-Σ</a>
+      <a id="1853" href="foundation.type-arithmetic-unit-type.html#971" class="Function">is-section-map-inv-left-unit-law-Σ</a>
+
+  <a id="1891" href="foundation.type-arithmetic-unit-type.html#1891" class="Function">inv-left-unit-law-Σ</a> <a id="1911" class="Symbol">:</a> <a id="1913" href="foundation.type-arithmetic-unit-type.html#740" class="Bound">A</a> <a id="1915" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a> <a id="1920" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="1922" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1924" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="1929" href="foundation.type-arithmetic-unit-type.html#740" class="Bound">A</a>
+  <a id="1933" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1937" href="foundation.type-arithmetic-unit-type.html#1891" class="Function">inv-left-unit-law-Σ</a> <a id="1957" class="Symbol">=</a> <a id="1959" href="foundation.type-arithmetic-unit-type.html#845" class="Function">map-inv-left-unit-law-Σ</a>
+  <a id="1985" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1989" href="foundation.type-arithmetic-unit-type.html#1891" class="Function">inv-left-unit-law-Σ</a> <a id="2009" class="Symbol">=</a> <a id="2011" href="foundation.type-arithmetic-unit-type.html#1645" class="Function">is-equiv-map-inv-left-unit-law-Σ</a>
+</pre>
+<h3 id="left-unit-law-for-cartesian-products">Left unit law for cartesian products</h3>
+<pre class="Agda"><a id="2099" class="Keyword">module</a> <a id="2106" href="foundation.type-arithmetic-unit-type.html#2106" class="Module">_</a>
+  <a id="2110" class="Symbol">{</a><a id="2111" href="foundation.type-arithmetic-unit-type.html#2111" class="Bound">l</a> <a id="2113" class="Symbol">:</a> <a id="2115" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2120" class="Symbol">}</a> <a id="2122" class="Symbol">{</a><a id="2123" href="foundation.type-arithmetic-unit-type.html#2123" class="Bound">A</a> <a id="2125" class="Symbol">:</a> <a id="2127" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2130" href="foundation.type-arithmetic-unit-type.html#2111" class="Bound">l</a><a id="2131" class="Symbol">}</a>
+  <a id="2135" class="Keyword">where</a>
+
+  <a id="2144" href="foundation.type-arithmetic-unit-type.html#2144" class="Function">map-left-unit-law-product</a> <a id="2170" class="Symbol">:</a> <a id="2172" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="2177" href="foundation-core.cartesian-product-types.html#585" class="Function Operator">×</a> <a id="2179" href="foundation.type-arithmetic-unit-type.html#2123" class="Bound">A</a> <a id="2181" class="Symbol">→</a> <a id="2183" href="foundation.type-arithmetic-unit-type.html#2123" class="Bound">A</a>
+  <a id="2187" href="foundation.type-arithmetic-unit-type.html#2144" class="Function">map-left-unit-law-product</a> <a id="2213" class="Symbol">=</a> <a id="2215" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a>
+
+  <a id="2222" href="foundation.type-arithmetic-unit-type.html#2222" class="Function">map-inv-left-unit-law-product</a> <a id="2252" class="Symbol">:</a> <a id="2254" href="foundation.type-arithmetic-unit-type.html#2123" class="Bound">A</a> <a id="2256" class="Symbol">→</a> <a id="2258" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="2263" href="foundation-core.cartesian-product-types.html#585" class="Function Operator">×</a> <a id="2265" href="foundation.type-arithmetic-unit-type.html#2123" class="Bound">A</a>
+  <a id="2269" href="foundation.type-arithmetic-unit-type.html#2222" class="Function">map-inv-left-unit-law-product</a> <a id="2299" class="Symbol">=</a> <a id="2301" href="foundation.type-arithmetic-unit-type.html#845" class="Function">map-inv-left-unit-law-Σ</a> <a id="2325" class="Symbol">(λ</a> <a id="2328" href="foundation.type-arithmetic-unit-type.html#2328" class="Bound">_</a> <a id="2330" class="Symbol">→</a> <a id="2332" href="foundation.type-arithmetic-unit-type.html#2123" class="Bound">A</a><a id="2333" class="Symbol">)</a>
+
+  <a id="2338" href="foundation.type-arithmetic-unit-type.html#2338" class="Function">is-section-map-inv-left-unit-law-product</a> <a id="2379" class="Symbol">:</a>
+    <a id="2385" href="foundation-core.sections.html#1194" class="Function">is-section</a> <a id="2396" href="foundation.type-arithmetic-unit-type.html#2144" class="Function">map-left-unit-law-product</a> <a id="2422" href="foundation.type-arithmetic-unit-type.html#2222" class="Function">map-inv-left-unit-law-product</a>
+  <a id="2454" href="foundation.type-arithmetic-unit-type.html#2338" class="Function">is-section-map-inv-left-unit-law-product</a> <a id="2495" class="Symbol">=</a>
+    <a id="2501" href="foundation.type-arithmetic-unit-type.html#971" class="Function">is-section-map-inv-left-unit-law-Σ</a> <a id="2536" class="Symbol">(λ</a> <a id="2539" href="foundation.type-arithmetic-unit-type.html#2539" class="Bound">_</a> <a id="2541" class="Symbol">→</a> <a id="2543" href="foundation.type-arithmetic-unit-type.html#2123" class="Bound">A</a><a id="2544" class="Symbol">)</a>
+
+  <a id="2549" href="foundation.type-arithmetic-unit-type.html#2549" class="Function">is-retraction-map-inv-left-unit-law-product</a> <a id="2593" class="Symbol">:</a>
+    <a id="2599" href="foundation-core.retractions.html#790" class="Function">is-retraction</a> <a id="2613" href="foundation.type-arithmetic-unit-type.html#2144" class="Function">map-left-unit-law-product</a> <a id="2639" href="foundation.type-arithmetic-unit-type.html#2222" class="Function">map-inv-left-unit-law-product</a>
+  <a id="2671" href="foundation.type-arithmetic-unit-type.html#2549" class="Function">is-retraction-map-inv-left-unit-law-product</a> <a id="2715" class="Symbol">=</a> <a id="2717" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a>
+
+  <a id="2730" href="foundation.type-arithmetic-unit-type.html#2730" class="Function">is-equiv-map-left-unit-law-product</a> <a id="2765" class="Symbol">:</a> <a id="2767" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="2776" href="foundation.type-arithmetic-unit-type.html#2144" class="Function">map-left-unit-law-product</a>
+  <a id="2804" href="foundation.type-arithmetic-unit-type.html#2730" class="Function">is-equiv-map-left-unit-law-product</a> <a id="2839" class="Symbol">=</a>
+    <a id="2845" href="foundation-core.equivalences.html#4851" class="Function">is-equiv-is-invertible</a>
+      <a id="2874" href="foundation.type-arithmetic-unit-type.html#2222" class="Function">map-inv-left-unit-law-product</a>
+      <a id="2910" href="foundation.type-arithmetic-unit-type.html#2338" class="Function">is-section-map-inv-left-unit-law-product</a>
+      <a id="2957" href="foundation.type-arithmetic-unit-type.html#2549" class="Function">is-retraction-map-inv-left-unit-law-product</a>
+
+  <a id="3004" href="foundation.type-arithmetic-unit-type.html#3004" class="Function">left-unit-law-product</a> <a id="3026" class="Symbol">:</a> <a id="3028" class="Symbol">(</a><a id="3029" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="3034" href="foundation-core.cartesian-product-types.html#585" class="Function Operator">×</a> <a id="3036" href="foundation.type-arithmetic-unit-type.html#2123" class="Bound">A</a><a id="3037" class="Symbol">)</a> <a id="3039" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="3041" href="foundation.type-arithmetic-unit-type.html#2123" class="Bound">A</a>
+  <a id="3045" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="3049" href="foundation.type-arithmetic-unit-type.html#3004" class="Function">left-unit-law-product</a> <a id="3071" class="Symbol">=</a> <a id="3073" href="foundation.type-arithmetic-unit-type.html#2144" class="Function">map-left-unit-law-product</a>
+  <a id="3101" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="3105" href="foundation.type-arithmetic-unit-type.html#3004" class="Function">left-unit-law-product</a> <a id="3127" class="Symbol">=</a> <a id="3129" href="foundation.type-arithmetic-unit-type.html#2730" class="Function">is-equiv-map-left-unit-law-product</a>
+
+  <a id="3167" href="foundation.type-arithmetic-unit-type.html#3167" class="Function">is-equiv-map-inv-left-unit-law-product</a> <a id="3206" class="Symbol">:</a>
+    <a id="3212" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="3221" href="foundation.type-arithmetic-unit-type.html#2222" class="Function">map-inv-left-unit-law-product</a>
+  <a id="3253" href="foundation.type-arithmetic-unit-type.html#3167" class="Function">is-equiv-map-inv-left-unit-law-product</a> <a id="3292" class="Symbol">=</a>
+    <a id="3298" href="foundation-core.equivalences.html#4851" class="Function">is-equiv-is-invertible</a>
+      <a id="3327" href="foundation.type-arithmetic-unit-type.html#2144" class="Function">map-left-unit-law-product</a>
+      <a id="3359" href="foundation.type-arithmetic-unit-type.html#2549" class="Function">is-retraction-map-inv-left-unit-law-product</a>
+      <a id="3409" href="foundation.type-arithmetic-unit-type.html#2338" class="Function">is-section-map-inv-left-unit-law-product</a>
+
+  <a id="3453" href="foundation.type-arithmetic-unit-type.html#3453" class="Function">inv-left-unit-law-product</a> <a id="3479" class="Symbol">:</a> <a id="3481" href="foundation.type-arithmetic-unit-type.html#2123" class="Bound">A</a> <a id="3483" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="3485" class="Symbol">(</a><a id="3486" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="3491" href="foundation-core.cartesian-product-types.html#585" class="Function Operator">×</a> <a id="3493" href="foundation.type-arithmetic-unit-type.html#2123" class="Bound">A</a><a id="3494" class="Symbol">)</a>
+  <a id="3498" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="3502" href="foundation.type-arithmetic-unit-type.html#3453" class="Function">inv-left-unit-law-product</a> <a id="3528" class="Symbol">=</a> <a id="3530" href="foundation.type-arithmetic-unit-type.html#2222" class="Function">map-inv-left-unit-law-product</a>
+  <a id="3562" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="3566" href="foundation.type-arithmetic-unit-type.html#3453" class="Function">inv-left-unit-law-product</a> <a id="3592" class="Symbol">=</a> <a id="3594" href="foundation.type-arithmetic-unit-type.html#3167" class="Function">is-equiv-map-inv-left-unit-law-product</a>
+</pre>
+<h3 id="right-unit-law-for-cartesian-products">Right unit law for cartesian products</h3>
+<pre class="Agda">  <a id="3691" href="foundation.type-arithmetic-unit-type.html#3691" class="Function">map-right-unit-law-product</a> <a id="3718" class="Symbol">:</a> <a id="3720" href="foundation.type-arithmetic-unit-type.html#2123" class="Bound">A</a> <a id="3722" href="foundation-core.cartesian-product-types.html#585" class="Function Operator">×</a> <a id="3724" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="3729" class="Symbol">→</a> <a id="3731" href="foundation.type-arithmetic-unit-type.html#2123" class="Bound">A</a>
+  <a id="3735" href="foundation.type-arithmetic-unit-type.html#3691" class="Function">map-right-unit-law-product</a> <a id="3762" class="Symbol">=</a> <a id="3764" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a>
+
+  <a id="3771" href="foundation.type-arithmetic-unit-type.html#3771" class="Function">map-inv-right-unit-law-product</a> <a id="3802" class="Symbol">:</a> <a id="3804" href="foundation.type-arithmetic-unit-type.html#2123" class="Bound">A</a> <a id="3806" class="Symbol">→</a> <a id="3808" href="foundation.type-arithmetic-unit-type.html#2123" class="Bound">A</a> <a id="3810" href="foundation-core.cartesian-product-types.html#585" class="Function Operator">×</a> <a id="3812" href="foundation.unit-type.html#849" class="Record">unit</a>
+  <a id="3819" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="3823" class="Symbol">(</a><a id="3824" href="foundation.type-arithmetic-unit-type.html#3771" class="Function">map-inv-right-unit-law-product</a> <a id="3855" href="foundation.type-arithmetic-unit-type.html#3855" class="Bound">a</a><a id="3856" class="Symbol">)</a> <a id="3858" class="Symbol">=</a> <a id="3860" href="foundation.type-arithmetic-unit-type.html#3855" class="Bound">a</a>
+  <a id="3864" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="3868" class="Symbol">(</a><a id="3869" href="foundation.type-arithmetic-unit-type.html#3771" class="Function">map-inv-right-unit-law-product</a> <a id="3900" href="foundation.type-arithmetic-unit-type.html#3900" class="Bound">a</a><a id="3901" class="Symbol">)</a> <a id="3903" class="Symbol">=</a> <a id="3905" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a>
+
+  <a id="3913" href="foundation.type-arithmetic-unit-type.html#3913" class="Function">is-section-map-inv-right-unit-law-product</a> <a id="3955" class="Symbol">:</a>
+    <a id="3961" href="foundation-core.sections.html#1194" class="Function">is-section</a> <a id="3972" href="foundation.type-arithmetic-unit-type.html#3691" class="Function">map-right-unit-law-product</a> <a id="3999" href="foundation.type-arithmetic-unit-type.html#3771" class="Function">map-inv-right-unit-law-product</a>
+  <a id="4032" href="foundation.type-arithmetic-unit-type.html#3913" class="Function">is-section-map-inv-right-unit-law-product</a> <a id="4074" class="Symbol">=</a> <a id="4076" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a>
+
+  <a id="4089" href="foundation.type-arithmetic-unit-type.html#4089" class="Function">is-retraction-map-inv-right-unit-law-product</a> <a id="4134" class="Symbol">:</a>
+    <a id="4140" href="foundation-core.retractions.html#790" class="Function">is-retraction</a> <a id="4154" href="foundation.type-arithmetic-unit-type.html#3691" class="Function">map-right-unit-law-product</a> <a id="4181" href="foundation.type-arithmetic-unit-type.html#3771" class="Function">map-inv-right-unit-law-product</a>
+  <a id="4214" href="foundation.type-arithmetic-unit-type.html#4089" class="Function">is-retraction-map-inv-right-unit-law-product</a> <a id="4259" class="Symbol">=</a> <a id="4261" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a>
+
+  <a id="4274" href="foundation.type-arithmetic-unit-type.html#4274" class="Function">is-equiv-map-right-unit-law-product</a> <a id="4310" class="Symbol">:</a> <a id="4312" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="4321" href="foundation.type-arithmetic-unit-type.html#3691" class="Function">map-right-unit-law-product</a>
+  <a id="4350" href="foundation.type-arithmetic-unit-type.html#4274" class="Function">is-equiv-map-right-unit-law-product</a> <a id="4386" class="Symbol">=</a>
+    <a id="4392" href="foundation-core.equivalences.html#4851" class="Function">is-equiv-is-invertible</a>
+      <a id="4421" href="foundation.type-arithmetic-unit-type.html#3771" class="Function">map-inv-right-unit-law-product</a>
+      <a id="4458" href="foundation.type-arithmetic-unit-type.html#3913" class="Function">is-section-map-inv-right-unit-law-product</a>
+      <a id="4506" href="foundation.type-arithmetic-unit-type.html#4089" class="Function">is-retraction-map-inv-right-unit-law-product</a>
+
+  <a id="4554" href="foundation.type-arithmetic-unit-type.html#4554" class="Function">right-unit-law-product</a> <a id="4577" class="Symbol">:</a> <a id="4579" class="Symbol">(</a><a id="4580" href="foundation.type-arithmetic-unit-type.html#2123" class="Bound">A</a> <a id="4582" href="foundation-core.cartesian-product-types.html#585" class="Function Operator">×</a> <a id="4584" href="foundation.unit-type.html#849" class="Record">unit</a><a id="4588" class="Symbol">)</a> <a id="4590" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="4592" href="foundation.type-arithmetic-unit-type.html#2123" class="Bound">A</a>
+  <a id="4596" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="4600" href="foundation.type-arithmetic-unit-type.html#4554" class="Function">right-unit-law-product</a> <a id="4623" class="Symbol">=</a> <a id="4625" href="foundation.type-arithmetic-unit-type.html#3691" class="Function">map-right-unit-law-product</a>
+  <a id="4654" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="4658" href="foundation.type-arithmetic-unit-type.html#4554" class="Function">right-unit-law-product</a> <a id="4681" class="Symbol">=</a> <a id="4683" href="foundation.type-arithmetic-unit-type.html#4274" class="Function">is-equiv-map-right-unit-law-product</a>
+</pre>
+<h3 id="left-unit-law-for-dependent-function-types">Left unit law for dependent function types</h3>
+<pre class="Agda"><a id="4780" class="Keyword">module</a> <a id="4787" href="foundation.type-arithmetic-unit-type.html#4787" class="Module">_</a>
+  <a id="4791" class="Symbol">{</a><a id="4792" href="foundation.type-arithmetic-unit-type.html#4792" class="Bound">l</a> <a id="4794" class="Symbol">:</a> <a id="4796" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="4801" class="Symbol">}</a> <a id="4803" class="Symbol">(</a><a id="4804" href="foundation.type-arithmetic-unit-type.html#4804" class="Bound">A</a> <a id="4806" class="Symbol">:</a> <a id="4808" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="4813" class="Symbol">→</a> <a id="4815" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="4818" href="foundation.type-arithmetic-unit-type.html#4792" class="Bound">l</a><a id="4819" class="Symbol">)</a>
+  <a id="4823" class="Keyword">where</a>
+
+  <a id="4832" href="foundation.type-arithmetic-unit-type.html#4832" class="Function">map-left-unit-law-Π</a> <a id="4852" class="Symbol">:</a> <a id="4854" class="Symbol">((</a><a id="4856" href="foundation.type-arithmetic-unit-type.html#4856" class="Bound">t</a> <a id="4858" class="Symbol">:</a> <a id="4860" href="foundation.unit-type.html#849" class="Record">unit</a><a id="4864" class="Symbol">)</a> <a id="4866" class="Symbol">→</a> <a id="4868" href="foundation.type-arithmetic-unit-type.html#4804" class="Bound">A</a> <a id="4870" href="foundation.type-arithmetic-unit-type.html#4856" class="Bound">t</a><a id="4871" class="Symbol">)</a> <a id="4873" class="Symbol">→</a> <a id="4875" href="foundation.type-arithmetic-unit-type.html#4804" class="Bound">A</a> <a id="4877" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a>
+  <a id="4884" href="foundation.type-arithmetic-unit-type.html#4832" class="Function">map-left-unit-law-Π</a> <a id="4904" href="foundation.type-arithmetic-unit-type.html#4904" class="Bound">f</a> <a id="4906" class="Symbol">=</a> <a id="4908" href="foundation.type-arithmetic-unit-type.html#4904" class="Bound">f</a> <a id="4910" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a>
+
+  <a id="4918" href="foundation.type-arithmetic-unit-type.html#4918" class="Function">map-inv-left-unit-law-Π</a> <a id="4942" class="Symbol">:</a> <a id="4944" href="foundation.type-arithmetic-unit-type.html#4804" class="Bound">A</a> <a id="4946" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a> <a id="4951" class="Symbol">→</a> <a id="4953" class="Symbol">((</a><a id="4955" href="foundation.type-arithmetic-unit-type.html#4955" class="Bound">t</a> <a id="4957" class="Symbol">:</a> <a id="4959" href="foundation.unit-type.html#849" class="Record">unit</a><a id="4963" class="Symbol">)</a> <a id="4965" class="Symbol">→</a> <a id="4967" href="foundation.type-arithmetic-unit-type.html#4804" class="Bound">A</a> <a id="4969" href="foundation.type-arithmetic-unit-type.html#4955" class="Bound">t</a><a id="4970" class="Symbol">)</a>
+  <a id="4974" href="foundation.type-arithmetic-unit-type.html#4918" class="Function">map-inv-left-unit-law-Π</a> <a id="4998" href="foundation.type-arithmetic-unit-type.html#4998" class="Bound">a</a> <a id="5000" class="Symbol">_</a> <a id="5002" class="Symbol">=</a> <a id="5004" href="foundation.type-arithmetic-unit-type.html#4998" class="Bound">a</a>
+
+  <a id="5009" href="foundation.type-arithmetic-unit-type.html#5009" class="Function">is-section-map-inv-left-unit-law-Π</a> <a id="5044" class="Symbol">:</a>
+    <a id="5050" href="foundation-core.sections.html#1194" class="Function">is-section</a> <a id="5061" href="foundation.type-arithmetic-unit-type.html#4832" class="Function">map-left-unit-law-Π</a> <a id="5081" href="foundation.type-arithmetic-unit-type.html#4918" class="Function">map-inv-left-unit-law-Π</a>
+  <a id="5107" href="foundation.type-arithmetic-unit-type.html#5009" class="Function">is-section-map-inv-left-unit-law-Π</a> <a id="5142" class="Symbol">=</a> <a id="5144" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a>
+
+  <a id="5157" href="foundation.type-arithmetic-unit-type.html#5157" class="Function">is-retraction-map-inv-left-unit-law-Π</a> <a id="5195" class="Symbol">:</a>
+    <a id="5201" href="foundation-core.retractions.html#790" class="Function">is-retraction</a> <a id="5215" href="foundation.type-arithmetic-unit-type.html#4832" class="Function">map-left-unit-law-Π</a> <a id="5235" href="foundation.type-arithmetic-unit-type.html#4918" class="Function">map-inv-left-unit-law-Π</a>
+  <a id="5261" href="foundation.type-arithmetic-unit-type.html#5157" class="Function">is-retraction-map-inv-left-unit-law-Π</a> <a id="5299" class="Symbol">=</a> <a id="5301" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a>
+
+  <a id="5314" href="foundation.type-arithmetic-unit-type.html#5314" class="Function">is-equiv-map-left-unit-law-Π</a> <a id="5343" class="Symbol">:</a> <a id="5345" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="5354" href="foundation.type-arithmetic-unit-type.html#4832" class="Function">map-left-unit-law-Π</a>
+  <a id="5376" href="foundation.type-arithmetic-unit-type.html#5314" class="Function">is-equiv-map-left-unit-law-Π</a> <a id="5405" class="Symbol">=</a>
+    <a id="5411" href="foundation-core.equivalences.html#4851" class="Function">is-equiv-is-invertible</a>
+      <a id="5440" href="foundation.type-arithmetic-unit-type.html#4918" class="Function">map-inv-left-unit-law-Π</a>
+      <a id="5470" href="foundation.type-arithmetic-unit-type.html#5009" class="Function">is-section-map-inv-left-unit-law-Π</a>
+      <a id="5511" href="foundation.type-arithmetic-unit-type.html#5157" class="Function">is-retraction-map-inv-left-unit-law-Π</a>
+
+  <a id="5552" href="foundation.type-arithmetic-unit-type.html#5552" class="Function">left-unit-law-Π</a> <a id="5568" class="Symbol">:</a> <a id="5570" class="Symbol">((</a><a id="5572" href="foundation.type-arithmetic-unit-type.html#5572" class="Bound">t</a> <a id="5574" class="Symbol">:</a> <a id="5576" href="foundation.unit-type.html#849" class="Record">unit</a><a id="5580" class="Symbol">)</a> <a id="5582" class="Symbol">→</a> <a id="5584" href="foundation.type-arithmetic-unit-type.html#4804" class="Bound">A</a> <a id="5586" href="foundation.type-arithmetic-unit-type.html#5572" class="Bound">t</a><a id="5587" class="Symbol">)</a> <a id="5589" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="5591" href="foundation.type-arithmetic-unit-type.html#4804" class="Bound">A</a> <a id="5593" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a>
+  <a id="5600" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="5604" href="foundation.type-arithmetic-unit-type.html#5552" class="Function">left-unit-law-Π</a> <a id="5620" class="Symbol">=</a> <a id="5622" href="foundation.type-arithmetic-unit-type.html#4832" class="Function">map-left-unit-law-Π</a>
+  <a id="5644" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="5648" href="foundation.type-arithmetic-unit-type.html#5552" class="Function">left-unit-law-Π</a> <a id="5664" class="Symbol">=</a> <a id="5666" href="foundation.type-arithmetic-unit-type.html#5314" class="Function">is-equiv-map-left-unit-law-Π</a>
+
+  <a id="5698" href="foundation.type-arithmetic-unit-type.html#5698" class="Function">is-equiv-map-inv-left-unit-law-Π</a> <a id="5731" class="Symbol">:</a> <a id="5733" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="5742" href="foundation.type-arithmetic-unit-type.html#4918" class="Function">map-inv-left-unit-law-Π</a>
+  <a id="5768" href="foundation.type-arithmetic-unit-type.html#5698" class="Function">is-equiv-map-inv-left-unit-law-Π</a> <a id="5801" class="Symbol">=</a>
+    <a id="5807" href="foundation-core.equivalences.html#4851" class="Function">is-equiv-is-invertible</a>
+      <a id="5836" href="foundation.type-arithmetic-unit-type.html#4832" class="Function">map-left-unit-law-Π</a>
+      <a id="5862" href="foundation.type-arithmetic-unit-type.html#5157" class="Function">is-retraction-map-inv-left-unit-law-Π</a>
+      <a id="5906" href="foundation.type-arithmetic-unit-type.html#5009" class="Function">is-section-map-inv-left-unit-law-Π</a>
+
+  <a id="5944" href="foundation.type-arithmetic-unit-type.html#5944" class="Function">inv-left-unit-law-Π</a> <a id="5964" class="Symbol">:</a> <a id="5966" href="foundation.type-arithmetic-unit-type.html#4804" class="Bound">A</a> <a id="5968" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a> <a id="5973" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="5975" class="Symbol">((</a><a id="5977" href="foundation.type-arithmetic-unit-type.html#5977" class="Bound">t</a> <a id="5979" class="Symbol">:</a> <a id="5981" href="foundation.unit-type.html#849" class="Record">unit</a><a id="5985" class="Symbol">)</a> <a id="5987" class="Symbol">→</a> <a id="5989" href="foundation.type-arithmetic-unit-type.html#4804" class="Bound">A</a> <a id="5991" href="foundation.type-arithmetic-unit-type.html#5977" class="Bound">t</a><a id="5992" class="Symbol">)</a>
+  <a id="5996" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="6000" href="foundation.type-arithmetic-unit-type.html#5944" class="Function">inv-left-unit-law-Π</a> <a id="6020" class="Symbol">=</a> <a id="6022" href="foundation.type-arithmetic-unit-type.html#4918" class="Function">map-inv-left-unit-law-Π</a>
+  <a id="6048" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="6052" href="foundation.type-arithmetic-unit-type.html#5944" class="Function">inv-left-unit-law-Π</a> <a id="6072" class="Symbol">=</a> <a id="6074" href="foundation.type-arithmetic-unit-type.html#5698" class="Function">is-equiv-map-inv-left-unit-law-Π</a>
+</pre>
+<h3 id="left-unit-law-for-nondependent-function-types">Left unit law for nondependent function types</h3>
+<pre class="Agda"><a id="6171" class="Keyword">module</a> <a id="6178" href="foundation.type-arithmetic-unit-type.html#6178" class="Module">_</a>
+  <a id="6182" class="Symbol">{</a><a id="6183" href="foundation.type-arithmetic-unit-type.html#6183" class="Bound">l</a> <a id="6185" class="Symbol">:</a> <a id="6187" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="6192" class="Symbol">}</a> <a id="6194" class="Symbol">(</a><a id="6195" href="foundation.type-arithmetic-unit-type.html#6195" class="Bound">A</a> <a id="6197" class="Symbol">:</a> <a id="6199" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="6202" href="foundation.type-arithmetic-unit-type.html#6183" class="Bound">l</a><a id="6203" class="Symbol">)</a>
+  <a id="6207" class="Keyword">where</a>
+
+  <a id="6216" href="foundation.type-arithmetic-unit-type.html#6216" class="Function">map-left-unit-law-function-type</a> <a id="6248" class="Symbol">:</a> <a id="6250" class="Symbol">(</a><a id="6251" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="6256" class="Symbol">→</a> <a id="6258" href="foundation.type-arithmetic-unit-type.html#6195" class="Bound">A</a><a id="6259" class="Symbol">)</a> <a id="6261" class="Symbol">→</a> <a id="6263" href="foundation.type-arithmetic-unit-type.html#6195" class="Bound">A</a>
+  <a id="6267" href="foundation.type-arithmetic-unit-type.html#6216" class="Function">map-left-unit-law-function-type</a> <a id="6299" class="Symbol">=</a> <a id="6301" href="foundation.type-arithmetic-unit-type.html#4832" class="Function">map-left-unit-law-Π</a> <a id="6321" class="Symbol">(λ</a> <a id="6324" href="foundation.type-arithmetic-unit-type.html#6324" class="Bound">_</a> <a id="6326" class="Symbol">→</a> <a id="6328" href="foundation.type-arithmetic-unit-type.html#6195" class="Bound">A</a><a id="6329" class="Symbol">)</a>
+
+  <a id="6334" href="foundation.type-arithmetic-unit-type.html#6334" class="Function">map-inv-left-unit-law-function-type</a> <a id="6370" class="Symbol">:</a> <a id="6372" href="foundation.type-arithmetic-unit-type.html#6195" class="Bound">A</a> <a id="6374" class="Symbol">→</a> <a id="6376" class="Symbol">(</a><a id="6377" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="6382" class="Symbol">→</a> <a id="6384" href="foundation.type-arithmetic-unit-type.html#6195" class="Bound">A</a><a id="6385" class="Symbol">)</a>
+  <a id="6389" href="foundation.type-arithmetic-unit-type.html#6334" class="Function">map-inv-left-unit-law-function-type</a> <a id="6425" class="Symbol">=</a> <a id="6427" href="foundation.type-arithmetic-unit-type.html#4918" class="Function">map-inv-left-unit-law-Π</a> <a id="6451" class="Symbol">(λ</a> <a id="6454" href="foundation.type-arithmetic-unit-type.html#6454" class="Bound">_</a> <a id="6456" class="Symbol">→</a> <a id="6458" href="foundation.type-arithmetic-unit-type.html#6195" class="Bound">A</a><a id="6459" class="Symbol">)</a>
+
+  <a id="6464" href="foundation.type-arithmetic-unit-type.html#6464" class="Function">is-equiv-map-left-unit-law-function-type</a> <a id="6505" class="Symbol">:</a>
+    <a id="6511" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="6520" href="foundation.type-arithmetic-unit-type.html#6216" class="Function">map-left-unit-law-function-type</a>
+  <a id="6554" href="foundation.type-arithmetic-unit-type.html#6464" class="Function">is-equiv-map-left-unit-law-function-type</a> <a id="6595" class="Symbol">=</a>
+    <a id="6601" href="foundation.type-arithmetic-unit-type.html#5314" class="Function">is-equiv-map-left-unit-law-Π</a> <a id="6630" class="Symbol">(λ</a> <a id="6633" href="foundation.type-arithmetic-unit-type.html#6633" class="Bound">_</a> <a id="6635" class="Symbol">→</a> <a id="6637" href="foundation.type-arithmetic-unit-type.html#6195" class="Bound">A</a><a id="6638" class="Symbol">)</a>
+
+  <a id="6643" href="foundation.type-arithmetic-unit-type.html#6643" class="Function">is-equiv-map-inv-left-unit-law-function-type</a> <a id="6688" class="Symbol">:</a>
+    <a id="6694" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="6703" href="foundation.type-arithmetic-unit-type.html#6334" class="Function">map-inv-left-unit-law-function-type</a>
+  <a id="6741" href="foundation.type-arithmetic-unit-type.html#6643" class="Function">is-equiv-map-inv-left-unit-law-function-type</a> <a id="6786" class="Symbol">=</a>
+    <a id="6792" href="foundation.type-arithmetic-unit-type.html#5698" class="Function">is-equiv-map-inv-left-unit-law-Π</a> <a id="6825" class="Symbol">(λ</a> <a id="6828" href="foundation.type-arithmetic-unit-type.html#6828" class="Bound">_</a> <a id="6830" class="Symbol">→</a> <a id="6832" href="foundation.type-arithmetic-unit-type.html#6195" class="Bound">A</a><a id="6833" class="Symbol">)</a>
+
+  <a id="6838" href="foundation.type-arithmetic-unit-type.html#6838" class="Function">left-unit-law-function-type</a> <a id="6866" class="Symbol">:</a> <a id="6868" class="Symbol">(</a><a id="6869" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="6874" class="Symbol">→</a> <a id="6876" href="foundation.type-arithmetic-unit-type.html#6195" class="Bound">A</a><a id="6877" class="Symbol">)</a> <a id="6879" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="6881" href="foundation.type-arithmetic-unit-type.html#6195" class="Bound">A</a>
+  <a id="6885" href="foundation.type-arithmetic-unit-type.html#6838" class="Function">left-unit-law-function-type</a> <a id="6913" class="Symbol">=</a> <a id="6915" href="foundation.type-arithmetic-unit-type.html#5552" class="Function">left-unit-law-Π</a> <a id="6931" class="Symbol">(λ</a> <a id="6934" href="foundation.type-arithmetic-unit-type.html#6934" class="Bound">_</a> <a id="6936" class="Symbol">→</a> <a id="6938" href="foundation.type-arithmetic-unit-type.html#6195" class="Bound">A</a><a id="6939" class="Symbol">)</a>
+
+  <a id="6944" href="foundation.type-arithmetic-unit-type.html#6944" class="Function">inv-left-unit-law-function-type</a> <a id="6976" class="Symbol">:</a> <a id="6978" href="foundation.type-arithmetic-unit-type.html#6195" class="Bound">A</a> <a id="6980" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="6982" class="Symbol">(</a><a id="6983" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="6988" class="Symbol">→</a> <a id="6990" href="foundation.type-arithmetic-unit-type.html#6195" class="Bound">A</a><a id="6991" class="Symbol">)</a>
+  <a id="6995" href="foundation.type-arithmetic-unit-type.html#6944" class="Function">inv-left-unit-law-function-type</a> <a id="7027" class="Symbol">=</a> <a id="7029" href="foundation.type-arithmetic-unit-type.html#5944" class="Function">inv-left-unit-law-Π</a> <a id="7049" class="Symbol">(λ</a> <a id="7052" href="foundation.type-arithmetic-unit-type.html#7052" class="Bound">_</a> <a id="7054" class="Symbol">→</a> <a id="7056" href="foundation.type-arithmetic-unit-type.html#6195" class="Bound">A</a><a id="7057" class="Symbol">)</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li>That <a href="foundation.unit-type.html#unit"><code>unit</code></a> is the terminal type is a corollary of <a href="foundation.dependent-products-contractible-types.html#is-contr-Π"><code>is-contr-Π</code></a>, which may be
+  found in
+  <a href="foundation-core.contractible-types.html"><code>foundation-core.contractible-types</code></a>.
+  This can be considered a <em>right zero law for function types</em>
+  (<code>(A → unit) ≃ unit</code>).</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

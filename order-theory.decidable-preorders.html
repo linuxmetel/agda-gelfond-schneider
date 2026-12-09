@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decidable preorders</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="decidable-preorders">Decidable preorders</h1>
+<pre class="Agda"><a id="32" class="Keyword">module</a> <a id="39" href="order-theory.decidable-preorders.html" class="Module">order-theory.decidable-preorders</a> <a id="72" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="128" class="Keyword">open</a> <a id="133" class="Keyword">import</a> <a id="140" href="foundation.binary-relations.html" class="Module">foundation.binary-relations</a>
+<a id="168" class="Keyword">open</a> <a id="173" class="Keyword">import</a> <a id="180" href="foundation.decidable-propositions.html" class="Module">foundation.decidable-propositions</a>
+<a id="214" class="Keyword">open</a> <a id="219" class="Keyword">import</a> <a id="226" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="258" class="Keyword">open</a> <a id="263" class="Keyword">import</a> <a id="270" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="313" class="Keyword">open</a> <a id="318" class="Keyword">import</a> <a id="325" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="349" class="Keyword">open</a> <a id="354" class="Keyword">import</a> <a id="361" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="389" class="Keyword">open</a> <a id="394" class="Keyword">import</a> <a id="401" href="order-theory.preorders.html" class="Module">order-theory.preorders</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>decidable preorder</strong> is a preorder of which the ordering relation is
+decidable.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="558" class="Keyword">module</a> <a id="565" href="order-theory.decidable-preorders.html#565" class="Module">_</a>
+  <a id="569" class="Symbol">{</a><a id="570" href="order-theory.decidable-preorders.html#570" class="Bound">l1</a> <a id="573" href="order-theory.decidable-preorders.html#573" class="Bound">l2</a> <a id="576" class="Symbol">:</a> <a id="578" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="583" class="Symbol">}</a> <a id="585" class="Symbol">(</a><a id="586" href="order-theory.decidable-preorders.html#586" class="Bound">X</a> <a id="588" class="Symbol">:</a> <a id="590" href="order-theory.preorders.html#1215" class="Function">Preorder</a> <a id="599" href="order-theory.decidable-preorders.html#570" class="Bound">l1</a> <a id="602" href="order-theory.decidable-preorders.html#573" class="Bound">l2</a><a id="604" class="Symbol">)</a>
+  <a id="608" class="Keyword">where</a>
+
+  <a id="617" href="order-theory.decidable-preorders.html#617" class="Function">is-decidable-leq-prop-Preorder</a> <a id="648" class="Symbol">:</a> <a id="650" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="655" class="Symbol">(</a><a id="656" href="order-theory.decidable-preorders.html#570" class="Bound">l1</a> <a id="659" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="661" href="order-theory.decidable-preorders.html#573" class="Bound">l2</a><a id="663" class="Symbol">)</a>
+  <a id="667" href="order-theory.decidable-preorders.html#617" class="Function">is-decidable-leq-prop-Preorder</a> <a id="698" class="Symbol">=</a>
+    <a id="704" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a>
+      <a id="717" class="Symbol">(</a> <a id="719" href="order-theory.preorders.html#1415" class="Function">type-Preorder</a> <a id="733" href="order-theory.decidable-preorders.html#586" class="Bound">X</a><a id="734" class="Symbol">)</a>
+      <a id="742" class="Symbol">(</a> <a id="744" class="Symbol">λ</a> <a id="746" href="order-theory.decidable-preorders.html#746" class="Bound">x</a> <a id="748" class="Symbol">→</a>
+        <a id="758" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a>
+          <a id="775" class="Symbol">(</a> <a id="777" href="order-theory.preorders.html#1415" class="Function">type-Preorder</a> <a id="791" href="order-theory.decidable-preorders.html#586" class="Bound">X</a><a id="792" class="Symbol">)</a>
+          <a id="804" class="Symbol">(</a> <a id="806" class="Symbol">λ</a> <a id="808" href="order-theory.decidable-preorders.html#808" class="Bound">y</a> <a id="810" class="Symbol">→</a> <a id="812" href="foundation-core.decidable-propositions.html#1529" class="Function">is-decidable-Prop</a> <a id="830" class="Symbol">(</a><a id="831" href="order-theory.preorders.html#1464" class="Function">leq-prop-Preorder</a> <a id="849" href="order-theory.decidable-preorders.html#586" class="Bound">X</a> <a id="851" href="order-theory.decidable-preorders.html#746" class="Bound">x</a> <a id="853" href="order-theory.decidable-preorders.html#808" class="Bound">y</a><a id="854" class="Symbol">)))</a>
+
+  <a id="861" href="order-theory.decidable-preorders.html#861" class="Function">is-decidable-leq-Preorder</a> <a id="887" class="Symbol">:</a> <a id="889" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="892" class="Symbol">(</a><a id="893" href="order-theory.decidable-preorders.html#570" class="Bound">l1</a> <a id="896" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="898" href="order-theory.decidable-preorders.html#573" class="Bound">l2</a><a id="900" class="Symbol">)</a>
+  <a id="904" href="order-theory.decidable-preorders.html#861" class="Function">is-decidable-leq-Preorder</a> <a id="930" class="Symbol">=</a> <a id="932" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="942" href="order-theory.decidable-preorders.html#617" class="Function">is-decidable-leq-prop-Preorder</a>
+
+  <a id="976" href="order-theory.decidable-preorders.html#976" class="Function">is-prop-is-decidable-leq-Preorder</a> <a id="1010" class="Symbol">:</a> <a id="1012" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1020" href="order-theory.decidable-preorders.html#861" class="Function">is-decidable-leq-Preorder</a>
+  <a id="1048" href="order-theory.decidable-preorders.html#976" class="Function">is-prop-is-decidable-leq-Preorder</a> <a id="1082" class="Symbol">=</a>
+    <a id="1088" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="1106" href="order-theory.decidable-preorders.html#617" class="Function">is-decidable-leq-prop-Preorder</a>
+
+<a id="Decidable-Preorder"></a><a id="1138" href="order-theory.decidable-preorders.html#1138" class="Function">Decidable-Preorder</a> <a id="1157" class="Symbol">:</a> <a id="1159" class="Symbol">(</a><a id="1160" href="order-theory.decidable-preorders.html#1160" class="Bound">l1</a> <a id="1163" href="order-theory.decidable-preorders.html#1163" class="Bound">l2</a> <a id="1166" class="Symbol">:</a> <a id="1168" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1173" class="Symbol">)</a> <a id="1175" class="Symbol">→</a> <a id="1177" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1180" class="Symbol">(</a><a id="1181" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1186" href="order-theory.decidable-preorders.html#1160" class="Bound">l1</a> <a id="1189" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1191" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1196" href="order-theory.decidable-preorders.html#1163" class="Bound">l2</a><a id="1198" class="Symbol">)</a>
+<a id="1200" href="order-theory.decidable-preorders.html#1138" class="Function">Decidable-Preorder</a> <a id="1219" href="order-theory.decidable-preorders.html#1219" class="Bound">l1</a> <a id="1222" href="order-theory.decidable-preorders.html#1222" class="Bound">l2</a> <a id="1225" class="Symbol">=</a> <a id="1227" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1229" class="Symbol">(</a><a id="1230" href="order-theory.preorders.html#1215" class="Function">Preorder</a> <a id="1239" href="order-theory.decidable-preorders.html#1219" class="Bound">l1</a> <a id="1242" href="order-theory.decidable-preorders.html#1222" class="Bound">l2</a><a id="1244" class="Symbol">)</a> <a id="1246" href="order-theory.decidable-preorders.html#861" class="Function">is-decidable-leq-Preorder</a>
+
+<a id="1273" class="Keyword">module</a> <a id="1280" href="order-theory.decidable-preorders.html#1280" class="Module">_</a>
+  <a id="1284" class="Symbol">{</a><a id="1285" href="order-theory.decidable-preorders.html#1285" class="Bound">l1</a> <a id="1288" href="order-theory.decidable-preorders.html#1288" class="Bound">l2</a> <a id="1291" class="Symbol">:</a> <a id="1293" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1298" class="Symbol">}</a> <a id="1300" class="Symbol">(</a><a id="1301" href="order-theory.decidable-preorders.html#1301" class="Bound">X</a> <a id="1303" class="Symbol">:</a> <a id="1305" href="order-theory.decidable-preorders.html#1138" class="Function">Decidable-Preorder</a> <a id="1324" href="order-theory.decidable-preorders.html#1285" class="Bound">l1</a> <a id="1327" href="order-theory.decidable-preorders.html#1288" class="Bound">l2</a><a id="1329" class="Symbol">)</a>
+  <a id="1333" class="Keyword">where</a>
+
+  <a id="1342" href="order-theory.decidable-preorders.html#1342" class="Function">preorder-Decidable-Preorder</a> <a id="1370" class="Symbol">:</a> <a id="1372" href="order-theory.preorders.html#1215" class="Function">Preorder</a> <a id="1381" href="order-theory.decidable-preorders.html#1285" class="Bound">l1</a> <a id="1384" href="order-theory.decidable-preorders.html#1288" class="Bound">l2</a>
+  <a id="1389" href="order-theory.decidable-preorders.html#1342" class="Function">preorder-Decidable-Preorder</a> <a id="1417" class="Symbol">=</a> <a id="1419" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1423" href="order-theory.decidable-preorders.html#1301" class="Bound">X</a>
+
+  <a id="1428" href="order-theory.decidable-preorders.html#1428" class="Function">is-decidable-leq-Decidable-Preorder</a> <a id="1464" class="Symbol">:</a>
+    <a id="1470" href="order-theory.decidable-preorders.html#861" class="Function">is-decidable-leq-Preorder</a> <a id="1496" href="order-theory.decidable-preorders.html#1342" class="Function">preorder-Decidable-Preorder</a>
+  <a id="1526" href="order-theory.decidable-preorders.html#1428" class="Function">is-decidable-leq-Decidable-Preorder</a> <a id="1562" class="Symbol">=</a> <a id="1564" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1568" href="order-theory.decidable-preorders.html#1301" class="Bound">X</a>
+
+  <a id="1573" href="order-theory.decidable-preorders.html#1573" class="Function">type-Decidable-Preorder</a> <a id="1597" class="Symbol">:</a> <a id="1599" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1602" href="order-theory.decidable-preorders.html#1285" class="Bound">l1</a>
+  <a id="1607" href="order-theory.decidable-preorders.html#1573" class="Function">type-Decidable-Preorder</a> <a id="1631" class="Symbol">=</a> <a id="1633" href="order-theory.preorders.html#1415" class="Function">type-Preorder</a> <a id="1647" href="order-theory.decidable-preorders.html#1342" class="Function">preorder-Decidable-Preorder</a>
+
+  <a id="1678" href="order-theory.decidable-preorders.html#1678" class="Function">leq-Decidable-Preorder-Prop</a> <a id="1706" class="Symbol">:</a>
+    <a id="1712" class="Symbol">(</a><a id="1713" href="order-theory.decidable-preorders.html#1713" class="Bound">x</a> <a id="1715" href="order-theory.decidable-preorders.html#1715" class="Bound">y</a> <a id="1717" class="Symbol">:</a> <a id="1719" href="order-theory.decidable-preorders.html#1573" class="Function">type-Decidable-Preorder</a><a id="1742" class="Symbol">)</a> <a id="1744" class="Symbol">→</a> <a id="1746" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1751" href="order-theory.decidable-preorders.html#1288" class="Bound">l2</a>
+  <a id="1756" href="order-theory.decidable-preorders.html#1678" class="Function">leq-Decidable-Preorder-Prop</a> <a id="1784" class="Symbol">=</a>
+    <a id="1790" href="order-theory.preorders.html#1464" class="Function">leq-prop-Preorder</a> <a id="1808" href="order-theory.decidable-preorders.html#1342" class="Function">preorder-Decidable-Preorder</a>
+
+  <a id="1839" href="order-theory.decidable-preorders.html#1839" class="Function">leq-Decidable-Preorder</a> <a id="1862" class="Symbol">:</a>
+    <a id="1868" class="Symbol">(</a><a id="1869" href="order-theory.decidable-preorders.html#1869" class="Bound">x</a> <a id="1871" href="order-theory.decidable-preorders.html#1871" class="Bound">y</a> <a id="1873" class="Symbol">:</a> <a id="1875" href="order-theory.decidable-preorders.html#1573" class="Function">type-Decidable-Preorder</a><a id="1898" class="Symbol">)</a> <a id="1900" class="Symbol">→</a> <a id="1902" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1905" href="order-theory.decidable-preorders.html#1288" class="Bound">l2</a>
+  <a id="1910" href="order-theory.decidable-preorders.html#1839" class="Function">leq-Decidable-Preorder</a> <a id="1933" class="Symbol">=</a> <a id="1935" href="order-theory.preorders.html#1552" class="Function">leq-Preorder</a> <a id="1948" href="order-theory.decidable-preorders.html#1342" class="Function">preorder-Decidable-Preorder</a>
+
+  <a id="1979" href="order-theory.decidable-preorders.html#1979" class="Function">is-prop-leq-Decidable-Preorder</a> <a id="2010" class="Symbol">:</a>
+    <a id="2016" class="Symbol">(</a><a id="2017" href="order-theory.decidable-preorders.html#2017" class="Bound">x</a> <a id="2019" href="order-theory.decidable-preorders.html#2019" class="Bound">y</a> <a id="2021" class="Symbol">:</a> <a id="2023" href="order-theory.decidable-preorders.html#1573" class="Function">type-Decidable-Preorder</a><a id="2046" class="Symbol">)</a> <a id="2048" class="Symbol">→</a>
+    <a id="2054" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="2062" class="Symbol">(</a><a id="2063" href="order-theory.decidable-preorders.html#1839" class="Function">leq-Decidable-Preorder</a> <a id="2086" href="order-theory.decidable-preorders.html#2017" class="Bound">x</a> <a id="2088" href="order-theory.decidable-preorders.html#2019" class="Bound">y</a><a id="2089" class="Symbol">)</a>
+  <a id="2093" href="order-theory.decidable-preorders.html#1979" class="Function">is-prop-leq-Decidable-Preorder</a> <a id="2124" class="Symbol">=</a>
+    <a id="2130" href="order-theory.preorders.html#1655" class="Function">is-prop-leq-Preorder</a> <a id="2151" href="order-theory.decidable-preorders.html#1342" class="Function">preorder-Decidable-Preorder</a>
+
+  <a id="2182" href="order-theory.decidable-preorders.html#2182" class="Function">leq-Decidable-Preorder-Decidable-Prop</a> <a id="2220" class="Symbol">:</a>
+    <a id="2226" class="Symbol">(</a><a id="2227" href="order-theory.decidable-preorders.html#2227" class="Bound">x</a> <a id="2229" href="order-theory.decidable-preorders.html#2229" class="Bound">y</a> <a id="2231" class="Symbol">:</a> <a id="2233" href="order-theory.decidable-preorders.html#1573" class="Function">type-Decidable-Preorder</a><a id="2256" class="Symbol">)</a> <a id="2258" class="Symbol">→</a> <a id="2260" href="foundation-core.decidable-propositions.html#2689" class="Function">Decidable-Prop</a> <a id="2275" href="order-theory.decidable-preorders.html#1288" class="Bound">l2</a>
+  <a id="2280" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2284" class="Symbol">(</a><a id="2285" href="order-theory.decidable-preorders.html#2182" class="Function">leq-Decidable-Preorder-Decidable-Prop</a> <a id="2323" href="order-theory.decidable-preorders.html#2323" class="Bound">x</a> <a id="2325" href="order-theory.decidable-preorders.html#2325" class="Bound">y</a><a id="2326" class="Symbol">)</a> <a id="2328" class="Symbol">=</a>
+    <a id="2334" href="order-theory.decidable-preorders.html#1839" class="Function">leq-Decidable-Preorder</a> <a id="2357" href="order-theory.decidable-preorders.html#2323" class="Bound">x</a> <a id="2359" href="order-theory.decidable-preorders.html#2325" class="Bound">y</a>
+  <a id="2363" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2367" class="Symbol">(</a><a id="2368" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2372" class="Symbol">(</a><a id="2373" href="order-theory.decidable-preorders.html#2182" class="Function">leq-Decidable-Preorder-Decidable-Prop</a> <a id="2411" href="order-theory.decidable-preorders.html#2411" class="Bound">x</a> <a id="2413" href="order-theory.decidable-preorders.html#2413" class="Bound">y</a><a id="2414" class="Symbol">))</a> <a id="2417" class="Symbol">=</a>
+    <a id="2423" href="order-theory.decidable-preorders.html#1979" class="Function">is-prop-leq-Decidable-Preorder</a> <a id="2454" href="order-theory.decidable-preorders.html#2411" class="Bound">x</a> <a id="2456" href="order-theory.decidable-preorders.html#2413" class="Bound">y</a>
+  <a id="2460" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2464" class="Symbol">(</a><a id="2465" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2469" class="Symbol">(</a><a id="2470" href="order-theory.decidable-preorders.html#2182" class="Function">leq-Decidable-Preorder-Decidable-Prop</a> <a id="2508" href="order-theory.decidable-preorders.html#2508" class="Bound">x</a> <a id="2510" href="order-theory.decidable-preorders.html#2510" class="Bound">y</a><a id="2511" class="Symbol">))</a> <a id="2514" class="Symbol">=</a>
+    <a id="2520" href="order-theory.decidable-preorders.html#1428" class="Function">is-decidable-leq-Decidable-Preorder</a> <a id="2556" href="order-theory.decidable-preorders.html#2508" class="Bound">x</a> <a id="2558" href="order-theory.decidable-preorders.html#2510" class="Bound">y</a>
+
+  <a id="2563" href="order-theory.decidable-preorders.html#2563" class="Function">refl-leq-Decidable-Preorder</a> <a id="2591" class="Symbol">:</a> <a id="2593" href="foundation.binary-relations.html#2457" class="Function">is-reflexive</a> <a id="2606" href="order-theory.decidable-preorders.html#1839" class="Function">leq-Decidable-Preorder</a>
+  <a id="2631" href="order-theory.decidable-preorders.html#2563" class="Function">refl-leq-Decidable-Preorder</a> <a id="2659" class="Symbol">=</a> <a id="2661" href="order-theory.preorders.html#3191" class="Function">refl-leq-Preorder</a> <a id="2679" href="order-theory.decidable-preorders.html#1342" class="Function">preorder-Decidable-Preorder</a>
+
+  <a id="2710" href="order-theory.decidable-preorders.html#2710" class="Function">transitive-leq-Decidable-Preorder</a> <a id="2744" class="Symbol">:</a> <a id="2746" href="foundation.binary-relations.html#4570" class="Function">is-transitive</a> <a id="2760" href="order-theory.decidable-preorders.html#1839" class="Function">leq-Decidable-Preorder</a>
+  <a id="2785" href="order-theory.decidable-preorders.html#2710" class="Function">transitive-leq-Decidable-Preorder</a> <a id="2819" class="Symbol">=</a>
+    <a id="2825" href="order-theory.preorders.html#3280" class="Function">transitive-leq-Preorder</a> <a id="2849" href="order-theory.decidable-preorders.html#1342" class="Function">preorder-Decidable-Preorder</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild monoids</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="wild-monoids">Wild monoids</h1>
+<pre class="Agda"><a id="25" class="Keyword">module</a> <a id="32" href="structured-types.wild-monoids.html" class="Module">structured-types.wild-monoids</a> <a id="62" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="118" class="Keyword">open</a> <a id="123" class="Keyword">import</a> <a id="130" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="177" class="Keyword">open</a> <a id="182" class="Keyword">import</a> <a id="189" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="221" class="Keyword">open</a> <a id="226" class="Keyword">import</a> <a id="233" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="259" class="Keyword">open</a> <a id="264" class="Keyword">import</a> <a id="271" href="foundation.unit-type.html" class="Module">foundation.unit-type</a>
+<a id="292" class="Keyword">open</a> <a id="297" class="Keyword">import</a> <a id="304" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="332" class="Keyword">open</a> <a id="337" class="Keyword">import</a> <a id="344" href="structured-types.h-spaces.html" class="Module">structured-types.h-spaces</a>
+<a id="370" class="Keyword">open</a> <a id="375" class="Keyword">import</a> <a id="382" href="structured-types.pointed-types.html" class="Module">structured-types.pointed-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>wild monoid</strong> is a first–order approximation to
+an ∞-monoid, i.e. a ∞-monoid-like structure whose laws hold at least up to the
+first homotopy level, but may fail at higher levels.</p>
+<p>A wild monoid consists of</p>
+<ul>
+<li>an underlying type <code>A</code></li>
+<li>a unit, say <code>e : A</code></li>
+<li>a binary operation on <code>A</code>, say <code>_*_</code></li>
+<li>left and right unit laws <code>e * x ＝ x</code> and <code>x * e ＝ x</code></li>
+<li>a coherence between the left and right unit laws at the unit</li>
+<li>an associator <code>(x y z : A) → (x * y) * z ＝ x * (y * z)</code></li>
+<li>coherences between the associator and the left and right unit laws</li>
+</ul>
+<p>We call such an associator <strong>unital</strong>. It may be described as a coherence of the
+following diagram</p>
+<pre><code class="language-text">        map-associative-product
+     (A × A) × A ----&gt; A × (A × A)
+             |           |
+  (_*_ , id) |           | (id, _*_)
+             ∨           ∨
+           A × A       A × A
+               \       /
+          (_*_) \     / (_*_)
+                 ∨   ∨
+                   A
+</code></pre>
+<p>such that the three diagrams below cohere</p>
+<pre><code class="language-text">            associator
+  (e * x) * y ===== e * (x * y)
+          \\         //
+     left  \\       //  left
+   unit law \\     // unit law
+              y * z,
+</code></pre>
+<pre><code class="language-text">            associator
+  (x * e) * y ===== x * (e * y)
+          \\         //
+    right  \\       //  left
+   unit law \\     // unit law
+              x * y,
+</code></pre>
+<p>and</p>
+<pre><code class="language-text">            associator
+  (x * y) * e ===== x * (y * e)
+          \\         //
+    right  \\       //  right
+   unit law \\     // unit law
+              x * y
+</code></pre>
+<p>for all <code>x y : A</code>.</p>
+<p>Concretely, we define wild monoids to be
+<a href="structured-types.h-spaces.html">H-spaces</a> equipped with a unital associator.</p>
+<h2 id="definition">Definition</h2>
+<h3 id="unital-associators-on-h-spaces">Unital associators on H-spaces</h3>
+<pre class="Agda"><a id="2174" class="Keyword">module</a> <a id="2181" href="structured-types.wild-monoids.html#2181" class="Module">_</a>
+  <a id="2185" class="Symbol">{</a><a id="2186" href="structured-types.wild-monoids.html#2186" class="Bound">l</a> <a id="2188" class="Symbol">:</a> <a id="2190" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2195" class="Symbol">}</a> <a id="2197" class="Symbol">(</a><a id="2198" href="structured-types.wild-monoids.html#2198" class="Bound">M</a> <a id="2200" class="Symbol">:</a> <a id="2202" href="structured-types.h-spaces.html#2611" class="Function">H-Space</a> <a id="2210" href="structured-types.wild-monoids.html#2186" class="Bound">l</a><a id="2211" class="Symbol">)</a>
+  <a id="2215" class="Keyword">where</a>
+
+  <a id="2224" href="structured-types.wild-monoids.html#2224" class="Function">associator-H-Space</a> <a id="2243" class="Symbol">:</a> <a id="2245" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2248" href="structured-types.wild-monoids.html#2186" class="Bound">l</a>
+  <a id="2252" href="structured-types.wild-monoids.html#2224" class="Function">associator-H-Space</a> <a id="2271" class="Symbol">=</a>
+    <a id="2277" class="Symbol">(</a><a id="2278" href="structured-types.wild-monoids.html#2278" class="Bound">x</a> <a id="2280" href="structured-types.wild-monoids.html#2280" class="Bound">y</a> <a id="2282" href="structured-types.wild-monoids.html#2282" class="Bound">z</a> <a id="2284" class="Symbol">:</a> <a id="2286" href="structured-types.h-spaces.html#2996" class="Function">type-H-Space</a> <a id="2299" href="structured-types.wild-monoids.html#2198" class="Bound">M</a><a id="2300" class="Symbol">)</a> <a id="2302" class="Symbol">→</a>
+    <a id="2308" href="structured-types.h-spaces.html#3292" class="Function">mul-H-Space</a> <a id="2320" href="structured-types.wild-monoids.html#2198" class="Bound">M</a> <a id="2322" class="Symbol">(</a><a id="2323" href="structured-types.h-spaces.html#3292" class="Function">mul-H-Space</a> <a id="2335" href="structured-types.wild-monoids.html#2198" class="Bound">M</a> <a id="2337" href="structured-types.wild-monoids.html#2278" class="Bound">x</a> <a id="2339" href="structured-types.wild-monoids.html#2280" class="Bound">y</a><a id="2340" class="Symbol">)</a> <a id="2342" href="structured-types.wild-monoids.html#2282" class="Bound">z</a> <a id="2344" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+    <a id="2350" href="structured-types.h-spaces.html#3292" class="Function">mul-H-Space</a> <a id="2362" href="structured-types.wild-monoids.html#2198" class="Bound">M</a> <a id="2364" href="structured-types.wild-monoids.html#2278" class="Bound">x</a> <a id="2366" class="Symbol">(</a><a id="2367" href="structured-types.h-spaces.html#3292" class="Function">mul-H-Space</a> <a id="2379" href="structured-types.wild-monoids.html#2198" class="Bound">M</a> <a id="2381" href="structured-types.wild-monoids.html#2280" class="Bound">y</a> <a id="2383" href="structured-types.wild-monoids.html#2282" class="Bound">z</a><a id="2384" class="Symbol">)</a>
+
+  <a id="2389" href="structured-types.wild-monoids.html#2389" class="Function">is-unital-associator</a> <a id="2410" class="Symbol">:</a> <a id="2412" class="Symbol">(</a><a id="2413" href="structured-types.wild-monoids.html#2413" class="Bound">α</a> <a id="2415" class="Symbol">:</a> <a id="2417" href="structured-types.wild-monoids.html#2224" class="Function">associator-H-Space</a><a id="2435" class="Symbol">)</a> <a id="2437" class="Symbol">→</a> <a id="2439" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2442" href="structured-types.wild-monoids.html#2186" class="Bound">l</a>
+  <a id="2446" href="structured-types.wild-monoids.html#2389" class="Function">is-unital-associator</a> <a id="2467" href="structured-types.wild-monoids.html#2467" class="Bound">α111</a> <a id="2472" class="Symbol">=</a>
+    <a id="2478" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="2480" class="Symbol">(</a> <a id="2482" class="Symbol">(</a><a id="2483" href="structured-types.wild-monoids.html#2483" class="Bound">y</a> <a id="2485" href="structured-types.wild-monoids.html#2485" class="Bound">z</a> <a id="2487" class="Symbol">:</a> <a id="2489" href="structured-types.h-spaces.html#2996" class="Function">type-H-Space</a> <a id="2502" href="structured-types.wild-monoids.html#2198" class="Bound">M</a><a id="2503" class="Symbol">)</a> <a id="2505" class="Symbol">→</a>
+        <a id="2515" class="Symbol">(</a> <a id="2517" href="structured-types.wild-monoids.html#2467" class="Bound">α111</a> <a id="2522" class="Symbol">(</a><a id="2523" href="structured-types.h-spaces.html#3075" class="Function">unit-H-Space</a> <a id="2536" href="structured-types.wild-monoids.html#2198" class="Bound">M</a><a id="2537" class="Symbol">)</a> <a id="2539" href="structured-types.wild-monoids.html#2483" class="Bound">y</a> <a id="2541" href="structured-types.wild-monoids.html#2485" class="Bound">z</a><a id="2542" class="Symbol">)</a> <a id="2544" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+        <a id="2554" class="Symbol">(</a> <a id="2556" href="structured-types.h-spaces.html#3911" class="Function">left-unit-law-mul-H-Space</a> <a id="2582" href="structured-types.wild-monoids.html#2198" class="Bound">M</a> <a id="2584" class="Symbol">(</a><a id="2585" href="structured-types.h-spaces.html#3292" class="Function">mul-H-Space</a> <a id="2597" href="structured-types.wild-monoids.html#2198" class="Bound">M</a> <a id="2599" href="structured-types.wild-monoids.html#2483" class="Bound">y</a> <a id="2601" href="structured-types.wild-monoids.html#2485" class="Bound">z</a><a id="2602" class="Symbol">))</a> <a id="2605" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+        <a id="2615" class="Symbol">(</a> <a id="2617" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="2620" class="Symbol">(</a><a id="2621" href="structured-types.h-spaces.html#3404" class="Function">mul-H-Space&#39;</a> <a id="2634" href="structured-types.wild-monoids.html#2198" class="Bound">M</a> <a id="2636" href="structured-types.wild-monoids.html#2485" class="Bound">z</a><a id="2637" class="Symbol">)</a> <a id="2639" class="Symbol">(</a><a id="2640" href="structured-types.h-spaces.html#3911" class="Function">left-unit-law-mul-H-Space</a> <a id="2666" href="structured-types.wild-monoids.html#2198" class="Bound">M</a> <a id="2668" href="structured-types.wild-monoids.html#2483" class="Bound">y</a><a id="2669" class="Symbol">)))</a>
+      <a id="2679" class="Symbol">(</a> <a id="2681" class="Symbol">λ</a> <a id="2683" href="structured-types.wild-monoids.html#2683" class="Bound">α011</a> <a id="2688" class="Symbol">→</a>
+        <a id="2698" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="2700" class="Symbol">(</a> <a id="2702" class="Symbol">(</a><a id="2703" href="structured-types.wild-monoids.html#2703" class="Bound">x</a> <a id="2705" href="structured-types.wild-monoids.html#2705" class="Bound">z</a> <a id="2707" class="Symbol">:</a> <a id="2709" href="structured-types.h-spaces.html#2996" class="Function">type-H-Space</a> <a id="2722" href="structured-types.wild-monoids.html#2198" class="Bound">M</a><a id="2723" class="Symbol">)</a> <a id="2725" class="Symbol">→</a>
+            <a id="2739" class="Symbol">(</a> <a id="2741" href="structured-types.wild-monoids.html#2467" class="Bound">α111</a> <a id="2746" href="structured-types.wild-monoids.html#2703" class="Bound">x</a> <a id="2748" class="Symbol">(</a><a id="2749" href="structured-types.h-spaces.html#3075" class="Function">unit-H-Space</a> <a id="2762" href="structured-types.wild-monoids.html#2198" class="Bound">M</a><a id="2763" class="Symbol">)</a> <a id="2765" href="structured-types.wild-monoids.html#2705" class="Bound">z</a><a id="2766" class="Symbol">)</a> <a id="2768" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+            <a id="2782" class="Symbol">(</a> <a id="2784" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="2787" class="Symbol">(</a><a id="2788" href="structured-types.h-spaces.html#3292" class="Function">mul-H-Space</a> <a id="2800" href="structured-types.wild-monoids.html#2198" class="Bound">M</a> <a id="2802" href="structured-types.wild-monoids.html#2703" class="Bound">x</a><a id="2803" class="Symbol">)</a> <a id="2805" class="Symbol">(</a><a id="2806" href="structured-types.h-spaces.html#3911" class="Function">left-unit-law-mul-H-Space</a> <a id="2832" href="structured-types.wild-monoids.html#2198" class="Bound">M</a> <a id="2834" href="structured-types.wild-monoids.html#2705" class="Bound">z</a><a id="2835" class="Symbol">))</a> <a id="2838" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+            <a id="2852" class="Symbol">(</a> <a id="2854" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="2857" class="Symbol">(</a><a id="2858" href="structured-types.h-spaces.html#3404" class="Function">mul-H-Space&#39;</a> <a id="2871" href="structured-types.wild-monoids.html#2198" class="Bound">M</a> <a id="2873" href="structured-types.wild-monoids.html#2705" class="Bound">z</a><a id="2874" class="Symbol">)</a> <a id="2876" class="Symbol">(</a><a id="2877" href="structured-types.h-spaces.html#4071" class="Function">right-unit-law-mul-H-Space</a> <a id="2904" href="structured-types.wild-monoids.html#2198" class="Bound">M</a> <a id="2906" href="structured-types.wild-monoids.html#2703" class="Bound">x</a><a id="2907" class="Symbol">)))</a>
+          <a id="2921" class="Symbol">(</a> <a id="2923" class="Symbol">λ</a> <a id="2925" href="structured-types.wild-monoids.html#2925" class="Bound">α101</a> <a id="2930" class="Symbol">→</a>
+            <a id="2944" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="2946" class="Symbol">(</a> <a id="2948" class="Symbol">(</a><a id="2949" href="structured-types.wild-monoids.html#2949" class="Bound">x</a> <a id="2951" href="structured-types.wild-monoids.html#2951" class="Bound">y</a> <a id="2953" class="Symbol">:</a> <a id="2955" href="structured-types.h-spaces.html#2996" class="Function">type-H-Space</a> <a id="2968" href="structured-types.wild-monoids.html#2198" class="Bound">M</a><a id="2969" class="Symbol">)</a> <a id="2971" class="Symbol">→</a>
+                <a id="2989" class="Symbol">(</a> <a id="2991" href="structured-types.wild-monoids.html#2467" class="Bound">α111</a> <a id="2996" href="structured-types.wild-monoids.html#2949" class="Bound">x</a> <a id="2998" href="structured-types.wild-monoids.html#2951" class="Bound">y</a> <a id="3000" class="Symbol">(</a><a id="3001" href="structured-types.h-spaces.html#3075" class="Function">unit-H-Space</a> <a id="3014" href="structured-types.wild-monoids.html#2198" class="Bound">M</a><a id="3015" class="Symbol">))</a> <a id="3018" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+                <a id="3036" class="Symbol">(</a> <a id="3038" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="3041" class="Symbol">(</a><a id="3042" href="structured-types.h-spaces.html#3292" class="Function">mul-H-Space</a> <a id="3054" href="structured-types.wild-monoids.html#2198" class="Bound">M</a> <a id="3056" href="structured-types.wild-monoids.html#2949" class="Bound">x</a><a id="3057" class="Symbol">)</a> <a id="3059" class="Symbol">(</a><a id="3060" href="structured-types.h-spaces.html#4071" class="Function">right-unit-law-mul-H-Space</a> <a id="3087" href="structured-types.wild-monoids.html#2198" class="Bound">M</a> <a id="3089" href="structured-types.wild-monoids.html#2951" class="Bound">y</a><a id="3090" class="Symbol">))</a> <a id="3093" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+                <a id="3111" class="Symbol">(</a> <a id="3113" href="structured-types.h-spaces.html#4071" class="Function">right-unit-law-mul-H-Space</a> <a id="3140" href="structured-types.wild-monoids.html#2198" class="Bound">M</a> <a id="3142" class="Symbol">(</a><a id="3143" href="structured-types.h-spaces.html#3292" class="Function">mul-H-Space</a> <a id="3155" href="structured-types.wild-monoids.html#2198" class="Bound">M</a> <a id="3157" href="structured-types.wild-monoids.html#2949" class="Bound">x</a> <a id="3159" href="structured-types.wild-monoids.html#2951" class="Bound">y</a><a id="3160" class="Symbol">)))</a>
+              <a id="3178" class="Symbol">(</a> <a id="3180" class="Symbol">λ</a> <a id="3182" href="structured-types.wild-monoids.html#3182" class="Bound">α110</a> <a id="3187" class="Symbol">→</a> <a id="3189" href="foundation.unit-type.html#849" class="Record">unit</a><a id="3193" class="Symbol">)))</a>
+
+  <a id="3200" href="structured-types.wild-monoids.html#3200" class="Function">unital-associator</a> <a id="3218" class="Symbol">:</a> <a id="3220" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3223" href="structured-types.wild-monoids.html#2186" class="Bound">l</a>
+  <a id="3227" href="structured-types.wild-monoids.html#3200" class="Function">unital-associator</a> <a id="3245" class="Symbol">=</a> <a id="3247" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="3249" class="Symbol">(</a><a id="3250" href="structured-types.wild-monoids.html#2224" class="Function">associator-H-Space</a><a id="3268" class="Symbol">)</a> <a id="3270" class="Symbol">(</a><a id="3271" href="structured-types.wild-monoids.html#2389" class="Function">is-unital-associator</a><a id="3291" class="Symbol">)</a>
+</pre>
+<h3 id="wild-monoids_1">Wild monoids</h3>
+<pre class="Agda"><a id="Wild-Monoid"></a><a id="3324" href="structured-types.wild-monoids.html#3324" class="Function">Wild-Monoid</a> <a id="3336" class="Symbol">:</a> <a id="3338" class="Symbol">(</a><a id="3339" href="structured-types.wild-monoids.html#3339" class="Bound">l</a> <a id="3341" class="Symbol">:</a> <a id="3343" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3348" class="Symbol">)</a> <a id="3350" class="Symbol">→</a> <a id="3352" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3355" class="Symbol">(</a><a id="3356" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="3361" href="structured-types.wild-monoids.html#3339" class="Bound">l</a><a id="3362" class="Symbol">)</a>
+<a id="3364" href="structured-types.wild-monoids.html#3324" class="Function">Wild-Monoid</a> <a id="3376" href="structured-types.wild-monoids.html#3376" class="Bound">l</a> <a id="3378" class="Symbol">=</a>
+  <a id="3382" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="3384" class="Symbol">(</a><a id="3385" href="structured-types.h-spaces.html#2611" class="Function">H-Space</a> <a id="3393" href="structured-types.wild-monoids.html#3376" class="Bound">l</a><a id="3394" class="Symbol">)</a> <a id="3396" href="structured-types.wild-monoids.html#3200" class="Function">unital-associator</a>
+
+<a id="3415" class="Keyword">module</a> <a id="3422" href="structured-types.wild-monoids.html#3422" class="Module">_</a>
+  <a id="3426" class="Symbol">{</a><a id="3427" href="structured-types.wild-monoids.html#3427" class="Bound">l</a> <a id="3429" class="Symbol">:</a> <a id="3431" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3436" class="Symbol">}</a> <a id="3438" class="Symbol">(</a><a id="3439" href="structured-types.wild-monoids.html#3439" class="Bound">M</a> <a id="3441" class="Symbol">:</a> <a id="3443" href="structured-types.wild-monoids.html#3324" class="Function">Wild-Monoid</a> <a id="3455" href="structured-types.wild-monoids.html#3427" class="Bound">l</a><a id="3456" class="Symbol">)</a>
+  <a id="3460" class="Keyword">where</a>
+
+  <a id="3469" href="structured-types.wild-monoids.html#3469" class="Function">h-space-Wild-Monoid</a> <a id="3489" class="Symbol">:</a> <a id="3491" href="structured-types.h-spaces.html#2611" class="Function">H-Space</a> <a id="3499" href="structured-types.wild-monoids.html#3427" class="Bound">l</a>
+  <a id="3503" href="structured-types.wild-monoids.html#3469" class="Function">h-space-Wild-Monoid</a> <a id="3523" class="Symbol">=</a> <a id="3525" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="3529" href="structured-types.wild-monoids.html#3439" class="Bound">M</a>
+
+  <a id="3534" href="structured-types.wild-monoids.html#3534" class="Function">type-Wild-Monoid</a> <a id="3551" class="Symbol">:</a> <a id="3553" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3556" href="structured-types.wild-monoids.html#3427" class="Bound">l</a>
+  <a id="3560" href="structured-types.wild-monoids.html#3534" class="Function">type-Wild-Monoid</a> <a id="3577" class="Symbol">=</a> <a id="3579" href="structured-types.h-spaces.html#2996" class="Function">type-H-Space</a> <a id="3592" href="structured-types.wild-monoids.html#3469" class="Function">h-space-Wild-Monoid</a>
+
+  <a id="3615" href="structured-types.wild-monoids.html#3615" class="Function">unit-Wild-Monoid</a> <a id="3632" class="Symbol">:</a> <a id="3634" href="structured-types.wild-monoids.html#3534" class="Function">type-Wild-Monoid</a>
+  <a id="3653" href="structured-types.wild-monoids.html#3615" class="Function">unit-Wild-Monoid</a> <a id="3670" class="Symbol">=</a> <a id="3672" href="structured-types.h-spaces.html#3075" class="Function">unit-H-Space</a> <a id="3685" href="structured-types.wild-monoids.html#3469" class="Function">h-space-Wild-Monoid</a>
+
+  <a id="3708" href="structured-types.wild-monoids.html#3708" class="Function">pointed-type-Wild-Monoid</a> <a id="3733" class="Symbol">:</a> <a id="3735" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="3748" href="structured-types.wild-monoids.html#3427" class="Bound">l</a>
+  <a id="3752" href="structured-types.wild-monoids.html#3708" class="Function">pointed-type-Wild-Monoid</a> <a id="3777" class="Symbol">=</a>
+    <a id="3783" href="structured-types.h-spaces.html#2924" class="Function">pointed-type-H-Space</a> <a id="3804" href="structured-types.wild-monoids.html#3469" class="Function">h-space-Wild-Monoid</a>
+
+  <a id="3827" href="structured-types.wild-monoids.html#3827" class="Function">coherent-unital-mul-Wild-Monoid</a> <a id="3859" class="Symbol">:</a>
+    <a id="3865" href="structured-types.h-spaces.html#1776" class="Function">coherent-unital-mul-Pointed-Type</a> <a id="3898" href="structured-types.wild-monoids.html#3708" class="Function">pointed-type-Wild-Monoid</a>
+  <a id="3925" href="structured-types.wild-monoids.html#3827" class="Function">coherent-unital-mul-Wild-Monoid</a> <a id="3957" class="Symbol">=</a>
+    <a id="3963" href="structured-types.h-spaces.html#3163" class="Function">coherent-unital-mul-H-Space</a> <a id="3991" href="structured-types.wild-monoids.html#3469" class="Function">h-space-Wild-Monoid</a>
+
+  <a id="4014" href="structured-types.wild-monoids.html#4014" class="Function">mul-Wild-Monoid</a> <a id="4030" class="Symbol">:</a> <a id="4032" href="structured-types.wild-monoids.html#3534" class="Function">type-Wild-Monoid</a> <a id="4049" class="Symbol">→</a> <a id="4051" href="structured-types.wild-monoids.html#3534" class="Function">type-Wild-Monoid</a> <a id="4068" class="Symbol">→</a> <a id="4070" href="structured-types.wild-monoids.html#3534" class="Function">type-Wild-Monoid</a>
+  <a id="4089" href="structured-types.wild-monoids.html#4014" class="Function">mul-Wild-Monoid</a> <a id="4105" class="Symbol">=</a> <a id="4107" href="structured-types.h-spaces.html#3292" class="Function">mul-H-Space</a> <a id="4119" href="structured-types.wild-monoids.html#3469" class="Function">h-space-Wild-Monoid</a>
+
+  <a id="4142" href="structured-types.wild-monoids.html#4142" class="Function">mul-Wild-Monoid&#39;</a> <a id="4159" class="Symbol">:</a> <a id="4161" href="structured-types.wild-monoids.html#3534" class="Function">type-Wild-Monoid</a> <a id="4178" class="Symbol">→</a> <a id="4180" href="structured-types.wild-monoids.html#3534" class="Function">type-Wild-Monoid</a> <a id="4197" class="Symbol">→</a> <a id="4199" href="structured-types.wild-monoids.html#3534" class="Function">type-Wild-Monoid</a>
+  <a id="4218" href="structured-types.wild-monoids.html#4142" class="Function">mul-Wild-Monoid&#39;</a> <a id="4235" class="Symbol">=</a> <a id="4237" href="structured-types.h-spaces.html#3404" class="Function">mul-H-Space&#39;</a> <a id="4250" href="structured-types.wild-monoids.html#3469" class="Function">h-space-Wild-Monoid</a>
+
+  <a id="4273" href="structured-types.wild-monoids.html#4273" class="Function">ap-mul-Wild-Monoid</a> <a id="4292" class="Symbol">:</a>
+    <a id="4298" class="Symbol">{</a><a id="4299" href="structured-types.wild-monoids.html#4299" class="Bound">a</a> <a id="4301" href="structured-types.wild-monoids.html#4301" class="Bound">b</a> <a id="4303" href="structured-types.wild-monoids.html#4303" class="Bound">c</a> <a id="4305" href="structured-types.wild-monoids.html#4305" class="Bound">d</a> <a id="4307" class="Symbol">:</a> <a id="4309" href="structured-types.wild-monoids.html#3534" class="Function">type-Wild-Monoid</a><a id="4325" class="Symbol">}</a> <a id="4327" class="Symbol">→</a>
+    <a id="4333" href="structured-types.wild-monoids.html#4299" class="Bound">a</a> <a id="4335" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="4337" href="structured-types.wild-monoids.html#4301" class="Bound">b</a> <a id="4339" class="Symbol">→</a> <a id="4341" href="structured-types.wild-monoids.html#4303" class="Bound">c</a> <a id="4343" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="4345" href="structured-types.wild-monoids.html#4305" class="Bound">d</a> <a id="4347" class="Symbol">→</a> <a id="4349" href="structured-types.wild-monoids.html#4014" class="Function">mul-Wild-Monoid</a> <a id="4365" href="structured-types.wild-monoids.html#4299" class="Bound">a</a> <a id="4367" href="structured-types.wild-monoids.html#4303" class="Bound">c</a> <a id="4369" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="4371" href="structured-types.wild-monoids.html#4014" class="Function">mul-Wild-Monoid</a> <a id="4387" href="structured-types.wild-monoids.html#4301" class="Bound">b</a> <a id="4389" href="structured-types.wild-monoids.html#4305" class="Bound">d</a>
+  <a id="4393" href="structured-types.wild-monoids.html#4273" class="Function">ap-mul-Wild-Monoid</a> <a id="4412" class="Symbol">=</a> <a id="4414" href="structured-types.h-spaces.html#3506" class="Function">ap-mul-H-Space</a> <a id="4429" href="structured-types.wild-monoids.html#3469" class="Function">h-space-Wild-Monoid</a>
+
+  <a id="4452" href="structured-types.wild-monoids.html#4452" class="Function">left-unit-law-mul-Wild-Monoid</a> <a id="4482" class="Symbol">:</a>
+    <a id="4488" class="Symbol">(</a><a id="4489" href="structured-types.wild-monoids.html#4489" class="Bound">x</a> <a id="4491" class="Symbol">:</a> <a id="4493" href="structured-types.wild-monoids.html#3534" class="Function">type-Wild-Monoid</a><a id="4509" class="Symbol">)</a> <a id="4511" class="Symbol">→</a> <a id="4513" href="structured-types.wild-monoids.html#4014" class="Function">mul-Wild-Monoid</a> <a id="4529" href="structured-types.wild-monoids.html#3615" class="Function">unit-Wild-Monoid</a> <a id="4546" href="structured-types.wild-monoids.html#4489" class="Bound">x</a> <a id="4548" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="4550" href="structured-types.wild-monoids.html#4489" class="Bound">x</a>
+  <a id="4554" href="structured-types.wild-monoids.html#4452" class="Function">left-unit-law-mul-Wild-Monoid</a> <a id="4584" class="Symbol">=</a>
+    <a id="4590" href="structured-types.h-spaces.html#3911" class="Function">left-unit-law-mul-H-Space</a> <a id="4616" href="structured-types.wild-monoids.html#3469" class="Function">h-space-Wild-Monoid</a>
+
+  <a id="4639" href="structured-types.wild-monoids.html#4639" class="Function">right-unit-law-mul-Wild-Monoid</a> <a id="4670" class="Symbol">:</a>
+    <a id="4676" class="Symbol">(</a><a id="4677" href="structured-types.wild-monoids.html#4677" class="Bound">x</a> <a id="4679" class="Symbol">:</a> <a id="4681" href="structured-types.wild-monoids.html#3534" class="Function">type-Wild-Monoid</a><a id="4697" class="Symbol">)</a> <a id="4699" class="Symbol">→</a> <a id="4701" href="structured-types.wild-monoids.html#4014" class="Function">mul-Wild-Monoid</a> <a id="4717" href="structured-types.wild-monoids.html#4677" class="Bound">x</a> <a id="4719" href="structured-types.wild-monoids.html#3615" class="Function">unit-Wild-Monoid</a> <a id="4736" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="4738" href="structured-types.wild-monoids.html#4677" class="Bound">x</a>
+  <a id="4742" href="structured-types.wild-monoids.html#4639" class="Function">right-unit-law-mul-Wild-Monoid</a> <a id="4773" class="Symbol">=</a>
+    <a id="4779" href="structured-types.h-spaces.html#4071" class="Function">right-unit-law-mul-H-Space</a> <a id="4806" href="structured-types.wild-monoids.html#3469" class="Function">h-space-Wild-Monoid</a>
+
+  <a id="4829" href="structured-types.wild-monoids.html#4829" class="Function">coh-unit-laws-mul-Wild-Monoid</a> <a id="4859" class="Symbol">:</a>
+    <a id="4865" class="Symbol">(</a> <a id="4867" href="structured-types.wild-monoids.html#4452" class="Function">left-unit-law-mul-Wild-Monoid</a> <a id="4897" href="structured-types.wild-monoids.html#3615" class="Function">unit-Wild-Monoid</a><a id="4913" class="Symbol">)</a> <a id="4915" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+    <a id="4921" class="Symbol">(</a> <a id="4923" href="structured-types.wild-monoids.html#4639" class="Function">right-unit-law-mul-Wild-Monoid</a> <a id="4954" href="structured-types.wild-monoids.html#3615" class="Function">unit-Wild-Monoid</a><a id="4970" class="Symbol">)</a>
+  <a id="4974" href="structured-types.wild-monoids.html#4829" class="Function">coh-unit-laws-mul-Wild-Monoid</a> <a id="5004" class="Symbol">=</a>
+    <a id="5010" href="structured-types.h-spaces.html#4239" class="Function">coh-unit-laws-mul-H-Space</a> <a id="5036" href="structured-types.wild-monoids.html#3469" class="Function">h-space-Wild-Monoid</a>
+
+  <a id="5059" href="structured-types.wild-monoids.html#5059" class="Function">unital-associator-Wild-Monoid</a> <a id="5089" class="Symbol">:</a>
+    <a id="5095" href="structured-types.wild-monoids.html#3200" class="Function">unital-associator</a> <a id="5113" href="structured-types.wild-monoids.html#3469" class="Function">h-space-Wild-Monoid</a>
+  <a id="5135" href="structured-types.wild-monoids.html#5059" class="Function">unital-associator-Wild-Monoid</a> <a id="5165" class="Symbol">=</a> <a id="5167" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="5171" href="structured-types.wild-monoids.html#3439" class="Bound">M</a>
+
+  <a id="5176" href="structured-types.wild-monoids.html#5176" class="Function">associator-Wild-Monoid</a> <a id="5199" class="Symbol">:</a>
+    <a id="5205" href="structured-types.wild-monoids.html#2224" class="Function">associator-H-Space</a> <a id="5224" href="structured-types.wild-monoids.html#3469" class="Function">h-space-Wild-Monoid</a>
+  <a id="5246" href="structured-types.wild-monoids.html#5176" class="Function">associator-Wild-Monoid</a> <a id="5269" class="Symbol">=</a> <a id="5271" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="5275" href="structured-types.wild-monoids.html#5059" class="Function">unital-associator-Wild-Monoid</a>
+
+  <a id="5308" href="structured-types.wild-monoids.html#5308" class="Function">associative-mul-Wild-Monoid</a> <a id="5336" class="Symbol">:</a>
+    <a id="5342" class="Symbol">(</a><a id="5343" href="structured-types.wild-monoids.html#5343" class="Bound">x</a> <a id="5345" href="structured-types.wild-monoids.html#5345" class="Bound">y</a> <a id="5347" href="structured-types.wild-monoids.html#5347" class="Bound">z</a> <a id="5349" class="Symbol">:</a> <a id="5351" href="structured-types.wild-monoids.html#3534" class="Function">type-Wild-Monoid</a><a id="5367" class="Symbol">)</a> <a id="5369" class="Symbol">→</a>
+    <a id="5375" class="Symbol">(</a> <a id="5377" href="structured-types.wild-monoids.html#4014" class="Function">mul-Wild-Monoid</a> <a id="5393" class="Symbol">(</a><a id="5394" href="structured-types.wild-monoids.html#4014" class="Function">mul-Wild-Monoid</a> <a id="5410" href="structured-types.wild-monoids.html#5343" class="Bound">x</a> <a id="5412" href="structured-types.wild-monoids.html#5345" class="Bound">y</a><a id="5413" class="Symbol">)</a> <a id="5415" href="structured-types.wild-monoids.html#5347" class="Bound">z</a><a id="5416" class="Symbol">)</a> <a id="5418" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+    <a id="5424" class="Symbol">(</a> <a id="5426" href="structured-types.wild-monoids.html#4014" class="Function">mul-Wild-Monoid</a> <a id="5442" href="structured-types.wild-monoids.html#5343" class="Bound">x</a> <a id="5444" class="Symbol">(</a><a id="5445" href="structured-types.wild-monoids.html#4014" class="Function">mul-Wild-Monoid</a> <a id="5461" href="structured-types.wild-monoids.html#5345" class="Bound">y</a> <a id="5463" href="structured-types.wild-monoids.html#5347" class="Bound">z</a><a id="5464" class="Symbol">))</a>
+  <a id="5469" href="structured-types.wild-monoids.html#5308" class="Function">associative-mul-Wild-Monoid</a> <a id="5497" class="Symbol">=</a> <a id="5499" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="5503" href="structured-types.wild-monoids.html#5059" class="Function">unital-associator-Wild-Monoid</a>
+
+  <a id="5536" href="structured-types.wild-monoids.html#5536" class="Function">unit-law-110-associative-Wild-Monoid</a> <a id="5573" class="Symbol">:</a>
+    <a id="5579" class="Symbol">(</a><a id="5580" href="structured-types.wild-monoids.html#5580" class="Bound">x</a> <a id="5582" href="structured-types.wild-monoids.html#5582" class="Bound">y</a> <a id="5584" class="Symbol">:</a> <a id="5586" href="structured-types.wild-monoids.html#3534" class="Function">type-Wild-Monoid</a><a id="5602" class="Symbol">)</a> <a id="5604" class="Symbol">→</a>
+    <a id="5610" class="Symbol">(</a> <a id="5612" href="structured-types.wild-monoids.html#5308" class="Function">associative-mul-Wild-Monoid</a> <a id="5640" href="structured-types.wild-monoids.html#5580" class="Bound">x</a> <a id="5642" href="structured-types.wild-monoids.html#5582" class="Bound">y</a> <a id="5644" href="structured-types.wild-monoids.html#3615" class="Function">unit-Wild-Monoid</a><a id="5660" class="Symbol">)</a> <a id="5662" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+    <a id="5668" class="Symbol">(</a> <a id="5670" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="5673" class="Symbol">(</a><a id="5674" href="structured-types.wild-monoids.html#4014" class="Function">mul-Wild-Monoid</a> <a id="5690" href="structured-types.wild-monoids.html#5580" class="Bound">x</a><a id="5691" class="Symbol">)</a> <a id="5693" class="Symbol">(</a><a id="5694" href="structured-types.wild-monoids.html#4639" class="Function">right-unit-law-mul-Wild-Monoid</a> <a id="5725" href="structured-types.wild-monoids.html#5582" class="Bound">y</a><a id="5726" class="Symbol">))</a> <a id="5729" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+    <a id="5735" class="Symbol">(</a> <a id="5737" href="structured-types.wild-monoids.html#4639" class="Function">right-unit-law-mul-Wild-Monoid</a> <a id="5768" class="Symbol">(</a><a id="5769" href="structured-types.wild-monoids.html#4014" class="Function">mul-Wild-Monoid</a> <a id="5785" href="structured-types.wild-monoids.html#5580" class="Bound">x</a> <a id="5787" href="structured-types.wild-monoids.html#5582" class="Bound">y</a><a id="5788" class="Symbol">))</a>
+  <a id="5793" href="structured-types.wild-monoids.html#5536" class="Function">unit-law-110-associative-Wild-Monoid</a> <a id="5830" class="Symbol">=</a> <a id="5832" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="5836" class="Symbol">(</a><a id="5837" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="5841" class="Symbol">(</a><a id="5842" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="5846" class="Symbol">(</a><a id="5847" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="5851" class="Symbol">(</a><a id="5852" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="5856" href="structured-types.wild-monoids.html#3439" class="Bound">M</a><a id="5857" class="Symbol">))))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

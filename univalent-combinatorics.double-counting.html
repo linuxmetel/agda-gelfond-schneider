@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double counting</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="double-counting">Double counting</h1>
+<pre class="Agda"><a id="28" class="Keyword">module</a> <a id="35" href="univalent-combinatorics.double-counting.html" class="Module">univalent-combinatorics.double-counting</a> <a id="75" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="131" class="Keyword">open</a> <a id="136" class="Keyword">import</a> <a id="143" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="175" class="Keyword">open</a> <a id="180" class="Keyword">import</a> <a id="187" href="foundation.equivalences.html" class="Module">foundation.equivalences</a>
+<a id="211" class="Keyword">open</a> <a id="216" class="Keyword">import</a> <a id="223" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="249" class="Keyword">open</a> <a id="254" class="Keyword">import</a> <a id="261" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="289" class="Keyword">open</a> <a id="294" class="Keyword">import</a> <a id="301" href="univalent-combinatorics.counting.html" class="Module">univalent-combinatorics.counting</a>
+<a id="334" class="Keyword">open</a> <a id="339" class="Keyword">import</a> <a id="346" href="univalent-combinatorics.standard-finite-types.html" class="Module">univalent-combinatorics.standard-finite-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>Given two countings of the same type, we obtain the same number of its elements.
+Likewise, given two countings of equivalent types, we obtain the same number of
+their elements.</p>
+<pre class="Agda"><a id="604" class="Keyword">abstract</a>
+  <a id="double-counting-equiv"></a><a id="615" href="univalent-combinatorics.double-counting.html#615" class="Function">double-counting-equiv</a> <a id="637" class="Symbol">:</a>
+    <a id="643" class="Symbol">{</a><a id="644" href="univalent-combinatorics.double-counting.html#644" class="Bound">l1</a> <a id="647" href="univalent-combinatorics.double-counting.html#647" class="Bound">l2</a> <a id="650" class="Symbol">:</a> <a id="652" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="657" class="Symbol">}</a> <a id="659" class="Symbol">{</a><a id="660" href="univalent-combinatorics.double-counting.html#660" class="Bound">A</a> <a id="662" class="Symbol">:</a> <a id="664" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="667" href="univalent-combinatorics.double-counting.html#644" class="Bound">l1</a><a id="669" class="Symbol">}</a> <a id="671" class="Symbol">{</a><a id="672" href="univalent-combinatorics.double-counting.html#672" class="Bound">B</a> <a id="674" class="Symbol">:</a> <a id="676" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="679" href="univalent-combinatorics.double-counting.html#647" class="Bound">l2</a><a id="681" class="Symbol">}</a> <a id="683" class="Symbol">(</a><a id="684" href="univalent-combinatorics.double-counting.html#684" class="Bound">count-A</a> <a id="692" class="Symbol">:</a> <a id="694" href="univalent-combinatorics.counting.html#1280" class="Function">count</a> <a id="700" href="univalent-combinatorics.double-counting.html#660" class="Bound">A</a><a id="701" class="Symbol">)</a>
+    <a id="707" class="Symbol">(</a><a id="708" href="univalent-combinatorics.double-counting.html#708" class="Bound">count-B</a> <a id="716" class="Symbol">:</a> <a id="718" href="univalent-combinatorics.counting.html#1280" class="Function">count</a> <a id="724" href="univalent-combinatorics.double-counting.html#672" class="Bound">B</a><a id="725" class="Symbol">)</a> <a id="727" class="Symbol">(</a><a id="728" href="univalent-combinatorics.double-counting.html#728" class="Bound">e</a> <a id="730" class="Symbol">:</a> <a id="732" href="univalent-combinatorics.double-counting.html#660" class="Bound">A</a> <a id="734" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="736" href="univalent-combinatorics.double-counting.html#672" class="Bound">B</a><a id="737" class="Symbol">)</a> <a id="739" class="Symbol">→</a>
+    <a id="745" href="univalent-combinatorics.counting.html#1406" class="Function">number-of-elements-count</a> <a id="770" href="univalent-combinatorics.double-counting.html#684" class="Bound">count-A</a> <a id="778" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="780" href="univalent-combinatorics.counting.html#1406" class="Function">number-of-elements-count</a> <a id="805" href="univalent-combinatorics.double-counting.html#708" class="Bound">count-B</a>
+  <a id="815" href="univalent-combinatorics.double-counting.html#615" class="Function">double-counting-equiv</a> <a id="837" class="Symbol">(</a><a id="838" href="univalent-combinatorics.double-counting.html#838" class="Bound">k</a> <a id="840" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="842" href="univalent-combinatorics.double-counting.html#842" class="Bound">f</a><a id="843" class="Symbol">)</a> <a id="845" class="Symbol">(</a><a id="846" href="univalent-combinatorics.double-counting.html#846" class="Bound">l</a> <a id="848" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="850" href="univalent-combinatorics.double-counting.html#850" class="Bound">g</a><a id="851" class="Symbol">)</a> <a id="853" href="univalent-combinatorics.double-counting.html#853" class="Bound">e</a> <a id="855" class="Symbol">=</a>
+    <a id="861" href="univalent-combinatorics.standard-finite-types.html#14725" class="Function">is-equivalence-injective-Fin</a> <a id="890" class="Symbol">(</a><a id="891" href="foundation-core.equivalences.html#8859" class="Function">inv-equiv</a> <a id="901" href="univalent-combinatorics.double-counting.html#850" class="Bound">g</a> <a id="903" href="foundation-core.equivalences.html#13321" class="Function Operator">∘e</a> <a id="906" href="univalent-combinatorics.double-counting.html#853" class="Bound">e</a> <a id="908" href="foundation-core.equivalences.html#13321" class="Function Operator">∘e</a> <a id="911" href="univalent-combinatorics.double-counting.html#842" class="Bound">f</a><a id="912" class="Symbol">)</a>
+
+<a id="915" class="Keyword">abstract</a>
+  <a id="double-counting"></a><a id="926" href="univalent-combinatorics.double-counting.html#926" class="Function">double-counting</a> <a id="942" class="Symbol">:</a>
+    <a id="948" class="Symbol">{</a><a id="949" href="univalent-combinatorics.double-counting.html#949" class="Bound">l</a> <a id="951" class="Symbol">:</a> <a id="953" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="958" class="Symbol">}</a> <a id="960" class="Symbol">{</a><a id="961" href="univalent-combinatorics.double-counting.html#961" class="Bound">A</a> <a id="963" class="Symbol">:</a> <a id="965" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="968" href="univalent-combinatorics.double-counting.html#949" class="Bound">l</a><a id="969" class="Symbol">}</a> <a id="971" class="Symbol">(</a><a id="972" href="univalent-combinatorics.double-counting.html#972" class="Bound">count-A</a> <a id="980" href="univalent-combinatorics.double-counting.html#980" class="Bound">count-A&#39;</a> <a id="989" class="Symbol">:</a> <a id="991" href="univalent-combinatorics.counting.html#1280" class="Function">count</a> <a id="997" href="univalent-combinatorics.double-counting.html#961" class="Bound">A</a><a id="998" class="Symbol">)</a> <a id="1000" class="Symbol">→</a>
+    <a id="1006" href="univalent-combinatorics.counting.html#1406" class="Function">number-of-elements-count</a> <a id="1031" href="univalent-combinatorics.double-counting.html#972" class="Bound">count-A</a> <a id="1039" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1041" href="univalent-combinatorics.counting.html#1406" class="Function">number-of-elements-count</a> <a id="1066" href="univalent-combinatorics.double-counting.html#980" class="Bound">count-A&#39;</a>
+  <a id="1077" href="univalent-combinatorics.double-counting.html#926" class="Function">double-counting</a> <a id="1093" href="univalent-combinatorics.double-counting.html#1093" class="Bound">count-A</a> <a id="1101" href="univalent-combinatorics.double-counting.html#1101" class="Bound">count-A&#39;</a> <a id="1110" class="Symbol">=</a>
+    <a id="1116" href="univalent-combinatorics.double-counting.html#615" class="Function">double-counting-equiv</a> <a id="1138" href="univalent-combinatorics.double-counting.html#1093" class="Bound">count-A</a> <a id="1146" href="univalent-combinatorics.double-counting.html#1101" class="Bound">count-A&#39;</a> <a id="1155" href="foundation-core.equivalences.html#3922" class="Function">id-equiv</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

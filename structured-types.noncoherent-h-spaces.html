@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noncoherent H-spaces</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="noncoherent-h-spaces">Noncoherent H-spaces</h1>
+<pre class="Agda"><a id="33" class="Keyword">module</a> <a id="40" href="structured-types.noncoherent-h-spaces.html" class="Module">structured-types.noncoherent-h-spaces</a> <a id="78" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="134" class="Keyword">open</a> <a id="139" class="Keyword">import</a> <a id="146" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="178" class="Keyword">open</a> <a id="183" class="Keyword">import</a> <a id="190" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="216" class="Keyword">open</a> <a id="221" class="Keyword">import</a> <a id="228" href="foundation.unital-binary-operations.html" class="Module">foundation.unital-binary-operations</a>
+<a id="264" class="Keyword">open</a> <a id="269" class="Keyword">import</a> <a id="276" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="304" class="Keyword">open</a> <a id="309" class="Keyword">import</a> <a id="316" href="structured-types.pointed-types.html" class="Module">structured-types.pointed-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>noncoherent H-space</strong> is a
+<a href="structured-types.pointed-types.html">pointed type</a> <code>A</code>
+<a href="foundation.structure.html">equipped</a> with a binary operation <code>μ</code> and
+<a href="foundation-core.homotopies.html">homotopies</a> <code>(λ x → μ point x) ~ id</code> and
+<code>(λ x → μ x point) ~ id</code>. If <code>A</code> is a <a href="foundation.connected-types.html">connected</a>
+H-space, then <code>λ x → μ a x</code> and <code>λ x → μ x a</code> are
+<a href="foundation-core.equivalences.html">equivalences</a> for each <code>a : A</code>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="unital-binary-operations-on-pointed-types">Unital binary operations on pointed types</h3>
+<pre class="Agda"><a id="unit-laws-mul-Pointed-Type"></a><a id="904" href="structured-types.noncoherent-h-spaces.html#904" class="Function">unit-laws-mul-Pointed-Type</a> <a id="931" class="Symbol">:</a>
+  <a id="935" class="Symbol">{</a><a id="936" href="structured-types.noncoherent-h-spaces.html#936" class="Bound">l</a> <a id="938" class="Symbol">:</a> <a id="940" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="945" class="Symbol">}</a> <a id="947" class="Symbol">(</a><a id="948" href="structured-types.noncoherent-h-spaces.html#948" class="Bound">A</a> <a id="950" class="Symbol">:</a> <a id="952" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="965" href="structured-types.noncoherent-h-spaces.html#936" class="Bound">l</a><a id="966" class="Symbol">)</a>
+  <a id="970" class="Symbol">(</a><a id="971" href="structured-types.noncoherent-h-spaces.html#971" class="Bound">μ</a> <a id="973" class="Symbol">:</a> <a id="975" class="Symbol">(</a><a id="976" href="structured-types.noncoherent-h-spaces.html#976" class="Bound">x</a> <a id="978" href="structured-types.noncoherent-h-spaces.html#978" class="Bound">y</a> <a id="980" class="Symbol">:</a> <a id="982" href="structured-types.pointed-types.html#577" class="Function">type-Pointed-Type</a> <a id="1000" href="structured-types.noncoherent-h-spaces.html#948" class="Bound">A</a><a id="1001" class="Symbol">)</a> <a id="1003" class="Symbol">→</a> <a id="1005" href="structured-types.pointed-types.html#577" class="Function">type-Pointed-Type</a> <a id="1023" href="structured-types.noncoherent-h-spaces.html#948" class="Bound">A</a><a id="1024" class="Symbol">)</a> <a id="1026" class="Symbol">→</a> <a id="1028" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1031" href="structured-types.noncoherent-h-spaces.html#936" class="Bound">l</a>
+<a id="1033" href="structured-types.noncoherent-h-spaces.html#904" class="Function">unit-laws-mul-Pointed-Type</a> <a id="1060" href="structured-types.noncoherent-h-spaces.html#1060" class="Bound">A</a> <a id="1062" href="structured-types.noncoherent-h-spaces.html#1062" class="Bound">μ</a> <a id="1064" class="Symbol">=</a> <a id="1066" href="foundation.unital-binary-operations.html#1733" class="Function">unit-laws</a> <a id="1076" href="structured-types.noncoherent-h-spaces.html#1062" class="Bound">μ</a> <a id="1078" class="Symbol">(</a><a id="1079" href="structured-types.pointed-types.html#633" class="Function">point-Pointed-Type</a> <a id="1098" href="structured-types.noncoherent-h-spaces.html#1060" class="Bound">A</a><a id="1099" class="Symbol">)</a>
+
+<a id="unital-mul-Pointed-Type"></a><a id="1102" href="structured-types.noncoherent-h-spaces.html#1102" class="Function">unital-mul-Pointed-Type</a> <a id="1126" class="Symbol">:</a>
+  <a id="1130" class="Symbol">{</a><a id="1131" href="structured-types.noncoherent-h-spaces.html#1131" class="Bound">l</a> <a id="1133" class="Symbol">:</a> <a id="1135" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1140" class="Symbol">}</a> <a id="1142" class="Symbol">→</a> <a id="1144" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="1157" href="structured-types.noncoherent-h-spaces.html#1131" class="Bound">l</a> <a id="1159" class="Symbol">→</a> <a id="1161" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1164" href="structured-types.noncoherent-h-spaces.html#1131" class="Bound">l</a>
+<a id="1166" href="structured-types.noncoherent-h-spaces.html#1102" class="Function">unital-mul-Pointed-Type</a> <a id="1190" href="structured-types.noncoherent-h-spaces.html#1190" class="Bound">A</a> <a id="1192" class="Symbol">=</a>
+  <a id="1196" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1198" class="Symbol">(</a> <a id="1200" href="structured-types.pointed-types.html#577" class="Function">type-Pointed-Type</a> <a id="1218" href="structured-types.noncoherent-h-spaces.html#1190" class="Bound">A</a> <a id="1220" class="Symbol">→</a> <a id="1222" href="structured-types.pointed-types.html#577" class="Function">type-Pointed-Type</a> <a id="1240" href="structured-types.noncoherent-h-spaces.html#1190" class="Bound">A</a> <a id="1242" class="Symbol">→</a> <a id="1244" href="structured-types.pointed-types.html#577" class="Function">type-Pointed-Type</a> <a id="1262" href="structured-types.noncoherent-h-spaces.html#1190" class="Bound">A</a><a id="1263" class="Symbol">)</a>
+    <a id="1269" class="Symbol">(</a> <a id="1271" href="structured-types.noncoherent-h-spaces.html#904" class="Function">unit-laws-mul-Pointed-Type</a> <a id="1298" href="structured-types.noncoherent-h-spaces.html#1190" class="Bound">A</a><a id="1299" class="Symbol">)</a>
+</pre>
+<h3 id="noncoherent-h-spaces_1">Noncoherent H-Spaces</h3>
+<pre class="Agda"><a id="noncoherent-h-space-structure"></a><a id="1340" href="structured-types.noncoherent-h-spaces.html#1340" class="Function">noncoherent-h-space-structure</a> <a id="1370" class="Symbol">:</a>
+  <a id="1374" class="Symbol">{</a><a id="1375" href="structured-types.noncoherent-h-spaces.html#1375" class="Bound">l</a> <a id="1377" class="Symbol">:</a> <a id="1379" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1384" class="Symbol">}</a> <a id="1386" class="Symbol">(</a><a id="1387" href="structured-types.noncoherent-h-spaces.html#1387" class="Bound">A</a> <a id="1389" class="Symbol">:</a> <a id="1391" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="1404" href="structured-types.noncoherent-h-spaces.html#1375" class="Bound">l</a><a id="1405" class="Symbol">)</a> <a id="1407" class="Symbol">→</a> <a id="1409" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1412" href="structured-types.noncoherent-h-spaces.html#1375" class="Bound">l</a>
+<a id="1414" href="structured-types.noncoherent-h-spaces.html#1340" class="Function">noncoherent-h-space-structure</a> <a id="1444" href="structured-types.noncoherent-h-spaces.html#1444" class="Bound">A</a> <a id="1446" class="Symbol">=</a>
+  <a id="1450" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1452" class="Symbol">(</a> <a id="1454" class="Symbol">(</a><a id="1455" href="structured-types.noncoherent-h-spaces.html#1455" class="Bound">x</a> <a id="1457" href="structured-types.noncoherent-h-spaces.html#1457" class="Bound">y</a> <a id="1459" class="Symbol">:</a> <a id="1461" href="structured-types.pointed-types.html#577" class="Function">type-Pointed-Type</a> <a id="1479" href="structured-types.noncoherent-h-spaces.html#1444" class="Bound">A</a><a id="1480" class="Symbol">)</a> <a id="1482" class="Symbol">→</a> <a id="1484" href="structured-types.pointed-types.html#577" class="Function">type-Pointed-Type</a> <a id="1502" href="structured-types.noncoherent-h-spaces.html#1444" class="Bound">A</a><a id="1503" class="Symbol">)</a>
+    <a id="1509" class="Symbol">(</a> <a id="1511" class="Symbol">λ</a> <a id="1513" href="structured-types.noncoherent-h-spaces.html#1513" class="Bound">μ</a> <a id="1515" class="Symbol">→</a> <a id="1517" href="foundation.unital-binary-operations.html#1733" class="Function">unit-laws</a> <a id="1527" href="structured-types.noncoherent-h-spaces.html#1513" class="Bound">μ</a> <a id="1529" class="Symbol">(</a><a id="1530" href="structured-types.pointed-types.html#633" class="Function">point-Pointed-Type</a> <a id="1549" href="structured-types.noncoherent-h-spaces.html#1444" class="Bound">A</a><a id="1550" class="Symbol">))</a>
+
+<a id="Noncoherent-H-Space"></a><a id="1554" href="structured-types.noncoherent-h-spaces.html#1554" class="Function">Noncoherent-H-Space</a> <a id="1574" class="Symbol">:</a> <a id="1576" class="Symbol">(</a><a id="1577" href="structured-types.noncoherent-h-spaces.html#1577" class="Bound">l</a> <a id="1579" class="Symbol">:</a> <a id="1581" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1586" class="Symbol">)</a> <a id="1588" class="Symbol">→</a> <a id="1590" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1593" class="Symbol">(</a><a id="1594" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1599" href="structured-types.noncoherent-h-spaces.html#1577" class="Bound">l</a><a id="1600" class="Symbol">)</a>
+<a id="1602" href="structured-types.noncoherent-h-spaces.html#1554" class="Function">Noncoherent-H-Space</a> <a id="1622" href="structured-types.noncoherent-h-spaces.html#1622" class="Bound">l</a> <a id="1624" class="Symbol">=</a> <a id="1626" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1628" class="Symbol">(</a><a id="1629" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="1642" href="structured-types.noncoherent-h-spaces.html#1622" class="Bound">l</a><a id="1643" class="Symbol">)</a> <a id="1645" class="Symbol">(</a><a id="1646" href="structured-types.noncoherent-h-spaces.html#1340" class="Function">noncoherent-h-space-structure</a><a id="1675" class="Symbol">)</a>
+
+<a id="1678" class="Keyword">module</a> <a id="1685" href="structured-types.noncoherent-h-spaces.html#1685" class="Module">_</a>
+  <a id="1689" class="Symbol">{</a><a id="1690" href="structured-types.noncoherent-h-spaces.html#1690" class="Bound">l</a> <a id="1692" class="Symbol">:</a> <a id="1694" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1699" class="Symbol">}</a> <a id="1701" class="Symbol">(</a><a id="1702" href="structured-types.noncoherent-h-spaces.html#1702" class="Bound">A</a> <a id="1704" class="Symbol">:</a> <a id="1706" href="structured-types.noncoherent-h-spaces.html#1554" class="Function">Noncoherent-H-Space</a> <a id="1726" href="structured-types.noncoherent-h-spaces.html#1690" class="Bound">l</a><a id="1727" class="Symbol">)</a>
+  <a id="1731" class="Keyword">where</a>
+
+  <a id="1740" href="structured-types.noncoherent-h-spaces.html#1740" class="Function">pointed-type-Noncoherent-H-Space</a> <a id="1773" class="Symbol">:</a> <a id="1775" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="1788" href="structured-types.noncoherent-h-spaces.html#1690" class="Bound">l</a>
+  <a id="1792" href="structured-types.noncoherent-h-spaces.html#1740" class="Function">pointed-type-Noncoherent-H-Space</a> <a id="1825" class="Symbol">=</a> <a id="1827" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1831" href="structured-types.noncoherent-h-spaces.html#1702" class="Bound">A</a>
+
+  <a id="1836" href="structured-types.noncoherent-h-spaces.html#1836" class="Function">type-Noncoherent-H-Space</a> <a id="1861" class="Symbol">:</a> <a id="1863" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1866" href="structured-types.noncoherent-h-spaces.html#1690" class="Bound">l</a>
+  <a id="1870" href="structured-types.noncoherent-h-spaces.html#1836" class="Function">type-Noncoherent-H-Space</a> <a id="1895" class="Symbol">=</a> <a id="1897" href="structured-types.pointed-types.html#577" class="Function">type-Pointed-Type</a> <a id="1915" href="structured-types.noncoherent-h-spaces.html#1740" class="Function">pointed-type-Noncoherent-H-Space</a>
+
+  <a id="1951" href="structured-types.noncoherent-h-spaces.html#1951" class="Function">point-Noncoherent-H-Space</a> <a id="1977" class="Symbol">:</a> <a id="1979" href="structured-types.noncoherent-h-spaces.html#1836" class="Function">type-Noncoherent-H-Space</a>
+  <a id="2006" href="structured-types.noncoherent-h-spaces.html#1951" class="Function">point-Noncoherent-H-Space</a> <a id="2032" class="Symbol">=</a>
+    <a id="2038" href="structured-types.pointed-types.html#633" class="Function">point-Pointed-Type</a> <a id="2057" href="structured-types.noncoherent-h-spaces.html#1740" class="Function">pointed-type-Noncoherent-H-Space</a>
+
+  <a id="2093" href="structured-types.noncoherent-h-spaces.html#2093" class="Function">mul-Noncoherent-H-Space</a> <a id="2117" class="Symbol">:</a>
+    <a id="2123" href="structured-types.noncoherent-h-spaces.html#1836" class="Function">type-Noncoherent-H-Space</a> <a id="2148" class="Symbol">→</a>
+    <a id="2154" href="structured-types.noncoherent-h-spaces.html#1836" class="Function">type-Noncoherent-H-Space</a> <a id="2179" class="Symbol">→</a>
+    <a id="2185" href="structured-types.noncoherent-h-spaces.html#1836" class="Function">type-Noncoherent-H-Space</a>
+  <a id="2212" href="structured-types.noncoherent-h-spaces.html#2093" class="Function">mul-Noncoherent-H-Space</a> <a id="2236" class="Symbol">=</a> <a id="2238" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2242" class="Symbol">(</a><a id="2243" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2247" href="structured-types.noncoherent-h-spaces.html#1702" class="Bound">A</a><a id="2248" class="Symbol">)</a>
+
+  <a id="2253" href="structured-types.noncoherent-h-spaces.html#2253" class="Function">unit-laws-mul-Noncoherent-H-Space</a> <a id="2287" class="Symbol">:</a>
+    <a id="2293" href="foundation.unital-binary-operations.html#1733" class="Function">unit-laws</a> <a id="2303" href="structured-types.noncoherent-h-spaces.html#2093" class="Function">mul-Noncoherent-H-Space</a> <a id="2327" href="structured-types.noncoherent-h-spaces.html#1951" class="Function">point-Noncoherent-H-Space</a>
+  <a id="2355" href="structured-types.noncoherent-h-spaces.html#2253" class="Function">unit-laws-mul-Noncoherent-H-Space</a> <a id="2389" class="Symbol">=</a> <a id="2391" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2395" class="Symbol">(</a><a id="2396" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2400" href="structured-types.noncoherent-h-spaces.html#1702" class="Bound">A</a><a id="2401" class="Symbol">)</a>
+
+  <a id="2406" href="structured-types.noncoherent-h-spaces.html#2406" class="Function">left-unit-law-mul-Noncoherent-H-Space</a> <a id="2444" class="Symbol">:</a>
+    <a id="2450" class="Symbol">(</a><a id="2451" href="structured-types.noncoherent-h-spaces.html#2451" class="Bound">x</a> <a id="2453" class="Symbol">:</a> <a id="2455" href="structured-types.noncoherent-h-spaces.html#1836" class="Function">type-Noncoherent-H-Space</a><a id="2479" class="Symbol">)</a> <a id="2481" class="Symbol">→</a>
+    <a id="2487" href="structured-types.noncoherent-h-spaces.html#2093" class="Function">mul-Noncoherent-H-Space</a> <a id="2511" href="structured-types.noncoherent-h-spaces.html#1951" class="Function">point-Noncoherent-H-Space</a> <a id="2537" href="structured-types.noncoherent-h-spaces.html#2451" class="Bound">x</a> <a id="2539" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2541" href="structured-types.noncoherent-h-spaces.html#2451" class="Bound">x</a>
+  <a id="2545" href="structured-types.noncoherent-h-spaces.html#2406" class="Function">left-unit-law-mul-Noncoherent-H-Space</a> <a id="2583" class="Symbol">=</a> <a id="2585" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2589" href="structured-types.noncoherent-h-spaces.html#2253" class="Function">unit-laws-mul-Noncoherent-H-Space</a>
+
+  <a id="2626" href="structured-types.noncoherent-h-spaces.html#2626" class="Function">right-unit-law-mul-Noncoherent-H-Space</a> <a id="2665" class="Symbol">:</a>
+    <a id="2671" class="Symbol">(</a><a id="2672" href="structured-types.noncoherent-h-spaces.html#2672" class="Bound">x</a> <a id="2674" class="Symbol">:</a> <a id="2676" href="structured-types.noncoherent-h-spaces.html#1836" class="Function">type-Noncoherent-H-Space</a><a id="2700" class="Symbol">)</a> <a id="2702" class="Symbol">→</a>
+    <a id="2708" href="structured-types.noncoherent-h-spaces.html#2093" class="Function">mul-Noncoherent-H-Space</a> <a id="2732" href="structured-types.noncoherent-h-spaces.html#2672" class="Bound">x</a> <a id="2734" href="structured-types.noncoherent-h-spaces.html#1951" class="Function">point-Noncoherent-H-Space</a> <a id="2760" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2762" href="structured-types.noncoherent-h-spaces.html#2672" class="Bound">x</a>
+  <a id="2766" href="structured-types.noncoherent-h-spaces.html#2626" class="Function">right-unit-law-mul-Noncoherent-H-Space</a> <a id="2805" class="Symbol">=</a> <a id="2807" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2811" href="structured-types.noncoherent-h-spaces.html#2253" class="Function">unit-laws-mul-Noncoherent-H-Space</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

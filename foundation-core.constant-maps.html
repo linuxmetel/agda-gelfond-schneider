@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constant maps</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="constant-maps">Constant maps</h1>
+<pre class="Agda"><a id="26" class="Keyword">module</a> <a id="33" href="foundation-core.constant-maps.html" class="Module">foundation-core.constant-maps</a> <a id="63" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="119" class="Keyword">open</a> <a id="124" class="Keyword">import</a> <a id="131" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The <strong>constant map</strong> from <code>A</code> to <code>B</code> at an element <code>b : B</code>
+is the function <code>x ↦ b</code> mapping every element <code>x : A</code> to the given element
+<code>b : B</code>. In common type theoretic notation, the constant map at <code>b</code> is the
+function</p>
+<pre><code class="language-text">  λ x → b.
+</code></pre>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="const"></a><a id="472" href="foundation-core.constant-maps.html#472" class="Function">const</a> <a id="478" class="Symbol">:</a> <a id="480" class="Symbol">{</a><a id="481" href="foundation-core.constant-maps.html#481" class="Bound">l1</a> <a id="484" href="foundation-core.constant-maps.html#484" class="Bound">l2</a> <a id="487" class="Symbol">:</a> <a id="489" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="494" class="Symbol">}</a> <a id="496" class="Symbol">(</a><a id="497" href="foundation-core.constant-maps.html#497" class="Bound">A</a> <a id="499" class="Symbol">:</a> <a id="501" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="504" href="foundation-core.constant-maps.html#481" class="Bound">l1</a><a id="506" class="Symbol">)</a> <a id="508" class="Symbol">{</a><a id="509" href="foundation-core.constant-maps.html#509" class="Bound">B</a> <a id="511" class="Symbol">:</a> <a id="513" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="516" href="foundation-core.constant-maps.html#484" class="Bound">l2</a><a id="518" class="Symbol">}</a> <a id="520" class="Symbol">→</a> <a id="522" href="foundation-core.constant-maps.html#509" class="Bound">B</a> <a id="524" class="Symbol">→</a> <a id="526" href="foundation-core.constant-maps.html#497" class="Bound">A</a> <a id="528" class="Symbol">→</a> <a id="530" href="foundation-core.constant-maps.html#509" class="Bound">B</a>
+<a id="532" href="foundation-core.constant-maps.html#472" class="Function">const</a> <a id="538" href="foundation-core.constant-maps.html#538" class="Bound">A</a> <a id="540" href="foundation-core.constant-maps.html#540" class="Bound">b</a> <a id="542" href="foundation-core.constant-maps.html#542" class="Bound">x</a> <a id="544" class="Symbol">=</a> <a id="546" href="foundation-core.constant-maps.html#540" class="Bound">b</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li>
+<p><a href="https://unimath.github.io/agda-unimath/foundation.coherently-constant-maps.html">Coherently constant maps</a> for the
+  condition on a map of being constant</p>
+</li>
+<li>
+<p><a href="https://unimath.github.io/agda-unimath/structured-types.constant-pointed-maps.html">Constant pointed maps</a></p>
+</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

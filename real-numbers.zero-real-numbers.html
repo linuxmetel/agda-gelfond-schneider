@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero real numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="zero-real-numbers">Zero real numbers</h1>
+<pre class="Agda"><a id="30" class="Keyword">module</a> <a id="37" href="real-numbers.zero-real-numbers.html" class="Module">real-numbers.zero-real-numbers</a> <a id="68" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="124" class="Keyword">open</a> <a id="129" class="Keyword">import</a> <a id="136" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="168" class="Keyword">open</a> <a id="173" class="Keyword">import</a> <a id="180" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="206" class="Keyword">open</a> <a id="211" class="Keyword">import</a> <a id="218" href="foundation.logical-equivalences.html" class="Module">foundation.logical-equivalences</a>
+<a id="250" class="Keyword">open</a> <a id="255" class="Keyword">import</a> <a id="262" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="286" class="Keyword">open</a> <a id="291" class="Keyword">import</a> <a id="298" href="foundation.singleton-subtypes.html" class="Module">foundation.singleton-subtypes</a>
+<a id="328" class="Keyword">open</a> <a id="333" class="Keyword">import</a> <a id="340" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="360" class="Keyword">open</a> <a id="365" class="Keyword">import</a> <a id="372" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="400" class="Keyword">open</a> <a id="405" class="Keyword">import</a> <a id="412" href="real-numbers.dedekind-real-numbers.html" class="Module">real-numbers.dedekind-real-numbers</a>
+<a id="447" class="Keyword">open</a> <a id="452" class="Keyword">import</a> <a id="459" href="real-numbers.rational-real-numbers.html" class="Module">real-numbers.rational-real-numbers</a>
+<a id="494" class="Keyword">open</a> <a id="499" class="Keyword">import</a> <a id="506" href="real-numbers.similarity-real-numbers.html" class="Module">real-numbers.similarity-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <a href="real-numbers.dedekind-real-numbers.html">real number</a> is
+<strong>zero</strong>
+if it is <a href="real-numbers.similarity-real-numbers.html">similar</a> to
+<a href="real-numbers.rational-real-numbers.html">zero</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="is-zero-prop-ℝ"></a><a id="859" href="real-numbers.zero-real-numbers.html#859" class="Function">is-zero-prop-ℝ</a> <a id="874" class="Symbol">:</a> <a id="876" class="Symbol">{</a><a id="877" href="real-numbers.zero-real-numbers.html#877" class="Bound">l</a> <a id="879" class="Symbol">:</a> <a id="881" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="886" class="Symbol">}</a> <a id="888" class="Symbol">→</a> <a id="890" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="892" href="real-numbers.zero-real-numbers.html#877" class="Bound">l</a> <a id="894" class="Symbol">→</a> <a id="896" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="901" href="real-numbers.zero-real-numbers.html#877" class="Bound">l</a>
+<a id="903" href="real-numbers.zero-real-numbers.html#859" class="Function">is-zero-prop-ℝ</a> <a id="918" href="real-numbers.zero-real-numbers.html#918" class="Bound">x</a> <a id="920" class="Symbol">=</a> <a id="922" href="real-numbers.similarity-real-numbers.html#1458" class="Function">sim-prop-ℝ</a> <a id="933" href="real-numbers.zero-real-numbers.html#918" class="Bound">x</a> <a id="935" href="real-numbers.rational-real-numbers.html#2896" class="Function">zero-ℝ</a>
+
+<a id="is-zero-ℝ"></a><a id="943" href="real-numbers.zero-real-numbers.html#943" class="Function">is-zero-ℝ</a> <a id="953" class="Symbol">:</a> <a id="955" class="Symbol">{</a><a id="956" href="real-numbers.zero-real-numbers.html#956" class="Bound">l</a> <a id="958" class="Symbol">:</a> <a id="960" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="965" class="Symbol">}</a> <a id="967" class="Symbol">→</a> <a id="969" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="971" href="real-numbers.zero-real-numbers.html#956" class="Bound">l</a> <a id="973" class="Symbol">→</a> <a id="975" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="978" href="real-numbers.zero-real-numbers.html#956" class="Bound">l</a>
+<a id="980" href="real-numbers.zero-real-numbers.html#943" class="Function">is-zero-ℝ</a> <a id="990" href="real-numbers.zero-real-numbers.html#990" class="Bound">x</a> <a id="992" class="Symbol">=</a> <a id="994" href="real-numbers.similarity-real-numbers.html#1172" class="Function">sim-ℝ</a> <a id="1000" href="real-numbers.zero-real-numbers.html#990" class="Bound">x</a> <a id="1002" href="real-numbers.rational-real-numbers.html#2896" class="Function">zero-ℝ</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="a-real-number-x-is-zero-if-and-only-if-it-equals-raise-zero-ℝ-l-for-the-appropriate-universe-level-l">A real number <code>x</code> is zero if and only if it equals <code>raise-zero-ℝ l</code> for the appropriate universe level <code>l</code></h3>
+<pre class="Agda"><a id="1149" class="Keyword">module</a> <a id="1156" href="real-numbers.zero-real-numbers.html#1156" class="Module">_</a>
+  <a id="1160" class="Symbol">{</a><a id="1161" href="real-numbers.zero-real-numbers.html#1161" class="Bound">l</a> <a id="1163" class="Symbol">:</a> <a id="1165" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1170" class="Symbol">}</a>
+  <a id="1174" class="Symbol">{</a><a id="1175" href="real-numbers.zero-real-numbers.html#1175" class="Bound">x</a> <a id="1177" class="Symbol">:</a> <a id="1179" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="1181" href="real-numbers.zero-real-numbers.html#1161" class="Bound">l</a><a id="1182" class="Symbol">}</a>
+  <a id="1186" class="Keyword">where</a>
+
+  <a id="1195" class="Keyword">abstract</a>
+    <a id="1208" href="real-numbers.zero-real-numbers.html#1208" class="Function">is-zero-iff-eq-raise-zero-ℝ</a> <a id="1236" class="Symbol">:</a> <a id="1238" class="Symbol">(</a><a id="1239" href="real-numbers.zero-real-numbers.html#943" class="Function">is-zero-ℝ</a> <a id="1249" href="real-numbers.zero-real-numbers.html#1175" class="Bound">x</a><a id="1250" class="Symbol">)</a> <a id="1252" href="foundation-core.logical-equivalences.html#1498" class="Function Operator">↔</a> <a id="1254" class="Symbol">(</a><a id="1255" href="real-numbers.zero-real-numbers.html#1175" class="Bound">x</a> <a id="1257" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1259" href="real-numbers.rational-real-numbers.html#3330" class="Function">raise-zero-ℝ</a> <a id="1272" href="real-numbers.zero-real-numbers.html#1161" class="Bound">l</a><a id="1273" class="Symbol">)</a>
+    <a id="1279" href="real-numbers.zero-real-numbers.html#1208" class="Function">is-zero-iff-eq-raise-zero-ℝ</a> <a id="1307" class="Symbol">=</a>
+      <a id="1315" class="Symbol">(</a> <a id="1317" href="real-numbers.rational-real-numbers.html#8182" class="Function">is-rational-iff-eq-raise-real-ℝ</a><a id="1348" class="Symbol">)</a> <a id="1350" href="foundation-core.logical-equivalences.html#1941" class="Function Operator">∘iff</a>
+      <a id="1361" class="Symbol">(</a> <a id="1363" href="foundation-core.logical-equivalences.html#2171" class="Function">inv-iff</a> <a id="1371" href="real-numbers.rational-real-numbers.html#6955" class="Function">is-rational-iff-sim-rational-ℝ</a><a id="1401" class="Symbol">)</a>
+
+    <a id="1408" href="real-numbers.zero-real-numbers.html#1408" class="Function">eq-raise-zero-is-zero-ℝ</a> <a id="1432" class="Symbol">:</a> <a id="1434" href="real-numbers.zero-real-numbers.html#943" class="Function">is-zero-ℝ</a> <a id="1444" href="real-numbers.zero-real-numbers.html#1175" class="Bound">x</a> <a id="1446" class="Symbol">→</a> <a id="1448" href="real-numbers.zero-real-numbers.html#1175" class="Bound">x</a> <a id="1450" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1452" href="real-numbers.rational-real-numbers.html#3330" class="Function">raise-zero-ℝ</a> <a id="1465" href="real-numbers.zero-real-numbers.html#1161" class="Bound">l</a>
+    <a id="1471" href="real-numbers.zero-real-numbers.html#1408" class="Function">eq-raise-zero-is-zero-ℝ</a> <a id="1495" class="Symbol">=</a>
+      <a id="1503" href="foundation-core.logical-equivalences.html#1636" class="Function">forward-implication</a> <a id="1523" href="real-numbers.zero-real-numbers.html#1208" class="Function">is-zero-iff-eq-raise-zero-ℝ</a>
+
+    <a id="1556" href="real-numbers.zero-real-numbers.html#1556" class="Function">is-zero-eq-raise-zero-ℝ</a> <a id="1580" class="Symbol">:</a> <a id="1582" href="real-numbers.zero-real-numbers.html#1175" class="Bound">x</a> <a id="1584" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1586" href="real-numbers.rational-real-numbers.html#3330" class="Function">raise-zero-ℝ</a> <a id="1599" href="real-numbers.zero-real-numbers.html#1161" class="Bound">l</a> <a id="1601" class="Symbol">→</a> <a id="1603" href="real-numbers.zero-real-numbers.html#943" class="Function">is-zero-ℝ</a> <a id="1613" href="real-numbers.zero-real-numbers.html#1175" class="Bound">x</a>
+    <a id="1619" href="real-numbers.zero-real-numbers.html#1556" class="Function">is-zero-eq-raise-zero-ℝ</a> <a id="1643" class="Symbol">=</a>
+      <a id="1651" href="foundation-core.logical-equivalences.html#1697" class="Function">backward-implication</a> <a id="1672" href="real-numbers.zero-real-numbers.html#1208" class="Function">is-zero-iff-eq-raise-zero-ℝ</a>
+
+<a id="is-zero-raise-zero-ℝ"></a><a id="1701" href="real-numbers.zero-real-numbers.html#1701" class="Function">is-zero-raise-zero-ℝ</a> <a id="1722" class="Symbol">:</a> <a id="1724" class="Symbol">(</a><a id="1725" href="real-numbers.zero-real-numbers.html#1725" class="Bound">l</a> <a id="1727" class="Symbol">:</a> <a id="1729" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1734" class="Symbol">)</a> <a id="1736" class="Symbol">→</a> <a id="1738" href="real-numbers.zero-real-numbers.html#943" class="Function">is-zero-ℝ</a> <a id="1748" class="Symbol">(</a><a id="1749" href="real-numbers.rational-real-numbers.html#3330" class="Function">raise-zero-ℝ</a> <a id="1762" href="real-numbers.zero-real-numbers.html#1725" class="Bound">l</a><a id="1763" class="Symbol">)</a>
+<a id="1765" href="real-numbers.zero-real-numbers.html#1701" class="Function">is-zero-raise-zero-ℝ</a> <a id="1786" href="real-numbers.zero-real-numbers.html#1786" class="Bound">l</a> <a id="1788" class="Symbol">=</a> <a id="1790" href="real-numbers.zero-real-numbers.html#1556" class="Function">is-zero-eq-raise-zero-ℝ</a> <a id="1814" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+</pre>
+<h3 id="the-subtype-of-zero-real-numbers-is-a-singleton-subtype">The subtype of zero real numbers is a singleton subtype</h3>
+<pre class="Agda"><a id="1893" class="Keyword">abstract</a>
+  <a id="is-singleton-subtype-is-zero-ℝ"></a><a id="1904" href="real-numbers.zero-real-numbers.html#1904" class="Function">is-singleton-subtype-is-zero-ℝ</a> <a id="1935" class="Symbol">:</a>
+    <a id="1941" class="Symbol">(</a><a id="1942" href="real-numbers.zero-real-numbers.html#1942" class="Bound">l</a> <a id="1944" class="Symbol">:</a> <a id="1946" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1951" class="Symbol">)</a> <a id="1953" class="Symbol">→</a> <a id="1955" href="foundation.singleton-subtypes.html#2179" class="Function">is-singleton-subtype</a> <a id="1976" class="Symbol">(</a><a id="1977" href="real-numbers.zero-real-numbers.html#859" class="Function">is-zero-prop-ℝ</a> <a id="1992" class="Symbol">{</a><a id="1993" href="real-numbers.zero-real-numbers.html#1942" class="Bound">l</a><a id="1994" class="Symbol">})</a>
+  <a id="1999" href="real-numbers.zero-real-numbers.html#1904" class="Function">is-singleton-subtype-is-zero-ℝ</a> <a id="2030" href="real-numbers.zero-real-numbers.html#2030" class="Bound">l</a> <a id="2032" class="Symbol">=</a>
+    <a id="2038" class="Symbol">(</a> <a id="2040" class="Symbol">(</a> <a id="2042" href="real-numbers.rational-real-numbers.html#3330" class="Function">raise-zero-ℝ</a> <a id="2055" href="real-numbers.zero-real-numbers.html#2030" class="Bound">l</a> <a id="2057" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2059" href="real-numbers.zero-real-numbers.html#1701" class="Function">is-zero-raise-zero-ℝ</a> <a id="2080" href="real-numbers.zero-real-numbers.html#2030" class="Bound">l</a><a id="2081" class="Symbol">)</a> <a id="2083" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="2091" class="Symbol">λ</a> <a id="2093" class="Symbol">(</a><a id="2094" href="real-numbers.zero-real-numbers.html#2094" class="Bound">x</a> <a id="2096" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2098" href="real-numbers.zero-real-numbers.html#2098" class="Bound">is-zero-x</a><a id="2107" class="Symbol">)</a> <a id="2109" class="Symbol">→</a>
+        <a id="2119" href="foundation-core.subtypes.html#4031" class="Function">eq-type-subtype</a>
+          <a id="2145" class="Symbol">(</a> <a id="2147" href="real-numbers.zero-real-numbers.html#859" class="Function">is-zero-prop-ℝ</a><a id="2161" class="Symbol">)</a>
+          <a id="2173" class="Symbol">(</a> <a id="2175" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="2179" class="Symbol">(</a><a id="2180" href="real-numbers.zero-real-numbers.html#1408" class="Function">eq-raise-zero-is-zero-ℝ</a> <a id="2204" href="real-numbers.zero-real-numbers.html#2098" class="Bound">is-zero-x</a><a id="2213" class="Symbol">)))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

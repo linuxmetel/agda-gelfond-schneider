@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The function extensionality axiom</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-function-extensionality-axiom">The function extensionality axiom</h1>
+<pre class="Agda"><a id="46" class="Keyword">module</a> <a id="53" href="foundation.function-extensionality-axiom.html" class="Module">foundation.function-extensionality-axiom</a> <a id="94" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="150" class="Keyword">open</a> <a id="155" class="Keyword">import</a> <a id="162" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="209" class="Keyword">open</a> <a id="214" class="Keyword">import</a> <a id="221" href="foundation.evaluation-functions.html" class="Module">foundation.evaluation-functions</a>
+<a id="253" class="Keyword">open</a> <a id="258" class="Keyword">import</a> <a id="265" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="293" class="Keyword">open</a> <a id="298" class="Keyword">import</a> <a id="305" href="foundation-core.equivalences.html" class="Module">foundation-core.equivalences</a>
+<a id="334" class="Keyword">open</a> <a id="339" class="Keyword">import</a> <a id="346" href="foundation-core.function-types.html" class="Module">foundation-core.function-types</a>
+<a id="377" class="Keyword">open</a> <a id="382" class="Keyword">import</a> <a id="389" href="foundation-core.homotopies.html" class="Module">foundation-core.homotopies</a>
+<a id="416" class="Keyword">open</a> <a id="421" class="Keyword">import</a> <a id="428" href="foundation-core.identity-types.html" class="Module">foundation-core.identity-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The
+<strong>function extensionality axiom</strong>
+asserts that <a href="foundation-core.identity-types.html">identifications</a> of (dependent)
+functions are <a href="foundation-core.equivalences.html">equivalently</a> described as
+<a href="foundation-core.homotopies.html">homotopies</a> between them. In other words, a
+function is completely determined by its values.</p>
+<p>Function extensionality is postulated by stating that the canonical map</p>
+<pre><code class="language-text">  htpy-eq : f ＝ g → f ~ g
+</code></pre>
+<p>from identifications between two functions to homotopies between them is an
+equivalence. The map <code>htpy-eq</code> is the unique map that fits in a
+<a href="foundation-core.commuting-triangles-of-maps.html">commuting triangle</a></p>
+<pre><code class="language-text">              htpy-eq
+    (f ＝ g) ----------&gt; (f ~ g)
+           \            /
+  ap (ev x) \          / ev x
+             ∨        ∨
+            (f x ＝ g x)
+</code></pre>
+<p>In other words, we define</p>
+<pre><code class="language-text">  htpy-eq p x := ap (ev x) p.
+</code></pre>
+<p>It follows from this definition that <code>htpy-eq refl ≐ refl-htpy</code>, as expected.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="equalities-induce-homotopies">Equalities induce homotopies</h3>
+<pre class="Agda"><a id="1557" class="Keyword">module</a> <a id="1564" href="foundation.function-extensionality-axiom.html#1564" class="Module">_</a>
+  <a id="1568" class="Symbol">{</a><a id="1569" href="foundation.function-extensionality-axiom.html#1569" class="Bound">l1</a> <a id="1572" href="foundation.function-extensionality-axiom.html#1572" class="Bound">l2</a> <a id="1575" class="Symbol">:</a> <a id="1577" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1582" class="Symbol">}</a> <a id="1584" class="Symbol">{</a><a id="1585" href="foundation.function-extensionality-axiom.html#1585" class="Bound">A</a> <a id="1587" class="Symbol">:</a> <a id="1589" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1592" href="foundation.function-extensionality-axiom.html#1569" class="Bound">l1</a><a id="1594" class="Symbol">}</a> <a id="1596" class="Symbol">{</a><a id="1597" href="foundation.function-extensionality-axiom.html#1597" class="Bound">B</a> <a id="1599" class="Symbol">:</a> <a id="1601" href="foundation.function-extensionality-axiom.html#1585" class="Bound">A</a> <a id="1603" class="Symbol">→</a> <a id="1605" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1608" href="foundation.function-extensionality-axiom.html#1572" class="Bound">l2</a><a id="1610" class="Symbol">}</a>
+  <a id="1614" class="Keyword">where</a>
+
+  <a id="1623" href="foundation.function-extensionality-axiom.html#1623" class="Function">htpy-eq</a> <a id="1631" class="Symbol">:</a> <a id="1633" class="Symbol">{</a><a id="1634" href="foundation.function-extensionality-axiom.html#1634" class="Bound">f</a> <a id="1636" href="foundation.function-extensionality-axiom.html#1636" class="Bound">g</a> <a id="1638" class="Symbol">:</a> <a id="1640" class="Symbol">(</a><a id="1641" href="foundation.function-extensionality-axiom.html#1641" class="Bound">x</a> <a id="1643" class="Symbol">:</a> <a id="1645" href="foundation.function-extensionality-axiom.html#1585" class="Bound">A</a><a id="1646" class="Symbol">)</a> <a id="1648" class="Symbol">→</a> <a id="1650" href="foundation.function-extensionality-axiom.html#1597" class="Bound">B</a> <a id="1652" href="foundation.function-extensionality-axiom.html#1641" class="Bound">x</a><a id="1653" class="Symbol">}</a> <a id="1655" class="Symbol">→</a> <a id="1657" href="foundation.function-extensionality-axiom.html#1634" class="Bound">f</a> <a id="1659" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1661" href="foundation.function-extensionality-axiom.html#1636" class="Bound">g</a> <a id="1663" class="Symbol">→</a> <a id="1665" href="foundation.function-extensionality-axiom.html#1634" class="Bound">f</a> <a id="1667" href="foundation-core.homotopies.html#2535" class="Function Operator">~</a> <a id="1669" href="foundation.function-extensionality-axiom.html#1636" class="Bound">g</a>
+  <a id="1673" href="foundation.function-extensionality-axiom.html#1623" class="Function">htpy-eq</a> <a id="1681" href="foundation.function-extensionality-axiom.html#1681" class="Bound">p</a> <a id="1683" href="foundation.function-extensionality-axiom.html#1683" class="Bound">a</a> <a id="1685" class="Symbol">=</a> <a id="1687" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="1690" class="Symbol">(</a><a id="1691" href="foundation.evaluation-functions.html#562" class="Function">ev</a> <a id="1694" href="foundation.function-extensionality-axiom.html#1683" class="Bound">a</a><a id="1695" class="Symbol">)</a> <a id="1697" href="foundation.function-extensionality-axiom.html#1681" class="Bound">p</a>
+
+  <a id="1702" href="foundation.function-extensionality-axiom.html#1702" class="Function">compute-htpy-eq-refl</a> <a id="1723" class="Symbol">:</a> <a id="1725" class="Symbol">{</a><a id="1726" href="foundation.function-extensionality-axiom.html#1726" class="Bound">f</a> <a id="1728" class="Symbol">:</a> <a id="1730" class="Symbol">(</a><a id="1731" href="foundation.function-extensionality-axiom.html#1731" class="Bound">x</a> <a id="1733" class="Symbol">:</a> <a id="1735" href="foundation.function-extensionality-axiom.html#1585" class="Bound">A</a><a id="1736" class="Symbol">)</a> <a id="1738" class="Symbol">→</a> <a id="1740" href="foundation.function-extensionality-axiom.html#1597" class="Bound">B</a> <a id="1742" href="foundation.function-extensionality-axiom.html#1731" class="Bound">x</a><a id="1743" class="Symbol">}</a> <a id="1745" class="Symbol">→</a> <a id="1747" href="foundation.function-extensionality-axiom.html#1623" class="Function">htpy-eq</a> <a id="1755" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a> <a id="1760" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1762" href="foundation-core.homotopies.html#2788" class="Function">refl-htpy&#39;</a> <a id="1773" href="foundation.function-extensionality-axiom.html#1726" class="Bound">f</a>
+  <a id="1777" href="foundation.function-extensionality-axiom.html#1702" class="Function">compute-htpy-eq-refl</a> <a id="1798" class="Symbol">=</a> <a id="1800" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+</pre>
+<h3 id="an-instance-of-function-extensionality">An instance of function extensionality</h3>
+<p>This property asserts that, <em>given</em> two functions <code>f</code> and <code>g</code>, the map</p>
+<pre><code class="language-text">  htpy-eq : f ＝ g → f ~ g
+</code></pre>
+<p>is an equivalence.</p>
+<pre class="Agda"><a id="1993" class="Keyword">module</a> <a id="2000" href="foundation.function-extensionality-axiom.html#2000" class="Module">_</a>
+  <a id="2004" class="Symbol">{</a><a id="2005" href="foundation.function-extensionality-axiom.html#2005" class="Bound">l1</a> <a id="2008" href="foundation.function-extensionality-axiom.html#2008" class="Bound">l2</a> <a id="2011" class="Symbol">:</a> <a id="2013" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2018" class="Symbol">}</a> <a id="2020" class="Symbol">{</a><a id="2021" href="foundation.function-extensionality-axiom.html#2021" class="Bound">A</a> <a id="2023" class="Symbol">:</a> <a id="2025" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2028" href="foundation.function-extensionality-axiom.html#2005" class="Bound">l1</a><a id="2030" class="Symbol">}</a> <a id="2032" class="Symbol">{</a><a id="2033" href="foundation.function-extensionality-axiom.html#2033" class="Bound">B</a> <a id="2035" class="Symbol">:</a> <a id="2037" href="foundation.function-extensionality-axiom.html#2021" class="Bound">A</a> <a id="2039" class="Symbol">→</a> <a id="2041" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2044" href="foundation.function-extensionality-axiom.html#2008" class="Bound">l2</a><a id="2046" class="Symbol">}</a>
+  <a id="2050" class="Keyword">where</a>
+
+  <a id="2059" href="foundation.function-extensionality-axiom.html#2059" class="Function">instance-function-extensionality</a> <a id="2092" class="Symbol">:</a> <a id="2094" class="Symbol">(</a><a id="2095" href="foundation.function-extensionality-axiom.html#2095" class="Bound">f</a> <a id="2097" href="foundation.function-extensionality-axiom.html#2097" class="Bound">g</a> <a id="2099" class="Symbol">:</a> <a id="2101" class="Symbol">(</a><a id="2102" href="foundation.function-extensionality-axiom.html#2102" class="Bound">x</a> <a id="2104" class="Symbol">:</a> <a id="2106" href="foundation.function-extensionality-axiom.html#2021" class="Bound">A</a><a id="2107" class="Symbol">)</a> <a id="2109" class="Symbol">→</a> <a id="2111" href="foundation.function-extensionality-axiom.html#2033" class="Bound">B</a> <a id="2113" href="foundation.function-extensionality-axiom.html#2102" class="Bound">x</a><a id="2114" class="Symbol">)</a> <a id="2116" class="Symbol">→</a> <a id="2118" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2121" class="Symbol">(</a><a id="2122" href="foundation.function-extensionality-axiom.html#2005" class="Bound">l1</a> <a id="2125" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2127" href="foundation.function-extensionality-axiom.html#2008" class="Bound">l2</a><a id="2129" class="Symbol">)</a>
+  <a id="2133" href="foundation.function-extensionality-axiom.html#2059" class="Function">instance-function-extensionality</a> <a id="2166" href="foundation.function-extensionality-axiom.html#2166" class="Bound">f</a> <a id="2168" href="foundation.function-extensionality-axiom.html#2168" class="Bound">g</a> <a id="2170" class="Symbol">=</a> <a id="2172" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="2181" class="Symbol">(</a><a id="2182" href="foundation.function-extensionality-axiom.html#1623" class="Function">htpy-eq</a> <a id="2190" class="Symbol">{</a><a id="2191" class="Argument">f</a> <a id="2193" class="Symbol">=</a> <a id="2195" href="foundation.function-extensionality-axiom.html#2166" class="Bound">f</a><a id="2196" class="Symbol">}</a> <a id="2198" class="Symbol">{</a><a id="2199" href="foundation.function-extensionality-axiom.html#2168" class="Bound">g</a><a id="2200" class="Symbol">})</a>
+</pre>
+<h3 id="based-function-extensionality">Based function extensionality</h3>
+<p>This property asserts that, <em>given</em> a function <code>f</code>, the map</p>
+<pre><code class="language-text">  htpy-eq : f ＝ g → f ~ g
+</code></pre>
+<p>is an equivalence for any function <code>g</code> of the same type.</p>
+<pre class="Agda"><a id="2409" class="Keyword">module</a> <a id="2416" href="foundation.function-extensionality-axiom.html#2416" class="Module">_</a>
+  <a id="2420" class="Symbol">{</a><a id="2421" href="foundation.function-extensionality-axiom.html#2421" class="Bound">l1</a> <a id="2424" href="foundation.function-extensionality-axiom.html#2424" class="Bound">l2</a> <a id="2427" class="Symbol">:</a> <a id="2429" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2434" class="Symbol">}</a> <a id="2436" class="Symbol">{</a><a id="2437" href="foundation.function-extensionality-axiom.html#2437" class="Bound">A</a> <a id="2439" class="Symbol">:</a> <a id="2441" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2444" href="foundation.function-extensionality-axiom.html#2421" class="Bound">l1</a><a id="2446" class="Symbol">}</a> <a id="2448" class="Symbol">{</a><a id="2449" href="foundation.function-extensionality-axiom.html#2449" class="Bound">B</a> <a id="2451" class="Symbol">:</a> <a id="2453" href="foundation.function-extensionality-axiom.html#2437" class="Bound">A</a> <a id="2455" class="Symbol">→</a> <a id="2457" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2460" href="foundation.function-extensionality-axiom.html#2424" class="Bound">l2</a><a id="2462" class="Symbol">}</a>
+  <a id="2466" class="Keyword">where</a>
+
+  <a id="2475" href="foundation.function-extensionality-axiom.html#2475" class="Function">based-function-extensionality</a> <a id="2505" class="Symbol">:</a> <a id="2507" class="Symbol">(</a><a id="2508" href="foundation.function-extensionality-axiom.html#2508" class="Bound">f</a> <a id="2510" class="Symbol">:</a> <a id="2512" class="Symbol">(</a><a id="2513" href="foundation.function-extensionality-axiom.html#2513" class="Bound">x</a> <a id="2515" class="Symbol">:</a> <a id="2517" href="foundation.function-extensionality-axiom.html#2437" class="Bound">A</a><a id="2518" class="Symbol">)</a> <a id="2520" class="Symbol">→</a> <a id="2522" href="foundation.function-extensionality-axiom.html#2449" class="Bound">B</a> <a id="2524" href="foundation.function-extensionality-axiom.html#2513" class="Bound">x</a><a id="2525" class="Symbol">)</a> <a id="2527" class="Symbol">→</a> <a id="2529" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2532" class="Symbol">(</a><a id="2533" href="foundation.function-extensionality-axiom.html#2421" class="Bound">l1</a> <a id="2536" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2538" href="foundation.function-extensionality-axiom.html#2424" class="Bound">l2</a><a id="2540" class="Symbol">)</a>
+  <a id="2544" href="foundation.function-extensionality-axiom.html#2475" class="Function">based-function-extensionality</a> <a id="2574" href="foundation.function-extensionality-axiom.html#2574" class="Bound">f</a> <a id="2576" class="Symbol">=</a>
+    <a id="2582" class="Symbol">(</a><a id="2583" href="foundation.function-extensionality-axiom.html#2583" class="Bound">g</a> <a id="2585" class="Symbol">:</a> <a id="2587" class="Symbol">(</a><a id="2588" href="foundation.function-extensionality-axiom.html#2588" class="Bound">x</a> <a id="2590" class="Symbol">:</a> <a id="2592" href="foundation.function-extensionality-axiom.html#2437" class="Bound">A</a><a id="2593" class="Symbol">)</a> <a id="2595" class="Symbol">→</a> <a id="2597" href="foundation.function-extensionality-axiom.html#2449" class="Bound">B</a> <a id="2599" href="foundation.function-extensionality-axiom.html#2588" class="Bound">x</a><a id="2600" class="Symbol">)</a> <a id="2602" class="Symbol">→</a> <a id="2604" href="foundation.function-extensionality-axiom.html#2059" class="Function">instance-function-extensionality</a> <a id="2637" href="foundation.function-extensionality-axiom.html#2574" class="Bound">f</a> <a id="2639" href="foundation.function-extensionality-axiom.html#2583" class="Bound">g</a>
+</pre>
+<h3 id="the-function-extensionality-principle-with-respect-to-a-universe-level">The function extensionality principle with respect to a universe level</h3>
+<pre class="Agda"><a id="function-extensionality-Level"></a><a id="2730" href="foundation.function-extensionality-axiom.html#2730" class="Function">function-extensionality-Level</a> <a id="2760" class="Symbol">:</a> <a id="2762" class="Symbol">(</a><a id="2763" href="foundation.function-extensionality-axiom.html#2763" class="Bound">l1</a> <a id="2766" href="foundation.function-extensionality-axiom.html#2766" class="Bound">l2</a> <a id="2769" class="Symbol">:</a> <a id="2771" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2776" class="Symbol">)</a> <a id="2778" class="Symbol">→</a> <a id="2780" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2783" class="Symbol">(</a><a id="2784" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="2789" href="foundation.function-extensionality-axiom.html#2763" class="Bound">l1</a> <a id="2792" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2794" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="2799" href="foundation.function-extensionality-axiom.html#2766" class="Bound">l2</a><a id="2801" class="Symbol">)</a>
+<a id="2803" href="foundation.function-extensionality-axiom.html#2730" class="Function">function-extensionality-Level</a> <a id="2833" href="foundation.function-extensionality-axiom.html#2833" class="Bound">l1</a> <a id="2836" href="foundation.function-extensionality-axiom.html#2836" class="Bound">l2</a> <a id="2839" class="Symbol">=</a>
+  <a id="2843" class="Symbol">{</a><a id="2844" href="foundation.function-extensionality-axiom.html#2844" class="Bound">A</a> <a id="2846" class="Symbol">:</a> <a id="2848" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2851" href="foundation.function-extensionality-axiom.html#2833" class="Bound">l1</a><a id="2853" class="Symbol">}</a> <a id="2855" class="Symbol">{</a><a id="2856" href="foundation.function-extensionality-axiom.html#2856" class="Bound">B</a> <a id="2858" class="Symbol">:</a> <a id="2860" href="foundation.function-extensionality-axiom.html#2844" class="Bound">A</a> <a id="2862" class="Symbol">→</a> <a id="2864" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2867" href="foundation.function-extensionality-axiom.html#2836" class="Bound">l2</a><a id="2869" class="Symbol">}</a>
+  <a id="2873" class="Symbol">(</a><a id="2874" href="foundation.function-extensionality-axiom.html#2874" class="Bound">f</a> <a id="2876" class="Symbol">:</a> <a id="2878" class="Symbol">(</a><a id="2879" href="foundation.function-extensionality-axiom.html#2879" class="Bound">x</a> <a id="2881" class="Symbol">:</a> <a id="2883" href="foundation.function-extensionality-axiom.html#2844" class="Bound">A</a><a id="2884" class="Symbol">)</a> <a id="2886" class="Symbol">→</a> <a id="2888" href="foundation.function-extensionality-axiom.html#2856" class="Bound">B</a> <a id="2890" href="foundation.function-extensionality-axiom.html#2879" class="Bound">x</a><a id="2891" class="Symbol">)</a> <a id="2893" class="Symbol">→</a> <a id="2895" href="foundation.function-extensionality-axiom.html#2475" class="Function">based-function-extensionality</a> <a id="2925" href="foundation.function-extensionality-axiom.html#2874" class="Bound">f</a>
+</pre>
+<h3 id="the-function-extensionality-axiom_1">The function extensionality axiom</h3>
+<pre class="Agda"><a id="function-extensionality"></a><a id="2979" href="foundation.function-extensionality-axiom.html#2979" class="Function">function-extensionality</a> <a id="3003" class="Symbol">:</a> <a id="3005" href="foundation.universe-levels.html#165" class="Primitive">UUω</a>
+<a id="3009" href="foundation.function-extensionality-axiom.html#2979" class="Function">function-extensionality</a> <a id="3033" class="Symbol">=</a> <a id="3035" class="Symbol">{</a><a id="3036" href="foundation.function-extensionality-axiom.html#3036" class="Bound">l1</a> <a id="3039" href="foundation.function-extensionality-axiom.html#3039" class="Bound">l2</a> <a id="3042" class="Symbol">:</a> <a id="3044" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3049" class="Symbol">}</a> <a id="3051" class="Symbol">→</a> <a id="3053" href="foundation.function-extensionality-axiom.html#2730" class="Function">function-extensionality-Level</a> <a id="3083" href="foundation.function-extensionality-axiom.html#3036" class="Bound">l1</a> <a id="3086" href="foundation.function-extensionality-axiom.html#3039" class="Bound">l2</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="htpy-eq-preserves-inverses"><code>htpy-eq</code> preserves inverses</h3>
+<p>For any two functions <code>f g : (x : A) → B x</code> we have a
+<a href="foundation-core.commuting-squares-of-maps.html">commuting square</a></p>
+<pre><code class="language-text">                  inv
+       (f = g) ---------&gt; (g = f)
+          |                  |
+  htpy-eq |                  | htpy-eq
+          ∨                  ∨
+       (f ~ g) ---------&gt; (g ~ f).
+                inv-htpy
+</code></pre>
+<pre class="Agda"><a id="3501" class="Keyword">module</a> <a id="3508" href="foundation.function-extensionality-axiom.html#3508" class="Module">_</a>
+  <a id="3512" class="Symbol">{</a><a id="3513" href="foundation.function-extensionality-axiom.html#3513" class="Bound">l1</a> <a id="3516" href="foundation.function-extensionality-axiom.html#3516" class="Bound">l2</a> <a id="3519" class="Symbol">:</a> <a id="3521" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3526" class="Symbol">}</a> <a id="3528" class="Symbol">{</a><a id="3529" href="foundation.function-extensionality-axiom.html#3529" class="Bound">A</a> <a id="3531" class="Symbol">:</a> <a id="3533" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3536" href="foundation.function-extensionality-axiom.html#3513" class="Bound">l1</a><a id="3538" class="Symbol">}</a> <a id="3540" class="Symbol">{</a><a id="3541" href="foundation.function-extensionality-axiom.html#3541" class="Bound">B</a> <a id="3543" class="Symbol">:</a> <a id="3545" href="foundation.function-extensionality-axiom.html#3529" class="Bound">A</a> <a id="3547" class="Symbol">→</a> <a id="3549" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3552" href="foundation.function-extensionality-axiom.html#3516" class="Bound">l2</a><a id="3554" class="Symbol">}</a> <a id="3556" class="Symbol">{</a><a id="3557" href="foundation.function-extensionality-axiom.html#3557" class="Bound">f</a> <a id="3559" href="foundation.function-extensionality-axiom.html#3559" class="Bound">g</a> <a id="3561" class="Symbol">:</a> <a id="3563" class="Symbol">(</a><a id="3564" href="foundation.function-extensionality-axiom.html#3564" class="Bound">x</a> <a id="3566" class="Symbol">:</a> <a id="3568" href="foundation.function-extensionality-axiom.html#3529" class="Bound">A</a><a id="3569" class="Symbol">)</a> <a id="3571" class="Symbol">→</a> <a id="3573" href="foundation.function-extensionality-axiom.html#3541" class="Bound">B</a> <a id="3575" href="foundation.function-extensionality-axiom.html#3564" class="Bound">x</a><a id="3576" class="Symbol">}</a>
+  <a id="3580" class="Keyword">where</a>
+
+  <a id="3589" href="foundation.function-extensionality-axiom.html#3589" class="Function">compute-htpy-eq-inv</a> <a id="3609" class="Symbol">:</a> <a id="3611" href="foundation-core.homotopies.html#2897" class="Function">inv-htpy</a> <a id="3620" class="Symbol">{</a><a id="3621" class="Argument">f</a> <a id="3623" class="Symbol">=</a> <a id="3625" href="foundation.function-extensionality-axiom.html#3557" class="Bound">f</a><a id="3626" class="Symbol">}</a> <a id="3628" class="Symbol">{</a><a id="3629" href="foundation.function-extensionality-axiom.html#3559" class="Bound">g</a><a id="3630" class="Symbol">}</a> <a id="3632" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="3634" href="foundation.function-extensionality-axiom.html#1623" class="Function">htpy-eq</a> <a id="3642" href="foundation-core.homotopies.html#2535" class="Function Operator">~</a> <a id="3644" href="foundation.function-extensionality-axiom.html#1623" class="Function">htpy-eq</a> <a id="3652" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="3654" href="foundation-core.identity-types.html#6356" class="Function">inv</a>
+  <a id="3660" href="foundation.function-extensionality-axiom.html#3589" class="Function">compute-htpy-eq-inv</a> <a id="3680" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a> <a id="3685" class="Symbol">=</a> <a id="3687" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+
+  <a id="3695" href="foundation.function-extensionality-axiom.html#3695" class="Function">compute-inv-htpy-htpy-eq</a> <a id="3720" class="Symbol">:</a> <a id="3722" href="foundation.function-extensionality-axiom.html#1623" class="Function">htpy-eq</a> <a id="3730" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="3732" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="3736" href="foundation-core.homotopies.html#2535" class="Function Operator">~</a> <a id="3738" href="foundation-core.homotopies.html#2897" class="Function">inv-htpy</a> <a id="3747" class="Symbol">{</a><a id="3748" class="Argument">f</a> <a id="3750" class="Symbol">=</a> <a id="3752" href="foundation.function-extensionality-axiom.html#3557" class="Bound">f</a><a id="3753" class="Symbol">}</a> <a id="3755" class="Symbol">{</a><a id="3756" href="foundation.function-extensionality-axiom.html#3559" class="Bound">g</a><a id="3757" class="Symbol">}</a> <a id="3759" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="3761" href="foundation.function-extensionality-axiom.html#1623" class="Function">htpy-eq</a>
+  <a id="3771" href="foundation.function-extensionality-axiom.html#3695" class="Function">compute-inv-htpy-htpy-eq</a> <a id="3796" class="Symbol">=</a> <a id="3798" href="foundation-core.homotopies.html#2897" class="Function">inv-htpy</a> <a id="3807" href="foundation.function-extensionality-axiom.html#3589" class="Function">compute-htpy-eq-inv</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li>
+<p>The fact that the univalence axiom implies function extensionality is proven
+  in
+  <a href="https://unimath.github.io/agda-unimath/foundation.univalence-implies-function-extensionality.html"><code>foundation.univalence-implies-function-extensionality</code></a>.</p>
+</li>
+<li>
+<p>Weak function extensionality is defined in
+  <a href="https://unimath.github.io/agda-unimath/foundation.weak-function-extensionality.html"><code>foundation.weak-function-extensionality</code></a>.</p>
+</li>
+<li>
+<p>Transporting along homotopies is defined in
+  <a href="foundation.transport-along-homotopies.html"><code>foundation.transport-along-homotopies</code></a>.</p>
+</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

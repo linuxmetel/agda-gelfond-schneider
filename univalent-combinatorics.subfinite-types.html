@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subfinite types</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="subfinite-types">Subfinite types</h1>
+<pre class="Agda"><a id="28" class="Keyword">module</a> <a id="35" href="univalent-combinatorics.subfinite-types.html" class="Module">univalent-combinatorics.subfinite-types</a> <a id="75" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="131" class="Keyword">open</a> <a id="136" class="Keyword">import</a> <a id="143" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="185" class="Keyword">open</a> <a id="190" class="Keyword">import</a> <a id="197" href="foundation.decidable-equality.html" class="Module">foundation.decidable-equality</a>
+<a id="227" class="Keyword">open</a> <a id="232" class="Keyword">import</a> <a id="239" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="271" class="Keyword">open</a> <a id="276" class="Keyword">import</a> <a id="283" href="foundation.discrete-types.html" class="Module">foundation.discrete-types</a>
+<a id="309" class="Keyword">open</a> <a id="314" class="Keyword">import</a> <a id="321" href="foundation.embeddings.html" class="Module">foundation.embeddings</a>
+<a id="343" class="Keyword">open</a> <a id="348" class="Keyword">import</a> <a id="355" href="foundation.equivalences.html" class="Module">foundation.equivalences</a>
+<a id="379" class="Keyword">open</a> <a id="384" class="Keyword">import</a> <a id="391" href="foundation.injective-maps.html" class="Module">foundation.injective-maps</a>
+<a id="417" class="Keyword">open</a> <a id="422" class="Keyword">import</a> <a id="429" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="466" class="Keyword">open</a> <a id="471" class="Keyword">import</a> <a id="478" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="502" class="Keyword">open</a> <a id="507" class="Keyword">import</a> <a id="514" href="foundation.sets.html" class="Module">foundation.sets</a>
+<a id="530" class="Keyword">open</a> <a id="535" class="Keyword">import</a> <a id="542" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="570" class="Keyword">open</a> <a id="575" class="Keyword">import</a> <a id="582" href="univalent-combinatorics.dedekind-finite-types.html" class="Module">univalent-combinatorics.dedekind-finite-types</a>
+<a id="628" class="Keyword">open</a> <a id="633" class="Keyword">import</a> <a id="640" href="univalent-combinatorics.equality-standard-finite-types.html" class="Module">univalent-combinatorics.equality-standard-finite-types</a>
+<a id="695" class="Keyword">open</a> <a id="700" class="Keyword">import</a> <a id="707" href="univalent-combinatorics.standard-finite-types.html" class="Module">univalent-combinatorics.standard-finite-types</a>
+<a id="753" class="Keyword">open</a> <a id="758" class="Keyword">import</a> <a id="765" href="univalent-combinatorics.subcounting.html" class="Module">univalent-combinatorics.subcounting</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A type <code>X</code> is <strong>subfinite</strong> if
+there <a href="foundation.existential-quantification.html">exists</a> an
+<a href="foundation-core.embeddings.html">embedding</a> into a
+<a href="univalent-combinatorics.standard-finite-types.html">standard finite type</a>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-predicate-of-being-subfinite">The predicate of being subfinite</h3>
+<pre class="Agda"><a id="is-subfinite-Prop"></a><a id="1154" href="univalent-combinatorics.subfinite-types.html#1154" class="Function">is-subfinite-Prop</a> <a id="1172" class="Symbol">:</a> <a id="1174" class="Symbol">{</a><a id="1175" href="univalent-combinatorics.subfinite-types.html#1175" class="Bound">l</a> <a id="1177" class="Symbol">:</a> <a id="1179" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1184" class="Symbol">}</a> <a id="1186" class="Symbol">→</a> <a id="1188" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1191" href="univalent-combinatorics.subfinite-types.html#1175" class="Bound">l</a> <a id="1193" class="Symbol">→</a> <a id="1195" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1200" href="univalent-combinatorics.subfinite-types.html#1175" class="Bound">l</a>
+<a id="1202" href="univalent-combinatorics.subfinite-types.html#1154" class="Function">is-subfinite-Prop</a> <a id="1220" href="univalent-combinatorics.subfinite-types.html#1220" class="Bound">X</a> <a id="1222" class="Symbol">=</a> <a id="1224" href="foundation.propositional-truncations.html#2213" class="Function">trunc-Prop</a> <a id="1235" class="Symbol">(</a><a id="1236" href="univalent-combinatorics.subcounting.html#1878" class="Function">subcount</a> <a id="1245" href="univalent-combinatorics.subfinite-types.html#1220" class="Bound">X</a><a id="1246" class="Symbol">)</a>
+
+<a id="is-subfinite"></a><a id="1249" href="univalent-combinatorics.subfinite-types.html#1249" class="Function">is-subfinite</a> <a id="1262" class="Symbol">:</a> <a id="1264" class="Symbol">{</a><a id="1265" href="univalent-combinatorics.subfinite-types.html#1265" class="Bound">l</a> <a id="1267" class="Symbol">:</a> <a id="1269" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1274" class="Symbol">}</a> <a id="1276" class="Symbol">→</a> <a id="1278" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1281" href="univalent-combinatorics.subfinite-types.html#1265" class="Bound">l</a> <a id="1283" class="Symbol">→</a> <a id="1285" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1288" href="univalent-combinatorics.subfinite-types.html#1265" class="Bound">l</a>
+<a id="1290" href="univalent-combinatorics.subfinite-types.html#1249" class="Function">is-subfinite</a> <a id="1303" href="univalent-combinatorics.subfinite-types.html#1303" class="Bound">X</a> <a id="1305" class="Symbol">=</a> <a id="1307" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1317" class="Symbol">(</a><a id="1318" href="univalent-combinatorics.subfinite-types.html#1154" class="Function">is-subfinite-Prop</a> <a id="1336" href="univalent-combinatorics.subfinite-types.html#1303" class="Bound">X</a><a id="1337" class="Symbol">)</a>
+
+<a id="is-prop-is-subfinite"></a><a id="1340" href="univalent-combinatorics.subfinite-types.html#1340" class="Function">is-prop-is-subfinite</a> <a id="1361" class="Symbol">:</a> <a id="1363" class="Symbol">{</a><a id="1364" href="univalent-combinatorics.subfinite-types.html#1364" class="Bound">l</a> <a id="1366" class="Symbol">:</a> <a id="1368" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1373" class="Symbol">}</a> <a id="1375" class="Symbol">{</a><a id="1376" href="univalent-combinatorics.subfinite-types.html#1376" class="Bound">X</a> <a id="1378" class="Symbol">:</a> <a id="1380" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1383" href="univalent-combinatorics.subfinite-types.html#1364" class="Bound">l</a><a id="1384" class="Symbol">}</a> <a id="1386" class="Symbol">→</a> <a id="1388" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1396" class="Symbol">(</a><a id="1397" href="univalent-combinatorics.subfinite-types.html#1249" class="Function">is-subfinite</a> <a id="1410" href="univalent-combinatorics.subfinite-types.html#1376" class="Bound">X</a><a id="1411" class="Symbol">)</a>
+<a id="1413" href="univalent-combinatorics.subfinite-types.html#1340" class="Function">is-prop-is-subfinite</a> <a id="1434" class="Symbol">{</a><a id="1435" class="Argument">X</a> <a id="1437" class="Symbol">=</a> <a id="1439" href="univalent-combinatorics.subfinite-types.html#1439" class="Bound">X</a><a id="1440" class="Symbol">}</a> <a id="1442" class="Symbol">=</a> <a id="1444" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="1462" class="Symbol">(</a><a id="1463" href="univalent-combinatorics.subfinite-types.html#1154" class="Function">is-subfinite-Prop</a> <a id="1481" href="univalent-combinatorics.subfinite-types.html#1439" class="Bound">X</a><a id="1482" class="Symbol">)</a>
+</pre>
+<h3 id="the-subuniverse-of-subfinite-types">The subuniverse of subfinite types</h3>
+<pre class="Agda"><a id="Subfinite-Type"></a><a id="1537" href="univalent-combinatorics.subfinite-types.html#1537" class="Function">Subfinite-Type</a> <a id="1552" class="Symbol">:</a> <a id="1554" class="Symbol">(</a><a id="1555" href="univalent-combinatorics.subfinite-types.html#1555" class="Bound">l</a> <a id="1557" class="Symbol">:</a> <a id="1559" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1564" class="Symbol">)</a> <a id="1566" class="Symbol">→</a> <a id="1568" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1571" class="Symbol">(</a><a id="1572" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1577" href="univalent-combinatorics.subfinite-types.html#1555" class="Bound">l</a><a id="1578" class="Symbol">)</a>
+<a id="1580" href="univalent-combinatorics.subfinite-types.html#1537" class="Function">Subfinite-Type</a> <a id="1595" href="univalent-combinatorics.subfinite-types.html#1595" class="Bound">l</a> <a id="1597" class="Symbol">=</a> <a id="1599" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1601" class="Symbol">(</a><a id="1602" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1605" href="univalent-combinatorics.subfinite-types.html#1595" class="Bound">l</a><a id="1606" class="Symbol">)</a> <a id="1608" class="Symbol">(</a><a id="1609" href="univalent-combinatorics.subfinite-types.html#1249" class="Function">is-subfinite</a><a id="1621" class="Symbol">)</a>
+
+<a id="1624" class="Keyword">module</a> <a id="1631" href="univalent-combinatorics.subfinite-types.html#1631" class="Module">_</a>
+  <a id="1635" class="Symbol">{</a><a id="1636" href="univalent-combinatorics.subfinite-types.html#1636" class="Bound">l</a> <a id="1638" class="Symbol">:</a> <a id="1640" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1645" class="Symbol">}</a> <a id="1647" class="Symbol">(</a><a id="1648" href="univalent-combinatorics.subfinite-types.html#1648" class="Bound">X</a> <a id="1650" class="Symbol">:</a> <a id="1652" href="univalent-combinatorics.subfinite-types.html#1537" class="Function">Subfinite-Type</a> <a id="1667" href="univalent-combinatorics.subfinite-types.html#1636" class="Bound">l</a><a id="1668" class="Symbol">)</a>
+  <a id="1672" class="Keyword">where</a>
+
+  <a id="1681" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a> <a id="1701" class="Symbol">:</a> <a id="1703" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1706" href="univalent-combinatorics.subfinite-types.html#1636" class="Bound">l</a>
+  <a id="1710" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a> <a id="1730" class="Symbol">=</a> <a id="1732" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1736" href="univalent-combinatorics.subfinite-types.html#1648" class="Bound">X</a>
+
+  <a id="1741" href="univalent-combinatorics.subfinite-types.html#1741" class="Function">is-subfinite-type-Subfinite-Type</a> <a id="1774" class="Symbol">:</a> <a id="1776" href="univalent-combinatorics.subfinite-types.html#1249" class="Function">is-subfinite</a> <a id="1789" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a>
+  <a id="1811" href="univalent-combinatorics.subfinite-types.html#1741" class="Function">is-subfinite-type-Subfinite-Type</a> <a id="1844" class="Symbol">=</a> <a id="1846" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1850" href="univalent-combinatorics.subfinite-types.html#1648" class="Bound">X</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-standard-finite-types-are-subfinite">The standard finite types are subfinite</h3>
+<pre class="Agda"><a id="Fin-Subfinite-Type"></a><a id="1925" href="univalent-combinatorics.subfinite-types.html#1925" class="Function">Fin-Subfinite-Type</a> <a id="1944" class="Symbol">:</a> <a id="1946" class="Symbol">(</a><a id="1947" href="univalent-combinatorics.subfinite-types.html#1947" class="Bound">n</a> <a id="1949" class="Symbol">:</a> <a id="1951" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="1952" class="Symbol">)</a> <a id="1954" class="Symbol">→</a> <a id="1956" href="univalent-combinatorics.subfinite-types.html#1537" class="Function">Subfinite-Type</a> <a id="1971" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="1977" href="univalent-combinatorics.subfinite-types.html#1925" class="Function">Fin-Subfinite-Type</a> <a id="1996" href="univalent-combinatorics.subfinite-types.html#1996" class="Bound">n</a> <a id="1998" class="Symbol">=</a> <a id="2000" class="Symbol">(</a><a id="2001" href="univalent-combinatorics.standard-finite-types.html#2581" class="Function">Fin</a> <a id="2005" href="univalent-combinatorics.subfinite-types.html#1996" class="Bound">n</a> <a id="2007" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2009" href="foundation.propositional-truncations.html#1825" class="Function">unit-trunc-Prop</a> <a id="2025" class="Symbol">(</a><a id="2026" href="univalent-combinatorics.subcounting.html#3088" class="Function">subcount-Fin</a> <a id="2039" href="univalent-combinatorics.subfinite-types.html#1996" class="Bound">n</a><a id="2040" class="Symbol">))</a>
+</pre>
+<h3 id="subfinite-types-are-discrete">Subfinite types are discrete</h3>
+<pre class="Agda"><a id="2090" class="Keyword">module</a> <a id="2097" href="univalent-combinatorics.subfinite-types.html#2097" class="Module">_</a>
+  <a id="2101" class="Symbol">{</a><a id="2102" href="univalent-combinatorics.subfinite-types.html#2102" class="Bound">l</a> <a id="2104" class="Symbol">:</a> <a id="2106" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2111" class="Symbol">}</a> <a id="2113" class="Symbol">(</a><a id="2114" href="univalent-combinatorics.subfinite-types.html#2114" class="Bound">X</a> <a id="2116" class="Symbol">:</a> <a id="2118" href="univalent-combinatorics.subfinite-types.html#1537" class="Function">Subfinite-Type</a> <a id="2133" href="univalent-combinatorics.subfinite-types.html#2102" class="Bound">l</a><a id="2134" class="Symbol">)</a>
+  <a id="2138" class="Keyword">where</a>
+
+  <a id="2147" href="univalent-combinatorics.subfinite-types.html#2147" class="Function">has-decidable-equality-type-Subfinite-Type</a> <a id="2190" class="Symbol">:</a>
+    <a id="2196" href="foundation.decidable-equality.html#1429" class="Function">has-decidable-equality</a> <a id="2219" class="Symbol">(</a><a id="2220" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a> <a id="2240" href="univalent-combinatorics.subfinite-types.html#2114" class="Bound">X</a><a id="2241" class="Symbol">)</a>
+  <a id="2245" href="univalent-combinatorics.subfinite-types.html#2147" class="Function">has-decidable-equality-type-Subfinite-Type</a> <a id="2288" class="Symbol">=</a>
+    <a id="2294" href="foundation.propositional-truncations.html#4734" class="Function">rec-trunc-Prop</a>
+      <a id="2315" class="Symbol">(</a> <a id="2317" href="foundation.decidable-equality.html#6589" class="Function">has-decidable-equality-Prop</a> <a id="2345" class="Symbol">(</a><a id="2346" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a> <a id="2366" href="univalent-combinatorics.subfinite-types.html#2114" class="Bound">X</a><a id="2367" class="Symbol">))</a>
+      <a id="2376" class="Symbol">(</a> <a id="2378" class="Symbol">λ</a> <a id="2380" class="Symbol">(</a><a id="2381" href="univalent-combinatorics.subfinite-types.html#2381" class="Bound">k</a> <a id="2383" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2385" href="univalent-combinatorics.subfinite-types.html#2385" class="Bound">f</a><a id="2386" class="Symbol">)</a> <a id="2388" class="Symbol">→</a> <a id="2390" href="foundation.decidable-equality.html#2910" class="Function">has-decidable-equality-emb</a> <a id="2417" href="univalent-combinatorics.subfinite-types.html#2385" class="Bound">f</a> <a id="2419" class="Symbol">(</a><a id="2420" href="univalent-combinatorics.equality-standard-finite-types.html#3151" class="Function">has-decidable-equality-Fin</a> <a id="2447" href="univalent-combinatorics.subfinite-types.html#2381" class="Bound">k</a><a id="2448" class="Symbol">))</a>
+      <a id="2457" class="Symbol">(</a> <a id="2459" href="univalent-combinatorics.subfinite-types.html#1741" class="Function">is-subfinite-type-Subfinite-Type</a> <a id="2492" href="univalent-combinatorics.subfinite-types.html#2114" class="Bound">X</a><a id="2493" class="Symbol">)</a>
+
+  <a id="2498" href="univalent-combinatorics.subfinite-types.html#2498" class="Function">discrete-type-Subfinite-Type</a> <a id="2527" class="Symbol">:</a> <a id="2529" href="foundation-core.discrete-types.html#542" class="Function">Discrete-Type</a> <a id="2543" href="univalent-combinatorics.subfinite-types.html#2102" class="Bound">l</a>
+  <a id="2547" href="univalent-combinatorics.subfinite-types.html#2498" class="Function">discrete-type-Subfinite-Type</a> <a id="2576" class="Symbol">=</a>
+    <a id="2582" class="Symbol">(</a> <a id="2584" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a> <a id="2604" href="univalent-combinatorics.subfinite-types.html#2114" class="Bound">X</a> <a id="2606" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2608" href="univalent-combinatorics.subfinite-types.html#2147" class="Function">has-decidable-equality-type-Subfinite-Type</a><a id="2650" class="Symbol">)</a>
+</pre>
+<h3 id="subfinite-types-are-sets">Subfinite types are sets</h3>
+<pre class="Agda"><a id="2695" class="Keyword">module</a> <a id="2702" href="univalent-combinatorics.subfinite-types.html#2702" class="Module">_</a>
+  <a id="2706" class="Symbol">{</a><a id="2707" href="univalent-combinatorics.subfinite-types.html#2707" class="Bound">l</a> <a id="2709" class="Symbol">:</a> <a id="2711" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2716" class="Symbol">}</a> <a id="2718" class="Symbol">(</a><a id="2719" href="univalent-combinatorics.subfinite-types.html#2719" class="Bound">X</a> <a id="2721" class="Symbol">:</a> <a id="2723" href="univalent-combinatorics.subfinite-types.html#1537" class="Function">Subfinite-Type</a> <a id="2738" href="univalent-combinatorics.subfinite-types.html#2707" class="Bound">l</a><a id="2739" class="Symbol">)</a>
+  <a id="2743" class="Keyword">where</a>
+
+  <a id="2752" href="univalent-combinatorics.subfinite-types.html#2752" class="Function">is-set-type-Subfinite-Type</a> <a id="2779" class="Symbol">:</a> <a id="2781" href="foundation-core.sets.html#808" class="Function">is-set</a> <a id="2788" class="Symbol">(</a><a id="2789" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a> <a id="2809" href="univalent-combinatorics.subfinite-types.html#2719" class="Bound">X</a><a id="2810" class="Symbol">)</a>
+  <a id="2814" href="univalent-combinatorics.subfinite-types.html#2752" class="Function">is-set-type-Subfinite-Type</a> <a id="2841" class="Symbol">=</a>
+    <a id="2847" href="foundation.decidable-equality.html#5780" class="Function">is-set-has-decidable-equality</a> <a id="2877" class="Symbol">(</a><a id="2878" href="univalent-combinatorics.subfinite-types.html#2147" class="Function">has-decidable-equality-type-Subfinite-Type</a> <a id="2921" href="univalent-combinatorics.subfinite-types.html#2719" class="Bound">X</a><a id="2922" class="Symbol">)</a>
+
+  <a id="2927" href="univalent-combinatorics.subfinite-types.html#2927" class="Function">set-Subfinite-Type</a> <a id="2946" class="Symbol">:</a> <a id="2948" href="foundation-core.sets.html#883" class="Function">Set</a> <a id="2952" href="univalent-combinatorics.subfinite-types.html#2707" class="Bound">l</a>
+  <a id="2956" href="univalent-combinatorics.subfinite-types.html#2927" class="Function">set-Subfinite-Type</a> <a id="2975" class="Symbol">=</a> <a id="2977" class="Symbol">(</a><a id="2978" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a> <a id="2998" href="univalent-combinatorics.subfinite-types.html#2719" class="Bound">X</a> <a id="3000" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="3002" href="univalent-combinatorics.subfinite-types.html#2752" class="Function">is-set-type-Subfinite-Type</a><a id="3028" class="Symbol">)</a>
+</pre>
+<h3 id="subfinite-types-are-dedekind-finite">Subfinite types are Dedekind finite</h3>
+<p>We reproduce a proof given by
+<a href="https://mathoverflow.net/users/17064/gro-tsen">Gro-Tsen</a> in this MathOverflow
+answer: <a href="https://mathoverflow.net/a/433318">https://mathoverflow.net/a/433318</a>.</p>
+<p><strong>Proof.</strong> Let $X$ be a subfinite type witnessed by $ι : X ↪ \Fin n$, and let
+$f : X ↪ X$ be an arbitrary self-embedding. It suffices to prove $f$ is
+surjective, so assume given an $x : X$ where we want to show there exists
+$z : X$ such that $f(z) ＝ x$. The mapping $i ↦ fⁱ(x)$ defines an $ℕ$-indexed
+sequence of elements of $X$. Since the
+<a href="univalent-combinatorics.pigeonhole-principle.html">standard pigeonhole principle</a>
+applies to $\Fin n$ there has to be $i &lt; j$ in $\Fin n$ such that
+$ι(fⁱ(x)) = ι(fʲ(x))$. Since $ι$ is an embedding we in particular have
+$fⁱ(x) = fʲ(x)$ . By injectivity of $f$ we can cancel $i$ applications on both
+sides of the equation to obtain $x = f(f^{j-i-1}(x))$, and so $f^{j-i-1}(x)$ is
+our desired preimage of $x$. ∎</p>
+<pre class="Agda"><a id="3988" class="Keyword">module</a> <a id="3995" href="univalent-combinatorics.subfinite-types.html#3995" class="Module">_</a>
+  <a id="3999" class="Symbol">{</a><a id="4000" href="univalent-combinatorics.subfinite-types.html#4000" class="Bound">l</a> <a id="4002" class="Symbol">:</a> <a id="4004" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="4009" class="Symbol">}</a> <a id="4011" class="Symbol">(</a><a id="4012" href="univalent-combinatorics.subfinite-types.html#4012" class="Bound">X</a> <a id="4014" class="Symbol">:</a> <a id="4016" href="univalent-combinatorics.subfinite-types.html#1537" class="Function">Subfinite-Type</a> <a id="4031" href="univalent-combinatorics.subfinite-types.html#4000" class="Bound">l</a><a id="4032" class="Symbol">)</a>
+  <a id="4036" class="Keyword">where</a>
+
+  <a id="4045" href="univalent-combinatorics.subfinite-types.html#4045" class="Function">is-dedekind-finite-type-Subfinite-Type&#39;</a> <a id="4085" class="Symbol">:</a>
+    <a id="4091" class="Symbol">(</a><a id="4092" href="univalent-combinatorics.subfinite-types.html#4092" class="Bound">f</a> <a id="4094" class="Symbol">:</a> <a id="4096" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a> <a id="4116" href="univalent-combinatorics.subfinite-types.html#4012" class="Bound">X</a> <a id="4118" class="Symbol">→</a> <a id="4120" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a> <a id="4140" href="univalent-combinatorics.subfinite-types.html#4012" class="Bound">X</a><a id="4141" class="Symbol">)</a> <a id="4143" class="Symbol">→</a>
+    <a id="4149" href="foundation-core.injective-maps.html#1182" class="Function">is-injective</a> <a id="4162" href="univalent-combinatorics.subfinite-types.html#4092" class="Bound">f</a> <a id="4164" class="Symbol">→</a> <a id="4166" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="4175" href="univalent-combinatorics.subfinite-types.html#4092" class="Bound">f</a>
+  <a id="4179" href="univalent-combinatorics.subfinite-types.html#4045" class="Function">is-dedekind-finite-type-Subfinite-Type&#39;</a> <a id="4219" href="univalent-combinatorics.subfinite-types.html#4219" class="Bound">f</a> <a id="4221" href="univalent-combinatorics.subfinite-types.html#4221" class="Bound">is-injective-f</a> <a id="4236" class="Symbol">=</a>
+    <a id="4242" href="foundation.propositional-truncations.html#4734" class="Function">rec-trunc-Prop</a>
+      <a id="4263" class="Symbol">(</a> <a id="4265" href="foundation.equivalences.html#5188" class="Function">is-equiv-Prop</a> <a id="4279" href="univalent-combinatorics.subfinite-types.html#4219" class="Bound">f</a><a id="4280" class="Symbol">)</a>
+      <a id="4288" class="Symbol">(</a> <a id="4290" class="Symbol">λ</a> <a id="4292" href="univalent-combinatorics.subfinite-types.html#4292" class="Bound">j</a> <a id="4294" class="Symbol">→</a> <a id="4296" href="univalent-combinatorics.subcounting.html#8686" class="Function">is-dedekind-finite-subcount&#39;</a> <a id="4325" href="univalent-combinatorics.subfinite-types.html#4292" class="Bound">j</a> <a id="4327" href="univalent-combinatorics.subfinite-types.html#4219" class="Bound">f</a> <a id="4329" href="univalent-combinatorics.subfinite-types.html#4221" class="Bound">is-injective-f</a><a id="4343" class="Symbol">)</a>
+      <a id="4351" class="Symbol">(</a> <a id="4353" href="univalent-combinatorics.subfinite-types.html#1741" class="Function">is-subfinite-type-Subfinite-Type</a> <a id="4386" href="univalent-combinatorics.subfinite-types.html#4012" class="Bound">X</a><a id="4387" class="Symbol">)</a>
+
+  <a id="4392" href="univalent-combinatorics.subfinite-types.html#4392" class="Function">is-dedekind-finite-type-Subfinite-Type</a> <a id="4431" class="Symbol">:</a>
+    <a id="4437" href="univalent-combinatorics.dedekind-finite-types.html#1296" class="Function">is-dedekind-finite</a> <a id="4456" class="Symbol">(</a><a id="4457" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a> <a id="4477" href="univalent-combinatorics.subfinite-types.html#4012" class="Bound">X</a><a id="4478" class="Symbol">)</a>
+  <a id="4482" href="univalent-combinatorics.subfinite-types.html#4392" class="Function">is-dedekind-finite-type-Subfinite-Type</a> <a id="4521" href="univalent-combinatorics.subfinite-types.html#4521" class="Bound">f</a> <a id="4523" href="univalent-combinatorics.subfinite-types.html#4523" class="Bound">is-emb-f</a> <a id="4532" class="Symbol">=</a>
+    <a id="4538" href="univalent-combinatorics.subfinite-types.html#4045" class="Function">is-dedekind-finite-type-Subfinite-Type&#39;</a> <a id="4578" href="univalent-combinatorics.subfinite-types.html#4521" class="Bound">f</a> <a id="4580" class="Symbol">(</a><a id="4581" href="foundation-core.injective-maps.html#3331" class="Function">is-injective-is-emb</a> <a id="4601" href="univalent-combinatorics.subfinite-types.html#4523" class="Bound">is-emb-f</a><a id="4609" class="Symbol">)</a>
+
+  <a id="4614" href="univalent-combinatorics.subfinite-types.html#4614" class="Function">dedekind-finite-type-Subfinite-Type</a> <a id="4650" class="Symbol">:</a> <a id="4652" href="univalent-combinatorics.dedekind-finite-types.html#1463" class="Function">Dedekind-Finite-Type</a> <a id="4673" href="univalent-combinatorics.subfinite-types.html#4000" class="Bound">l</a>
+  <a id="4677" href="univalent-combinatorics.subfinite-types.html#4614" class="Function">dedekind-finite-type-Subfinite-Type</a> <a id="4713" class="Symbol">=</a>
+    <a id="4719" class="Symbol">(</a> <a id="4721" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a> <a id="4741" href="univalent-combinatorics.subfinite-types.html#4012" class="Bound">X</a> <a id="4743" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="4745" href="univalent-combinatorics.subfinite-types.html#4392" class="Function">is-dedekind-finite-type-Subfinite-Type</a><a id="4783" class="Symbol">)</a>
+</pre>
+<h3 id="the-cantorschröderbernstein-theorem-for-subfinite-types">The Cantor–Schröder–Bernstein theorem for subfinite types</h3>
+<p>If two subfinite types <code>X</code> and <code>Y</code> mutually embed, <code>X ↪ Y</code> and <code>Y ↪ X</code>, then
+<code>X ≃ Y</code>.</p>
+<pre class="Agda"><a id="4948" class="Keyword">module</a> <a id="4955" href="univalent-combinatorics.subfinite-types.html#4955" class="Module">_</a>
+  <a id="4959" class="Symbol">{</a><a id="4960" href="univalent-combinatorics.subfinite-types.html#4960" class="Bound">l1</a> <a id="4963" href="univalent-combinatorics.subfinite-types.html#4963" class="Bound">l2</a> <a id="4966" class="Symbol">:</a> <a id="4968" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="4973" class="Symbol">}</a> <a id="4975" class="Symbol">(</a><a id="4976" href="univalent-combinatorics.subfinite-types.html#4976" class="Bound">X</a> <a id="4978" class="Symbol">:</a> <a id="4980" href="univalent-combinatorics.subfinite-types.html#1537" class="Function">Subfinite-Type</a> <a id="4995" href="univalent-combinatorics.subfinite-types.html#4960" class="Bound">l1</a><a id="4997" class="Symbol">)</a> <a id="4999" class="Symbol">(</a><a id="5000" href="univalent-combinatorics.subfinite-types.html#5000" class="Bound">Y</a> <a id="5002" class="Symbol">:</a> <a id="5004" href="univalent-combinatorics.subfinite-types.html#1537" class="Function">Subfinite-Type</a> <a id="5019" href="univalent-combinatorics.subfinite-types.html#4963" class="Bound">l2</a><a id="5021" class="Symbol">)</a>
+  <a id="5025" class="Keyword">where</a>
+
+  <a id="5034" href="univalent-combinatorics.subfinite-types.html#5034" class="Function">Cantor-Schröder-Bernstein-Subfinite-Type</a> <a id="5075" class="Symbol">:</a>
+    <a id="5081" class="Symbol">(</a><a id="5082" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a> <a id="5102" href="univalent-combinatorics.subfinite-types.html#4976" class="Bound">X</a> <a id="5104" href="foundation-core.embeddings.html#1627" class="Function Operator">↪</a> <a id="5106" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a> <a id="5126" href="univalent-combinatorics.subfinite-types.html#5000" class="Bound">Y</a><a id="5127" class="Symbol">)</a> <a id="5129" class="Symbol">→</a>
+    <a id="5135" class="Symbol">(</a><a id="5136" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a> <a id="5156" href="univalent-combinatorics.subfinite-types.html#5000" class="Bound">Y</a> <a id="5158" href="foundation-core.embeddings.html#1627" class="Function Operator">↪</a> <a id="5160" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a> <a id="5180" href="univalent-combinatorics.subfinite-types.html#4976" class="Bound">X</a><a id="5181" class="Symbol">)</a> <a id="5183" class="Symbol">→</a>
+    <a id="5189" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a> <a id="5209" href="univalent-combinatorics.subfinite-types.html#4976" class="Bound">X</a> <a id="5211" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="5213" href="univalent-combinatorics.subfinite-types.html#1681" class="Function">type-Subfinite-Type</a> <a id="5233" href="univalent-combinatorics.subfinite-types.html#5000" class="Bound">Y</a>
+  <a id="5237" href="univalent-combinatorics.subfinite-types.html#5034" class="Function">Cantor-Schröder-Bernstein-Subfinite-Type</a> <a id="5278" class="Symbol">=</a>
+    <a id="5284" href="univalent-combinatorics.dedekind-finite-types.html#3248" class="Function">Cantor-Schröder-Bernstein-Dedekind-Finite-Type</a>
+      <a id="5337" class="Symbol">(</a> <a id="5339" href="univalent-combinatorics.subfinite-types.html#4614" class="Function">dedekind-finite-type-Subfinite-Type</a> <a id="5375" href="univalent-combinatorics.subfinite-types.html#4976" class="Bound">X</a><a id="5376" class="Symbol">)</a>
+      <a id="5384" class="Symbol">(</a> <a id="5386" href="univalent-combinatorics.subfinite-types.html#4614" class="Function">dedekind-finite-type-Subfinite-Type</a> <a id="5422" href="univalent-combinatorics.subfinite-types.html#5000" class="Bound">Y</a><a id="5423" class="Symbol">)</a>
+</pre>
+<h2 id="external-links">External links</h2>
+<ul>
+<li>
+<p><a href="https://grossack.site/2024/08/19/finiteness-in-sheaf-topoi">Finiteness in Sheaf Topoi</a>,
+  blog post by Chris Grossack</p>
+</li>
+<li>
+<p><a href="https://www.cs.bham.ac.uk/~mhe/TypeTopology/Fin.Kuratowski.html"><code>Fin.Kuratowski</code></a>
+  at TypeTopology</p>
+</li>
+<li>
+<p><a href="https://ncatlab.org/nlab/show/finite+set">finite set</a> at $n$Lab</p>
+</li>
+<li><a href="https://ncatlab.org/nlab/show/finite+object">finite object</a> at $n$Lab</li>
+<li><a href="https://en.wikipedia.org/wiki/Finite_set">Finite set</a> at Wikipedia</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

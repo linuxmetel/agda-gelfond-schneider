@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Injective maps between finite types</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="injective-maps-between-finite-types">Injective maps between finite types</h1>
+<pre class="Agda"><a id="48" class="Keyword">module</a> <a id="55" href="univalent-combinatorics.injective-maps.html" class="Module">univalent-combinatorics.injective-maps</a> <a id="94" class="Keyword">where</a>
+
+<a id="101" class="Keyword">open</a> <a id="106" class="Keyword">import</a> <a id="113" href="foundation.injective-maps.html" class="Module">foundation.injective-maps</a> <a id="139" class="Keyword">public</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="196" class="Keyword">open</a> <a id="201" class="Keyword">import</a> <a id="208" href="foundation.decidable-types.html" class="Module">foundation.decidable-types</a>
+<a id="235" class="Keyword">open</a> <a id="240" class="Keyword">import</a> <a id="247" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="273" class="Keyword">open</a> <a id="278" class="Keyword">import</a> <a id="285" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="313" class="Keyword">open</a> <a id="318" class="Keyword">import</a> <a id="325" href="univalent-combinatorics.decidable-dependent-function-types.html" class="Module">univalent-combinatorics.decidable-dependent-function-types</a>
+<a id="384" class="Keyword">open</a> <a id="389" class="Keyword">import</a> <a id="396" href="univalent-combinatorics.equality-finite-types.html" class="Module">univalent-combinatorics.equality-finite-types</a>
+<a id="442" class="Keyword">open</a> <a id="447" class="Keyword">import</a> <a id="454" href="univalent-combinatorics.finite-types.html" class="Module">univalent-combinatorics.finite-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>Injectiveness in the context of finite types enjoys further properties.</p>
+<h2 id="properties">Properties</h2>
+<pre class="Agda"><a id="is-decidable-is-injective-is-finite&#39;"></a><a id="613" href="univalent-combinatorics.injective-maps.html#613" class="Function">is-decidable-is-injective-is-finite&#39;</a> <a id="650" class="Symbol">:</a>
+  <a id="654" class="Symbol">{</a><a id="655" href="univalent-combinatorics.injective-maps.html#655" class="Bound">l1</a> <a id="658" href="univalent-combinatorics.injective-maps.html#658" class="Bound">l2</a> <a id="661" class="Symbol">:</a> <a id="663" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="668" class="Symbol">}</a> <a id="670" class="Symbol">{</a><a id="671" href="univalent-combinatorics.injective-maps.html#671" class="Bound">A</a> <a id="673" class="Symbol">:</a> <a id="675" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="678" href="univalent-combinatorics.injective-maps.html#655" class="Bound">l1</a><a id="680" class="Symbol">}</a> <a id="682" class="Symbol">{</a><a id="683" href="univalent-combinatorics.injective-maps.html#683" class="Bound">B</a> <a id="685" class="Symbol">:</a> <a id="687" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="690" href="univalent-combinatorics.injective-maps.html#658" class="Bound">l2</a><a id="692" class="Symbol">}</a> <a id="694" class="Symbol">(</a><a id="695" href="univalent-combinatorics.injective-maps.html#695" class="Bound">f</a> <a id="697" class="Symbol">:</a> <a id="699" href="univalent-combinatorics.injective-maps.html#671" class="Bound">A</a> <a id="701" class="Symbol">→</a> <a id="703" href="univalent-combinatorics.injective-maps.html#683" class="Bound">B</a><a id="704" class="Symbol">)</a> <a id="706" class="Symbol">→</a>
+  <a id="710" href="univalent-combinatorics.finite-types.html#2532" class="Function">is-finite</a> <a id="720" href="univalent-combinatorics.injective-maps.html#671" class="Bound">A</a> <a id="722" class="Symbol">→</a> <a id="724" href="univalent-combinatorics.finite-types.html#2532" class="Function">is-finite</a> <a id="734" href="univalent-combinatorics.injective-maps.html#683" class="Bound">B</a> <a id="736" class="Symbol">→</a> <a id="738" href="foundation.decidable-types.html#1905" class="Function">is-decidable</a> <a id="751" class="Symbol">((</a><a id="753" href="univalent-combinatorics.injective-maps.html#753" class="Bound">x</a> <a id="755" href="univalent-combinatorics.injective-maps.html#755" class="Bound">y</a> <a id="757" class="Symbol">:</a> <a id="759" href="univalent-combinatorics.injective-maps.html#671" class="Bound">A</a><a id="760" class="Symbol">)</a> <a id="762" class="Symbol">→</a> <a id="764" href="univalent-combinatorics.injective-maps.html#695" class="Bound">f</a> <a id="766" href="univalent-combinatorics.injective-maps.html#753" class="Bound">x</a> <a id="768" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="770" href="univalent-combinatorics.injective-maps.html#695" class="Bound">f</a> <a id="772" href="univalent-combinatorics.injective-maps.html#755" class="Bound">y</a> <a id="774" class="Symbol">→</a> <a id="776" href="univalent-combinatorics.injective-maps.html#753" class="Bound">x</a> <a id="778" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="780" href="univalent-combinatorics.injective-maps.html#755" class="Bound">y</a><a id="781" class="Symbol">)</a>
+<a id="783" href="univalent-combinatorics.injective-maps.html#613" class="Function">is-decidable-is-injective-is-finite&#39;</a> <a id="820" href="univalent-combinatorics.injective-maps.html#820" class="Bound">f</a> <a id="822" href="univalent-combinatorics.injective-maps.html#822" class="Bound">HA</a> <a id="825" href="univalent-combinatorics.injective-maps.html#825" class="Bound">HB</a> <a id="828" class="Symbol">=</a>
+  <a id="832" href="univalent-combinatorics.decidable-dependent-function-types.html#1721" class="Function">is-decidable-Π-is-finite</a> <a id="857" href="univalent-combinatorics.injective-maps.html#822" class="Bound">HA</a>
+    <a id="864" class="Symbol">(</a> <a id="866" class="Symbol">λ</a> <a id="868" href="univalent-combinatorics.injective-maps.html#868" class="Bound">x</a> <a id="870" class="Symbol">→</a>
+      <a id="878" href="univalent-combinatorics.decidable-dependent-function-types.html#1721" class="Function">is-decidable-Π-is-finite</a> <a id="903" href="univalent-combinatorics.injective-maps.html#822" class="Bound">HA</a>
+        <a id="914" class="Symbol">(</a> <a id="916" class="Symbol">λ</a> <a id="918" href="univalent-combinatorics.injective-maps.html#918" class="Bound">y</a> <a id="920" class="Symbol">→</a>
+          <a id="932" href="foundation.decidable-types.html#3767" class="Function">is-decidable-function-type</a>
+            <a id="971" class="Symbol">(</a> <a id="973" href="univalent-combinatorics.equality-finite-types.html#975" class="Function">has-decidable-equality-is-finite</a> <a id="1006" href="univalent-combinatorics.injective-maps.html#825" class="Bound">HB</a> <a id="1009" class="Symbol">(</a><a id="1010" href="univalent-combinatorics.injective-maps.html#820" class="Bound">f</a> <a id="1012" href="univalent-combinatorics.injective-maps.html#868" class="Bound">x</a><a id="1013" class="Symbol">)</a> <a id="1015" class="Symbol">(</a><a id="1016" href="univalent-combinatorics.injective-maps.html#820" class="Bound">f</a> <a id="1018" href="univalent-combinatorics.injective-maps.html#918" class="Bound">y</a><a id="1019" class="Symbol">))</a>
+            <a id="1034" class="Symbol">(</a> <a id="1036" href="univalent-combinatorics.equality-finite-types.html#975" class="Function">has-decidable-equality-is-finite</a> <a id="1069" href="univalent-combinatorics.injective-maps.html#822" class="Bound">HA</a> <a id="1072" href="univalent-combinatorics.injective-maps.html#868" class="Bound">x</a> <a id="1074" href="univalent-combinatorics.injective-maps.html#918" class="Bound">y</a><a id="1075" class="Symbol">)))</a>
+
+<a id="is-decidable-is-injective-is-finite"></a><a id="1080" href="univalent-combinatorics.injective-maps.html#1080" class="Function">is-decidable-is-injective-is-finite</a> <a id="1116" class="Symbol">:</a>
+  <a id="1120" class="Symbol">{</a><a id="1121" href="univalent-combinatorics.injective-maps.html#1121" class="Bound">l1</a> <a id="1124" href="univalent-combinatorics.injective-maps.html#1124" class="Bound">l2</a> <a id="1127" class="Symbol">:</a> <a id="1129" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1134" class="Symbol">}</a> <a id="1136" class="Symbol">{</a><a id="1137" href="univalent-combinatorics.injective-maps.html#1137" class="Bound">A</a> <a id="1139" class="Symbol">:</a> <a id="1141" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1144" href="univalent-combinatorics.injective-maps.html#1121" class="Bound">l1</a><a id="1146" class="Symbol">}</a> <a id="1148" class="Symbol">{</a><a id="1149" href="univalent-combinatorics.injective-maps.html#1149" class="Bound">B</a> <a id="1151" class="Symbol">:</a> <a id="1153" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1156" href="univalent-combinatorics.injective-maps.html#1124" class="Bound">l2</a><a id="1158" class="Symbol">}</a> <a id="1160" class="Symbol">(</a><a id="1161" href="univalent-combinatorics.injective-maps.html#1161" class="Bound">f</a> <a id="1163" class="Symbol">:</a> <a id="1165" href="univalent-combinatorics.injective-maps.html#1137" class="Bound">A</a> <a id="1167" class="Symbol">→</a> <a id="1169" href="univalent-combinatorics.injective-maps.html#1149" class="Bound">B</a><a id="1170" class="Symbol">)</a> <a id="1172" class="Symbol">→</a>
+  <a id="1176" href="univalent-combinatorics.finite-types.html#2532" class="Function">is-finite</a> <a id="1186" href="univalent-combinatorics.injective-maps.html#1137" class="Bound">A</a> <a id="1188" class="Symbol">→</a> <a id="1190" href="univalent-combinatorics.finite-types.html#2532" class="Function">is-finite</a> <a id="1200" href="univalent-combinatorics.injective-maps.html#1149" class="Bound">B</a> <a id="1202" class="Symbol">→</a> <a id="1204" href="foundation.decidable-types.html#1905" class="Function">is-decidable</a> <a id="1217" class="Symbol">(</a><a id="1218" href="foundation-core.injective-maps.html#1182" class="Function">is-injective</a> <a id="1231" href="univalent-combinatorics.injective-maps.html#1161" class="Bound">f</a><a id="1232" class="Symbol">)</a>
+<a id="1234" href="univalent-combinatorics.injective-maps.html#1080" class="Function">is-decidable-is-injective-is-finite</a> <a id="1270" href="univalent-combinatorics.injective-maps.html#1270" class="Bound">f</a> <a id="1272" href="univalent-combinatorics.injective-maps.html#1272" class="Bound">HA</a> <a id="1275" href="univalent-combinatorics.injective-maps.html#1275" class="Bound">HB</a> <a id="1278" class="Symbol">=</a>
+  <a id="1282" href="foundation.decidable-types.html#4983" class="Function">is-decidable-iff</a>
+    <a id="1303" class="Symbol">(</a> <a id="1305" class="Symbol">λ</a> <a id="1307" href="univalent-combinatorics.injective-maps.html#1307" class="Bound">p</a> <a id="1309" class="Symbol">{</a><a id="1310" href="univalent-combinatorics.injective-maps.html#1310" class="Bound">x</a><a id="1311" class="Symbol">}</a> <a id="1313" class="Symbol">{</a><a id="1314" href="univalent-combinatorics.injective-maps.html#1314" class="Bound">y</a><a id="1315" class="Symbol">}</a> <a id="1317" class="Symbol">→</a> <a id="1319" href="univalent-combinatorics.injective-maps.html#1307" class="Bound">p</a> <a id="1321" href="univalent-combinatorics.injective-maps.html#1310" class="Bound">x</a> <a id="1323" href="univalent-combinatorics.injective-maps.html#1314" class="Bound">y</a><a id="1324" class="Symbol">)</a>
+    <a id="1330" class="Symbol">(</a> <a id="1332" class="Symbol">λ</a> <a id="1334" href="univalent-combinatorics.injective-maps.html#1334" class="Bound">p</a> <a id="1336" href="univalent-combinatorics.injective-maps.html#1336" class="Bound">x</a> <a id="1338" href="univalent-combinatorics.injective-maps.html#1338" class="Bound">y</a> <a id="1340" class="Symbol">→</a> <a id="1342" href="univalent-combinatorics.injective-maps.html#1334" class="Bound">p</a><a id="1343" class="Symbol">)</a>
+    <a id="1349" class="Symbol">(</a> <a id="1351" href="univalent-combinatorics.injective-maps.html#613" class="Function">is-decidable-is-injective-is-finite&#39;</a> <a id="1388" href="univalent-combinatorics.injective-maps.html#1270" class="Bound">f</a> <a id="1390" href="univalent-combinatorics.injective-maps.html#1272" class="Bound">HA</a> <a id="1393" href="univalent-combinatorics.injective-maps.html#1275" class="Bound">HB</a><a id="1395" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opposite rings</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="opposite-rings">Opposite rings</h1>
+<pre class="Agda"><a id="27" class="Keyword">module</a> <a id="34" href="ring-theory.opposite-rings.html" class="Module">ring-theory.opposite-rings</a> <a id="61" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="117" class="Keyword">open</a> <a id="122" class="Keyword">import</a> <a id="129" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="161" class="Keyword">open</a> <a id="166" class="Keyword">import</a> <a id="173" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="199" class="Keyword">open</a> <a id="204" class="Keyword">import</a> <a id="211" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="239" class="Keyword">open</a> <a id="244" class="Keyword">import</a> <a id="251" href="ring-theory.rings.html" class="Module">ring-theory.rings</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The
+<strong>opposite</strong>
+of a <a href="ring-theory.rings.html">ring</a> <a href="GelfondSchneider.Gelfond.Conclusion.Nodes.html#R"><code>R</code></a> is a ring with the same underlying
+<a href="group-theory.abelian-groups.html">abelian group</a>, but with multiplication given
+by <code>x·y := yx</code>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="588" class="Keyword">module</a> <a id="595" href="ring-theory.opposite-rings.html#595" class="Module">_</a>
+  <a id="599" class="Symbol">{</a><a id="600" href="ring-theory.opposite-rings.html#600" class="Bound">l</a> <a id="602" class="Symbol">:</a> <a id="604" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="609" class="Symbol">}</a> <a id="611" class="Symbol">(</a><a id="612" href="ring-theory.opposite-rings.html#612" class="Bound">R</a> <a id="614" class="Symbol">:</a> <a id="616" href="ring-theory.rings.html#2303" class="Function">Ring</a> <a id="621" href="ring-theory.opposite-rings.html#600" class="Bound">l</a><a id="622" class="Symbol">)</a>
+  <a id="626" class="Keyword">where</a>
+
+  <a id="635" href="ring-theory.opposite-rings.html#635" class="Function">op-Ring</a> <a id="643" class="Symbol">:</a> <a id="645" href="ring-theory.rings.html#2303" class="Function">Ring</a> <a id="650" href="ring-theory.opposite-rings.html#600" class="Bound">l</a>
+  <a id="654" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="658" href="ring-theory.opposite-rings.html#635" class="Function">op-Ring</a> <a id="666" class="Symbol">=</a> <a id="668" href="ring-theory.rings.html#2417" class="Function">ab-Ring</a> <a id="676" href="ring-theory.opposite-rings.html#612" class="Bound">R</a>
+  <a id="680" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="684" class="Symbol">(</a><a id="685" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="689" class="Symbol">(</a><a id="690" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="694" href="ring-theory.opposite-rings.html#635" class="Function">op-Ring</a><a id="701" class="Symbol">))</a> <a id="704" class="Symbol">=</a> <a id="706" href="ring-theory.rings.html#11066" class="Function">mul-Ring&#39;</a> <a id="716" href="ring-theory.opposite-rings.html#612" class="Bound">R</a>
+  <a id="720" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="724" class="Symbol">(</a><a id="725" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="729" class="Symbol">(</a><a id="730" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="734" href="ring-theory.opposite-rings.html#635" class="Function">op-Ring</a><a id="741" class="Symbol">))</a> <a id="744" href="ring-theory.opposite-rings.html#744" class="Bound">x</a> <a id="746" href="ring-theory.opposite-rings.html#746" class="Bound">y</a> <a id="748" href="ring-theory.opposite-rings.html#748" class="Bound">z</a> <a id="750" class="Symbol">=</a> <a id="752" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="756" class="Symbol">(</a><a id="757" href="ring-theory.rings.html#11304" class="Function">associative-mul-Ring</a> <a id="778" href="ring-theory.opposite-rings.html#612" class="Bound">R</a> <a id="780" href="ring-theory.opposite-rings.html#748" class="Bound">z</a> <a id="782" href="ring-theory.opposite-rings.html#746" class="Bound">y</a> <a id="784" href="ring-theory.opposite-rings.html#744" class="Bound">x</a><a id="785" class="Symbol">)</a>
+  <a id="789" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="793" class="Symbol">(</a><a id="794" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="798" class="Symbol">(</a><a id="799" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="803" class="Symbol">(</a><a id="804" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="808" href="ring-theory.opposite-rings.html#635" class="Function">op-Ring</a><a id="815" class="Symbol">)))</a> <a id="819" class="Symbol">=</a> <a id="821" href="ring-theory.rings.html#12366" class="Function">one-Ring</a> <a id="830" href="ring-theory.opposite-rings.html#612" class="Bound">R</a>
+  <a id="834" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="838" class="Symbol">(</a><a id="839" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="843" class="Symbol">(</a><a id="844" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="848" class="Symbol">(</a><a id="849" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="853" class="Symbol">(</a><a id="854" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="858" href="ring-theory.opposite-rings.html#635" class="Function">op-Ring</a><a id="865" class="Symbol">))))</a> <a id="870" class="Symbol">=</a> <a id="872" href="ring-theory.rings.html#12597" class="Function">right-unit-law-mul-Ring</a> <a id="896" href="ring-theory.opposite-rings.html#612" class="Bound">R</a>
+  <a id="900" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="904" class="Symbol">(</a><a id="905" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="909" class="Symbol">(</a><a id="910" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="914" class="Symbol">(</a><a id="915" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="919" class="Symbol">(</a><a id="920" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="924" href="ring-theory.opposite-rings.html#635" class="Function">op-Ring</a><a id="931" class="Symbol">))))</a> <a id="936" class="Symbol">=</a> <a id="938" href="ring-theory.rings.html#12444" class="Function">left-unit-law-mul-Ring</a> <a id="961" href="ring-theory.opposite-rings.html#612" class="Bound">R</a>
+  <a id="965" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="969" class="Symbol">(</a><a id="970" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="974" class="Symbol">(</a><a id="975" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="979" class="Symbol">(</a><a id="980" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="984" href="ring-theory.opposite-rings.html#635" class="Function">op-Ring</a><a id="991" class="Symbol">)))</a> <a id="995" href="ring-theory.opposite-rings.html#995" class="Bound">x</a> <a id="997" href="ring-theory.opposite-rings.html#997" class="Bound">y</a> <a id="999" href="ring-theory.opposite-rings.html#999" class="Bound">z</a> <a id="1001" class="Symbol">=</a> <a id="1003" href="ring-theory.rings.html#11831" class="Function">right-distributive-mul-add-Ring</a> <a id="1035" href="ring-theory.opposite-rings.html#612" class="Bound">R</a> <a id="1037" href="ring-theory.opposite-rings.html#997" class="Bound">y</a> <a id="1039" href="ring-theory.opposite-rings.html#999" class="Bound">z</a> <a id="1041" href="ring-theory.opposite-rings.html#995" class="Bound">x</a>
+  <a id="1045" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1049" class="Symbol">(</a><a id="1050" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1054" class="Symbol">(</a><a id="1055" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1059" class="Symbol">(</a><a id="1060" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1064" href="ring-theory.opposite-rings.html#635" class="Function">op-Ring</a><a id="1071" class="Symbol">)))</a> <a id="1075" href="ring-theory.opposite-rings.html#1075" class="Bound">x</a> <a id="1077" href="ring-theory.opposite-rings.html#1077" class="Bound">y</a> <a id="1079" href="ring-theory.opposite-rings.html#1079" class="Bound">z</a> <a id="1081" class="Symbol">=</a> <a id="1083" href="ring-theory.rings.html#11629" class="Function">left-distributive-mul-add-Ring</a> <a id="1114" href="ring-theory.opposite-rings.html#612" class="Bound">R</a> <a id="1116" href="ring-theory.opposite-rings.html#1079" class="Bound">z</a> <a id="1118" href="ring-theory.opposite-rings.html#1075" class="Bound">x</a> <a id="1120" href="ring-theory.opposite-rings.html#1077" class="Bound">y</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

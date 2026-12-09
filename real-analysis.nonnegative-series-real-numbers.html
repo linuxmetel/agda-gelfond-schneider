@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonnegative series in the real numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="nonnegative-series-in-the-real-numbers">Nonnegative series in the real numbers</h1>
+<pre class="Agda"><a id="51" class="Keyword">module</a> <a id="58" href="real-analysis.nonnegative-series-real-numbers.html" class="Module">real-analysis.nonnegative-series-real-numbers</a> <a id="104" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="160" class="Keyword">open</a> <a id="165" class="Keyword">import</a> <a id="172" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="214" class="Keyword">open</a> <a id="219" class="Keyword">import</a> <a id="226" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="258" class="Keyword">open</a> <a id="263" class="Keyword">import</a> <a id="270" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="313" class="Keyword">open</a> <a id="318" class="Keyword">import</a> <a id="325" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="351" class="Keyword">open</a> <a id="356" class="Keyword">import</a> <a id="363" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="387" class="Keyword">open</a> <a id="392" class="Keyword">import</a> <a id="399" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="427" class="Keyword">open</a> <a id="432" class="Keyword">import</a> <a id="439" href="order-theory.increasing-sequences-posets.html" class="Module">order-theory.increasing-sequences-posets</a>
+
+<a id="481" class="Keyword">open</a> <a id="486" class="Keyword">import</a> <a id="493" href="real-analysis.series-real-numbers.html" class="Module">real-analysis.series-real-numbers</a>
+
+<a id="528" class="Keyword">open</a> <a id="533" class="Keyword">import</a> <a id="540" href="real-numbers.absolute-value-real-numbers.html" class="Module">real-numbers.absolute-value-real-numbers</a>
+<a id="581" class="Keyword">open</a> <a id="586" class="Keyword">import</a> <a id="593" href="real-numbers.addition-nonnegative-real-numbers.html" class="Module">real-numbers.addition-nonnegative-real-numbers</a>
+<a id="640" class="Keyword">open</a> <a id="645" class="Keyword">import</a> <a id="652" href="real-numbers.inequality-real-numbers.html" class="Module">real-numbers.inequality-real-numbers</a>
+<a id="689" class="Keyword">open</a> <a id="694" class="Keyword">import</a> <a id="701" href="real-numbers.nonnegative-real-numbers.html" class="Module">real-numbers.nonnegative-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <a href="real-analysis.series-real-numbers.html">series in ℝ</a> is
+<strong>nonnegative</strong>
+if each of its terms is <a href="real-numbers.nonnegative-real-numbers.html">nonnegative</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="is-nonnegative-prop-series-ℝ"></a><a id="1012" href="real-analysis.nonnegative-series-real-numbers.html#1012" class="Function">is-nonnegative-prop-series-ℝ</a> <a id="1041" class="Symbol">:</a> <a id="1043" class="Symbol">{</a><a id="1044" href="real-analysis.nonnegative-series-real-numbers.html#1044" class="Bound">l</a> <a id="1046" class="Symbol">:</a> <a id="1048" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1053" class="Symbol">}</a> <a id="1055" class="Symbol">→</a> <a id="1057" href="real-analysis.series-real-numbers.html#1352" class="Function">series-ℝ</a> <a id="1066" href="real-analysis.nonnegative-series-real-numbers.html#1044" class="Bound">l</a> <a id="1068" class="Symbol">→</a> <a id="1070" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1075" href="real-analysis.nonnegative-series-real-numbers.html#1044" class="Bound">l</a>
+<a id="1077" href="real-analysis.nonnegative-series-real-numbers.html#1012" class="Function">is-nonnegative-prop-series-ℝ</a> <a id="1106" href="real-analysis.nonnegative-series-real-numbers.html#1106" class="Bound">σ</a> <a id="1108" class="Symbol">=</a>
+  <a id="1112" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a> <a id="1119" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="1121" class="Symbol">(λ</a> <a id="1124" href="real-analysis.nonnegative-series-real-numbers.html#1124" class="Bound">n</a> <a id="1126" class="Symbol">→</a> <a id="1128" href="real-numbers.nonnegative-real-numbers.html#2117" class="Function">is-nonnegative-prop-ℝ</a> <a id="1150" class="Symbol">(</a><a id="1151" href="real-analysis.series-real-numbers.html#1540" class="Function">term-series-ℝ</a> <a id="1165" href="real-analysis.nonnegative-series-real-numbers.html#1106" class="Bound">σ</a> <a id="1167" href="real-analysis.nonnegative-series-real-numbers.html#1124" class="Bound">n</a><a id="1168" class="Symbol">))</a>
+
+<a id="is-nonnegative-series-ℝ"></a><a id="1172" href="real-analysis.nonnegative-series-real-numbers.html#1172" class="Function">is-nonnegative-series-ℝ</a> <a id="1196" class="Symbol">:</a> <a id="1198" class="Symbol">{</a><a id="1199" href="real-analysis.nonnegative-series-real-numbers.html#1199" class="Bound">l</a> <a id="1201" class="Symbol">:</a> <a id="1203" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1208" class="Symbol">}</a> <a id="1210" class="Symbol">→</a> <a id="1212" href="real-analysis.series-real-numbers.html#1352" class="Function">series-ℝ</a> <a id="1221" href="real-analysis.nonnegative-series-real-numbers.html#1199" class="Bound">l</a> <a id="1223" class="Symbol">→</a> <a id="1225" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1228" href="real-analysis.nonnegative-series-real-numbers.html#1199" class="Bound">l</a>
+<a id="1230" href="real-analysis.nonnegative-series-real-numbers.html#1172" class="Function">is-nonnegative-series-ℝ</a> <a id="1254" href="real-analysis.nonnegative-series-real-numbers.html#1254" class="Bound">σ</a> <a id="1256" class="Symbol">=</a> <a id="1258" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1268" class="Symbol">(</a><a id="1269" href="real-analysis.nonnegative-series-real-numbers.html#1012" class="Function">is-nonnegative-prop-series-ℝ</a> <a id="1298" href="real-analysis.nonnegative-series-real-numbers.html#1254" class="Bound">σ</a><a id="1299" class="Symbol">)</a>
+</pre>
+<h3 id="if-the-terms-of-a-series-of-real-numbers-are-nonnegative-the-partial-sums-are-monotonic">If the terms of a series of real numbers are nonnegative, the partial sums are monotonic</h3>
+<pre class="Agda"><a id="1408" class="Keyword">abstract</a>
+  <a id="is-increasing-partial-sum-is-nonnegative-term-series-ℝ"></a><a id="1419" href="real-analysis.nonnegative-series-real-numbers.html#1419" class="Function">is-increasing-partial-sum-is-nonnegative-term-series-ℝ</a> <a id="1474" class="Symbol">:</a>
+    <a id="1480" class="Symbol">{</a><a id="1481" href="real-analysis.nonnegative-series-real-numbers.html#1481" class="Bound">l</a> <a id="1483" class="Symbol">:</a> <a id="1485" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1490" class="Symbol">}</a> <a id="1492" class="Symbol">(</a><a id="1493" href="real-analysis.nonnegative-series-real-numbers.html#1493" class="Bound">σ</a> <a id="1495" class="Symbol">:</a> <a id="1497" href="real-analysis.series-real-numbers.html#1352" class="Function">series-ℝ</a> <a id="1506" href="real-analysis.nonnegative-series-real-numbers.html#1481" class="Bound">l</a><a id="1507" class="Symbol">)</a> <a id="1509" class="Symbol">→</a>
+    <a id="1515" href="real-analysis.nonnegative-series-real-numbers.html#1172" class="Function">is-nonnegative-series-ℝ</a> <a id="1539" href="real-analysis.nonnegative-series-real-numbers.html#1493" class="Bound">σ</a> <a id="1541" class="Symbol">→</a>
+    <a id="1547" href="order-theory.increasing-sequences-posets.html#1605" class="Function">is-increasing-sequence-Poset</a> <a id="1576" class="Symbol">(</a><a id="1577" href="real-numbers.inequality-real-numbers.html#7797" class="Function">ℝ-Poset</a> <a id="1585" href="real-analysis.nonnegative-series-real-numbers.html#1481" class="Bound">l</a><a id="1586" class="Symbol">)</a> <a id="1588" class="Symbol">(</a><a id="1589" href="real-analysis.series-real-numbers.html#1637" class="Function">partial-sum-series-ℝ</a> <a id="1610" href="real-analysis.nonnegative-series-real-numbers.html#1493" class="Bound">σ</a><a id="1611" class="Symbol">)</a>
+  <a id="1615" href="real-analysis.nonnegative-series-real-numbers.html#1419" class="Function">is-increasing-partial-sum-is-nonnegative-term-series-ℝ</a> <a id="1670" class="Symbol">{</a><a id="1671" href="real-analysis.nonnegative-series-real-numbers.html#1671" class="Bound">l</a><a id="1672" class="Symbol">}</a> <a id="1674" href="real-analysis.nonnegative-series-real-numbers.html#1674" class="Bound">σ</a> <a id="1676" href="real-analysis.nonnegative-series-real-numbers.html#1676" class="Bound">H</a> <a id="1678" class="Symbol">=</a>
+    <a id="1684" href="order-theory.increasing-sequences-posets.html#4138" class="Function">is-increasing-leq-succ-sequence-Poset</a>
+      <a id="1728" class="Symbol">(</a> <a id="1730" href="real-numbers.inequality-real-numbers.html#7797" class="Function">ℝ-Poset</a> <a id="1738" href="real-analysis.nonnegative-series-real-numbers.html#1671" class="Bound">l</a><a id="1739" class="Symbol">)</a>
+      <a id="1747" class="Symbol">(</a> <a id="1749" href="real-analysis.series-real-numbers.html#1637" class="Function">partial-sum-series-ℝ</a> <a id="1770" href="real-analysis.nonnegative-series-real-numbers.html#1674" class="Bound">σ</a><a id="1771" class="Symbol">)</a>
+      <a id="1779" class="Symbol">(</a> <a id="1781" class="Symbol">λ</a> <a id="1783" href="real-analysis.nonnegative-series-real-numbers.html#1783" class="Bound">n</a> <a id="1785" class="Symbol">→</a> <a id="1787" href="real-numbers.addition-nonnegative-real-numbers.html#3973" class="Function">leq-left-add-real-ℝ⁰⁺</a> <a id="1809" class="Symbol">_</a> <a id="1811" class="Symbol">(</a><a id="1812" href="real-analysis.series-real-numbers.html#1540" class="Function">term-series-ℝ</a> <a id="1826" href="real-analysis.nonnegative-series-real-numbers.html#1674" class="Bound">σ</a> <a id="1828" href="real-analysis.nonnegative-series-real-numbers.html#1783" class="Bound">n</a> <a id="1830" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1832" href="real-analysis.nonnegative-series-real-numbers.html#1676" class="Bound">H</a> <a id="1834" href="real-analysis.nonnegative-series-real-numbers.html#1783" class="Bound">n</a><a id="1835" class="Symbol">))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complete metric abelian groups</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="complete-metric-abelian-groups">Complete metric abelian groups</h1>
+<pre class="Agda"><a id="43" class="Keyword">module</a> <a id="50" href="analysis.complete-metric-abelian-groups.html" class="Module">analysis.complete-metric-abelian-groups</a> <a id="90" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="146" class="Keyword">open</a> <a id="151" class="Keyword">import</a> <a id="158" href="analysis.metric-abelian-groups.html" class="Module">analysis.metric-abelian-groups</a>
+
+<a id="190" class="Keyword">open</a> <a id="195" class="Keyword">import</a> <a id="202" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="234" class="Keyword">open</a> <a id="239" class="Keyword">import</a> <a id="246" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="270" class="Keyword">open</a> <a id="275" class="Keyword">import</a> <a id="282" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="302" class="Keyword">open</a> <a id="307" class="Keyword">import</a> <a id="314" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="342" class="Keyword">open</a> <a id="347" class="Keyword">import</a> <a id="354" href="metric-spaces.complete-metric-spaces.html" class="Module">metric-spaces.complete-metric-spaces</a>
+<a id="391" class="Keyword">open</a> <a id="396" class="Keyword">import</a> <a id="403" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>complete metric abelian group</strong> is a
+<a href="analysis.metric-abelian-groups.html">metric abelian group</a> whose associated
+<a href="metric-spaces.metric-spaces.html">metric space</a> is
+<a href="metric-spaces.complete-metric-spaces.html">complete</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="is-complete-prop-Metric-Ab"></a><a id="735" href="analysis.complete-metric-abelian-groups.html#735" class="Function">is-complete-prop-Metric-Ab</a> <a id="762" class="Symbol">:</a> <a id="764" class="Symbol">{</a><a id="765" href="analysis.complete-metric-abelian-groups.html#765" class="Bound">l1</a> <a id="768" href="analysis.complete-metric-abelian-groups.html#768" class="Bound">l2</a> <a id="771" class="Symbol">:</a> <a id="773" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="778" class="Symbol">}</a> <a id="780" class="Symbol">→</a> <a id="782" href="analysis.metric-abelian-groups.html#2276" class="Function">Metric-Ab</a> <a id="792" href="analysis.complete-metric-abelian-groups.html#765" class="Bound">l1</a> <a id="795" href="analysis.complete-metric-abelian-groups.html#768" class="Bound">l2</a> <a id="798" class="Symbol">→</a> <a id="800" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="805" class="Symbol">(</a><a id="806" href="analysis.complete-metric-abelian-groups.html#765" class="Bound">l1</a> <a id="809" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="811" href="analysis.complete-metric-abelian-groups.html#768" class="Bound">l2</a><a id="813" class="Symbol">)</a>
+<a id="815" href="analysis.complete-metric-abelian-groups.html#735" class="Function">is-complete-prop-Metric-Ab</a> <a id="842" href="analysis.complete-metric-abelian-groups.html#842" class="Bound">G</a> <a id="844" class="Symbol">=</a>
+  <a id="848" href="metric-spaces.complete-metric-spaces.html#2056" class="Function">is-complete-prop-Metric-Space</a> <a id="878" class="Symbol">(</a><a id="879" href="analysis.metric-abelian-groups.html#4775" class="Function">metric-space-Metric-Ab</a> <a id="902" href="analysis.complete-metric-abelian-groups.html#842" class="Bound">G</a><a id="903" class="Symbol">)</a>
+
+<a id="is-complete-Metric-Ab"></a><a id="906" href="analysis.complete-metric-abelian-groups.html#906" class="Function">is-complete-Metric-Ab</a> <a id="928" class="Symbol">:</a> <a id="930" class="Symbol">{</a><a id="931" href="analysis.complete-metric-abelian-groups.html#931" class="Bound">l1</a> <a id="934" href="analysis.complete-metric-abelian-groups.html#934" class="Bound">l2</a> <a id="937" class="Symbol">:</a> <a id="939" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="944" class="Symbol">}</a> <a id="946" class="Symbol">→</a> <a id="948" href="analysis.metric-abelian-groups.html#2276" class="Function">Metric-Ab</a> <a id="958" href="analysis.complete-metric-abelian-groups.html#931" class="Bound">l1</a> <a id="961" href="analysis.complete-metric-abelian-groups.html#934" class="Bound">l2</a> <a id="964" class="Symbol">→</a> <a id="966" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="969" class="Symbol">(</a><a id="970" href="analysis.complete-metric-abelian-groups.html#931" class="Bound">l1</a> <a id="973" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="975" href="analysis.complete-metric-abelian-groups.html#934" class="Bound">l2</a><a id="977" class="Symbol">)</a>
+<a id="979" href="analysis.complete-metric-abelian-groups.html#906" class="Function">is-complete-Metric-Ab</a> <a id="1001" href="analysis.complete-metric-abelian-groups.html#1001" class="Bound">G</a> <a id="1003" class="Symbol">=</a> <a id="1005" href="metric-spaces.complete-metric-spaces.html#2260" class="Function">is-complete-Metric-Space</a> <a id="1030" class="Symbol">(</a><a id="1031" href="analysis.metric-abelian-groups.html#4775" class="Function">metric-space-Metric-Ab</a> <a id="1054" href="analysis.complete-metric-abelian-groups.html#1001" class="Bound">G</a><a id="1055" class="Symbol">)</a>
+
+<a id="Complete-Metric-Ab"></a><a id="1058" href="analysis.complete-metric-abelian-groups.html#1058" class="Function">Complete-Metric-Ab</a> <a id="1077" class="Symbol">:</a> <a id="1079" class="Symbol">(</a><a id="1080" href="analysis.complete-metric-abelian-groups.html#1080" class="Bound">l1</a> <a id="1083" href="analysis.complete-metric-abelian-groups.html#1083" class="Bound">l2</a> <a id="1086" class="Symbol">:</a> <a id="1088" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1093" class="Symbol">)</a> <a id="1095" class="Symbol">→</a> <a id="1097" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1100" class="Symbol">(</a><a id="1101" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1106" href="analysis.complete-metric-abelian-groups.html#1080" class="Bound">l1</a> <a id="1109" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1111" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1116" href="analysis.complete-metric-abelian-groups.html#1083" class="Bound">l2</a><a id="1118" class="Symbol">)</a>
+<a id="1120" href="analysis.complete-metric-abelian-groups.html#1058" class="Function">Complete-Metric-Ab</a> <a id="1139" href="analysis.complete-metric-abelian-groups.html#1139" class="Bound">l1</a> <a id="1142" href="analysis.complete-metric-abelian-groups.html#1142" class="Bound">l2</a> <a id="1145" class="Symbol">=</a> <a id="1147" href="foundation-core.subtypes.html#1831" class="Function">type-subtype</a> <a id="1160" class="Symbol">(</a><a id="1161" href="analysis.complete-metric-abelian-groups.html#735" class="Function">is-complete-prop-Metric-Ab</a> <a id="1188" class="Symbol">{</a><a id="1189" href="analysis.complete-metric-abelian-groups.html#1139" class="Bound">l1</a><a id="1191" class="Symbol">}</a> <a id="1193" class="Symbol">{</a><a id="1194" href="analysis.complete-metric-abelian-groups.html#1142" class="Bound">l2</a><a id="1196" class="Symbol">})</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<pre class="Agda"><a id="1227" class="Keyword">module</a> <a id="1234" href="analysis.complete-metric-abelian-groups.html#1234" class="Module">_</a>
+  <a id="1238" class="Symbol">{</a><a id="1239" href="analysis.complete-metric-abelian-groups.html#1239" class="Bound">l1</a> <a id="1242" href="analysis.complete-metric-abelian-groups.html#1242" class="Bound">l2</a> <a id="1245" class="Symbol">:</a> <a id="1247" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1252" class="Symbol">}</a>
+  <a id="1256" class="Symbol">(</a><a id="1257" href="analysis.complete-metric-abelian-groups.html#1257" class="Bound">G</a> <a id="1259" class="Symbol">:</a> <a id="1261" href="analysis.complete-metric-abelian-groups.html#1058" class="Function">Complete-Metric-Ab</a> <a id="1280" href="analysis.complete-metric-abelian-groups.html#1239" class="Bound">l1</a> <a id="1283" href="analysis.complete-metric-abelian-groups.html#1242" class="Bound">l2</a><a id="1285" class="Symbol">)</a>
+  <a id="1289" class="Keyword">where</a>
+
+  <a id="1298" href="analysis.complete-metric-abelian-groups.html#1298" class="Function">metric-ab-Complete-Metric-Ab</a> <a id="1327" class="Symbol">:</a> <a id="1329" href="analysis.metric-abelian-groups.html#2276" class="Function">Metric-Ab</a> <a id="1339" href="analysis.complete-metric-abelian-groups.html#1239" class="Bound">l1</a> <a id="1342" href="analysis.complete-metric-abelian-groups.html#1242" class="Bound">l2</a>
+  <a id="1347" href="analysis.complete-metric-abelian-groups.html#1298" class="Function">metric-ab-Complete-Metric-Ab</a> <a id="1376" class="Symbol">=</a> <a id="1378" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1382" href="analysis.complete-metric-abelian-groups.html#1257" class="Bound">G</a>
+
+  <a id="1387" href="analysis.complete-metric-abelian-groups.html#1387" class="Function">metric-space-Complete-Metric-Ab</a> <a id="1419" class="Symbol">:</a> <a id="1421" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1434" href="analysis.complete-metric-abelian-groups.html#1239" class="Bound">l1</a> <a id="1437" href="analysis.complete-metric-abelian-groups.html#1242" class="Bound">l2</a>
+  <a id="1442" href="analysis.complete-metric-abelian-groups.html#1387" class="Function">metric-space-Complete-Metric-Ab</a> <a id="1474" class="Symbol">=</a>
+    <a id="1480" href="analysis.metric-abelian-groups.html#4775" class="Function">metric-space-Metric-Ab</a> <a id="1503" href="analysis.complete-metric-abelian-groups.html#1298" class="Function">metric-ab-Complete-Metric-Ab</a>
+
+  <a id="1535" href="analysis.complete-metric-abelian-groups.html#1535" class="Function">complete-metric-space-Complete-Metric-Ab</a> <a id="1576" class="Symbol">:</a> <a id="1578" href="metric-spaces.complete-metric-spaces.html#2620" class="Function">Complete-Metric-Space</a> <a id="1600" href="analysis.complete-metric-abelian-groups.html#1239" class="Bound">l1</a> <a id="1603" href="analysis.complete-metric-abelian-groups.html#1242" class="Bound">l2</a>
+  <a id="1608" href="analysis.complete-metric-abelian-groups.html#1535" class="Function">complete-metric-space-Complete-Metric-Ab</a> <a id="1649" class="Symbol">=</a>
+    <a id="1655" class="Symbol">(</a> <a id="1657" href="analysis.complete-metric-abelian-groups.html#1387" class="Function">metric-space-Complete-Metric-Ab</a> <a id="1689" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1691" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1695" href="analysis.complete-metric-abelian-groups.html#1257" class="Bound">G</a><a id="1696" class="Symbol">)</a>
+
+  <a id="1701" href="analysis.complete-metric-abelian-groups.html#1701" class="Function">type-Complete-Metric-Ab</a> <a id="1725" class="Symbol">:</a> <a id="1727" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1730" href="analysis.complete-metric-abelian-groups.html#1239" class="Bound">l1</a>
+  <a id="1735" href="analysis.complete-metric-abelian-groups.html#1701" class="Function">type-Complete-Metric-Ab</a> <a id="1759" class="Symbol">=</a> <a id="1761" href="analysis.metric-abelian-groups.html#2584" class="Function">type-Metric-Ab</a> <a id="1776" href="analysis.complete-metric-abelian-groups.html#1298" class="Function">metric-ab-Complete-Metric-Ab</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pointwise ε-δ continuous endomaps on the real numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="pointwise-ε-δ-continuous-endomaps-on-the-real-numbers">Pointwise ε-δ continuous endomaps on the real numbers</h1>
+<pre class="Agda"><a id="66" class="Keyword">module</a> <a id="73" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html" class="Module">real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers</a> <a id="143" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="199" class="Keyword">open</a> <a id="204" class="Keyword">import</a> <a id="211" href="foundation.axiom-of-countable-choice.html" class="Module">foundation.axiom-of-countable-choice</a>
+<a id="248" class="Keyword">open</a> <a id="253" class="Keyword">import</a> <a id="260" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="292" class="Keyword">open</a> <a id="297" class="Keyword">import</a> <a id="304" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="328" class="Keyword">open</a> <a id="333" class="Keyword">import</a> <a id="340" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="360" class="Keyword">open</a> <a id="365" class="Keyword">import</a> <a id="372" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="400" class="Keyword">open</a> <a id="405" class="Keyword">import</a> <a id="412" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html" class="Module">metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces</a>
+
+<a id="481" class="Keyword">open</a> <a id="486" class="Keyword">import</a> <a id="493" href="real-numbers.dedekind-real-numbers.html" class="Module">real-numbers.dedekind-real-numbers</a>
+<a id="528" class="Keyword">open</a> <a id="533" class="Keyword">import</a> <a id="540" href="real-numbers.metric-space-of-real-numbers.html" class="Module">real-numbers.metric-space-of-real-numbers</a>
+<a id="582" class="Keyword">open</a> <a id="587" class="Keyword">import</a> <a id="594" href="real-numbers.pointwise-continuous-endomaps-real-numbers.html" class="Module">real-numbers.pointwise-continuous-endomaps-real-numbers</a>
+<a id="650" class="Keyword">open</a> <a id="655" class="Keyword">import</a> <a id="662" href="real-numbers.uniformly-continuous-endomaps-real-numbers.html" class="Module">real-numbers.uniformly-continuous-endomaps-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A
+<strong>pointwise ε-δ continuous</strong>
+<a href="foundation.endomorphisms.html">endomap</a> on the
+<a href="real-numbers.dedekind-real-numbers.html">real numbers</a> is a
+<a href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html">pointwise ε-δ continuous function</a>
+from the
+<a href="real-numbers.metric-space-of-real-numbers.html">metric space of real numbers</a> to
+itself.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="1192" class="Keyword">module</a> <a id="1199" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1199" class="Module">_</a>
+  <a id="1203" class="Symbol">{</a><a id="1204" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1204" class="Bound">l1</a> <a id="1207" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1207" class="Bound">l2</a> <a id="1210" class="Symbol">:</a> <a id="1212" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1217" class="Symbol">}</a>
+  <a id="1221" class="Symbol">(</a><a id="1222" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1222" class="Bound">f</a> <a id="1224" class="Symbol">:</a> <a id="1226" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="1228" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1204" class="Bound">l1</a> <a id="1231" class="Symbol">→</a> <a id="1233" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="1235" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1207" class="Bound">l2</a><a id="1237" class="Symbol">)</a>
+  <a id="1241" class="Keyword">where</a>
+
+  <a id="1250" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1250" class="Function">is-pointwise-ε-δ-continuous-prop-endomap-ℝ</a> <a id="1293" class="Symbol">:</a> <a id="1295" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1300" class="Symbol">(</a><a id="1301" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1306" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1204" class="Bound">l1</a> <a id="1309" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1311" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1207" class="Bound">l2</a><a id="1313" class="Symbol">)</a>
+  <a id="1317" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1250" class="Function">is-pointwise-ε-δ-continuous-prop-endomap-ℝ</a> <a id="1360" class="Symbol">=</a>
+    <a id="1366" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1146" class="Function">is-pointwise-ε-δ-continuous-prop-map-Metric-Space</a>
+      <a id="1422" class="Symbol">(</a> <a id="1424" href="real-numbers.metric-space-of-real-numbers.html#8846" class="Function">metric-space-ℝ</a> <a id="1439" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1204" class="Bound">l1</a><a id="1441" class="Symbol">)</a>
+      <a id="1449" class="Symbol">(</a> <a id="1451" href="real-numbers.metric-space-of-real-numbers.html#8846" class="Function">metric-space-ℝ</a> <a id="1466" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1207" class="Bound">l2</a><a id="1468" class="Symbol">)</a>
+      <a id="1476" class="Symbol">(</a> <a id="1478" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1222" class="Bound">f</a><a id="1479" class="Symbol">)</a>
+
+  <a id="1484" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1484" class="Function">is-pointwise-ε-δ-continuous-endomap-ℝ</a> <a id="1522" class="Symbol">:</a> <a id="1524" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1527" class="Symbol">(</a><a id="1528" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1533" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1204" class="Bound">l1</a> <a id="1536" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1538" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1207" class="Bound">l2</a><a id="1540" class="Symbol">)</a>
+  <a id="1544" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1484" class="Function">is-pointwise-ε-δ-continuous-endomap-ℝ</a> <a id="1582" class="Symbol">=</a>
+    <a id="1588" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1598" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1250" class="Function">is-pointwise-ε-δ-continuous-prop-endomap-ℝ</a>
+
+<a id="pointwise-ε-δ-continuous-endomap-ℝ"></a><a id="1642" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1642" class="Function">pointwise-ε-δ-continuous-endomap-ℝ</a> <a id="1677" class="Symbol">:</a> <a id="1679" class="Symbol">(</a><a id="1680" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1680" class="Bound">l1</a> <a id="1683" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1683" class="Bound">l2</a> <a id="1686" class="Symbol">:</a> <a id="1688" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1693" class="Symbol">)</a> <a id="1695" class="Symbol">→</a> <a id="1697" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1700" class="Symbol">(</a><a id="1701" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1706" class="Symbol">(</a><a id="1707" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1680" class="Bound">l1</a> <a id="1710" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1712" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1683" class="Bound">l2</a><a id="1714" class="Symbol">))</a>
+<a id="1717" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1642" class="Function">pointwise-ε-δ-continuous-endomap-ℝ</a> <a id="1752" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1752" class="Bound">l1</a> <a id="1755" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1755" class="Bound">l2</a> <a id="1758" class="Symbol">=</a>
+  <a id="1762" href="foundation-core.subtypes.html#1831" class="Function">type-subtype</a> <a id="1775" class="Symbol">(</a><a id="1776" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1250" class="Function">is-pointwise-ε-δ-continuous-prop-endomap-ℝ</a> <a id="1819" class="Symbol">{</a><a id="1820" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1752" class="Bound">l1</a><a id="1822" class="Symbol">}</a> <a id="1824" class="Symbol">{</a><a id="1825" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1755" class="Bound">l2</a><a id="1827" class="Symbol">})</a>
+
+<a id="1831" class="Keyword">module</a> <a id="1838" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1838" class="Module">_</a>
+  <a id="1842" class="Symbol">{</a><a id="1843" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1843" class="Bound">l1</a> <a id="1846" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1846" class="Bound">l2</a> <a id="1849" class="Symbol">:</a> <a id="1851" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1856" class="Symbol">}</a>
+  <a id="1860" class="Symbol">(</a><a id="1861" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1861" class="Bound">f</a> <a id="1863" class="Symbol">:</a> <a id="1865" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1642" class="Function">pointwise-ε-δ-continuous-endomap-ℝ</a> <a id="1900" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1843" class="Bound">l1</a> <a id="1903" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1846" class="Bound">l2</a><a id="1905" class="Symbol">)</a>
+  <a id="1909" class="Keyword">where</a>
+
+  <a id="1918" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1918" class="Function">map-pointwise-ε-δ-continuous-endomap-ℝ</a> <a id="1957" class="Symbol">:</a> <a id="1959" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="1961" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1843" class="Bound">l1</a> <a id="1964" class="Symbol">→</a> <a id="1966" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="1968" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1846" class="Bound">l2</a>
+  <a id="1973" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1918" class="Function">map-pointwise-ε-δ-continuous-endomap-ℝ</a> <a id="2012" class="Symbol">=</a> <a id="2014" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2018" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1861" class="Bound">f</a>
+
+  <a id="2023" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2023" class="Function">is-pointwise-ε-δ-continuous-map-pointwise-ε-δ-continuous-endomap-ℝ</a> <a id="2090" class="Symbol">:</a>
+    <a id="2096" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1484" class="Function">is-pointwise-ε-δ-continuous-endomap-ℝ</a> <a id="2134" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1918" class="Function">map-pointwise-ε-δ-continuous-endomap-ℝ</a>
+  <a id="2175" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2023" class="Function">is-pointwise-ε-δ-continuous-map-pointwise-ε-δ-continuous-endomap-ℝ</a> <a id="2242" class="Symbol">=</a> <a id="2244" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2248" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1861" class="Bound">f</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="pointwise-continuous-functions-are-pointwise-ε-δ-continuous">Pointwise continuous functions are pointwise ε-δ continuous</h3>
+<pre class="Agda"><a id="2343" class="Keyword">module</a> <a id="2350" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2350" class="Module">_</a>
+  <a id="2354" class="Symbol">{</a><a id="2355" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2355" class="Bound">l1</a> <a id="2358" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2358" class="Bound">l2</a> <a id="2361" class="Symbol">:</a> <a id="2363" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2368" class="Symbol">}</a>
+  <a id="2372" class="Symbol">(</a><a id="2373" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2373" class="Bound">f</a> <a id="2375" class="Symbol">:</a> <a id="2377" href="real-numbers.pointwise-continuous-endomaps-real-numbers.html#1801" class="Function">pointwise-continuous-endomap-ℝ</a> <a id="2408" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2355" class="Bound">l1</a> <a id="2411" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2358" class="Bound">l2</a><a id="2413" class="Symbol">)</a>
+  <a id="2417" class="Keyword">where</a>
+
+  <a id="2426" class="Keyword">abstract</a>
+    <a id="2439" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2439" class="Function">is-pointwise-ε-δ-continuous-map-pointwise-continuous-endomap-ℝ</a> <a id="2502" class="Symbol">:</a>
+      <a id="2510" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1484" class="Function">is-pointwise-ε-δ-continuous-endomap-ℝ</a>
+        <a id="2556" class="Symbol">(</a> <a id="2558" href="real-numbers.pointwise-continuous-endomaps-real-numbers.html#2065" class="Function">map-pointwise-continuous-endomap-ℝ</a> <a id="2593" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2373" class="Bound">f</a><a id="2594" class="Symbol">)</a>
+    <a id="2600" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2439" class="Function">is-pointwise-ε-δ-continuous-map-pointwise-continuous-endomap-ℝ</a> <a id="2663" class="Symbol">=</a>
+      <a id="2671" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1810" class="Function">is-pointwise-ε-δ-continuous-map-pointwise-continuous-map-Metric-Space</a>
+        <a id="2749" class="Symbol">(</a> <a id="2751" href="real-numbers.metric-space-of-real-numbers.html#8846" class="Function">metric-space-ℝ</a> <a id="2766" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2355" class="Bound">l1</a><a id="2768" class="Symbol">)</a>
+        <a id="2778" class="Symbol">(</a> <a id="2780" href="real-numbers.metric-space-of-real-numbers.html#8846" class="Function">metric-space-ℝ</a> <a id="2795" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2358" class="Bound">l2</a><a id="2797" class="Symbol">)</a>
+        <a id="2807" class="Symbol">(</a> <a id="2809" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2373" class="Bound">f</a><a id="2810" class="Symbol">)</a>
+
+  <a id="2815" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2815" class="Function">pointwise-ε-δ-continuous-endomap-pointwise-continuous-endomap-ℝ</a> <a id="2879" class="Symbol">:</a>
+    <a id="2885" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1642" class="Function">pointwise-ε-δ-continuous-endomap-ℝ</a> <a id="2920" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2355" class="Bound">l1</a> <a id="2923" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2358" class="Bound">l2</a>
+  <a id="2928" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2815" class="Function">pointwise-ε-δ-continuous-endomap-pointwise-continuous-endomap-ℝ</a> <a id="2992" class="Symbol">=</a>
+    <a id="2998" class="Symbol">(</a> <a id="3000" href="real-numbers.pointwise-continuous-endomaps-real-numbers.html#2065" class="Function">map-pointwise-continuous-endomap-ℝ</a> <a id="3035" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2373" class="Bound">f</a> <a id="3037" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="3045" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2439" class="Function">is-pointwise-ε-δ-continuous-map-pointwise-continuous-endomap-ℝ</a><a id="3107" class="Symbol">)</a>
+</pre>
+<h3 id="uniformly-continuous-endomaps-on-the-real-numbers-are-pointwise-ε-δ-continuous">Uniformly continuous endomaps on the real numbers are pointwise ε-δ continuous</h3>
+<pre class="Agda"><a id="3206" class="Keyword">module</a> <a id="3213" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#3213" class="Module">_</a>
+  <a id="3217" class="Symbol">{</a><a id="3218" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#3218" class="Bound">l1</a> <a id="3221" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#3221" class="Bound">l2</a> <a id="3224" class="Symbol">:</a> <a id="3226" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3231" class="Symbol">}</a>
+  <a id="3235" class="Symbol">(</a><a id="3236" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#3236" class="Bound">f</a> <a id="3238" class="Symbol">:</a> <a id="3240" href="real-numbers.uniformly-continuous-endomaps-real-numbers.html#1158" class="Function">uniformly-continuous-endomap-ℝ</a> <a id="3271" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#3218" class="Bound">l1</a> <a id="3274" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#3221" class="Bound">l2</a><a id="3276" class="Symbol">)</a>
+  <a id="3280" class="Keyword">where</a>
+
+  <a id="3289" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#3289" class="Function">pointwise-ε-δ-continuous-endomap-uniformly-continuous-endomap-ℝ</a> <a id="3353" class="Symbol">:</a>
+    <a id="3359" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1642" class="Function">pointwise-ε-δ-continuous-endomap-ℝ</a> <a id="3394" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#3218" class="Bound">l1</a> <a id="3397" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#3221" class="Bound">l2</a>
+  <a id="3402" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#3289" class="Function">pointwise-ε-δ-continuous-endomap-uniformly-continuous-endomap-ℝ</a> <a id="3466" class="Symbol">=</a>
+    <a id="3472" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#2815" class="Function">pointwise-ε-δ-continuous-endomap-pointwise-continuous-endomap-ℝ</a>
+      <a id="3542" class="Symbol">(</a> <a id="3544" href="real-numbers.pointwise-continuous-endomaps-real-numbers.html#3621" class="Function">pointwise-continuous-endomap-uniformly-continuous-endomap-ℝ</a> <a id="3604" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#3236" class="Bound">f</a><a id="3605" class="Symbol">)</a>
+
+  <a id="3610" class="Keyword">abstract</a>
+    <a id="3623" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#3623" class="Function">is-pointwise-ε-δ-continuous-map-uniformly-continuous-endomap-ℝ</a> <a id="3686" class="Symbol">:</a>
+      <a id="3694" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1484" class="Function">is-pointwise-ε-δ-continuous-endomap-ℝ</a>
+        <a id="3740" class="Symbol">(</a> <a id="3742" href="real-numbers.uniformly-continuous-endomaps-real-numbers.html#1718" class="Function">map-uniformly-continuous-endomap-ℝ</a> <a id="3777" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#3236" class="Bound">f</a><a id="3778" class="Symbol">)</a>
+    <a id="3784" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#3623" class="Function">is-pointwise-ε-δ-continuous-map-uniformly-continuous-endomap-ℝ</a> <a id="3847" class="Symbol">=</a>
+      <a id="3855" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="3859" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#3289" class="Function">pointwise-ε-δ-continuous-endomap-uniformly-continuous-endomap-ℝ</a>
+</pre>
+<h3 id="assuming-countable-choice-pointwise-ε-δ-continuous-functions-are-pointwise-continuous">Assuming countable choice, pointwise ε-δ continuous functions are pointwise continuous</h3>
+<pre class="Agda"><a id="4028" class="Keyword">module</a> <a id="4035" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#4035" class="Module">_</a>
+  <a id="4039" class="Symbol">{</a><a id="4040" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#4040" class="Bound">l1</a> <a id="4043" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#4043" class="Bound">l2</a> <a id="4046" class="Symbol">:</a> <a id="4048" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="4053" class="Symbol">}</a>
+  <a id="4057" class="Symbol">(</a><a id="4058" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#4058" class="Bound">acω</a> <a id="4062" class="Symbol">:</a> <a id="4064" href="foundation.axiom-of-countable-choice.html#1745" class="Function">level-ACℕ</a> <a id="4074" class="Symbol">(</a><a id="4075" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="4080" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#4040" class="Bound">l1</a> <a id="4083" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="4085" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#4043" class="Bound">l2</a><a id="4087" class="Symbol">))</a>
+  <a id="4092" class="Symbol">(</a><a id="4093" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#4093" class="Bound">f</a> <a id="4095" class="Symbol">:</a> <a id="4097" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="4099" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#4040" class="Bound">l1</a> <a id="4102" class="Symbol">→</a> <a id="4104" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="4106" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#4043" class="Bound">l2</a><a id="4108" class="Symbol">)</a>
+  <a id="4112" class="Keyword">where</a>
+
+  <a id="4121" class="Keyword">abstract</a>
+    <a id="4134" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#4134" class="Function">is-pointwise-continuous-is-pointwise-ε-δ-continuous-map-ACℕ-ℝ</a> <a id="4196" class="Symbol">:</a>
+      <a id="4204" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#1484" class="Function">is-pointwise-ε-δ-continuous-endomap-ℝ</a> <a id="4242" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#4093" class="Bound">f</a> <a id="4244" class="Symbol">→</a>
+      <a id="4252" href="real-numbers.pointwise-continuous-endomaps-real-numbers.html#1616" class="Function">is-pointwise-continuous-endomap-ℝ</a> <a id="4286" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#4093" class="Bound">f</a>
+    <a id="4292" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#4134" class="Function">is-pointwise-continuous-is-pointwise-ε-δ-continuous-map-ACℕ-ℝ</a> <a id="4354" class="Symbol">=</a>
+      <a id="4362" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2718" class="Function">is-pointwise-continuous-is-pointwise-ε-δ-continuous-map-ACℕ-Metric-Space</a>
+        <a id="4443" class="Symbol">(</a> <a id="4445" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#4058" class="Bound">acω</a><a id="4448" class="Symbol">)</a>
+        <a id="4458" class="Symbol">(</a> <a id="4460" href="real-numbers.metric-space-of-real-numbers.html#8846" class="Function">metric-space-ℝ</a> <a id="4475" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#4040" class="Bound">l1</a><a id="4477" class="Symbol">)</a>
+        <a id="4487" class="Symbol">(</a> <a id="4489" href="real-numbers.metric-space-of-real-numbers.html#8846" class="Function">metric-space-ℝ</a> <a id="4504" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#4043" class="Bound">l2</a><a id="4506" class="Symbol">)</a>
+        <a id="4516" class="Symbol">(</a> <a id="4518" href="real-numbers.pointwise-epsilon-delta-continuous-endomaps-real-numbers.html#4093" class="Bound">f</a><a id="4519" class="Symbol">)</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="real-numbers.pointwise-continuous-endomaps-real-numbers.html">Pointwise continuous endomaps on the real numbers</a></li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

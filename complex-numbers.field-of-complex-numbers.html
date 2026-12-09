@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The field of complex numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-field-of-complex-numbers">The field of complex numbers</h1>
+<pre class="Agda"><a id="41" class="Keyword">module</a> <a id="48" href="complex-numbers.field-of-complex-numbers.html" class="Module">complex-numbers.field-of-complex-numbers</a> <a id="89" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="145" class="Keyword">open</a> <a id="150" class="Keyword">import</a> <a id="157" href="commutative-algebra.heyting-fields.html" class="Module">commutative-algebra.heyting-fields</a>
+<a id="192" class="Keyword">open</a> <a id="197" class="Keyword">import</a> <a id="204" href="commutative-algebra.homomorphisms-heyting-fields.html" class="Module">commutative-algebra.homomorphisms-heyting-fields</a>
+<a id="253" class="Keyword">open</a> <a id="258" class="Keyword">import</a> <a id="265" href="commutative-algebra.invertible-elements-commutative-rings.html" class="Module">commutative-algebra.invertible-elements-commutative-rings</a>
+
+<a id="324" class="Keyword">open</a> <a id="329" class="Keyword">import</a> <a id="336" href="complex-numbers.apartness-complex-numbers.html" class="Module">complex-numbers.apartness-complex-numbers</a>
+<a id="378" class="Keyword">open</a> <a id="383" class="Keyword">import</a> <a id="390" href="complex-numbers.complex-numbers.html" class="Module">complex-numbers.complex-numbers</a>
+<a id="422" class="Keyword">open</a> <a id="427" class="Keyword">import</a> <a id="434" href="complex-numbers.large-ring-of-complex-numbers.html" class="Module">complex-numbers.large-ring-of-complex-numbers</a>
+<a id="480" class="Keyword">open</a> <a id="485" class="Keyword">import</a> <a id="492" href="complex-numbers.local-ring-of-complex-numbers.html" class="Module">complex-numbers.local-ring-of-complex-numbers</a>
+<a id="538" class="Keyword">open</a> <a id="543" class="Keyword">import</a> <a id="550" href="complex-numbers.multiplicative-inverses-nonzero-complex-numbers.html" class="Module">complex-numbers.multiplicative-inverses-nonzero-complex-numbers</a>
+<a id="614" class="Keyword">open</a> <a id="619" class="Keyword">import</a> <a id="626" href="complex-numbers.raising-universe-levels-complex-numbers.html" class="Module">complex-numbers.raising-universe-levels-complex-numbers</a>
+
+<a id="683" class="Keyword">open</a> <a id="688" class="Keyword">import</a> <a id="695" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="727" class="Keyword">open</a> <a id="732" class="Keyword">import</a> <a id="739" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="765" class="Keyword">open</a> <a id="770" class="Keyword">import</a> <a id="777" href="foundation.negation.html" class="Module">foundation.negation</a>
+<a id="797" class="Keyword">open</a> <a id="802" class="Keyword">import</a> <a id="809" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="837" class="Keyword">open</a> <a id="842" class="Keyword">import</a> <a id="849" href="real-numbers.field-of-real-numbers.html" class="Module">real-numbers.field-of-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The <a href="complex-numbers.complex-numbers.html">complex numbers</a> form a
+<a href="commutative-algebra.heyting-fields.html">Heyting field</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="1055" class="Keyword">abstract</a>
+  <a id="is-zero-is-noninvertible-commutative-ring-ℂ"></a><a id="1066" href="complex-numbers.field-of-complex-numbers.html#1066" class="Function">is-zero-is-noninvertible-commutative-ring-ℂ</a> <a id="1110" class="Symbol">:</a>
+    <a id="1116" class="Symbol">(</a><a id="1117" href="complex-numbers.field-of-complex-numbers.html#1117" class="Bound">l</a> <a id="1119" class="Symbol">:</a> <a id="1121" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1126" class="Symbol">)</a> <a id="1128" class="Symbol">(</a><a id="1129" href="complex-numbers.field-of-complex-numbers.html#1129" class="Bound">z</a> <a id="1131" class="Symbol">:</a> <a id="1133" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="1135" href="complex-numbers.field-of-complex-numbers.html#1117" class="Bound">l</a><a id="1136" class="Symbol">)</a> <a id="1138" class="Symbol">→</a>
+    <a id="1144" href="foundation-core.negation.html#645" class="Function Operator">¬</a> <a id="1146" class="Symbol">(</a><a id="1147" href="commutative-algebra.invertible-elements-commutative-rings.html#4125" class="Function">is-invertible-element-Commutative-Ring</a> <a id="1186" class="Symbol">(</a><a id="1187" href="complex-numbers.large-ring-of-complex-numbers.html#1607" class="Function">commutative-ring-ℂ</a> <a id="1206" href="complex-numbers.field-of-complex-numbers.html#1117" class="Bound">l</a><a id="1207" class="Symbol">)</a> <a id="1209" href="complex-numbers.field-of-complex-numbers.html#1129" class="Bound">z</a><a id="1210" class="Symbol">)</a> <a id="1212" class="Symbol">→</a>
+    <a id="1218" href="complex-numbers.field-of-complex-numbers.html#1129" class="Bound">z</a> <a id="1220" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1222" href="complex-numbers.raising-universe-levels-complex-numbers.html#1071" class="Function">raise-ℂ</a> <a id="1230" href="complex-numbers.field-of-complex-numbers.html#1117" class="Bound">l</a> <a id="1232" href="complex-numbers.complex-numbers.html#2234" class="Function">zero-ℂ</a>
+  <a id="1241" href="complex-numbers.field-of-complex-numbers.html#1066" class="Function">is-zero-is-noninvertible-commutative-ring-ℂ</a> <a id="1285" href="complex-numbers.field-of-complex-numbers.html#1285" class="Bound">l</a> <a id="1287" href="complex-numbers.field-of-complex-numbers.html#1287" class="Bound">z</a> <a id="1289" href="complex-numbers.field-of-complex-numbers.html#1289" class="Bound">¬inv-z</a> <a id="1296" class="Symbol">=</a>
+    <a id="1302" href="complex-numbers.apartness-complex-numbers.html#3489" class="Function">is-tight-apartness-relation-ℂ</a> <a id="1332" href="complex-numbers.field-of-complex-numbers.html#1285" class="Bound">l</a> <a id="1334" href="complex-numbers.field-of-complex-numbers.html#1287" class="Bound">z</a> <a id="1336" class="Symbol">(</a><a id="1337" href="complex-numbers.raising-universe-levels-complex-numbers.html#1071" class="Function">raise-ℂ</a> <a id="1345" href="complex-numbers.field-of-complex-numbers.html#1285" class="Bound">l</a> <a id="1347" href="complex-numbers.complex-numbers.html#2234" class="Function">zero-ℂ</a><a id="1353" class="Symbol">)</a>
+      <a id="1361" class="Symbol">(</a> <a id="1363" class="Symbol">λ</a> <a id="1365" href="complex-numbers.field-of-complex-numbers.html#1365" class="Bound">z#0</a> <a id="1369" class="Symbol">→</a>
+        <a id="1379" href="complex-numbers.field-of-complex-numbers.html#1289" class="Bound">¬inv-z</a>
+          <a id="1396" class="Symbol">(</a> <a id="1398" href="complex-numbers.multiplicative-inverses-nonzero-complex-numbers.html#5929" class="Function">is-invertible-is-nonzero-ℂ</a>
+            <a id="1437" class="Symbol">(</a> <a id="1439" href="complex-numbers.field-of-complex-numbers.html#1287" class="Bound">z</a><a id="1440" class="Symbol">)</a>
+            <a id="1454" class="Symbol">(</a> <a id="1456" href="complex-numbers.apartness-complex-numbers.html#4060" class="Function">apart-right-sim-ℂ</a>
+              <a id="1488" class="Symbol">(</a> <a id="1490" href="complex-numbers.field-of-complex-numbers.html#1287" class="Bound">z</a><a id="1491" class="Symbol">)</a>
+              <a id="1507" class="Symbol">(</a> <a id="1509" href="complex-numbers.raising-universe-levels-complex-numbers.html#1071" class="Function">raise-ℂ</a> <a id="1517" href="complex-numbers.field-of-complex-numbers.html#1285" class="Bound">l</a> <a id="1519" href="complex-numbers.complex-numbers.html#2234" class="Function">zero-ℂ</a><a id="1525" class="Symbol">)</a>
+              <a id="1541" class="Symbol">(</a> <a id="1543" href="complex-numbers.complex-numbers.html#2234" class="Function">zero-ℂ</a><a id="1549" class="Symbol">)</a>
+              <a id="1565" class="Symbol">(</a> <a id="1567" href="complex-numbers.raising-universe-levels-complex-numbers.html#1440" class="Function">sim-raise-ℂ&#39;</a> <a id="1580" href="complex-numbers.field-of-complex-numbers.html#1285" class="Bound">l</a> <a id="1582" href="complex-numbers.complex-numbers.html#2234" class="Function">zero-ℂ</a><a id="1588" class="Symbol">)</a>
+              <a id="1604" class="Symbol">(</a> <a id="1606" href="complex-numbers.field-of-complex-numbers.html#1365" class="Bound">z#0</a><a id="1609" class="Symbol">))))</a>
+
+<a id="is-heyting-field-local-commutative-ring-ℂ"></a><a id="1615" href="complex-numbers.field-of-complex-numbers.html#1615" class="Function">is-heyting-field-local-commutative-ring-ℂ</a> <a id="1657" class="Symbol">:</a>
+  <a id="1661" class="Symbol">(</a><a id="1662" href="complex-numbers.field-of-complex-numbers.html#1662" class="Bound">l</a> <a id="1664" class="Symbol">:</a> <a id="1666" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1671" class="Symbol">)</a> <a id="1673" class="Symbol">→</a>
+  <a id="1677" href="commutative-algebra.heyting-fields.html#2810" class="Function">is-heyting-field-Local-Commutative-Ring</a> <a id="1717" class="Symbol">(</a><a id="1718" href="complex-numbers.local-ring-of-complex-numbers.html#1234" class="Function">local-commutative-ring-ℂ</a> <a id="1743" href="complex-numbers.field-of-complex-numbers.html#1662" class="Bound">l</a><a id="1744" class="Symbol">)</a>
+<a id="1746" href="complex-numbers.field-of-complex-numbers.html#1615" class="Function">is-heyting-field-local-commutative-ring-ℂ</a> <a id="1788" href="complex-numbers.field-of-complex-numbers.html#1788" class="Bound">l</a> <a id="1790" class="Symbol">=</a>
+  <a id="1794" class="Symbol">(</a> <a id="1796" href="complex-numbers.raising-universe-levels-complex-numbers.html#1640" class="Function">neq-raise-zero-one-ℂ</a> <a id="1817" href="complex-numbers.field-of-complex-numbers.html#1788" class="Bound">l</a> <a id="1819" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="1825" href="complex-numbers.field-of-complex-numbers.html#1066" class="Function">is-zero-is-noninvertible-commutative-ring-ℂ</a> <a id="1869" href="complex-numbers.field-of-complex-numbers.html#1788" class="Bound">l</a><a id="1870" class="Symbol">)</a>
+
+<a id="heyting-field-ℂ"></a><a id="1873" href="complex-numbers.field-of-complex-numbers.html#1873" class="Function">heyting-field-ℂ</a> <a id="1889" class="Symbol">:</a> <a id="1891" class="Symbol">(</a><a id="1892" href="complex-numbers.field-of-complex-numbers.html#1892" class="Bound">l</a> <a id="1894" class="Symbol">:</a> <a id="1896" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1901" class="Symbol">)</a> <a id="1903" class="Symbol">→</a> <a id="1905" href="commutative-algebra.heyting-fields.html#3006" class="Function">Heyting-Field</a> <a id="1919" class="Symbol">(</a><a id="1920" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1925" href="complex-numbers.field-of-complex-numbers.html#1892" class="Bound">l</a><a id="1926" class="Symbol">)</a>
+<a id="1928" href="complex-numbers.field-of-complex-numbers.html#1873" class="Function">heyting-field-ℂ</a> <a id="1944" href="complex-numbers.field-of-complex-numbers.html#1944" class="Bound">l</a> <a id="1946" class="Symbol">=</a>
+  <a id="1950" class="Symbol">(</a> <a id="1952" href="complex-numbers.local-ring-of-complex-numbers.html#1234" class="Function">local-commutative-ring-ℂ</a> <a id="1977" href="complex-numbers.field-of-complex-numbers.html#1944" class="Bound">l</a> <a id="1979" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="1985" href="complex-numbers.field-of-complex-numbers.html#1615" class="Function">is-heyting-field-local-commutative-ring-ℂ</a> <a id="2027" href="complex-numbers.field-of-complex-numbers.html#1944" class="Bound">l</a><a id="2028" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-canonical-field-homomorphism-from-the-real-numbers-to-the-complex-numbers">The canonical field homomorphism from the real numbers to the complex numbers</h3>
+<pre class="Agda"><a id="hom-heyting-field-complex-ℝ"></a><a id="2141" href="complex-numbers.field-of-complex-numbers.html#2141" class="Function">hom-heyting-field-complex-ℝ</a> <a id="2169" class="Symbol">:</a>
+  <a id="2173" class="Symbol">(</a><a id="2174" href="complex-numbers.field-of-complex-numbers.html#2174" class="Bound">l</a> <a id="2176" class="Symbol">:</a> <a id="2178" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2183" class="Symbol">)</a> <a id="2185" class="Symbol">→</a> <a id="2187" href="commutative-algebra.homomorphisms-heyting-fields.html#756" class="Function">hom-Heyting-Field</a> <a id="2205" class="Symbol">(</a><a id="2206" href="real-numbers.field-of-real-numbers.html#2507" class="Function">heyting-field-ℝ</a> <a id="2222" href="complex-numbers.field-of-complex-numbers.html#2174" class="Bound">l</a><a id="2223" class="Symbol">)</a> <a id="2225" class="Symbol">(</a><a id="2226" href="complex-numbers.field-of-complex-numbers.html#1873" class="Function">heyting-field-ℂ</a> <a id="2242" href="complex-numbers.field-of-complex-numbers.html#2174" class="Bound">l</a><a id="2243" class="Symbol">)</a>
+<a id="2245" href="complex-numbers.field-of-complex-numbers.html#2141" class="Function">hom-heyting-field-complex-ℝ</a> <a id="2273" href="complex-numbers.field-of-complex-numbers.html#2273" class="Bound">l</a> <a id="2275" class="Symbol">=</a> <a id="2277" href="complex-numbers.large-ring-of-complex-numbers.html#1851" class="Function">hom-ring-complex-ℝ</a> <a id="2296" href="complex-numbers.field-of-complex-numbers.html#2273" class="Bound">l</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

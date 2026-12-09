@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inhabited finitely enumerable subsets of the real numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="inhabited-finitely-enumerable-subsets-of-the-real-numbers">Inhabited finitely enumerable subsets of the real numbers</h1>
+<pre class="Agda"><a id="70" class="Keyword">module</a> <a id="77" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html" class="Module">real-numbers.inhabited-finitely-enumerable-subsets-real-numbers</a> <a id="141" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="197" class="Keyword">open</a> <a id="202" class="Keyword">import</a> <a id="209" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="241" class="Keyword">open</a> <a id="246" class="Keyword">import</a> <a id="253" href="foundation.equivalences.html" class="Module">foundation.equivalences</a>
+<a id="277" class="Keyword">open</a> <a id="282" class="Keyword">import</a> <a id="289" href="foundation.inhabited-types.html" class="Module">foundation.inhabited-types</a>
+<a id="316" class="Keyword">open</a> <a id="321" class="Keyword">import</a> <a id="328" href="foundation.involutions.html" class="Module">foundation.involutions</a>
+<a id="351" class="Keyword">open</a> <a id="356" class="Keyword">import</a> <a id="363" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="383" class="Keyword">open</a> <a id="388" class="Keyword">import</a> <a id="395" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="423" class="Keyword">open</a> <a id="428" class="Keyword">import</a> <a id="435" href="real-numbers.dedekind-real-numbers.html" class="Module">real-numbers.dedekind-real-numbers</a>
+<a id="470" class="Keyword">open</a> <a id="475" class="Keyword">import</a> <a id="482" href="real-numbers.finitely-enumerable-subsets-real-numbers.html" class="Module">real-numbers.finitely-enumerable-subsets-real-numbers</a>
+<a id="536" class="Keyword">open</a> <a id="541" class="Keyword">import</a> <a id="548" href="real-numbers.negation-real-numbers.html" class="Module">real-numbers.negation-real-numbers</a>
+<a id="583" class="Keyword">open</a> <a id="588" class="Keyword">import</a> <a id="595" href="real-numbers.subsets-real-numbers.html" class="Module">real-numbers.subsets-real-numbers</a>
+
+<a id="630" class="Keyword">open</a> <a id="635" class="Keyword">import</a> <a id="642" href="univalent-combinatorics.finitely-enumerable-subtypes.html" class="Module">univalent-combinatorics.finitely-enumerable-subtypes</a>
+<a id="695" class="Keyword">open</a> <a id="700" class="Keyword">import</a> <a id="707" href="univalent-combinatorics.inhabited-finitely-enumerable-subtypes.html" class="Module">univalent-combinatorics.inhabited-finitely-enumerable-subtypes</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>An
+<strong>inhabited finitely enumerable subset</strong>
+of the <a href="real-numbers.dedekind-real-numbers.html">real numbers</a> is a
+<a href="foundation.subtypes.html">subtype</a> of <a href="real-numbers.dedekind-real-numbers.html#ℝ"><code>ℝ</code></a> that is
+<a href="univalent-combinatorics.inhabited-finitely-enumerable-subtypes.html">inhabited and finitely enumerable</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="inhabited-finitely-enumerable-subset-ℝ"></a><a id="1138" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1138" class="Function">inhabited-finitely-enumerable-subset-ℝ</a> <a id="1177" class="Symbol">:</a>
+  <a id="1181" class="Symbol">(</a><a id="1182" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1182" class="Bound">l1</a> <a id="1185" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1185" class="Bound">l2</a> <a id="1188" class="Symbol">:</a> <a id="1190" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1195" class="Symbol">)</a> <a id="1197" class="Symbol">→</a> <a id="1199" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1202" class="Symbol">(</a><a id="1203" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1208" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1182" class="Bound">l1</a> <a id="1211" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1213" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1218" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1185" class="Bound">l2</a><a id="1220" class="Symbol">)</a>
+<a id="1222" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1138" class="Function">inhabited-finitely-enumerable-subset-ℝ</a> <a id="1261" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1261" class="Bound">l1</a> <a id="1264" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1264" class="Bound">l2</a> <a id="1267" class="Symbol">=</a>
+  <a id="1271" href="univalent-combinatorics.inhabited-finitely-enumerable-subtypes.html#1118" class="Function">inhabited-finitely-enumerable-subtype</a> <a id="1309" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1261" class="Bound">l1</a> <a id="1312" class="Symbol">(</a><a id="1313" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="1315" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1264" class="Bound">l2</a><a id="1317" class="Symbol">)</a>
+
+<a id="1320" class="Keyword">module</a> <a id="1327" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1327" class="Module">_</a>
+  <a id="1331" class="Symbol">{</a><a id="1332" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1332" class="Bound">l1</a> <a id="1335" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1335" class="Bound">l2</a> <a id="1338" class="Symbol">:</a> <a id="1340" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1345" class="Symbol">}</a> <a id="1347" class="Symbol">(</a><a id="1348" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1348" class="Bound">S</a> <a id="1350" class="Symbol">:</a> <a id="1352" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1138" class="Function">inhabited-finitely-enumerable-subset-ℝ</a> <a id="1391" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1332" class="Bound">l1</a> <a id="1394" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1335" class="Bound">l2</a><a id="1396" class="Symbol">)</a>
+  <a id="1400" class="Keyword">where</a>
+
+  <a id="1409" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1409" class="Function">subset-inhabited-finitely-enumerable-subset-ℝ</a> <a id="1455" class="Symbol">:</a> <a id="1457" href="real-numbers.subsets-real-numbers.html#1380" class="Function">subset-ℝ</a> <a id="1466" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1332" class="Bound">l1</a> <a id="1469" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1335" class="Bound">l2</a>
+  <a id="1474" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1409" class="Function">subset-inhabited-finitely-enumerable-subset-ℝ</a> <a id="1520" class="Symbol">=</a>
+    <a id="1526" href="univalent-combinatorics.inhabited-finitely-enumerable-subtypes.html#1662" class="Function">subtype-inhabited-finitely-enumerable-subtype</a> <a id="1572" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1348" class="Bound">S</a>
+
+  <a id="1577" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1577" class="Function">type-inhabited-finitely-enumerable-subset-ℝ</a> <a id="1621" class="Symbol">:</a> <a id="1623" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1626" class="Symbol">(</a><a id="1627" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1332" class="Bound">l1</a> <a id="1630" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1632" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1637" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1335" class="Bound">l2</a><a id="1639" class="Symbol">)</a>
+  <a id="1643" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1577" class="Function">type-inhabited-finitely-enumerable-subset-ℝ</a> <a id="1687" class="Symbol">=</a>
+    <a id="1693" href="univalent-combinatorics.inhabited-finitely-enumerable-subtypes.html#1891" class="Function">type-inhabited-finitely-enumerable-subtype</a> <a id="1736" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1348" class="Bound">S</a>
+
+  <a id="1741" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1741" class="Function">is-finitely-enumerable-inhabited-finitely-enumerable-subset-ℝ</a> <a id="1803" class="Symbol">:</a>
+    <a id="1809" href="univalent-combinatorics.finitely-enumerable-subtypes.html#1626" class="Function">is-finitely-enumerable-subtype</a> <a id="1840" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1409" class="Function">subset-inhabited-finitely-enumerable-subset-ℝ</a>
+  <a id="1888" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1741" class="Function">is-finitely-enumerable-inhabited-finitely-enumerable-subset-ℝ</a> <a id="1950" class="Symbol">=</a>
+    <a id="1956" href="univalent-combinatorics.inhabited-finitely-enumerable-subtypes.html#2249" class="Function">is-finitely-enumerable-type-inhabited-finitely-enumerable-subtype</a> <a id="2022" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1348" class="Bound">S</a>
+
+  <a id="2027" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#2027" class="Function">inclusion-inhabited-finitely-enumerable-subset-ℝ</a> <a id="2076" class="Symbol">:</a>
+    <a id="2082" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1577" class="Function">type-inhabited-finitely-enumerable-subset-ℝ</a> <a id="2126" class="Symbol">→</a> <a id="2128" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="2130" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1335" class="Bound">l2</a>
+  <a id="2135" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#2027" class="Function">inclusion-inhabited-finitely-enumerable-subset-ℝ</a> <a id="2184" class="Symbol">=</a>
+    <a id="2190" href="foundation-core.subtypes.html#1897" class="Function">inclusion-subtype</a> <a id="2208" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1409" class="Function">subset-inhabited-finitely-enumerable-subset-ℝ</a>
+
+  <a id="2257" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#2257" class="Function">is-inhabited-inhabited-finitely-enumerable-subset-ℝ</a> <a id="2309" class="Symbol">:</a>
+    <a id="2315" href="foundation.inhabited-types.html#1323" class="Function">is-inhabited</a> <a id="2328" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1577" class="Function">type-inhabited-finitely-enumerable-subset-ℝ</a>
+  <a id="2374" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#2257" class="Function">is-inhabited-inhabited-finitely-enumerable-subset-ℝ</a> <a id="2426" class="Symbol">=</a>
+    <a id="2432" href="univalent-combinatorics.inhabited-finitely-enumerable-subtypes.html#2062" class="Function">is-inhabited-type-inhabited-finitely-enumerable-subtype</a> <a id="2488" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1348" class="Bound">S</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-elementwise-negation-of-an-inhabited-finitely-enumerable-subset-of-real-numbers">The elementwise negation of an inhabited finitely enumerable subset of real numbers</h3>
+<pre class="Agda"><a id="neg-inhabited-finitely-enumerable-subset-ℝ"></a><a id="2607" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#2607" class="Function">neg-inhabited-finitely-enumerable-subset-ℝ</a> <a id="2650" class="Symbol">:</a>
+  <a id="2654" class="Symbol">{</a><a id="2655" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#2655" class="Bound">l1</a> <a id="2658" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#2658" class="Bound">l2</a> <a id="2661" class="Symbol">:</a> <a id="2663" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2668" class="Symbol">}</a> <a id="2670" class="Symbol">→</a>
+  <a id="2674" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1138" class="Function">inhabited-finitely-enumerable-subset-ℝ</a> <a id="2713" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#2655" class="Bound">l1</a> <a id="2716" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#2658" class="Bound">l2</a> <a id="2719" class="Symbol">→</a>
+  <a id="2723" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#1138" class="Function">inhabited-finitely-enumerable-subset-ℝ</a> <a id="2762" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#2655" class="Bound">l1</a> <a id="2765" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#2658" class="Bound">l2</a>
+<a id="2768" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#2607" class="Function">neg-inhabited-finitely-enumerable-subset-ℝ</a> <a id="2811" class="Symbol">(</a><a id="2812" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#2812" class="Bound">S</a> <a id="2814" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2816" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#2816" class="Bound">|S|</a><a id="2819" class="Symbol">)</a> <a id="2821" class="Symbol">=</a>
+  <a id="2825" class="Symbol">(</a> <a id="2827" href="real-numbers.finitely-enumerable-subsets-real-numbers.html#2071" class="Function">neg-finitely-enumerable-subset-ℝ</a> <a id="2860" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#2812" class="Bound">S</a> <a id="2862" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="2868" href="foundation.inhabited-types.html#6140" class="Function">map-is-inhabited</a>
+      <a id="2891" class="Symbol">(</a> <a id="2893" href="foundation-core.equivalences.html#2754" class="Function">map-equiv</a>
+        <a id="2911" class="Symbol">(</a> <a id="2913" href="foundation.subtypes.html#4288" class="Function">equiv-precomp-equiv-type-subtype</a>
+          <a id="2956" class="Symbol">(</a> <a id="2958" href="foundation.involutions.html#2200" class="Function">equiv-is-involution</a> <a id="2978" href="real-numbers.negation-real-numbers.html#2878" class="Function">neg-neg-ℝ</a><a id="2987" class="Symbol">)</a>
+          <a id="2999" class="Symbol">(</a> <a id="3001" href="real-numbers.finitely-enumerable-subsets-real-numbers.html#1247" class="Function">subset-finitely-enumerable-subset-ℝ</a> <a id="3037" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#2812" class="Bound">S</a><a id="3038" class="Symbol">)))</a>
+      <a id="3048" class="Symbol">(</a> <a id="3050" href="real-numbers.inhabited-finitely-enumerable-subsets-real-numbers.html#2816" class="Bound">|S|</a><a id="3053" class="Symbol">))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

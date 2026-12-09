@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modulated Cauchy sequences in the real numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="modulated-cauchy-sequences-in-the-real-numbers">Modulated Cauchy sequences in the real numbers</h1>
+<pre class="Agda"><a id="59" class="Keyword">module</a> <a id="66" href="real-numbers.modulated-cauchy-sequences-real-numbers.html" class="Module">real-numbers.modulated-cauchy-sequences-real-numbers</a> <a id="119" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="175" class="Keyword">open</a> <a id="180" class="Keyword">import</a> <a id="187" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="215" class="Keyword">open</a> <a id="220" class="Keyword">import</a> <a id="227" href="lists.sequences.html" class="Module">lists.sequences</a>
+
+<a id="244" class="Keyword">open</a> <a id="249" class="Keyword">import</a> <a id="256" href="metric-spaces.modulated-cauchy-sequences-metric-spaces.html" class="Module">metric-spaces.modulated-cauchy-sequences-metric-spaces</a>
+
+<a id="312" class="Keyword">open</a> <a id="317" class="Keyword">import</a> <a id="324" href="real-numbers.dedekind-real-numbers.html" class="Module">real-numbers.dedekind-real-numbers</a>
+<a id="359" class="Keyword">open</a> <a id="364" class="Keyword">import</a> <a id="371" href="real-numbers.metric-space-of-real-numbers.html" class="Module">real-numbers.metric-space-of-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A
+<strong>modulated Cauchy sequence</strong>
+in the <a href="real-numbers.dedekind-real-numbers.html">real numbers</a> is a
+<a href="metric-spaces.modulated-cauchy-sequences-metric-spaces.html">modulated Cauchy sequence</a>
+in the
+<a href="real-numbers.metric-space-of-real-numbers.html">metric space of real numbers</a></p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="cauchy-modulus-sequence-ℝ"></a><a id="798" href="real-numbers.modulated-cauchy-sequences-real-numbers.html#798" class="Function">cauchy-modulus-sequence-ℝ</a> <a id="824" class="Symbol">:</a> <a id="826" class="Symbol">{</a><a id="827" href="real-numbers.modulated-cauchy-sequences-real-numbers.html#827" class="Bound">l</a> <a id="829" class="Symbol">:</a> <a id="831" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="836" class="Symbol">}</a> <a id="838" class="Symbol">→</a> <a id="840" href="lists.sequences.html#865" class="Function">sequence</a> <a id="849" class="Symbol">(</a><a id="850" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="852" href="real-numbers.modulated-cauchy-sequences-real-numbers.html#827" class="Bound">l</a><a id="853" class="Symbol">)</a> <a id="855" class="Symbol">→</a> <a id="857" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="860" href="real-numbers.modulated-cauchy-sequences-real-numbers.html#827" class="Bound">l</a>
+<a id="862" href="real-numbers.modulated-cauchy-sequences-real-numbers.html#798" class="Function">cauchy-modulus-sequence-ℝ</a> <a id="888" class="Symbol">{</a><a id="889" href="real-numbers.modulated-cauchy-sequences-real-numbers.html#889" class="Bound">l</a><a id="890" class="Symbol">}</a> <a id="892" class="Symbol">=</a>
+  <a id="896" href="metric-spaces.modulated-cauchy-sequences-metric-spaces.html#2937" class="Function">cauchy-modulus-sequence-Metric-Space</a> <a id="933" class="Symbol">(</a><a id="934" href="real-numbers.metric-space-of-real-numbers.html#8846" class="Function">metric-space-ℝ</a> <a id="949" href="real-numbers.modulated-cauchy-sequences-real-numbers.html#889" class="Bound">l</a><a id="950" class="Symbol">)</a>
+
+<a id="modulated-cauchy-sequence-ℝ"></a><a id="953" href="real-numbers.modulated-cauchy-sequences-real-numbers.html#953" class="Function">modulated-cauchy-sequence-ℝ</a> <a id="981" class="Symbol">:</a> <a id="983" class="Symbol">(</a><a id="984" href="real-numbers.modulated-cauchy-sequences-real-numbers.html#984" class="Bound">l</a> <a id="986" class="Symbol">:</a> <a id="988" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="993" class="Symbol">)</a> <a id="995" class="Symbol">→</a> <a id="997" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1000" class="Symbol">(</a><a id="1001" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1006" href="real-numbers.modulated-cauchy-sequences-real-numbers.html#984" class="Bound">l</a><a id="1007" class="Symbol">)</a>
+<a id="1009" href="real-numbers.modulated-cauchy-sequences-real-numbers.html#953" class="Function">modulated-cauchy-sequence-ℝ</a> <a id="1037" href="real-numbers.modulated-cauchy-sequences-real-numbers.html#1037" class="Bound">l</a> <a id="1039" class="Symbol">=</a>
+  <a id="1043" href="metric-spaces.modulated-cauchy-sequences-metric-spaces.html#3150" class="Function">modulated-cauchy-sequence-Metric-Space</a> <a id="1082" class="Symbol">(</a><a id="1083" href="real-numbers.metric-space-of-real-numbers.html#8846" class="Function">metric-space-ℝ</a> <a id="1098" href="real-numbers.modulated-cauchy-sequences-real-numbers.html#1037" class="Bound">l</a><a id="1099" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

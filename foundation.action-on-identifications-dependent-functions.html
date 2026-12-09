@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The action on identifications of dependent functions</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-action-on-identifications-of-dependent-functions">The action on identifications of dependent functions</h1>
+<pre class="Agda"><a id="65" class="Keyword">module</a> <a id="72" href="foundation.action-on-identifications-dependent-functions.html" class="Module">foundation.action-on-identifications-dependent-functions</a> <a id="129" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="185" class="Keyword">open</a> <a id="190" class="Keyword">import</a> <a id="197" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="225" class="Keyword">open</a> <a id="230" class="Keyword">import</a> <a id="237" href="foundation-core.dependent-identifications.html" class="Module">foundation-core.dependent-identifications</a>
+<a id="279" class="Keyword">open</a> <a id="284" class="Keyword">import</a> <a id="291" href="foundation-core.identity-types.html" class="Module">foundation-core.identity-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>Given a dependent function <code>f : (x : A) → B x</code> and an
+<a href="foundation-core.identity-types.html">identification</a> <code>p : x ＝ y</code> in <code>A</code>, we
+cannot directly compare the values <code>f x</code> and <code>f y</code>, since <code>f x</code> is an element of
+type <code>B x</code> while <code>f y</code> is an element of type <code>B y</code>. However, we can
+<a href="foundation-core.transport-along-identifications.html">transport</a> the value <code>f x</code>
+along <code>p</code> to obtain an element of type <code>B y</code> that is comparable to the value
+<code>f y</code>. In other words, we can consider the type of
+<a href="foundation-core.dependent-identifications.html">dependent identifications</a> over
+<code>p</code> from <code>f x</code> to <code>f y</code>. The <strong>dependent action on identifications</strong> of <code>f</code> on
+<code>p</code> is a dependent identification</p>
+<pre><code class="language-text">  apd f p : dependent-identification B p (f x) (f y).
+</code></pre>
+<h2 id="definition">Definition</h2>
+<h3 id="functorial-action-of-dependent-functions-on-identity-types">Functorial action of dependent functions on identity types</h3>
+<pre class="Agda"><a id="apd"></a><a id="1181" href="foundation.action-on-identifications-dependent-functions.html#1181" class="Function">apd</a> <a id="1185" class="Symbol">:</a>
+  <a id="1189" class="Symbol">{</a><a id="1190" href="foundation.action-on-identifications-dependent-functions.html#1190" class="Bound">l1</a> <a id="1193" href="foundation.action-on-identifications-dependent-functions.html#1193" class="Bound">l2</a> <a id="1196" class="Symbol">:</a> <a id="1198" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1203" class="Symbol">}</a> <a id="1205" class="Symbol">{</a><a id="1206" href="foundation.action-on-identifications-dependent-functions.html#1206" class="Bound">A</a> <a id="1208" class="Symbol">:</a> <a id="1210" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1213" href="foundation.action-on-identifications-dependent-functions.html#1190" class="Bound">l1</a><a id="1215" class="Symbol">}</a> <a id="1217" class="Symbol">{</a><a id="1218" href="foundation.action-on-identifications-dependent-functions.html#1218" class="Bound">B</a> <a id="1220" class="Symbol">:</a> <a id="1222" href="foundation.action-on-identifications-dependent-functions.html#1206" class="Bound">A</a> <a id="1224" class="Symbol">→</a> <a id="1226" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1229" href="foundation.action-on-identifications-dependent-functions.html#1193" class="Bound">l2</a><a id="1231" class="Symbol">}</a> <a id="1233" class="Symbol">(</a><a id="1234" href="foundation.action-on-identifications-dependent-functions.html#1234" class="Bound">f</a> <a id="1236" class="Symbol">:</a> <a id="1238" class="Symbol">(</a><a id="1239" href="foundation.action-on-identifications-dependent-functions.html#1239" class="Bound">x</a> <a id="1241" class="Symbol">:</a> <a id="1243" href="foundation.action-on-identifications-dependent-functions.html#1206" class="Bound">A</a><a id="1244" class="Symbol">)</a> <a id="1246" class="Symbol">→</a> <a id="1248" href="foundation.action-on-identifications-dependent-functions.html#1218" class="Bound">B</a> <a id="1250" href="foundation.action-on-identifications-dependent-functions.html#1239" class="Bound">x</a><a id="1251" class="Symbol">)</a> <a id="1253" class="Symbol">{</a><a id="1254" href="foundation.action-on-identifications-dependent-functions.html#1254" class="Bound">x</a> <a id="1256" href="foundation.action-on-identifications-dependent-functions.html#1256" class="Bound">y</a> <a id="1258" class="Symbol">:</a> <a id="1260" href="foundation.action-on-identifications-dependent-functions.html#1206" class="Bound">A</a><a id="1261" class="Symbol">}</a>
+  <a id="1265" class="Symbol">(</a><a id="1266" href="foundation.action-on-identifications-dependent-functions.html#1266" class="Bound">p</a> <a id="1268" class="Symbol">:</a> <a id="1270" href="foundation.action-on-identifications-dependent-functions.html#1254" class="Bound">x</a> <a id="1272" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1274" href="foundation.action-on-identifications-dependent-functions.html#1256" class="Bound">y</a><a id="1275" class="Symbol">)</a> <a id="1277" class="Symbol">→</a> <a id="1279" href="foundation-core.dependent-identifications.html#964" class="Function">dependent-identification</a> <a id="1304" href="foundation.action-on-identifications-dependent-functions.html#1218" class="Bound">B</a> <a id="1306" href="foundation.action-on-identifications-dependent-functions.html#1266" class="Bound">p</a> <a id="1308" class="Symbol">(</a><a id="1309" href="foundation.action-on-identifications-dependent-functions.html#1234" class="Bound">f</a> <a id="1311" href="foundation.action-on-identifications-dependent-functions.html#1254" class="Bound">x</a><a id="1312" class="Symbol">)</a> <a id="1314" class="Symbol">(</a><a id="1315" href="foundation.action-on-identifications-dependent-functions.html#1234" class="Bound">f</a> <a id="1317" href="foundation.action-on-identifications-dependent-functions.html#1256" class="Bound">y</a><a id="1318" class="Symbol">)</a>
+<a id="1320" href="foundation.action-on-identifications-dependent-functions.html#1181" class="Function">apd</a> <a id="1324" href="foundation.action-on-identifications-dependent-functions.html#1324" class="Bound">f</a> <a id="1326" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a> <a id="1331" class="Symbol">=</a> <a id="1333" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+
+<a id="apd&#39;"></a><a id="1339" href="foundation.action-on-identifications-dependent-functions.html#1339" class="Function">apd&#39;</a> <a id="1344" class="Symbol">:</a>
+  <a id="1348" class="Symbol">{</a><a id="1349" href="foundation.action-on-identifications-dependent-functions.html#1349" class="Bound">l1</a> <a id="1352" href="foundation.action-on-identifications-dependent-functions.html#1352" class="Bound">l2</a> <a id="1355" class="Symbol">:</a> <a id="1357" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1362" class="Symbol">}</a> <a id="1364" class="Symbol">{</a><a id="1365" href="foundation.action-on-identifications-dependent-functions.html#1365" class="Bound">A</a> <a id="1367" class="Symbol">:</a> <a id="1369" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1372" href="foundation.action-on-identifications-dependent-functions.html#1349" class="Bound">l1</a><a id="1374" class="Symbol">}</a> <a id="1376" class="Symbol">{</a><a id="1377" href="foundation.action-on-identifications-dependent-functions.html#1377" class="Bound">B</a> <a id="1379" class="Symbol">:</a> <a id="1381" href="foundation.action-on-identifications-dependent-functions.html#1365" class="Bound">A</a> <a id="1383" class="Symbol">→</a> <a id="1385" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1388" href="foundation.action-on-identifications-dependent-functions.html#1352" class="Bound">l2</a><a id="1390" class="Symbol">}</a> <a id="1392" class="Symbol">(</a><a id="1393" href="foundation.action-on-identifications-dependent-functions.html#1393" class="Bound">f</a> <a id="1395" class="Symbol">:</a> <a id="1397" class="Symbol">(</a><a id="1398" href="foundation.action-on-identifications-dependent-functions.html#1398" class="Bound">x</a> <a id="1400" class="Symbol">:</a> <a id="1402" href="foundation.action-on-identifications-dependent-functions.html#1365" class="Bound">A</a><a id="1403" class="Symbol">)</a> <a id="1405" class="Symbol">→</a> <a id="1407" href="foundation.action-on-identifications-dependent-functions.html#1377" class="Bound">B</a> <a id="1409" href="foundation.action-on-identifications-dependent-functions.html#1398" class="Bound">x</a><a id="1410" class="Symbol">)</a> <a id="1412" class="Symbol">{</a><a id="1413" href="foundation.action-on-identifications-dependent-functions.html#1413" class="Bound">x</a> <a id="1415" href="foundation.action-on-identifications-dependent-functions.html#1415" class="Bound">y</a> <a id="1417" class="Symbol">:</a> <a id="1419" href="foundation.action-on-identifications-dependent-functions.html#1365" class="Bound">A</a><a id="1420" class="Symbol">}</a>
+  <a id="1424" class="Symbol">(</a><a id="1425" href="foundation.action-on-identifications-dependent-functions.html#1425" class="Bound">p</a> <a id="1427" class="Symbol">:</a> <a id="1429" href="foundation.action-on-identifications-dependent-functions.html#1413" class="Bound">x</a> <a id="1431" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1433" href="foundation.action-on-identifications-dependent-functions.html#1415" class="Bound">y</a><a id="1434" class="Symbol">)</a> <a id="1436" class="Symbol">→</a> <a id="1438" href="foundation-core.dependent-identifications.html#1311" class="Function">dependent-identification&#39;</a> <a id="1464" href="foundation.action-on-identifications-dependent-functions.html#1377" class="Bound">B</a> <a id="1466" href="foundation.action-on-identifications-dependent-functions.html#1425" class="Bound">p</a> <a id="1468" class="Symbol">(</a><a id="1469" href="foundation.action-on-identifications-dependent-functions.html#1393" class="Bound">f</a> <a id="1471" href="foundation.action-on-identifications-dependent-functions.html#1413" class="Bound">x</a><a id="1472" class="Symbol">)</a> <a id="1474" class="Symbol">(</a><a id="1475" href="foundation.action-on-identifications-dependent-functions.html#1393" class="Bound">f</a> <a id="1477" href="foundation.action-on-identifications-dependent-functions.html#1415" class="Bound">y</a><a id="1478" class="Symbol">)</a>
+<a id="1480" href="foundation.action-on-identifications-dependent-functions.html#1339" class="Function">apd&#39;</a> <a id="1485" href="foundation.action-on-identifications-dependent-functions.html#1485" class="Bound">f</a> <a id="1487" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a> <a id="1492" class="Symbol">=</a> <a id="1494" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="foundation.action-on-identifications-functions.html">Action of functions on identifications</a></li>
+<li><a href="foundation.action-on-higher-identifications-functions.html">Action of functions on higher identifications</a>.</li>
+<li><a href="foundation.action-on-identifications-binary-functions.html">Action of binary functions on identifications</a>.</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

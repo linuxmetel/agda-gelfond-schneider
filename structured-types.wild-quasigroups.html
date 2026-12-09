@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild quasigroups</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="wild-quasigroups">Wild quasigroups</h1>
+<pre class="Agda"><a id="29" class="Keyword">module</a> <a id="36" href="structured-types.wild-quasigroups.html" class="Module">structured-types.wild-quasigroups</a> <a id="70" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="126" class="Keyword">open</a> <a id="131" class="Keyword">import</a> <a id="138" href="foundation.automorphisms.html" class="Module">foundation.automorphisms</a>
+<a id="163" class="Keyword">open</a> <a id="168" class="Keyword">import</a> <a id="175" href="foundation.binary-equivalences.html" class="Module">foundation.binary-equivalences</a>
+<a id="206" class="Keyword">open</a> <a id="211" class="Keyword">import</a> <a id="218" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="250" class="Keyword">open</a> <a id="255" class="Keyword">import</a> <a id="262" href="foundation.equivalences.html" class="Module">foundation.equivalences</a>
+<a id="286" class="Keyword">open</a> <a id="291" class="Keyword">import</a> <a id="298" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="326" class="Keyword">open</a> <a id="331" class="Keyword">import</a> <a id="338" href="structured-types.magmas.html" class="Module">structured-types.magmas</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>wild quasigroup</strong> is a type <code>A</code>
+<a href="foundation.structure.html">equipped</a> with a
+<a href="foundation.binary-equivalences.html">binary equivalence</a> <code>μ : A → A → A</code>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="Wild-Quasigroup"></a><a id="596" href="structured-types.wild-quasigroups.html#596" class="Function">Wild-Quasigroup</a> <a id="612" class="Symbol">:</a> <a id="614" class="Symbol">(</a><a id="615" href="structured-types.wild-quasigroups.html#615" class="Bound">l</a> <a id="617" class="Symbol">:</a> <a id="619" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="624" class="Symbol">)</a> <a id="626" class="Symbol">→</a> <a id="628" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="631" class="Symbol">(</a><a id="632" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="637" href="structured-types.wild-quasigroups.html#615" class="Bound">l</a><a id="638" class="Symbol">)</a>
+<a id="640" href="structured-types.wild-quasigroups.html#596" class="Function">Wild-Quasigroup</a> <a id="656" href="structured-types.wild-quasigroups.html#656" class="Bound">l</a> <a id="658" class="Symbol">=</a> <a id="660" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="662" class="Symbol">(</a><a id="663" href="structured-types.magmas.html#501" class="Function">Magma</a> <a id="669" href="structured-types.wild-quasigroups.html#656" class="Bound">l</a><a id="670" class="Symbol">)</a> <a id="672" class="Symbol">(λ</a> <a id="675" href="structured-types.wild-quasigroups.html#675" class="Bound">M</a> <a id="677" class="Symbol">→</a> <a id="679" href="foundation.binary-equivalences.html#775" class="Function">is-binary-equiv</a> <a id="695" class="Symbol">(</a><a id="696" href="structured-types.magmas.html#663" class="Function">mul-Magma</a> <a id="706" href="structured-types.wild-quasigroups.html#675" class="Bound">M</a><a id="707" class="Symbol">))</a>
+
+<a id="711" class="Keyword">module</a> <a id="718" href="structured-types.wild-quasigroups.html#718" class="Module">_</a>
+  <a id="722" class="Symbol">{</a><a id="723" href="structured-types.wild-quasigroups.html#723" class="Bound">l</a> <a id="725" class="Symbol">:</a> <a id="727" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="732" class="Symbol">}</a> <a id="734" class="Symbol">(</a><a id="735" href="structured-types.wild-quasigroups.html#735" class="Bound">A</a> <a id="737" class="Symbol">:</a> <a id="739" href="structured-types.wild-quasigroups.html#596" class="Function">Wild-Quasigroup</a> <a id="755" href="structured-types.wild-quasigroups.html#723" class="Bound">l</a><a id="756" class="Symbol">)</a>
+  <a id="760" class="Keyword">where</a>
+
+  <a id="769" href="structured-types.wild-quasigroups.html#769" class="Function">magma-Wild-Quasigroup</a> <a id="791" class="Symbol">:</a> <a id="793" href="structured-types.magmas.html#501" class="Function">Magma</a> <a id="799" href="structured-types.wild-quasigroups.html#723" class="Bound">l</a>
+  <a id="803" href="structured-types.wild-quasigroups.html#769" class="Function">magma-Wild-Quasigroup</a> <a id="825" class="Symbol">=</a> <a id="827" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="831" href="structured-types.wild-quasigroups.html#735" class="Bound">A</a>
+
+  <a id="836" href="structured-types.wild-quasigroups.html#836" class="Function">type-Wild-Quasigroup</a> <a id="857" class="Symbol">:</a> <a id="859" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="862" href="structured-types.wild-quasigroups.html#723" class="Bound">l</a>
+  <a id="866" href="structured-types.wild-quasigroups.html#836" class="Function">type-Wild-Quasigroup</a> <a id="887" class="Symbol">=</a> <a id="889" href="structured-types.magmas.html#621" class="Function">type-Magma</a> <a id="900" href="structured-types.wild-quasigroups.html#769" class="Function">magma-Wild-Quasigroup</a>
+
+  <a id="925" href="structured-types.wild-quasigroups.html#925" class="Function">mul-Wild-Quasigroup</a> <a id="945" class="Symbol">:</a> <a id="947" class="Symbol">(</a><a id="948" href="structured-types.wild-quasigroups.html#948" class="Bound">x</a> <a id="950" href="structured-types.wild-quasigroups.html#950" class="Bound">y</a> <a id="952" class="Symbol">:</a> <a id="954" href="structured-types.wild-quasigroups.html#836" class="Function">type-Wild-Quasigroup</a><a id="974" class="Symbol">)</a> <a id="976" class="Symbol">→</a> <a id="978" href="structured-types.wild-quasigroups.html#836" class="Function">type-Wild-Quasigroup</a>
+  <a id="1001" href="structured-types.wild-quasigroups.html#925" class="Function">mul-Wild-Quasigroup</a> <a id="1021" class="Symbol">=</a> <a id="1023" href="structured-types.magmas.html#663" class="Function">mul-Magma</a> <a id="1033" href="structured-types.wild-quasigroups.html#769" class="Function">magma-Wild-Quasigroup</a>
+
+  <a id="1058" href="structured-types.wild-quasigroups.html#1058" class="Function">mul-Wild-Quasigroup&#39;</a> <a id="1079" class="Symbol">:</a> <a id="1081" class="Symbol">(</a><a id="1082" href="structured-types.wild-quasigroups.html#1082" class="Bound">x</a> <a id="1084" href="structured-types.wild-quasigroups.html#1084" class="Bound">y</a> <a id="1086" class="Symbol">:</a> <a id="1088" href="structured-types.wild-quasigroups.html#836" class="Function">type-Wild-Quasigroup</a><a id="1108" class="Symbol">)</a> <a id="1110" class="Symbol">→</a> <a id="1112" href="structured-types.wild-quasigroups.html#836" class="Function">type-Wild-Quasigroup</a>
+  <a id="1135" href="structured-types.wild-quasigroups.html#1058" class="Function">mul-Wild-Quasigroup&#39;</a> <a id="1156" href="structured-types.wild-quasigroups.html#1156" class="Bound">x</a> <a id="1158" href="structured-types.wild-quasigroups.html#1158" class="Bound">y</a> <a id="1160" class="Symbol">=</a> <a id="1162" href="structured-types.wild-quasigroups.html#925" class="Function">mul-Wild-Quasigroup</a> <a id="1182" href="structured-types.wild-quasigroups.html#1158" class="Bound">y</a> <a id="1184" href="structured-types.wild-quasigroups.html#1156" class="Bound">x</a>
+
+  <a id="1189" href="structured-types.wild-quasigroups.html#1189" class="Function">is-binary-equiv-mul-Wild-Quasigroup</a> <a id="1225" class="Symbol">:</a>
+    <a id="1231" href="foundation.binary-equivalences.html#775" class="Function">is-binary-equiv</a> <a id="1247" href="structured-types.wild-quasigroups.html#925" class="Function">mul-Wild-Quasigroup</a>
+  <a id="1269" href="structured-types.wild-quasigroups.html#1189" class="Function">is-binary-equiv-mul-Wild-Quasigroup</a> <a id="1305" class="Symbol">=</a> <a id="1307" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1311" href="structured-types.wild-quasigroups.html#735" class="Bound">A</a>
+
+  <a id="1316" href="structured-types.wild-quasigroups.html#1316" class="Function">is-equiv-mul-Wild-Quasigroup</a> <a id="1345" class="Symbol">:</a>
+    <a id="1351" class="Symbol">(</a><a id="1352" href="structured-types.wild-quasigroups.html#1352" class="Bound">x</a> <a id="1354" class="Symbol">:</a> <a id="1356" href="structured-types.wild-quasigroups.html#836" class="Function">type-Wild-Quasigroup</a><a id="1376" class="Symbol">)</a> <a id="1378" class="Symbol">→</a> <a id="1380" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="1389" class="Symbol">(</a><a id="1390" href="structured-types.wild-quasigroups.html#925" class="Function">mul-Wild-Quasigroup</a> <a id="1410" href="structured-types.wild-quasigroups.html#1352" class="Bound">x</a><a id="1411" class="Symbol">)</a>
+  <a id="1415" href="structured-types.wild-quasigroups.html#1316" class="Function">is-equiv-mul-Wild-Quasigroup</a> <a id="1444" class="Symbol">=</a> <a id="1446" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1450" href="structured-types.wild-quasigroups.html#1189" class="Function">is-binary-equiv-mul-Wild-Quasigroup</a>
+
+  <a id="1489" href="structured-types.wild-quasigroups.html#1489" class="Function">equiv-mul-Wild-Quasigroup</a> <a id="1515" class="Symbol">:</a> <a id="1517" href="structured-types.wild-quasigroups.html#836" class="Function">type-Wild-Quasigroup</a> <a id="1538" class="Symbol">→</a> <a id="1540" href="foundation.automorphisms.html#662" class="Function">Aut</a> <a id="1544" href="structured-types.wild-quasigroups.html#836" class="Function">type-Wild-Quasigroup</a>
+  <a id="1567" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1571" class="Symbol">(</a><a id="1572" href="structured-types.wild-quasigroups.html#1489" class="Function">equiv-mul-Wild-Quasigroup</a> <a id="1598" href="structured-types.wild-quasigroups.html#1598" class="Bound">x</a><a id="1599" class="Symbol">)</a> <a id="1601" class="Symbol">=</a> <a id="1603" href="structured-types.wild-quasigroups.html#925" class="Function">mul-Wild-Quasigroup</a> <a id="1623" href="structured-types.wild-quasigroups.html#1598" class="Bound">x</a>
+  <a id="1627" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1631" class="Symbol">(</a><a id="1632" href="structured-types.wild-quasigroups.html#1489" class="Function">equiv-mul-Wild-Quasigroup</a> <a id="1658" href="structured-types.wild-quasigroups.html#1658" class="Bound">x</a><a id="1659" class="Symbol">)</a> <a id="1661" class="Symbol">=</a> <a id="1663" href="structured-types.wild-quasigroups.html#1316" class="Function">is-equiv-mul-Wild-Quasigroup</a> <a id="1692" href="structured-types.wild-quasigroups.html#1658" class="Bound">x</a>
+
+  <a id="1697" href="structured-types.wild-quasigroups.html#1697" class="Function">is-equiv-mul-Wild-Quasigroup&#39;</a> <a id="1727" class="Symbol">:</a>
+    <a id="1733" class="Symbol">(</a><a id="1734" href="structured-types.wild-quasigroups.html#1734" class="Bound">x</a> <a id="1736" class="Symbol">:</a> <a id="1738" href="structured-types.wild-quasigroups.html#836" class="Function">type-Wild-Quasigroup</a><a id="1758" class="Symbol">)</a> <a id="1760" class="Symbol">→</a> <a id="1762" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="1771" class="Symbol">(</a><a id="1772" href="structured-types.wild-quasigroups.html#1058" class="Function">mul-Wild-Quasigroup&#39;</a> <a id="1793" href="structured-types.wild-quasigroups.html#1734" class="Bound">x</a><a id="1794" class="Symbol">)</a>
+  <a id="1798" href="structured-types.wild-quasigroups.html#1697" class="Function">is-equiv-mul-Wild-Quasigroup&#39;</a> <a id="1828" class="Symbol">=</a> <a id="1830" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1834" href="structured-types.wild-quasigroups.html#1189" class="Function">is-binary-equiv-mul-Wild-Quasigroup</a>
+
+  <a id="1873" href="structured-types.wild-quasigroups.html#1873" class="Function">equiv-mul-Wild-Quasigroup&#39;</a> <a id="1900" class="Symbol">:</a> <a id="1902" href="structured-types.wild-quasigroups.html#836" class="Function">type-Wild-Quasigroup</a> <a id="1923" class="Symbol">→</a> <a id="1925" href="foundation.automorphisms.html#662" class="Function">Aut</a> <a id="1929" href="structured-types.wild-quasigroups.html#836" class="Function">type-Wild-Quasigroup</a>
+  <a id="1952" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1956" class="Symbol">(</a><a id="1957" href="structured-types.wild-quasigroups.html#1873" class="Function">equiv-mul-Wild-Quasigroup&#39;</a> <a id="1984" href="structured-types.wild-quasigroups.html#1984" class="Bound">x</a><a id="1985" class="Symbol">)</a> <a id="1987" class="Symbol">=</a> <a id="1989" href="structured-types.wild-quasigroups.html#1058" class="Function">mul-Wild-Quasigroup&#39;</a> <a id="2010" href="structured-types.wild-quasigroups.html#1984" class="Bound">x</a>
+  <a id="2014" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2018" class="Symbol">(</a><a id="2019" href="structured-types.wild-quasigroups.html#1873" class="Function">equiv-mul-Wild-Quasigroup&#39;</a> <a id="2046" href="structured-types.wild-quasigroups.html#2046" class="Bound">x</a><a id="2047" class="Symbol">)</a> <a id="2049" class="Symbol">=</a> <a id="2051" href="structured-types.wild-quasigroups.html#1697" class="Function">is-equiv-mul-Wild-Quasigroup&#39;</a> <a id="2081" href="structured-types.wild-quasigroups.html#2046" class="Bound">x</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

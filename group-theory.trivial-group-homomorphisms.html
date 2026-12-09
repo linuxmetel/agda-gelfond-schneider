@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trivial group homomorphisms</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="trivial-group-homomorphisms">Trivial group homomorphisms</h1>
+<pre class="Agda"><a id="40" class="Keyword">module</a> <a id="47" href="group-theory.trivial-group-homomorphisms.html" class="Module">group-theory.trivial-group-homomorphisms</a> <a id="88" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="144" class="Keyword">open</a> <a id="149" class="Keyword">import</a> <a id="156" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="188" class="Keyword">open</a> <a id="193" class="Keyword">import</a> <a id="200" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="243" class="Keyword">open</a> <a id="248" class="Keyword">import</a> <a id="255" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="281" class="Keyword">open</a> <a id="286" class="Keyword">import</a> <a id="293" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="317" class="Keyword">open</a> <a id="322" class="Keyword">import</a> <a id="329" href="foundation.sets.html" class="Module">foundation.sets</a>
+<a id="345" class="Keyword">open</a> <a id="350" class="Keyword">import</a> <a id="357" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="385" class="Keyword">open</a> <a id="390" class="Keyword">import</a> <a id="397" href="group-theory.groups.html" class="Module">group-theory.groups</a>
+<a id="417" class="Keyword">open</a> <a id="422" class="Keyword">import</a> <a id="429" href="group-theory.homomorphisms-groups.html" class="Module">group-theory.homomorphisms-groups</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>trivial group homomorphism</strong> from <code>G</code> to <code>H</code> is a
+<a href="group-theory.homomorphisms-groups.html">group homomorphism</a> <code>f : G → H</code> such that
+<code>f x ＝ 1</code> for every <code>x : G</code>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-predicate-of-being-a-trivial-group-homomorphism">The predicate of being a trivial group homomorphism</h3>
+<pre class="Agda"><a id="735" class="Keyword">module</a> <a id="742" href="group-theory.trivial-group-homomorphisms.html#742" class="Module">_</a>
+  <a id="746" class="Symbol">{</a><a id="747" href="group-theory.trivial-group-homomorphisms.html#747" class="Bound">l1</a> <a id="750" href="group-theory.trivial-group-homomorphisms.html#750" class="Bound">l2</a> <a id="753" class="Symbol">:</a> <a id="755" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="760" class="Symbol">}</a> <a id="762" class="Symbol">(</a><a id="763" href="group-theory.trivial-group-homomorphisms.html#763" class="Bound">G</a> <a id="765" class="Symbol">:</a> <a id="767" href="group-theory.groups.html#2391" class="Function">Group</a> <a id="773" href="group-theory.trivial-group-homomorphisms.html#747" class="Bound">l1</a><a id="775" class="Symbol">)</a> <a id="777" class="Symbol">(</a><a id="778" href="group-theory.trivial-group-homomorphisms.html#778" class="Bound">H</a> <a id="780" class="Symbol">:</a> <a id="782" href="group-theory.groups.html#2391" class="Function">Group</a> <a id="788" href="group-theory.trivial-group-homomorphisms.html#750" class="Bound">l2</a><a id="790" class="Symbol">)</a> <a id="792" class="Symbol">(</a><a id="793" href="group-theory.trivial-group-homomorphisms.html#793" class="Bound">f</a> <a id="795" class="Symbol">:</a> <a id="797" href="group-theory.homomorphisms-groups.html#1753" class="Function">hom-Group</a> <a id="807" href="group-theory.trivial-group-homomorphisms.html#763" class="Bound">G</a> <a id="809" href="group-theory.trivial-group-homomorphisms.html#778" class="Bound">H</a><a id="810" class="Symbol">)</a>
+  <a id="814" class="Keyword">where</a>
+
+  <a id="823" href="group-theory.trivial-group-homomorphisms.html#823" class="Function">is-trivial-prop-hom-Group</a> <a id="849" class="Symbol">:</a> <a id="851" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="856" class="Symbol">(</a><a id="857" href="group-theory.trivial-group-homomorphisms.html#747" class="Bound">l1</a> <a id="860" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="862" href="group-theory.trivial-group-homomorphisms.html#750" class="Bound">l2</a><a id="864" class="Symbol">)</a>
+  <a id="868" href="group-theory.trivial-group-homomorphisms.html#823" class="Function">is-trivial-prop-hom-Group</a> <a id="894" class="Symbol">=</a>
+    <a id="900" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a>
+      <a id="913" class="Symbol">(</a> <a id="915" href="group-theory.groups.html#2635" class="Function">type-Group</a> <a id="926" href="group-theory.trivial-group-homomorphisms.html#763" class="Bound">G</a><a id="927" class="Symbol">)</a>
+      <a id="935" class="Symbol">(</a> <a id="937" class="Symbol">λ</a> <a id="939" href="group-theory.trivial-group-homomorphisms.html#939" class="Bound">x</a> <a id="941" class="Symbol">→</a> <a id="943" href="foundation-core.sets.html#1102" class="Function">Id-Prop</a> <a id="951" class="Symbol">(</a><a id="952" href="group-theory.groups.html#2580" class="Function">set-Group</a> <a id="962" href="group-theory.trivial-group-homomorphisms.html#778" class="Bound">H</a><a id="963" class="Symbol">)</a> <a id="965" class="Symbol">(</a><a id="966" href="group-theory.homomorphisms-groups.html#1867" class="Function">map-hom-Group</a> <a id="980" href="group-theory.trivial-group-homomorphisms.html#763" class="Bound">G</a> <a id="982" href="group-theory.trivial-group-homomorphisms.html#778" class="Bound">H</a> <a id="984" href="group-theory.trivial-group-homomorphisms.html#793" class="Bound">f</a> <a id="986" href="group-theory.trivial-group-homomorphisms.html#939" class="Bound">x</a><a id="987" class="Symbol">)</a> <a id="989" class="Symbol">(</a><a id="990" href="group-theory.groups.html#3661" class="Function">unit-Group</a> <a id="1001" href="group-theory.trivial-group-homomorphisms.html#778" class="Bound">H</a><a id="1002" class="Symbol">))</a>
+
+  <a id="1008" href="group-theory.trivial-group-homomorphisms.html#1008" class="Function">is-trivial-hom-Group</a> <a id="1029" class="Symbol">:</a> <a id="1031" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1034" class="Symbol">(</a><a id="1035" href="group-theory.trivial-group-homomorphisms.html#747" class="Bound">l1</a> <a id="1038" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1040" href="group-theory.trivial-group-homomorphisms.html#750" class="Bound">l2</a><a id="1042" class="Symbol">)</a>
+  <a id="1046" href="group-theory.trivial-group-homomorphisms.html#1008" class="Function">is-trivial-hom-Group</a> <a id="1067" class="Symbol">=</a> <a id="1069" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1079" href="group-theory.trivial-group-homomorphisms.html#823" class="Function">is-trivial-prop-hom-Group</a>
+
+  <a id="1108" href="group-theory.trivial-group-homomorphisms.html#1108" class="Function">is-prop-is-trivial-hom-Group</a> <a id="1137" class="Symbol">:</a> <a id="1139" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1147" href="group-theory.trivial-group-homomorphisms.html#1008" class="Function">is-trivial-hom-Group</a>
+  <a id="1170" href="group-theory.trivial-group-homomorphisms.html#1108" class="Function">is-prop-is-trivial-hom-Group</a> <a id="1199" class="Symbol">=</a> <a id="1201" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="1219" href="group-theory.trivial-group-homomorphisms.html#823" class="Function">is-trivial-prop-hom-Group</a>
+</pre>
+<h3 id="the-trivial-group-homomorphism">The trivial group homomorphism</h3>
+<pre class="Agda"><a id="1294" class="Keyword">module</a> <a id="1301" href="group-theory.trivial-group-homomorphisms.html#1301" class="Module">_</a>
+  <a id="1305" class="Symbol">{</a><a id="1306" href="group-theory.trivial-group-homomorphisms.html#1306" class="Bound">l1</a> <a id="1309" href="group-theory.trivial-group-homomorphisms.html#1309" class="Bound">l2</a> <a id="1312" class="Symbol">:</a> <a id="1314" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1319" class="Symbol">}</a> <a id="1321" class="Symbol">(</a><a id="1322" href="group-theory.trivial-group-homomorphisms.html#1322" class="Bound">G</a> <a id="1324" class="Symbol">:</a> <a id="1326" href="group-theory.groups.html#2391" class="Function">Group</a> <a id="1332" href="group-theory.trivial-group-homomorphisms.html#1306" class="Bound">l1</a><a id="1334" class="Symbol">)</a> <a id="1336" class="Symbol">(</a><a id="1337" href="group-theory.trivial-group-homomorphisms.html#1337" class="Bound">H</a> <a id="1339" class="Symbol">:</a> <a id="1341" href="group-theory.groups.html#2391" class="Function">Group</a> <a id="1347" href="group-theory.trivial-group-homomorphisms.html#1309" class="Bound">l2</a><a id="1349" class="Symbol">)</a>
+  <a id="1353" class="Keyword">where</a>
+
+  <a id="1362" href="group-theory.trivial-group-homomorphisms.html#1362" class="Function">trivial-hom-Group</a> <a id="1380" class="Symbol">:</a> <a id="1382" href="group-theory.homomorphisms-groups.html#1753" class="Function">hom-Group</a> <a id="1392" href="group-theory.trivial-group-homomorphisms.html#1322" class="Bound">G</a> <a id="1394" href="group-theory.trivial-group-homomorphisms.html#1337" class="Bound">H</a>
+  <a id="1398" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1402" href="group-theory.trivial-group-homomorphisms.html#1362" class="Function">trivial-hom-Group</a> <a id="1420" href="group-theory.trivial-group-homomorphisms.html#1420" class="Bound">x</a> <a id="1422" class="Symbol">=</a> <a id="1424" href="group-theory.groups.html#3661" class="Function">unit-Group</a> <a id="1435" href="group-theory.trivial-group-homomorphisms.html#1337" class="Bound">H</a>
+  <a id="1439" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1443" href="group-theory.trivial-group-homomorphisms.html#1362" class="Function">trivial-hom-Group</a> <a id="1461" class="Symbol">=</a> <a id="1463" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="1467" class="Symbol">(</a><a id="1468" href="group-theory.groups.html#4431" class="Function">left-unit-law-mul-Group</a> <a id="1492" href="group-theory.trivial-group-homomorphisms.html#1337" class="Bound">H</a> <a id="1494" class="Symbol">(</a><a id="1495" href="group-theory.groups.html#3661" class="Function">unit-Group</a> <a id="1506" href="group-theory.trivial-group-homomorphisms.html#1337" class="Bound">H</a><a id="1507" class="Symbol">))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

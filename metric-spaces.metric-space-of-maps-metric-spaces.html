@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The metric space of maps between metric spaces</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-metric-space-of-maps-between-metric-spaces">The metric space of maps between metric spaces</h1>
+<pre class="Agda"><a id="59" class="Keyword">module</a> <a id="66" href="metric-spaces.metric-space-of-maps-metric-spaces.html" class="Module">metric-spaces.metric-space-of-maps-metric-spaces</a> <a id="115" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="171" class="Keyword">open</a> <a id="176" class="Keyword">import</a> <a id="183" href="elementary-number-theory.positive-rational-numbers.html" class="Module">elementary-number-theory.positive-rational-numbers</a>
+
+<a id="235" class="Keyword">open</a> <a id="240" class="Keyword">import</a> <a id="247" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="279" class="Keyword">open</a> <a id="284" class="Keyword">import</a> <a id="291" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="319" class="Keyword">open</a> <a id="324" class="Keyword">import</a> <a id="331" href="metric-spaces.cauchy-approximations-metric-spaces.html" class="Module">metric-spaces.cauchy-approximations-metric-spaces</a>
+<a id="381" class="Keyword">open</a> <a id="386" class="Keyword">import</a> <a id="393" href="metric-spaces.convergent-cauchy-approximations-metric-spaces.html" class="Module">metric-spaces.convergent-cauchy-approximations-metric-spaces</a>
+<a id="454" class="Keyword">open</a> <a id="459" class="Keyword">import</a> <a id="466" href="metric-spaces.dependent-products-metric-spaces.html" class="Module">metric-spaces.dependent-products-metric-spaces</a>
+<a id="513" class="Keyword">open</a> <a id="518" class="Keyword">import</a> <a id="525" href="metric-spaces.isometries-metric-spaces.html" class="Module">metric-spaces.isometries-metric-spaces</a>
+<a id="564" class="Keyword">open</a> <a id="569" class="Keyword">import</a> <a id="576" href="metric-spaces.limits-of-cauchy-approximations-metric-spaces.html" class="Module">metric-spaces.limits-of-cauchy-approximations-metric-spaces</a>
+<a id="636" class="Keyword">open</a> <a id="641" class="Keyword">import</a> <a id="648" href="metric-spaces.maps-metric-spaces.html" class="Module">metric-spaces.maps-metric-spaces</a>
+<a id="681" class="Keyword">open</a> <a id="686" class="Keyword">import</a> <a id="693" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p><a href="metric-spaces.maps-metric-spaces.html">Maps</a> between
+<a href="metric-spaces.metric-spaces.html">metric spaces</a> inherit the
+<a href="metric-spaces.dependent-products-metric-spaces.html">product metric structure</a> of
+their codomain. This defines the
+<strong>metric space of maps between metric spaces</strong>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-metric-space-of-maps-between-metric-spaces_1">The metric space of maps between metric spaces</h3>
+<pre class="Agda"><a id="1148" class="Keyword">module</a> <a id="1155" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1155" class="Module">_</a>
+  <a id="1159" class="Symbol">{</a><a id="1160" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1160" class="Bound">l1</a> <a id="1163" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1163" class="Bound">l2</a> <a id="1166" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1166" class="Bound">l1&#39;</a> <a id="1170" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1170" class="Bound">l2&#39;</a> <a id="1174" class="Symbol">:</a> <a id="1176" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1181" class="Symbol">}</a>
+  <a id="1185" class="Symbol">(</a><a id="1186" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1186" class="Bound">A</a> <a id="1188" class="Symbol">:</a> <a id="1190" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1203" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1160" class="Bound">l1</a> <a id="1206" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1163" class="Bound">l2</a><a id="1208" class="Symbol">)</a> <a id="1210" class="Symbol">(</a><a id="1211" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1211" class="Bound">B</a> <a id="1213" class="Symbol">:</a> <a id="1215" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1228" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1166" class="Bound">l1&#39;</a> <a id="1232" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1170" class="Bound">l2&#39;</a><a id="1235" class="Symbol">)</a>
+  <a id="1239" class="Keyword">where</a>
+
+  <a id="1248" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1248" class="Function">metric-space-of-maps-Metric-Space</a> <a id="1282" class="Symbol">:</a> <a id="1284" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1297" class="Symbol">(</a><a id="1298" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1160" class="Bound">l1</a> <a id="1301" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1303" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1166" class="Bound">l1&#39;</a><a id="1306" class="Symbol">)</a> <a id="1308" class="Symbol">(</a><a id="1309" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1160" class="Bound">l1</a> <a id="1312" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1314" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1170" class="Bound">l2&#39;</a><a id="1317" class="Symbol">)</a>
+  <a id="1321" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1248" class="Function">metric-space-of-maps-Metric-Space</a> <a id="1355" class="Symbol">=</a>
+    <a id="1361" href="metric-spaces.dependent-products-metric-spaces.html#4478" class="Function">Π-Metric-Space</a> <a id="1376" class="Symbol">(</a><a id="1377" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="1395" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1186" class="Bound">A</a><a id="1396" class="Symbol">)</a> <a id="1398" class="Symbol">(λ</a> <a id="1401" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1401" class="Bound">_</a> <a id="1403" class="Symbol">→</a> <a id="1405" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1211" class="Bound">B</a><a id="1406" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-partial-applications-of-a-cauchy-approximation-of-maps-form-a-cauchy-approximation">The partial applications of a Cauchy approximation of maps form a Cauchy approximation</h3>
+<pre class="Agda"><a id="1528" class="Keyword">module</a> <a id="1535" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1535" class="Module">_</a>
+  <a id="1539" class="Symbol">{</a> <a id="1541" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1541" class="Bound">l1</a> <a id="1544" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1544" class="Bound">l2</a> <a id="1547" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1547" class="Bound">l1&#39;</a> <a id="1551" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1551" class="Bound">l2&#39;</a> <a id="1555" class="Symbol">:</a> <a id="1557" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1562" class="Symbol">}</a>
+  <a id="1566" class="Symbol">(</a> <a id="1568" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1568" class="Bound">A</a> <a id="1570" class="Symbol">:</a> <a id="1572" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1585" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1541" class="Bound">l1</a> <a id="1588" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1544" class="Bound">l2</a><a id="1590" class="Symbol">)</a> <a id="1592" class="Symbol">(</a><a id="1593" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1593" class="Bound">B</a> <a id="1595" class="Symbol">:</a> <a id="1597" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1610" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1547" class="Bound">l1&#39;</a> <a id="1614" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1551" class="Bound">l2&#39;</a><a id="1617" class="Symbol">)</a>
+  <a id="1621" class="Symbol">(</a> <a id="1623" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1623" class="Bound">f</a> <a id="1625" class="Symbol">:</a>
+    <a id="1631" href="metric-spaces.cauchy-approximations-metric-spaces.html#2035" class="Function">cauchy-approximation-Metric-Space</a>
+      <a id="1671" class="Symbol">(</a> <a id="1673" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1248" class="Function">metric-space-of-maps-Metric-Space</a> <a id="1707" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1568" class="Bound">A</a> <a id="1709" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1593" class="Bound">B</a><a id="1710" class="Symbol">))</a>
+  <a id="1715" class="Symbol">(</a> <a id="1717" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1717" class="Bound">x</a> <a id="1719" class="Symbol">:</a> <a id="1721" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="1739" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1568" class="Bound">A</a><a id="1740" class="Symbol">)</a>
+  <a id="1744" class="Keyword">where</a>
+
+  <a id="1753" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1753" class="Function">ev-cauchy-approximation-map-Metric-Space</a> <a id="1794" class="Symbol">:</a>
+    <a id="1800" href="metric-spaces.cauchy-approximations-metric-spaces.html#2035" class="Function">cauchy-approximation-Metric-Space</a> <a id="1834" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1593" class="Bound">B</a>
+  <a id="1838" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1753" class="Function">ev-cauchy-approximation-map-Metric-Space</a> <a id="1879" class="Symbol">=</a>
+    <a id="1885" href="metric-spaces.dependent-products-metric-spaces.html#5676" class="Function">ev-cauchy-approximation-Π-Metric-Space</a>
+      <a id="1930" class="Symbol">(</a> <a id="1932" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="1950" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1568" class="Bound">A</a><a id="1951" class="Symbol">)</a>
+      <a id="1959" class="Symbol">(</a> <a id="1961" class="Symbol">λ</a> <a id="1963" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1963" class="Bound">_</a> <a id="1965" class="Symbol">→</a> <a id="1967" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1593" class="Bound">B</a><a id="1968" class="Symbol">)</a>
+      <a id="1976" class="Symbol">(</a> <a id="1978" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1623" class="Bound">f</a><a id="1979" class="Symbol">)</a>
+      <a id="1987" class="Symbol">(</a> <a id="1989" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1717" class="Bound">x</a><a id="1990" class="Symbol">)</a>
+</pre>
+<h3 id="a-map-is-the-limit-of-a-cauchy-approximation-of-maps-if-and-only-if-it-is-the-pointwise-limit-of-its-partial-applications">A map is the limit of a Cauchy approximation of maps if and only if it is the pointwise limit of its partial applications</h3>
+<pre class="Agda"><a id="2132" class="Keyword">module</a> <a id="2139" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2139" class="Module">_</a>
+  <a id="2143" class="Symbol">{</a> <a id="2145" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2145" class="Bound">l1</a> <a id="2148" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2148" class="Bound">l2</a> <a id="2151" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2151" class="Bound">l1&#39;</a> <a id="2155" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2155" class="Bound">l2&#39;</a> <a id="2159" class="Symbol">:</a> <a id="2161" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2166" class="Symbol">}</a>
+  <a id="2170" class="Symbol">(</a> <a id="2172" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2172" class="Bound">A</a> <a id="2174" class="Symbol">:</a> <a id="2176" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="2189" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2145" class="Bound">l1</a> <a id="2192" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2148" class="Bound">l2</a><a id="2194" class="Symbol">)</a> <a id="2196" class="Symbol">(</a><a id="2197" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2197" class="Bound">B</a> <a id="2199" class="Symbol">:</a> <a id="2201" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="2214" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2151" class="Bound">l1&#39;</a> <a id="2218" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2155" class="Bound">l2&#39;</a><a id="2221" class="Symbol">)</a>
+  <a id="2225" class="Symbol">(</a> <a id="2227" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2227" class="Bound">f</a> <a id="2229" class="Symbol">:</a>
+    <a id="2235" href="metric-spaces.cauchy-approximations-metric-spaces.html#2035" class="Function">cauchy-approximation-Metric-Space</a>
+      <a id="2275" class="Symbol">(</a> <a id="2277" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1248" class="Function">metric-space-of-maps-Metric-Space</a> <a id="2311" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2172" class="Bound">A</a> <a id="2313" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2197" class="Bound">B</a><a id="2314" class="Symbol">))</a>
+  <a id="2319" class="Symbol">(</a> <a id="2321" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2321" class="Bound">g</a> <a id="2323" class="Symbol">:</a> <a id="2325" href="metric-spaces.maps-metric-spaces.html#859" class="Function">map-Metric-Space</a> <a id="2342" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2172" class="Bound">A</a> <a id="2344" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2197" class="Bound">B</a><a id="2345" class="Symbol">)</a>
+  <a id="2349" class="Keyword">where</a>
+
+  <a id="2358" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2358" class="Function">is-pointwise-limit-is-limit-cauchy-approximation-map-Metric-Space</a> <a id="2424" class="Symbol">:</a>
+    <a id="2430" href="metric-spaces.limits-of-cauchy-approximations-metric-spaces.html#2188" class="Function">is-limit-cauchy-approximation-Metric-Space</a>
+      <a id="2479" class="Symbol">(</a> <a id="2481" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1248" class="Function">metric-space-of-maps-Metric-Space</a> <a id="2515" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2172" class="Bound">A</a> <a id="2517" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2197" class="Bound">B</a><a id="2518" class="Symbol">)</a>
+      <a id="2526" class="Symbol">(</a> <a id="2528" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2227" class="Bound">f</a><a id="2529" class="Symbol">)</a>
+      <a id="2537" class="Symbol">(</a> <a id="2539" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2321" class="Bound">g</a><a id="2540" class="Symbol">)</a> <a id="2542" class="Symbol">→</a>
+    <a id="2548" class="Symbol">(</a><a id="2549" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2549" class="Bound">x</a> <a id="2551" class="Symbol">:</a> <a id="2553" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="2571" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2172" class="Bound">A</a><a id="2572" class="Symbol">)</a> <a id="2574" class="Symbol">→</a>
+    <a id="2580" href="metric-spaces.limits-of-cauchy-approximations-metric-spaces.html#2188" class="Function">is-limit-cauchy-approximation-Metric-Space</a>
+      <a id="2629" class="Symbol">(</a> <a id="2631" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2197" class="Bound">B</a><a id="2632" class="Symbol">)</a>
+      <a id="2640" class="Symbol">(</a> <a id="2642" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1753" class="Function">ev-cauchy-approximation-map-Metric-Space</a> <a id="2683" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2172" class="Bound">A</a> <a id="2685" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2197" class="Bound">B</a> <a id="2687" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2227" class="Bound">f</a> <a id="2689" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2549" class="Bound">x</a><a id="2690" class="Symbol">)</a>
+      <a id="2698" class="Symbol">(</a> <a id="2700" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2321" class="Bound">g</a> <a id="2702" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2549" class="Bound">x</a><a id="2703" class="Symbol">)</a>
+  <a id="2707" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2358" class="Function">is-pointwise-limit-is-limit-cauchy-approximation-map-Metric-Space</a> <a id="2773" class="Symbol">=</a>
+    <a id="2779" href="metric-spaces.dependent-products-metric-spaces.html#6321" class="Function">is-pointwise-limit-is-limit-cauchy-approximation-Π-Metric-Space</a>
+      <a id="2849" class="Symbol">(</a> <a id="2851" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="2869" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2172" class="Bound">A</a><a id="2870" class="Symbol">)</a>
+      <a id="2878" class="Symbol">(</a> <a id="2880" class="Symbol">λ</a> <a id="2882" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2882" class="Bound">_</a> <a id="2884" class="Symbol">→</a> <a id="2886" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2197" class="Bound">B</a><a id="2887" class="Symbol">)</a>
+      <a id="2895" class="Symbol">(</a> <a id="2897" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2227" class="Bound">f</a><a id="2898" class="Symbol">)</a>
+      <a id="2906" class="Symbol">(</a> <a id="2908" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2321" class="Bound">g</a><a id="2909" class="Symbol">)</a>
+
+  <a id="2914" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2914" class="Function">is-limit-is-pointwise-limit-cauchy-approximation-map-Metric-Space</a> <a id="2980" class="Symbol">:</a>
+    <a id="2986" class="Symbol">(</a> <a id="2988" class="Symbol">(</a><a id="2989" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2989" class="Bound">x</a> <a id="2991" class="Symbol">:</a> <a id="2993" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="3011" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2172" class="Bound">A</a><a id="3012" class="Symbol">)</a> <a id="3014" class="Symbol">→</a>
+      <a id="3022" href="metric-spaces.limits-of-cauchy-approximations-metric-spaces.html#2188" class="Function">is-limit-cauchy-approximation-Metric-Space</a>
+        <a id="3073" class="Symbol">(</a> <a id="3075" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2197" class="Bound">B</a><a id="3076" class="Symbol">)</a>
+        <a id="3086" class="Symbol">(</a> <a id="3088" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1753" class="Function">ev-cauchy-approximation-map-Metric-Space</a> <a id="3129" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2172" class="Bound">A</a> <a id="3131" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2197" class="Bound">B</a> <a id="3133" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2227" class="Bound">f</a> <a id="3135" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2989" class="Bound">x</a><a id="3136" class="Symbol">)</a>
+        <a id="3146" class="Symbol">(</a> <a id="3148" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2321" class="Bound">g</a> <a id="3150" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2989" class="Bound">x</a><a id="3151" class="Symbol">))</a> <a id="3154" class="Symbol">→</a>
+    <a id="3160" href="metric-spaces.limits-of-cauchy-approximations-metric-spaces.html#2188" class="Function">is-limit-cauchy-approximation-Metric-Space</a>
+      <a id="3209" class="Symbol">(</a> <a id="3211" href="metric-spaces.metric-space-of-maps-metric-spaces.html#1248" class="Function">metric-space-of-maps-Metric-Space</a> <a id="3245" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2172" class="Bound">A</a> <a id="3247" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2197" class="Bound">B</a><a id="3248" class="Symbol">)</a>
+      <a id="3256" class="Symbol">(</a> <a id="3258" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2227" class="Bound">f</a><a id="3259" class="Symbol">)</a>
+      <a id="3267" class="Symbol">(</a> <a id="3269" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2321" class="Bound">g</a><a id="3270" class="Symbol">)</a>
+  <a id="3274" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2914" class="Function">is-limit-is-pointwise-limit-cauchy-approximation-map-Metric-Space</a> <a id="3340" class="Symbol">=</a>
+    <a id="3346" href="metric-spaces.dependent-products-metric-spaces.html#6720" class="Function">is-limit-is-pointwise-limit-cauchy-approximation-Π-Metric-Space</a>
+      <a id="3416" class="Symbol">(</a> <a id="3418" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="3436" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2172" class="Bound">A</a><a id="3437" class="Symbol">)</a>
+      <a id="3445" class="Symbol">(</a> <a id="3447" class="Symbol">λ</a> <a id="3449" href="metric-spaces.metric-space-of-maps-metric-spaces.html#3449" class="Bound">_</a> <a id="3451" class="Symbol">→</a> <a id="3453" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2197" class="Bound">B</a><a id="3454" class="Symbol">)</a>
+      <a id="3462" class="Symbol">(</a> <a id="3464" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2227" class="Bound">f</a><a id="3465" class="Symbol">)</a>
+      <a id="3473" class="Symbol">(</a> <a id="3475" href="metric-spaces.metric-space-of-maps-metric-spaces.html#2321" class="Bound">g</a><a id="3476" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

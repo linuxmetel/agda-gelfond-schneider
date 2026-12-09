@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rational sequences approximating zero</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="rational-sequences-approximating-zero">Rational sequences approximating zero</h1>
+<pre class="Agda"><a id="50" class="Symbol">{-#</a> <a id="54" class="Keyword">OPTIONS</a> <a id="62" class="Pragma">--lossy-unification</a> <a id="82" class="Symbol">#-}</a>
+
+<a id="87" class="Keyword">module</a> <a id="94" href="metric-spaces.rational-sequences-approximating-zero.html" class="Module">metric-spaces.rational-sequences-approximating-zero</a> <a id="146" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="202" class="Keyword">open</a> <a id="207" class="Keyword">import</a> <a id="214" href="elementary-number-theory.absolute-value-rational-numbers.html" class="Module">elementary-number-theory.absolute-value-rational-numbers</a>
+<a id="271" class="Keyword">open</a> <a id="276" class="Keyword">import</a> <a id="283" href="elementary-number-theory.addition-rational-numbers.html" class="Module">elementary-number-theory.addition-rational-numbers</a>
+<a id="334" class="Keyword">open</a> <a id="339" class="Keyword">import</a> <a id="346" href="elementary-number-theory.difference-rational-numbers.html" class="Module">elementary-number-theory.difference-rational-numbers</a>
+<a id="399" class="Keyword">open</a> <a id="404" class="Keyword">import</a> <a id="411" href="elementary-number-theory.distance-rational-numbers.html" class="Module">elementary-number-theory.distance-rational-numbers</a>
+<a id="462" class="Keyword">open</a> <a id="467" class="Keyword">import</a> <a id="474" href="elementary-number-theory.inequality-natural-numbers.html" class="Module">elementary-number-theory.inequality-natural-numbers</a>
+<a id="526" class="Keyword">open</a> <a id="531" class="Keyword">import</a> <a id="538" href="elementary-number-theory.inequality-rational-numbers.html" class="Module">elementary-number-theory.inequality-rational-numbers</a>
+<a id="591" class="Keyword">open</a> <a id="596" class="Keyword">import</a> <a id="603" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+<a id="644" class="Keyword">open</a> <a id="649" class="Keyword">import</a> <a id="656" href="elementary-number-theory.nonnegative-rational-numbers.html" class="Module">elementary-number-theory.nonnegative-rational-numbers</a>
+<a id="710" class="Keyword">open</a> <a id="715" class="Keyword">import</a> <a id="722" href="elementary-number-theory.nonzero-natural-numbers.html" class="Module">elementary-number-theory.nonzero-natural-numbers</a>
+<a id="771" class="Keyword">open</a> <a id="776" class="Keyword">import</a> <a id="783" href="elementary-number-theory.positive-and-negative-rational-numbers.html" class="Module">elementary-number-theory.positive-and-negative-rational-numbers</a>
+<a id="847" class="Keyword">open</a> <a id="852" class="Keyword">import</a> <a id="859" href="elementary-number-theory.positive-rational-numbers.html" class="Module">elementary-number-theory.positive-rational-numbers</a>
+<a id="910" class="Keyword">open</a> <a id="915" class="Keyword">import</a> <a id="922" href="elementary-number-theory.rational-numbers.html" class="Module">elementary-number-theory.rational-numbers</a>
+<a id="964" class="Keyword">open</a> <a id="969" class="Keyword">import</a> <a id="976" href="elementary-number-theory.strict-inequality-natural-numbers.html" class="Module">elementary-number-theory.strict-inequality-natural-numbers</a>
+<a id="1035" class="Keyword">open</a> <a id="1040" class="Keyword">import</a> <a id="1047" href="elementary-number-theory.strict-inequality-rational-numbers.html" class="Module">elementary-number-theory.strict-inequality-rational-numbers</a>
+<a id="1107" class="Keyword">open</a> <a id="1112" class="Keyword">import</a> <a id="1119" href="elementary-number-theory.unit-fractions-rational-numbers.html" class="Module">elementary-number-theory.unit-fractions-rational-numbers</a>
+
+<a id="1177" class="Keyword">open</a> <a id="1182" class="Keyword">import</a> <a id="1189" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="1236" class="Keyword">open</a> <a id="1241" class="Keyword">import</a> <a id="1248" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="1280" class="Keyword">open</a> <a id="1285" class="Keyword">import</a> <a id="1292" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="1318" class="Keyword">open</a> <a id="1323" class="Keyword">import</a> <a id="1330" href="foundation.functoriality-dependent-pair-types.html" class="Module">foundation.functoriality-dependent-pair-types</a>
+<a id="1376" class="Keyword">open</a> <a id="1381" class="Keyword">import</a> <a id="1388" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="1414" class="Keyword">open</a> <a id="1419" class="Keyword">import</a> <a id="1426" href="foundation.inhabited-types.html" class="Module">foundation.inhabited-types</a>
+<a id="1453" class="Keyword">open</a> <a id="1458" class="Keyword">import</a> <a id="1465" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="1502" class="Keyword">open</a> <a id="1507" class="Keyword">import</a> <a id="1514" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="1538" class="Keyword">open</a> <a id="1543" class="Keyword">import</a> <a id="1550" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="1570" class="Keyword">open</a> <a id="1575" class="Keyword">import</a> <a id="1582" href="foundation.transport-along-identifications.html" class="Module">foundation.transport-along-identifications</a>
+<a id="1625" class="Keyword">open</a> <a id="1630" class="Keyword">import</a> <a id="1637" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="1665" class="Keyword">open</a> <a id="1670" class="Keyword">import</a> <a id="1677" href="lists.sequences.html" class="Module">lists.sequences</a>
+
+<a id="1694" class="Keyword">open</a> <a id="1699" class="Keyword">import</a> <a id="1706" href="metric-spaces.cauchy-approximations-metric-spaces.html" class="Module">metric-spaces.cauchy-approximations-metric-spaces</a>
+<a id="1756" class="Keyword">open</a> <a id="1761" class="Keyword">import</a> <a id="1768" href="metric-spaces.convergent-cauchy-approximations-metric-spaces.html" class="Module">metric-spaces.convergent-cauchy-approximations-metric-spaces</a>
+<a id="1829" class="Keyword">open</a> <a id="1834" class="Keyword">import</a> <a id="1841" href="metric-spaces.limits-of-cauchy-approximations-metric-spaces.html" class="Module">metric-spaces.limits-of-cauchy-approximations-metric-spaces</a>
+<a id="1901" class="Keyword">open</a> <a id="1906" class="Keyword">import</a> <a id="1913" href="metric-spaces.limits-of-sequences-metric-spaces.html" class="Module">metric-spaces.limits-of-sequences-metric-spaces</a>
+<a id="1961" class="Keyword">open</a> <a id="1966" class="Keyword">import</a> <a id="1973" href="metric-spaces.metric-space-of-rational-numbers.html" class="Module">metric-spaces.metric-space-of-rational-numbers</a>
+<a id="2020" class="Keyword">open</a> <a id="2025" class="Keyword">import</a> <a id="2032" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+<a id="2060" class="Keyword">open</a> <a id="2065" class="Keyword">import</a> <a id="2072" href="metric-spaces.rational-approximations-of-zero.html" class="Module">metric-spaces.rational-approximations-of-zero</a>
+<a id="2118" class="Keyword">open</a> <a id="2123" class="Keyword">import</a> <a id="2130" href="metric-spaces.rational-cauchy-approximations.html" class="Module">metric-spaces.rational-cauchy-approximations</a>
+<a id="2175" class="Keyword">open</a> <a id="2180" class="Keyword">import</a> <a id="2187" href="metric-spaces.sequences-metric-spaces.html" class="Module">metric-spaces.sequences-metric-spaces</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <a href="lists.sequences.html">sequence</a> of
+<a href="elementary-number-theory.rational-numbers.html">rational numbers</a> is an
+<strong>approximation of zero</strong>
+if it <a href="metric-spaces.limits-of-sequences-metric-spaces.html">converges</a> to 0 in
+the
+<a href="metric-spaces.metric-space-of-rational-numbers.html">standard metric space of rational numbers</a>.</p>
+<h2 id="definitions">Definitions</h2>
+<pre class="Agda"><a id="is-zero-limit-prop-sequence-ℚ"></a><a id="2671" href="metric-spaces.rational-sequences-approximating-zero.html#2671" class="Function">is-zero-limit-prop-sequence-ℚ</a> <a id="2701" class="Symbol">:</a> <a id="2703" href="lists.sequences.html#865" class="Function">sequence</a> <a id="2712" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a> <a id="2714" class="Symbol">→</a> <a id="2716" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="2721" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="2727" href="metric-spaces.rational-sequences-approximating-zero.html#2671" class="Function">is-zero-limit-prop-sequence-ℚ</a> <a id="2757" href="metric-spaces.rational-sequences-approximating-zero.html#2757" class="Bound">u</a> <a id="2759" class="Symbol">=</a>
+  <a id="2763" href="metric-spaces.limits-of-sequences-metric-spaces.html#3465" class="Function">is-limit-prop-sequence-Metric-Space</a>
+    <a id="2803" href="metric-spaces.metric-space-of-rational-numbers.html#7432" class="Function">metric-space-ℚ</a>
+    <a id="2822" href="metric-spaces.rational-sequences-approximating-zero.html#2757" class="Bound">u</a>
+    <a id="2828" href="elementary-number-theory.rational-numbers.html#3714" class="Function">zero-ℚ</a>
+
+<a id="is-zero-limit-sequence-ℚ"></a><a id="2836" href="metric-spaces.rational-sequences-approximating-zero.html#2836" class="Function">is-zero-limit-sequence-ℚ</a> <a id="2861" class="Symbol">:</a> <a id="2863" href="lists.sequences.html#865" class="Function">sequence</a> <a id="2872" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a> <a id="2874" class="Symbol">→</a> <a id="2876" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2879" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="2885" href="metric-spaces.rational-sequences-approximating-zero.html#2836" class="Function">is-zero-limit-sequence-ℚ</a> <a id="2910" href="metric-spaces.rational-sequences-approximating-zero.html#2910" class="Bound">u</a> <a id="2912" class="Symbol">=</a>
+  <a id="2916" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="2926" class="Symbol">(</a><a id="2927" href="metric-spaces.rational-sequences-approximating-zero.html#2671" class="Function">is-zero-limit-prop-sequence-ℚ</a> <a id="2957" href="metric-spaces.rational-sequences-approximating-zero.html#2910" class="Bound">u</a><a id="2958" class="Symbol">)</a>
+
+<a id="zero-limit-sequence-ℚ"></a><a id="2961" href="metric-spaces.rational-sequences-approximating-zero.html#2961" class="Function">zero-limit-sequence-ℚ</a> <a id="2983" class="Symbol">:</a> <a id="2985" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2988" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="2994" href="metric-spaces.rational-sequences-approximating-zero.html#2961" class="Function">zero-limit-sequence-ℚ</a> <a id="3016" class="Symbol">=</a>
+  <a id="3020" href="foundation-core.subtypes.html#1831" class="Function">type-subtype</a> <a id="3033" href="metric-spaces.rational-sequences-approximating-zero.html#2671" class="Function">is-zero-limit-prop-sequence-ℚ</a>
+
+<a id="3064" class="Keyword">module</a> <a id="3071" href="metric-spaces.rational-sequences-approximating-zero.html#3071" class="Module">_</a>
+  <a id="3075" class="Symbol">(</a><a id="3076" href="metric-spaces.rational-sequences-approximating-zero.html#3076" class="Bound">u</a> <a id="3078" class="Symbol">:</a> <a id="3080" href="metric-spaces.rational-sequences-approximating-zero.html#2961" class="Function">zero-limit-sequence-ℚ</a><a id="3101" class="Symbol">)</a>
+  <a id="3105" class="Keyword">where</a>
+
+  <a id="3114" href="metric-spaces.rational-sequences-approximating-zero.html#3114" class="Function">seq-zero-limit-sequence-ℚ</a> <a id="3140" class="Symbol">:</a> <a id="3142" href="lists.sequences.html#865" class="Function">sequence</a> <a id="3151" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a>
+  <a id="3155" href="metric-spaces.rational-sequences-approximating-zero.html#3114" class="Function">seq-zero-limit-sequence-ℚ</a> <a id="3181" class="Symbol">=</a> <a id="3183" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="3187" href="metric-spaces.rational-sequences-approximating-zero.html#3076" class="Bound">u</a>
+
+  <a id="3192" href="metric-spaces.rational-sequences-approximating-zero.html#3192" class="Function">is-zero-limit-seq-zero-limit-sequence-ℚ</a> <a id="3232" class="Symbol">:</a>
+    <a id="3238" href="metric-spaces.limits-of-sequences-metric-spaces.html#3628" class="Function">is-limit-sequence-Metric-Space</a>
+      <a id="3275" class="Symbol">(</a> <a id="3277" href="metric-spaces.metric-space-of-rational-numbers.html#7432" class="Function">metric-space-ℚ</a><a id="3291" class="Symbol">)</a>
+      <a id="3299" class="Symbol">(</a> <a id="3301" href="metric-spaces.rational-sequences-approximating-zero.html#3114" class="Function">seq-zero-limit-sequence-ℚ</a><a id="3326" class="Symbol">)</a>
+      <a id="3334" class="Symbol">(</a> <a id="3336" href="elementary-number-theory.rational-numbers.html#3714" class="Function">zero-ℚ</a><a id="3342" class="Symbol">)</a>
+  <a id="3346" href="metric-spaces.rational-sequences-approximating-zero.html#3192" class="Function">is-zero-limit-seq-zero-limit-sequence-ℚ</a> <a id="3386" class="Symbol">=</a> <a id="3388" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="3392" href="metric-spaces.rational-sequences-approximating-zero.html#3076" class="Bound">u</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-sequence-n-1n1-is-an-approximation-of-zero">The sequence <code>n ↦ 1/(n+1)</code> is an approximation of zero</h3>
+<pre class="Agda"><a id="3482" class="Keyword">abstract</a>
+  <a id="is-zero-limit-reciprocal-rational-succ-ℕ"></a><a id="3493" href="metric-spaces.rational-sequences-approximating-zero.html#3493" class="Function">is-zero-limit-reciprocal-rational-succ-ℕ</a> <a id="3534" class="Symbol">:</a>
+    <a id="3540" href="metric-spaces.rational-sequences-approximating-zero.html#2836" class="Function">is-zero-limit-sequence-ℚ</a> <a id="3565" href="elementary-number-theory.unit-fractions-rational-numbers.html#2684" class="Function">reciprocal-rational-succ-ℕ</a>
+  <a id="3594" href="metric-spaces.rational-sequences-approximating-zero.html#3493" class="Function">is-zero-limit-reciprocal-rational-succ-ℕ</a> <a id="3635" class="Symbol">=</a>
+    <a id="3641" href="foundation.propositional-truncations.html#1825" class="Function">unit-trunc-Prop</a>
+      <a id="3663" class="Symbol">(</a> <a id="3665" href="metric-spaces.rational-sequences-approximating-zero.html#3775" class="Function">modulus-reciprocal-rational-succ-ℕ</a> <a id="3700" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+        <a id="3710" href="metric-spaces.rational-sequences-approximating-zero.html#4728" class="Function">is-zero-limit-modulus-reciprocal-rational-succ-ℕ</a><a id="3758" class="Symbol">)</a>
+    <a id="3764" class="Keyword">where</a>
+
+    <a id="3775" href="metric-spaces.rational-sequences-approximating-zero.html#3775" class="Function">modulus-reciprocal-rational-succ-ℕ</a> <a id="3810" class="Symbol">:</a> <a id="3812" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a> <a id="3815" class="Symbol">→</a> <a id="3817" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a>
+    <a id="3823" href="metric-spaces.rational-sequences-approximating-zero.html#3775" class="Function">modulus-reciprocal-rational-succ-ℕ</a> <a id="3858" class="Symbol">=</a>
+      <a id="3866" href="elementary-number-theory.nonzero-natural-numbers.html#1587" class="Function">nat-ℕ⁺</a> <a id="3873" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="3875" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="3879" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="3881" href="elementary-number-theory.unit-fractions-rational-numbers.html#6432" class="Function">smaller-reciprocal-ℚ⁺</a>
+
+    <a id="3908" href="metric-spaces.rational-sequences-approximating-zero.html#3908" class="Function">le-leq-modulus-reciprocal-succ-ℕ</a> <a id="3941" class="Symbol">:</a>
+      <a id="3949" class="Symbol">(</a><a id="3950" href="metric-spaces.rational-sequences-approximating-zero.html#3950" class="Bound">ε</a> <a id="3952" class="Symbol">:</a> <a id="3954" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a><a id="3956" class="Symbol">)</a> <a id="3958" class="Symbol">(</a><a id="3959" href="metric-spaces.rational-sequences-approximating-zero.html#3959" class="Bound">n</a> <a id="3961" class="Symbol">:</a> <a id="3963" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="3964" class="Symbol">)</a> <a id="3966" class="Symbol">→</a>
+      <a id="3974" href="elementary-number-theory.inequality-natural-numbers.html#1331" class="Function">leq-ℕ</a>
+        <a id="3988" class="Symbol">(</a> <a id="3990" href="metric-spaces.rational-sequences-approximating-zero.html#3775" class="Function">modulus-reciprocal-rational-succ-ℕ</a> <a id="4025" href="metric-spaces.rational-sequences-approximating-zero.html#3950" class="Bound">ε</a><a id="4026" class="Symbol">)</a>
+        <a id="4036" class="Symbol">(</a> <a id="4038" href="metric-spaces.rational-sequences-approximating-zero.html#3959" class="Bound">n</a><a id="4039" class="Symbol">)</a> <a id="4041" class="Symbol">→</a>
+      <a id="4049" href="elementary-number-theory.strict-inequality-rational-numbers.html#3141" class="Function">le-ℚ</a>
+        <a id="4062" class="Symbol">(</a> <a id="4064" href="elementary-number-theory.unit-fractions-rational-numbers.html#2684" class="Function">reciprocal-rational-succ-ℕ</a> <a id="4091" href="metric-spaces.rational-sequences-approximating-zero.html#3959" class="Bound">n</a><a id="4092" class="Symbol">)</a>
+        <a id="4102" class="Symbol">(</a> <a id="4104" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a> <a id="4116" href="metric-spaces.rational-sequences-approximating-zero.html#3950" class="Bound">ε</a><a id="4117" class="Symbol">)</a>
+    <a id="4123" href="metric-spaces.rational-sequences-approximating-zero.html#3908" class="Function">le-leq-modulus-reciprocal-succ-ℕ</a> <a id="4156" href="metric-spaces.rational-sequences-approximating-zero.html#4156" class="Bound">ε</a> <a id="4158" href="metric-spaces.rational-sequences-approximating-zero.html#4158" class="Bound">n</a> <a id="4160" href="metric-spaces.rational-sequences-approximating-zero.html#4160" class="Bound">H</a> <a id="4162" class="Symbol">=</a>
+      <a id="4170" href="elementary-number-theory.strict-inequality-rational-numbers.html#5255" class="Function">concatenate-leq-le-ℚ</a>
+        <a id="4199" class="Symbol">(</a> <a id="4201" href="elementary-number-theory.unit-fractions-rational-numbers.html#2684" class="Function">reciprocal-rational-succ-ℕ</a> <a id="4228" href="metric-spaces.rational-sequences-approximating-zero.html#4158" class="Bound">n</a><a id="4229" class="Symbol">)</a>
+        <a id="4239" class="Symbol">(</a> <a id="4241" href="elementary-number-theory.unit-fractions-rational-numbers.html#2436" class="Function">reciprocal-rational-ℕ⁺</a>
+          <a id="4274" class="Symbol">(</a> <a id="4276" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="4280" class="Symbol">(</a><a id="4281" href="elementary-number-theory.unit-fractions-rational-numbers.html#6432" class="Function">smaller-reciprocal-ℚ⁺</a> <a id="4303" href="metric-spaces.rational-sequences-approximating-zero.html#4156" class="Bound">ε</a><a id="4304" class="Symbol">)))</a>
+        <a id="4316" class="Symbol">(</a> <a id="4318" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a> <a id="4330" href="metric-spaces.rational-sequences-approximating-zero.html#4156" class="Bound">ε</a><a id="4331" class="Symbol">)</a>
+        <a id="4341" class="Symbol">(</a> <a id="4343" href="elementary-number-theory.unit-fractions-rational-numbers.html#5532" class="Function">leq-reciprocal-rational-ℕ⁺</a>
+          <a id="4380" class="Symbol">(</a> <a id="4382" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="4386" class="Symbol">(</a><a id="4387" href="elementary-number-theory.unit-fractions-rational-numbers.html#6432" class="Function">smaller-reciprocal-ℚ⁺</a> <a id="4409" href="metric-spaces.rational-sequences-approximating-zero.html#4156" class="Bound">ε</a><a id="4410" class="Symbol">))</a>
+          <a id="4423" class="Symbol">(</a> <a id="4425" href="elementary-number-theory.nonzero-natural-numbers.html#2574" class="Function">succ-nonzero-ℕ&#39;</a> <a id="4441" href="metric-spaces.rational-sequences-approximating-zero.html#4158" class="Bound">n</a><a id="4442" class="Symbol">)</a>
+          <a id="4454" class="Symbol">(</a> <a id="4456" href="elementary-number-theory.strict-inequality-natural-numbers.html#9064" class="Function">leq-le-ℕ</a>
+            <a id="4477" class="Symbol">(</a> <a id="4479" href="metric-spaces.rational-sequences-approximating-zero.html#3775" class="Function">modulus-reciprocal-rational-succ-ℕ</a> <a id="4514" href="metric-spaces.rational-sequences-approximating-zero.html#4156" class="Bound">ε</a><a id="4515" class="Symbol">)</a>
+            <a id="4529" class="Symbol">(</a> <a id="4531" href="elementary-number-theory.nonzero-natural-numbers.html#1587" class="Function">nat-ℕ⁺</a> <a id="4538" class="Symbol">(</a><a id="4539" href="elementary-number-theory.nonzero-natural-numbers.html#2574" class="Function">succ-nonzero-ℕ&#39;</a> <a id="4555" href="metric-spaces.rational-sequences-approximating-zero.html#4158" class="Bound">n</a><a id="4556" class="Symbol">))</a>
+            <a id="4571" class="Symbol">(</a> <a id="4573" href="elementary-number-theory.strict-inequality-natural-numbers.html#9918" class="Function">le-succ-leq-ℕ</a>
+              <a id="4601" class="Symbol">(</a> <a id="4603" href="metric-spaces.rational-sequences-approximating-zero.html#3775" class="Function">modulus-reciprocal-rational-succ-ℕ</a> <a id="4638" href="metric-spaces.rational-sequences-approximating-zero.html#4156" class="Bound">ε</a><a id="4639" class="Symbol">)</a>
+              <a id="4655" class="Symbol">(</a> <a id="4657" href="metric-spaces.rational-sequences-approximating-zero.html#4158" class="Bound">n</a><a id="4658" class="Symbol">)</a>
+              <a id="4674" class="Symbol">(</a> <a id="4676" href="metric-spaces.rational-sequences-approximating-zero.html#4160" class="Bound">H</a><a id="4677" class="Symbol">))))</a>
+        <a id="4690" class="Symbol">(</a> <a id="4692" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="4696" class="Symbol">(</a><a id="4697" href="elementary-number-theory.unit-fractions-rational-numbers.html#6432" class="Function">smaller-reciprocal-ℚ⁺</a> <a id="4719" href="metric-spaces.rational-sequences-approximating-zero.html#4156" class="Bound">ε</a><a id="4720" class="Symbol">))</a>
+
+    <a id="4728" href="metric-spaces.rational-sequences-approximating-zero.html#4728" class="Function">is-zero-limit-modulus-reciprocal-rational-succ-ℕ</a> <a id="4777" class="Symbol">:</a>
+      <a id="4785" href="metric-spaces.limits-of-sequences-metric-spaces.html#2738" class="Function">is-limit-modulus-sequence-Metric-Space</a>
+        <a id="4832" class="Symbol">(</a> <a id="4834" href="metric-spaces.metric-space-of-rational-numbers.html#7432" class="Function">metric-space-ℚ</a><a id="4848" class="Symbol">)</a>
+        <a id="4858" class="Symbol">(</a> <a id="4860" href="elementary-number-theory.unit-fractions-rational-numbers.html#2684" class="Function">reciprocal-rational-succ-ℕ</a><a id="4886" class="Symbol">)</a>
+        <a id="4896" class="Symbol">(</a> <a id="4898" href="elementary-number-theory.rational-numbers.html#3714" class="Function">zero-ℚ</a><a id="4904" class="Symbol">)</a>
+        <a id="4914" class="Symbol">(</a> <a id="4916" href="metric-spaces.rational-sequences-approximating-zero.html#3775" class="Function">modulus-reciprocal-rational-succ-ℕ</a><a id="4950" class="Symbol">)</a>
+    <a id="4956" href="metric-spaces.rational-sequences-approximating-zero.html#4728" class="Function">is-zero-limit-modulus-reciprocal-rational-succ-ℕ</a> <a id="5005" href="metric-spaces.rational-sequences-approximating-zero.html#5005" class="Bound">ε</a> <a id="5007" href="metric-spaces.rational-sequences-approximating-zero.html#5007" class="Bound">n</a> <a id="5009" href="metric-spaces.rational-sequences-approximating-zero.html#5009" class="Bound">H</a> <a id="5011" class="Symbol">=</a>
+      <a id="5019" href="metric-spaces.metric-space-of-rational-numbers.html#8207" class="Function">neighborhood-leq-dist-ℚ</a>
+        <a id="5051" class="Symbol">(</a> <a id="5053" href="metric-spaces.rational-sequences-approximating-zero.html#5005" class="Bound">ε</a><a id="5054" class="Symbol">)</a>
+        <a id="5064" class="Symbol">(</a> <a id="5066" href="elementary-number-theory.unit-fractions-rational-numbers.html#2684" class="Function">reciprocal-rational-succ-ℕ</a> <a id="5093" href="metric-spaces.rational-sequences-approximating-zero.html#5007" class="Bound">n</a><a id="5094" class="Symbol">)</a>
+        <a id="5104" class="Symbol">(</a> <a id="5106" href="elementary-number-theory.rational-numbers.html#3714" class="Function">zero-ℚ</a><a id="5112" class="Symbol">)</a>
+        <a id="5122" class="Symbol">(</a> <a id="5124" href="elementary-number-theory.strict-inequality-rational-numbers.html#3986" class="Function">leq-le-ℚ</a>
+          <a id="5143" class="Symbol">{</a> <a id="5145" href="elementary-number-theory.distance-rational-numbers.html#1835" class="Function">rational-dist-ℚ</a> <a id="5161" class="Symbol">(</a><a id="5162" href="elementary-number-theory.unit-fractions-rational-numbers.html#2684" class="Function">reciprocal-rational-succ-ℕ</a> <a id="5189" href="metric-spaces.rational-sequences-approximating-zero.html#5007" class="Bound">n</a><a id="5190" class="Symbol">)</a> <a id="5192" href="elementary-number-theory.rational-numbers.html#3714" class="Function">zero-ℚ</a><a id="5198" class="Symbol">}</a>
+          <a id="5210" class="Symbol">{</a> <a id="5212" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a> <a id="5224" href="metric-spaces.rational-sequences-approximating-zero.html#5005" class="Bound">ε</a><a id="5225" class="Symbol">}</a>
+          <a id="5237" class="Symbol">(</a> <a id="5239" href="foundation-core.transport-along-identifications.html#950" class="Function">inv-tr</a>
+            <a id="5258" class="Symbol">(</a> <a id="5260" class="Symbol">λ</a> <a id="5262" href="metric-spaces.rational-sequences-approximating-zero.html#5262" class="Bound">q</a> <a id="5264" class="Symbol">→</a> <a id="5266" href="elementary-number-theory.strict-inequality-rational-numbers.html#3141" class="Function">le-ℚ</a> <a id="5271" href="metric-spaces.rational-sequences-approximating-zero.html#5262" class="Bound">q</a> <a id="5273" class="Symbol">(</a><a id="5274" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a> <a id="5286" href="metric-spaces.rational-sequences-approximating-zero.html#5005" class="Bound">ε</a><a id="5287" class="Symbol">))</a>
+            <a id="5302" class="Symbol">(</a> <a id="5304" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a>
+              <a id="5321" class="Symbol">(</a> <a id="5323" href="elementary-number-theory.nonnegative-rational-numbers.html#2760" class="Function">rational-ℚ⁰⁺</a><a id="5335" class="Symbol">)</a>
+              <a id="5351" class="Symbol">(</a> <a id="5353" href="elementary-number-theory.distance-rational-numbers.html#3353" class="Function">right-zero-law-dist-ℚ</a>
+                <a id="5391" class="Symbol">(</a> <a id="5393" href="elementary-number-theory.unit-fractions-rational-numbers.html#2684" class="Function">reciprocal-rational-succ-ℕ</a> <a id="5420" href="metric-spaces.rational-sequences-approximating-zero.html#5007" class="Bound">n</a><a id="5421" class="Symbol">)</a> <a id="5423" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+                <a id="5441" class="Symbol">(</a> <a id="5443" href="elementary-number-theory.absolute-value-rational-numbers.html#3816" class="Function">abs-rational-ℚ⁰⁺</a>
+                  <a id="5478" class="Symbol">(</a> <a id="5480" href="elementary-number-theory.positive-and-negative-rational-numbers.html#3777" class="Function">nonnegative-ℚ⁺</a>
+                    <a id="5515" class="Symbol">(</a> <a id="5517" href="elementary-number-theory.unit-fractions-rational-numbers.html#2544" class="Function">positive-reciprocal-rational-succ-ℕ</a> <a id="5553" href="metric-spaces.rational-sequences-approximating-zero.html#5007" class="Bound">n</a><a id="5554" class="Symbol">)))))</a>
+            <a id="5572" class="Symbol">(</a> <a id="5574" href="metric-spaces.rational-sequences-approximating-zero.html#3908" class="Function">le-leq-modulus-reciprocal-succ-ℕ</a> <a id="5607" href="metric-spaces.rational-sequences-approximating-zero.html#5005" class="Bound">ε</a> <a id="5609" href="metric-spaces.rational-sequences-approximating-zero.html#5007" class="Bound">n</a> <a id="5611" href="metric-spaces.rational-sequences-approximating-zero.html#5009" class="Bound">H</a><a id="5612" class="Symbol">)))</a>
+
+<a id="zero-limit-reciprocal-succ-ℕ"></a><a id="5617" href="metric-spaces.rational-sequences-approximating-zero.html#5617" class="Function">zero-limit-reciprocal-succ-ℕ</a> <a id="5646" class="Symbol">:</a> <a id="5648" href="metric-spaces.rational-sequences-approximating-zero.html#2961" class="Function">zero-limit-sequence-ℚ</a>
+<a id="5670" href="metric-spaces.rational-sequences-approximating-zero.html#5617" class="Function">zero-limit-reciprocal-succ-ℕ</a> <a id="5699" class="Symbol">=</a>
+  <a id="5703" class="Symbol">(</a> <a id="5705" href="elementary-number-theory.unit-fractions-rational-numbers.html#2684" class="Function">reciprocal-rational-succ-ℕ</a> <a id="5732" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="5734" href="metric-spaces.rational-sequences-approximating-zero.html#3493" class="Function">is-zero-limit-reciprocal-rational-succ-ℕ</a><a id="5774" class="Symbol">)</a>
+</pre>
+<h3 id="a-sequence-with-absolute-value-lesser-then-an-approximation-of-zero-is-an-approximation-of-zero">A sequence with absolute value lesser then an approximation of zero is an approximation of zero</h3>
+<pre class="Agda"><a id="5890" class="Keyword">module</a> <a id="5897" href="metric-spaces.rational-sequences-approximating-zero.html#5897" class="Module">_</a>
+  <a id="5901" class="Symbol">(</a> <a id="5903" href="metric-spaces.rational-sequences-approximating-zero.html#5903" class="Bound">u</a> <a id="5905" class="Symbol">:</a> <a id="5907" href="lists.sequences.html#865" class="Function">sequence</a> <a id="5916" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a><a id="5917" class="Symbol">)</a> <a id="5919" class="Symbol">(</a><a id="5920" href="metric-spaces.rational-sequences-approximating-zero.html#5920" class="Bound">v</a> <a id="5922" class="Symbol">:</a> <a id="5924" href="metric-spaces.rational-sequences-approximating-zero.html#2961" class="Function">zero-limit-sequence-ℚ</a><a id="5945" class="Symbol">)</a>
+  <a id="5949" class="Symbol">(</a> <a id="5951" href="metric-spaces.rational-sequences-approximating-zero.html#5951" class="Bound">|u|≤v</a> <a id="5957" class="Symbol">:</a>
+    <a id="5963" class="Symbol">(</a><a id="5964" href="metric-spaces.rational-sequences-approximating-zero.html#5964" class="Bound">n</a> <a id="5966" class="Symbol">:</a> <a id="5968" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="5969" class="Symbol">)</a> <a id="5971" class="Symbol">→</a>
+    <a id="5977" href="elementary-number-theory.inequality-rational-numbers.html#3021" class="Function">leq-ℚ</a> <a id="5983" class="Symbol">(</a><a id="5984" href="elementary-number-theory.absolute-value-rational-numbers.html#2041" class="Function">rational-abs-ℚ</a> <a id="5999" class="Symbol">(</a><a id="6000" href="metric-spaces.rational-sequences-approximating-zero.html#5903" class="Bound">u</a> <a id="6002" href="metric-spaces.rational-sequences-approximating-zero.html#5964" class="Bound">n</a><a id="6003" class="Symbol">))</a> <a id="6006" class="Symbol">(</a><a id="6007" href="metric-spaces.rational-sequences-approximating-zero.html#3114" class="Function">seq-zero-limit-sequence-ℚ</a> <a id="6033" href="metric-spaces.rational-sequences-approximating-zero.html#5920" class="Bound">v</a> <a id="6035" href="metric-spaces.rational-sequences-approximating-zero.html#5964" class="Bound">n</a><a id="6036" class="Symbol">))</a>
+  <a id="6041" class="Keyword">where</a>
+
+  <a id="6050" class="Keyword">abstract</a>
+    <a id="6063" href="metric-spaces.rational-sequences-approximating-zero.html#6063" class="Function">tr-is-modulus-leq-abs-zero-limit-sequence-ℚ</a> <a id="6107" class="Symbol">:</a>
+      <a id="6115" class="Symbol">(</a><a id="6116" href="metric-spaces.rational-sequences-approximating-zero.html#6116" class="Bound">m</a> <a id="6118" class="Symbol">:</a> <a id="6120" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a> <a id="6123" class="Symbol">→</a> <a id="6125" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="6126" class="Symbol">)</a> <a id="6128" class="Symbol">→</a>
+      <a id="6136" href="metric-spaces.limits-of-sequences-metric-spaces.html#2738" class="Function">is-limit-modulus-sequence-Metric-Space</a>
+        <a id="6183" class="Symbol">(</a> <a id="6185" href="metric-spaces.metric-space-of-rational-numbers.html#7432" class="Function">metric-space-ℚ</a><a id="6199" class="Symbol">)</a>
+        <a id="6209" class="Symbol">(</a> <a id="6211" href="metric-spaces.rational-sequences-approximating-zero.html#3114" class="Function">seq-zero-limit-sequence-ℚ</a> <a id="6237" href="metric-spaces.rational-sequences-approximating-zero.html#5920" class="Bound">v</a><a id="6238" class="Symbol">)</a>
+        <a id="6248" class="Symbol">(</a> <a id="6250" href="elementary-number-theory.rational-numbers.html#3714" class="Function">zero-ℚ</a><a id="6256" class="Symbol">)</a>
+        <a id="6266" class="Symbol">(</a> <a id="6268" href="metric-spaces.rational-sequences-approximating-zero.html#6116" class="Bound">m</a><a id="6269" class="Symbol">)</a> <a id="6271" class="Symbol">→</a>
+      <a id="6279" href="metric-spaces.limits-of-sequences-metric-spaces.html#2738" class="Function">is-limit-modulus-sequence-Metric-Space</a>
+        <a id="6326" class="Symbol">(</a> <a id="6328" href="metric-spaces.metric-space-of-rational-numbers.html#7432" class="Function">metric-space-ℚ</a><a id="6342" class="Symbol">)</a>
+        <a id="6352" class="Symbol">(</a> <a id="6354" href="metric-spaces.rational-sequences-approximating-zero.html#5903" class="Bound">u</a><a id="6355" class="Symbol">)</a>
+        <a id="6365" class="Symbol">(</a> <a id="6367" href="elementary-number-theory.rational-numbers.html#3714" class="Function">zero-ℚ</a><a id="6373" class="Symbol">)</a>
+        <a id="6383" class="Symbol">(</a> <a id="6385" href="metric-spaces.rational-sequences-approximating-zero.html#6116" class="Bound">m</a><a id="6386" class="Symbol">)</a>
+    <a id="6392" href="metric-spaces.rational-sequences-approximating-zero.html#6063" class="Function">tr-is-modulus-leq-abs-zero-limit-sequence-ℚ</a> <a id="6436" href="metric-spaces.rational-sequences-approximating-zero.html#6436" class="Bound">m</a> <a id="6438" href="metric-spaces.rational-sequences-approximating-zero.html#6438" class="Bound">H</a> <a id="6440" href="metric-spaces.rational-sequences-approximating-zero.html#6440" class="Bound">ε</a> <a id="6442" href="metric-spaces.rational-sequences-approximating-zero.html#6442" class="Bound">n</a> <a id="6444" href="metric-spaces.rational-sequences-approximating-zero.html#6444" class="Bound">K</a> <a id="6446" class="Symbol">=</a>
+      <a id="6454" href="metric-spaces.metric-space-of-rational-numbers.html#8207" class="Function">neighborhood-leq-dist-ℚ</a>
+        <a id="6486" class="Symbol">(</a> <a id="6488" href="metric-spaces.rational-sequences-approximating-zero.html#6440" class="Bound">ε</a><a id="6489" class="Symbol">)</a>
+        <a id="6499" class="Symbol">(</a> <a id="6501" href="metric-spaces.rational-sequences-approximating-zero.html#5903" class="Bound">u</a> <a id="6503" href="metric-spaces.rational-sequences-approximating-zero.html#6442" class="Bound">n</a><a id="6504" class="Symbol">)</a>
+        <a id="6514" class="Symbol">(</a> <a id="6516" href="elementary-number-theory.rational-numbers.html#3714" class="Function">zero-ℚ</a><a id="6522" class="Symbol">)</a>
+        <a id="6532" class="Symbol">(</a> <a id="6534" href="elementary-number-theory.inequality-rational-numbers.html#5182" class="Function">transitive-leq-ℚ</a>
+          <a id="6561" class="Symbol">(</a> <a id="6563" href="elementary-number-theory.distance-rational-numbers.html#1835" class="Function">rational-dist-ℚ</a> <a id="6579" class="Symbol">(</a><a id="6580" href="metric-spaces.rational-sequences-approximating-zero.html#5903" class="Bound">u</a> <a id="6582" href="metric-spaces.rational-sequences-approximating-zero.html#6442" class="Bound">n</a><a id="6583" class="Symbol">)</a> <a id="6585" href="elementary-number-theory.rational-numbers.html#3714" class="Function">zero-ℚ</a><a id="6591" class="Symbol">)</a>
+          <a id="6603" class="Symbol">(</a> <a id="6605" href="metric-spaces.rational-sequences-approximating-zero.html#3114" class="Function">seq-zero-limit-sequence-ℚ</a> <a id="6631" href="metric-spaces.rational-sequences-approximating-zero.html#5920" class="Bound">v</a> <a id="6633" href="metric-spaces.rational-sequences-approximating-zero.html#6442" class="Bound">n</a><a id="6634" class="Symbol">)</a>
+          <a id="6646" class="Symbol">(</a> <a id="6648" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a> <a id="6660" href="metric-spaces.rational-sequences-approximating-zero.html#6440" class="Bound">ε</a><a id="6661" class="Symbol">)</a>
+          <a id="6673" class="Symbol">(</a> <a id="6675" href="foundation-core.transport-along-identifications.html#908" class="Function">tr</a>
+            <a id="6690" class="Symbol">(</a> <a id="6692" href="elementary-number-theory.inequality-rational-numbers.html#3021" class="Function">leq-ℚ</a> <a id="6698" class="Symbol">(</a><a id="6699" href="metric-spaces.rational-sequences-approximating-zero.html#3114" class="Function">seq-zero-limit-sequence-ℚ</a> <a id="6725" href="metric-spaces.rational-sequences-approximating-zero.html#5920" class="Bound">v</a> <a id="6727" href="metric-spaces.rational-sequences-approximating-zero.html#6442" class="Bound">n</a><a id="6728" class="Symbol">))</a>
+            <a id="6743" class="Symbol">(</a> <a id="6745" href="elementary-number-theory.addition-rational-numbers.html#1726" class="Function">left-unit-law-add-ℚ</a> <a id="6765" class="Symbol">(</a><a id="6766" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a> <a id="6778" href="metric-spaces.rational-sequences-approximating-zero.html#6440" class="Bound">ε</a><a id="6779" class="Symbol">))</a>
+            <a id="6794" class="Symbol">(</a> <a id="6796" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="6800" class="Symbol">(</a><a id="6801" href="metric-spaces.rational-sequences-approximating-zero.html#6438" class="Bound">H</a> <a id="6803" href="metric-spaces.rational-sequences-approximating-zero.html#6440" class="Bound">ε</a> <a id="6805" href="metric-spaces.rational-sequences-approximating-zero.html#6442" class="Bound">n</a> <a id="6807" href="metric-spaces.rational-sequences-approximating-zero.html#6444" class="Bound">K</a><a id="6808" class="Symbol">)))</a>
+          <a id="6822" class="Symbol">(</a> <a id="6824" href="foundation-core.transport-along-identifications.html#950" class="Function">inv-tr</a>
+            <a id="6843" class="Symbol">(</a> <a id="6845" class="Symbol">λ</a> <a id="6847" href="metric-spaces.rational-sequences-approximating-zero.html#6847" class="Bound">q</a> <a id="6849" class="Symbol">→</a> <a id="6851" href="elementary-number-theory.inequality-rational-numbers.html#3021" class="Function">leq-ℚ</a> <a id="6857" href="metric-spaces.rational-sequences-approximating-zero.html#6847" class="Bound">q</a> <a id="6859" class="Symbol">(</a><a id="6860" href="metric-spaces.rational-sequences-approximating-zero.html#3114" class="Function">seq-zero-limit-sequence-ℚ</a> <a id="6886" href="metric-spaces.rational-sequences-approximating-zero.html#5920" class="Bound">v</a> <a id="6888" href="metric-spaces.rational-sequences-approximating-zero.html#6442" class="Bound">n</a><a id="6889" class="Symbol">))</a>
+            <a id="6904" class="Symbol">(</a> <a id="6906" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="6909" href="elementary-number-theory.nonnegative-rational-numbers.html#2760" class="Function">rational-ℚ⁰⁺</a> <a id="6922" class="Symbol">(</a><a id="6923" href="elementary-number-theory.distance-rational-numbers.html#3353" class="Function">right-zero-law-dist-ℚ</a> <a id="6945" class="Symbol">(</a><a id="6946" href="metric-spaces.rational-sequences-approximating-zero.html#5903" class="Bound">u</a> <a id="6948" href="metric-spaces.rational-sequences-approximating-zero.html#6442" class="Bound">n</a><a id="6949" class="Symbol">)))</a>
+            <a id="6965" class="Symbol">(</a> <a id="6967" href="metric-spaces.rational-sequences-approximating-zero.html#5951" class="Bound">|u|≤v</a> <a id="6973" href="metric-spaces.rational-sequences-approximating-zero.html#6442" class="Bound">n</a><a id="6974" class="Symbol">)))</a>
+
+    <a id="6983" href="metric-spaces.rational-sequences-approximating-zero.html#6983" class="Function">is-zero-limit-leq-abs-zero-limit-sequence-ℚ</a> <a id="7027" class="Symbol">:</a>
+      <a id="7035" href="metric-spaces.rational-sequences-approximating-zero.html#2836" class="Function">is-zero-limit-sequence-ℚ</a> <a id="7060" href="metric-spaces.rational-sequences-approximating-zero.html#5903" class="Bound">u</a>
+    <a id="7066" href="metric-spaces.rational-sequences-approximating-zero.html#6983" class="Function">is-zero-limit-leq-abs-zero-limit-sequence-ℚ</a> <a id="7110" class="Symbol">=</a>
+      <a id="7118" href="foundation.inhabited-types.html#6140" class="Function">map-is-inhabited</a>
+        <a id="7143" class="Symbol">(</a> <a id="7145" href="foundation-core.functoriality-dependent-pair-types.html#1764" class="Function">tot</a> <a id="7149" href="metric-spaces.rational-sequences-approximating-zero.html#6063" class="Function">tr-is-modulus-leq-abs-zero-limit-sequence-ℚ</a><a id="7192" class="Symbol">)</a>
+        <a id="7202" class="Symbol">(</a> <a id="7204" href="metric-spaces.rational-sequences-approximating-zero.html#3192" class="Function">is-zero-limit-seq-zero-limit-sequence-ℚ</a> <a id="7244" href="metric-spaces.rational-sequences-approximating-zero.html#5920" class="Bound">v</a><a id="7245" class="Symbol">)</a>
+
+<a id="7248" class="Keyword">abstract</a>
+  <a id="is-zero-limit-is-zero-limit-abs-sequence-ℚ"></a><a id="7259" href="metric-spaces.rational-sequences-approximating-zero.html#7259" class="Function">is-zero-limit-is-zero-limit-abs-sequence-ℚ</a> <a id="7302" class="Symbol">:</a>
+    <a id="7308" class="Symbol">(</a> <a id="7310" href="metric-spaces.rational-sequences-approximating-zero.html#7310" class="Bound">u</a> <a id="7312" class="Symbol">:</a> <a id="7314" href="lists.sequences.html#865" class="Function">sequence</a> <a id="7323" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a><a id="7324" class="Symbol">)</a> <a id="7326" class="Symbol">→</a>
+    <a id="7332" href="metric-spaces.rational-sequences-approximating-zero.html#2836" class="Function">is-zero-limit-sequence-ℚ</a> <a id="7357" class="Symbol">(</a><a id="7358" href="elementary-number-theory.absolute-value-rational-numbers.html#2041" class="Function">rational-abs-ℚ</a> <a id="7373" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="7375" href="metric-spaces.rational-sequences-approximating-zero.html#7310" class="Bound">u</a><a id="7376" class="Symbol">)</a> <a id="7378" class="Symbol">→</a>
+    <a id="7384" href="metric-spaces.rational-sequences-approximating-zero.html#2836" class="Function">is-zero-limit-sequence-ℚ</a> <a id="7409" href="metric-spaces.rational-sequences-approximating-zero.html#7310" class="Bound">u</a>
+  <a id="7413" href="metric-spaces.rational-sequences-approximating-zero.html#7259" class="Function">is-zero-limit-is-zero-limit-abs-sequence-ℚ</a> <a id="7456" href="metric-spaces.rational-sequences-approximating-zero.html#7456" class="Bound">u</a> <a id="7458" href="metric-spaces.rational-sequences-approximating-zero.html#7458" class="Bound">H</a> <a id="7460" class="Symbol">=</a>
+    <a id="7466" href="metric-spaces.rational-sequences-approximating-zero.html#6983" class="Function">is-zero-limit-leq-abs-zero-limit-sequence-ℚ</a>
+      <a id="7516" class="Symbol">(</a> <a id="7518" href="metric-spaces.rational-sequences-approximating-zero.html#7456" class="Bound">u</a><a id="7519" class="Symbol">)</a>
+      <a id="7527" class="Symbol">(</a> <a id="7529" href="elementary-number-theory.absolute-value-rational-numbers.html#2041" class="Function">rational-abs-ℚ</a> <a id="7544" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="7546" href="metric-spaces.rational-sequences-approximating-zero.html#7456" class="Bound">u</a> <a id="7548" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="7550" href="metric-spaces.rational-sequences-approximating-zero.html#7458" class="Bound">H</a><a id="7551" class="Symbol">)</a>
+      <a id="7559" class="Symbol">(</a> <a id="7561" class="Symbol">λ</a> <a id="7563" href="metric-spaces.rational-sequences-approximating-zero.html#7563" class="Bound">n</a> <a id="7565" class="Symbol">→</a> <a id="7567" href="elementary-number-theory.inequality-rational-numbers.html#3877" class="Function">refl-leq-ℚ</a> <a id="7578" class="Symbol">(</a><a id="7579" href="elementary-number-theory.absolute-value-rational-numbers.html#2041" class="Function">rational-abs-ℚ</a> <a id="7594" class="Symbol">(</a><a id="7595" href="metric-spaces.rational-sequences-approximating-zero.html#7456" class="Bound">u</a> <a id="7597" href="metric-spaces.rational-sequences-approximating-zero.html#7563" class="Bound">n</a><a id="7598" class="Symbol">)))</a>
+</pre>
+<h3 id="any-rational-approximation-of-zero-defines-a-sequence-approximating-zero">Any rational approximation of zero defines a sequence approximating zero</h3>
+<pre class="Agda"><a id="7693" class="Keyword">module</a> <a id="7700" href="metric-spaces.rational-sequences-approximating-zero.html#7700" class="Module">_</a>
+  <a id="7704" class="Symbol">(</a><a id="7705" href="metric-spaces.rational-sequences-approximating-zero.html#7705" class="Bound">f</a> <a id="7707" class="Symbol">:</a> <a id="7709" href="metric-spaces.rational-approximations-of-zero.html#2707" class="Function">approximation-of-zero-ℚ</a><a id="7732" class="Symbol">)</a>
+  <a id="7736" class="Keyword">where</a>
+
+  <a id="7745" href="metric-spaces.rational-sequences-approximating-zero.html#7745" class="Function">seq-approximation-of-zero-ℚ</a> <a id="7773" class="Symbol">:</a> <a id="7775" href="lists.sequences.html#865" class="Function">sequence</a> <a id="7784" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a>
+  <a id="7788" href="metric-spaces.rational-sequences-approximating-zero.html#7745" class="Function">seq-approximation-of-zero-ℚ</a> <a id="7816" href="metric-spaces.rational-sequences-approximating-zero.html#7816" class="Bound">n</a> <a id="7818" class="Symbol">=</a>
+    <a id="7824" href="metric-spaces.rational-approximations-of-zero.html#2866" class="Function">map-approximation-of-zero-ℚ</a>
+      <a id="7858" class="Symbol">(</a> <a id="7860" href="metric-spaces.rational-sequences-approximating-zero.html#7705" class="Bound">f</a><a id="7861" class="Symbol">)</a>
+      <a id="7869" class="Symbol">(</a> <a id="7871" href="elementary-number-theory.unit-fractions-rational-numbers.html#2325" class="Function">positive-reciprocal-rational-ℕ⁺</a> <a id="7903" class="Symbol">(</a><a id="7904" href="elementary-number-theory.nonzero-natural-numbers.html#2574" class="Function">succ-nonzero-ℕ&#39;</a> <a id="7920" href="metric-spaces.rational-sequences-approximating-zero.html#7816" class="Bound">n</a><a id="7921" class="Symbol">))</a>
+
+  <a id="7927" href="metric-spaces.rational-sequences-approximating-zero.html#7927" class="Function">is-zero-limit-seq-approximation-of-zero-ℚ</a> <a id="7969" class="Symbol">:</a>
+    <a id="7975" href="metric-spaces.rational-sequences-approximating-zero.html#2836" class="Function">is-zero-limit-sequence-ℚ</a> <a id="8000" href="metric-spaces.rational-sequences-approximating-zero.html#7745" class="Function">seq-approximation-of-zero-ℚ</a>
+  <a id="8030" href="metric-spaces.rational-sequences-approximating-zero.html#7927" class="Function">is-zero-limit-seq-approximation-of-zero-ℚ</a> <a id="8072" class="Symbol">=</a>
+    <a id="8078" href="metric-spaces.rational-sequences-approximating-zero.html#6983" class="Function">is-zero-limit-leq-abs-zero-limit-sequence-ℚ</a>
+      <a id="8128" class="Symbol">(</a> <a id="8130" href="metric-spaces.rational-sequences-approximating-zero.html#7745" class="Function">seq-approximation-of-zero-ℚ</a><a id="8157" class="Symbol">)</a>
+      <a id="8165" class="Symbol">(</a> <a id="8167" href="metric-spaces.rational-sequences-approximating-zero.html#5617" class="Function">zero-limit-reciprocal-succ-ℕ</a><a id="8195" class="Symbol">)</a>
+      <a id="8203" class="Symbol">(</a> <a id="8205" href="metric-spaces.rational-approximations-of-zero.html#2944" class="Function">is-approximation-of-zero-map-approximation-of-zero-ℚ</a> <a id="8258" href="metric-spaces.rational-sequences-approximating-zero.html#7705" class="Bound">f</a> <a id="8260" href="foundation-core.function-types.html#504" class="Function Operator">∘</a>
+        <a id="8270" href="elementary-number-theory.unit-fractions-rational-numbers.html#2544" class="Function">positive-reciprocal-rational-succ-ℕ</a><a id="8305" class="Symbol">)</a>
+
+  <a id="8310" href="metric-spaces.rational-sequences-approximating-zero.html#8310" class="Function">zero-limit-seq-approximation-of-zero-ℚ</a> <a id="8349" class="Symbol">:</a> <a id="8351" href="metric-spaces.rational-sequences-approximating-zero.html#2961" class="Function">zero-limit-sequence-ℚ</a>
+  <a id="8375" href="metric-spaces.rational-sequences-approximating-zero.html#8310" class="Function">zero-limit-seq-approximation-of-zero-ℚ</a> <a id="8414" class="Symbol">=</a>
+    <a id="8420" href="metric-spaces.rational-sequences-approximating-zero.html#7745" class="Function">seq-approximation-of-zero-ℚ</a> <a id="8448" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="8454" href="metric-spaces.rational-sequences-approximating-zero.html#7927" class="Function">is-zero-limit-seq-approximation-of-zero-ℚ</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

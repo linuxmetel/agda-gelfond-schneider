@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Archimedean property of integer fractions</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-archimedean-property-of-integer-fractions">The Archimedean property of integer fractions</h1>
+<pre class="Agda"><a id="58" class="Symbol">{-#</a> <a id="62" class="Keyword">OPTIONS</a> <a id="70" class="Pragma">--lossy-unification</a> <a id="90" class="Symbol">#-}</a>
+
+<a id="95" class="Keyword">module</a> <a id="102" href="elementary-number-theory.archimedean-property-integer-fractions.html" class="Module">elementary-number-theory.archimedean-property-integer-fractions</a> <a id="166" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="222" class="Keyword">open</a> <a id="227" class="Keyword">import</a> <a id="234" href="elementary-number-theory.archimedean-property-integers.html" class="Module">elementary-number-theory.archimedean-property-integers</a>
+<a id="289" class="Keyword">open</a> <a id="294" class="Keyword">import</a> <a id="301" href="elementary-number-theory.integer-fractions.html" class="Module">elementary-number-theory.integer-fractions</a>
+<a id="344" class="Keyword">open</a> <a id="349" class="Keyword">import</a> <a id="356" href="elementary-number-theory.integers.html" class="Module">elementary-number-theory.integers</a>
+<a id="390" class="Keyword">open</a> <a id="395" class="Keyword">import</a> <a id="402" href="elementary-number-theory.multiplication-integer-fractions.html" class="Module">elementary-number-theory.multiplication-integer-fractions</a>
+<a id="460" class="Keyword">open</a> <a id="465" class="Keyword">import</a> <a id="472" href="elementary-number-theory.multiplication-integers.html" class="Module">elementary-number-theory.multiplication-integers</a>
+<a id="521" class="Keyword">open</a> <a id="526" class="Keyword">import</a> <a id="533" href="elementary-number-theory.multiplication-positive-and-negative-integers.html" class="Module">elementary-number-theory.multiplication-positive-and-negative-integers</a>
+<a id="604" class="Keyword">open</a> <a id="609" class="Keyword">import</a> <a id="616" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+<a id="657" class="Keyword">open</a> <a id="662" class="Keyword">import</a> <a id="669" href="elementary-number-theory.positive-integer-fractions.html" class="Module">elementary-number-theory.positive-integer-fractions</a>
+<a id="721" class="Keyword">open</a> <a id="726" class="Keyword">import</a> <a id="733" href="elementary-number-theory.strict-inequality-integer-fractions.html" class="Module">elementary-number-theory.strict-inequality-integer-fractions</a>
+<a id="794" class="Keyword">open</a> <a id="799" class="Keyword">import</a> <a id="806" href="elementary-number-theory.strict-inequality-integers.html" class="Module">elementary-number-theory.strict-inequality-integers</a>
+
+<a id="859" class="Keyword">open</a> <a id="864" class="Keyword">import</a> <a id="871" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="903" class="Keyword">open</a> <a id="908" class="Keyword">import</a> <a id="915" href="foundation.existential-quantification.html" class="Module">foundation.existential-quantification</a>
+<a id="953" class="Keyword">open</a> <a id="958" class="Keyword">import</a> <a id="965" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="991" class="Keyword">open</a> <a id="996" class="Keyword">import</a> <a id="1003" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="1040" class="Keyword">open</a> <a id="1045" class="Keyword">import</a> <a id="1052" href="foundation.transport-along-identifications.html" class="Module">foundation.transport-along-identifications</a>
+</pre>
+
+
+</details>
+
+<h2 id="definition">Definition</h2>
+<p>The Archimedean property of the integer fractions is that for any
+<code>x y : fraction-ℤ</code>, with positive <code>x</code>, there is an <code>n : ℕ</code> such that <code>y</code> is less
+than <code>n</code> as an integer fraction times <code>x</code>.</p>
+<pre class="Agda"><a id="1326" class="Keyword">abstract</a>
+  <a id="bound-archimedean-property-fraction-ℤ"></a><a id="1337" href="elementary-number-theory.archimedean-property-integer-fractions.html#1337" class="Function">bound-archimedean-property-fraction-ℤ</a> <a id="1375" class="Symbol">:</a>
+    <a id="1381" class="Symbol">(</a><a id="1382" href="elementary-number-theory.archimedean-property-integer-fractions.html#1382" class="Bound">x</a> <a id="1384" href="elementary-number-theory.archimedean-property-integer-fractions.html#1384" class="Bound">y</a> <a id="1386" class="Symbol">:</a> <a id="1388" href="elementary-number-theory.integer-fractions.html#1366" class="Function">fraction-ℤ</a><a id="1398" class="Symbol">)</a> <a id="1400" class="Symbol">→</a>
+    <a id="1406" href="elementary-number-theory.positive-integer-fractions.html#1279" class="Function">is-positive-fraction-ℤ</a> <a id="1429" href="elementary-number-theory.archimedean-property-integer-fractions.html#1382" class="Bound">x</a> <a id="1431" class="Symbol">→</a>
+    <a id="1437" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1439" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="1441" class="Symbol">(λ</a> <a id="1444" href="elementary-number-theory.archimedean-property-integer-fractions.html#1444" class="Bound">n</a> <a id="1446" class="Symbol">→</a> <a id="1448" href="elementary-number-theory.strict-inequality-integer-fractions.html#2622" class="Function">le-fraction-ℤ</a> <a id="1462" href="elementary-number-theory.archimedean-property-integer-fractions.html#1384" class="Bound">y</a> <a id="1464" class="Symbol">(</a><a id="1465" href="elementary-number-theory.integer-fractions.html#2010" class="Function">in-fraction-ℤ</a> <a id="1479" class="Symbol">(</a><a id="1480" href="elementary-number-theory.integers.html#1914" class="Function">int-ℕ</a> <a id="1486" href="elementary-number-theory.archimedean-property-integer-fractions.html#1444" class="Bound">n</a><a id="1487" class="Symbol">)</a> <a id="1489" href="elementary-number-theory.multiplication-integer-fractions.html#1725" class="Function Operator">*fraction-ℤ</a> <a id="1501" href="elementary-number-theory.archimedean-property-integer-fractions.html#1382" class="Bound">x</a><a id="1502" class="Symbol">))</a>
+  <a id="1507" href="elementary-number-theory.archimedean-property-integer-fractions.html#1337" class="Function">bound-archimedean-property-fraction-ℤ</a>
+    <a id="1549" href="elementary-number-theory.archimedean-property-integer-fractions.html#1549" class="Bound">x</a><a id="1550" class="Symbol">@(</a><a id="1552" href="elementary-number-theory.archimedean-property-integer-fractions.html#1552" class="Bound">px</a> <a id="1555" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1557" href="elementary-number-theory.archimedean-property-integer-fractions.html#1557" class="Bound">qx</a> <a id="1560" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1562" href="elementary-number-theory.archimedean-property-integer-fractions.html#1562" class="Bound">pos-qx</a><a id="1568" class="Symbol">)</a> <a id="1570" href="elementary-number-theory.archimedean-property-integer-fractions.html#1570" class="Bound">y</a><a id="1571" class="Symbol">@(</a><a id="1573" href="elementary-number-theory.archimedean-property-integer-fractions.html#1573" class="Bound">py</a> <a id="1576" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1578" href="elementary-number-theory.archimedean-property-integer-fractions.html#1578" class="Bound">qy</a> <a id="1581" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1583" href="elementary-number-theory.archimedean-property-integer-fractions.html#1583" class="Bound">pos-qy</a><a id="1589" class="Symbol">)</a> <a id="1591" href="elementary-number-theory.archimedean-property-integer-fractions.html#1591" class="Bound">pos-px</a> <a id="1598" class="Symbol">=</a>
+      <a id="1606" class="Keyword">let</a>
+        <a id="1618" class="Symbol">(</a><a id="1619" href="elementary-number-theory.archimedean-property-integer-fractions.html#1619" class="Bound">n</a> <a id="1621" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1623" href="elementary-number-theory.archimedean-property-integer-fractions.html#1623" class="Bound">H</a><a id="1624" class="Symbol">)</a> <a id="1626" class="Symbol">=</a>
+          <a id="1638" href="elementary-number-theory.archimedean-property-integers.html#1440" class="Function">bound-archimedean-property-ℤ</a>
+            <a id="1679" class="Symbol">(</a> <a id="1681" href="elementary-number-theory.archimedean-property-integer-fractions.html#1552" class="Bound">px</a> <a id="1684" href="elementary-number-theory.multiplication-integers.html#1645" class="Function Operator">*ℤ</a> <a id="1687" href="elementary-number-theory.archimedean-property-integer-fractions.html#1578" class="Bound">qy</a><a id="1689" class="Symbol">)</a>
+            <a id="1703" class="Symbol">(</a> <a id="1705" href="elementary-number-theory.archimedean-property-integer-fractions.html#1573" class="Bound">py</a> <a id="1708" href="elementary-number-theory.multiplication-integers.html#1645" class="Function Operator">*ℤ</a> <a id="1711" href="elementary-number-theory.archimedean-property-integer-fractions.html#1557" class="Bound">qx</a><a id="1713" class="Symbol">)</a>
+            <a id="1727" class="Symbol">(</a> <a id="1729" href="elementary-number-theory.multiplication-positive-and-negative-integers.html#2833" class="Function">is-positive-mul-ℤ</a> <a id="1747" href="elementary-number-theory.archimedean-property-integer-fractions.html#1591" class="Bound">pos-px</a> <a id="1754" href="elementary-number-theory.archimedean-property-integer-fractions.html#1583" class="Bound">pos-qy</a><a id="1760" class="Symbol">)</a>
+      <a id="1768" class="Keyword">in</a>
+        <a id="1779" href="elementary-number-theory.archimedean-property-integer-fractions.html#1619" class="Bound">n</a> <a id="1781" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+        <a id="1791" href="foundation-core.transport-along-identifications.html#908" class="Function">tr</a>
+          <a id="1804" class="Symbol">(</a> <a id="1806" href="elementary-number-theory.strict-inequality-integers.html#2213" class="Function">le-ℤ</a> <a id="1811" class="Symbol">(</a><a id="1812" href="elementary-number-theory.archimedean-property-integer-fractions.html#1573" class="Bound">py</a> <a id="1815" href="elementary-number-theory.multiplication-integers.html#1645" class="Function Operator">*ℤ</a> <a id="1818" href="elementary-number-theory.archimedean-property-integer-fractions.html#1557" class="Bound">qx</a><a id="1820" class="Symbol">))</a>
+          <a id="1833" class="Symbol">(</a> <a id="1835" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="1839" class="Symbol">(</a><a id="1840" href="elementary-number-theory.multiplication-integers.html#12027" class="Function">associative-mul-ℤ</a> <a id="1858" class="Symbol">(</a><a id="1859" href="elementary-number-theory.integers.html#1914" class="Function">int-ℕ</a> <a id="1865" href="elementary-number-theory.archimedean-property-integer-fractions.html#1619" class="Bound">n</a><a id="1866" class="Symbol">)</a> <a id="1868" href="elementary-number-theory.archimedean-property-integer-fractions.html#1552" class="Bound">px</a> <a id="1871" href="elementary-number-theory.archimedean-property-integer-fractions.html#1578" class="Bound">qy</a><a id="1873" class="Symbol">))</a>
+          <a id="1886" class="Symbol">(</a> <a id="1888" href="elementary-number-theory.archimedean-property-integer-fractions.html#1623" class="Bound">H</a><a id="1889" class="Symbol">)</a>
+
+  <a id="archimedean-property-fraction-ℤ"></a><a id="1894" href="elementary-number-theory.archimedean-property-integer-fractions.html#1894" class="Function">archimedean-property-fraction-ℤ</a> <a id="1926" class="Symbol">:</a>
+    <a id="1932" class="Symbol">(</a><a id="1933" href="elementary-number-theory.archimedean-property-integer-fractions.html#1933" class="Bound">x</a> <a id="1935" href="elementary-number-theory.archimedean-property-integer-fractions.html#1935" class="Bound">y</a> <a id="1937" class="Symbol">:</a> <a id="1939" href="elementary-number-theory.integer-fractions.html#1366" class="Function">fraction-ℤ</a><a id="1949" class="Symbol">)</a> <a id="1951" class="Symbol">→</a>
+    <a id="1957" href="elementary-number-theory.positive-integer-fractions.html#1279" class="Function">is-positive-fraction-ℤ</a> <a id="1980" href="elementary-number-theory.archimedean-property-integer-fractions.html#1933" class="Bound">x</a> <a id="1982" class="Symbol">→</a>
+    <a id="1988" href="foundation.existential-quantification.html#4081" class="Function">exists</a>
+      <a id="2001" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a>
+      <a id="2009" class="Symbol">(λ</a> <a id="2012" href="elementary-number-theory.archimedean-property-integer-fractions.html#2012" class="Bound">n</a> <a id="2014" class="Symbol">→</a> <a id="2016" href="elementary-number-theory.strict-inequality-integer-fractions.html#2483" class="Function">le-fraction-ℤ-Prop</a> <a id="2035" href="elementary-number-theory.archimedean-property-integer-fractions.html#1935" class="Bound">y</a> <a id="2037" class="Symbol">(</a><a id="2038" href="elementary-number-theory.integer-fractions.html#2010" class="Function">in-fraction-ℤ</a> <a id="2052" class="Symbol">(</a><a id="2053" href="elementary-number-theory.integers.html#1914" class="Function">int-ℕ</a> <a id="2059" href="elementary-number-theory.archimedean-property-integer-fractions.html#2012" class="Bound">n</a><a id="2060" class="Symbol">)</a> <a id="2062" href="elementary-number-theory.multiplication-integer-fractions.html#1725" class="Function Operator">*fraction-ℤ</a> <a id="2074" href="elementary-number-theory.archimedean-property-integer-fractions.html#1933" class="Bound">x</a><a id="2075" class="Symbol">))</a>
+  <a id="2080" href="elementary-number-theory.archimedean-property-integer-fractions.html#1894" class="Function">archimedean-property-fraction-ℤ</a> <a id="2112" href="elementary-number-theory.archimedean-property-integer-fractions.html#2112" class="Bound">x</a> <a id="2114" href="elementary-number-theory.archimedean-property-integer-fractions.html#2114" class="Bound">y</a> <a id="2116" href="elementary-number-theory.archimedean-property-integer-fractions.html#2116" class="Bound">pos-x</a> <a id="2122" class="Symbol">=</a>
+    <a id="2128" href="foundation.propositional-truncations.html#1825" class="Function">unit-trunc-Prop</a> <a id="2144" class="Symbol">(</a><a id="2145" href="elementary-number-theory.archimedean-property-integer-fractions.html#1337" class="Function">bound-archimedean-property-fraction-ℤ</a> <a id="2183" href="elementary-number-theory.archimedean-property-integer-fractions.html#2112" class="Bound">x</a> <a id="2185" href="elementary-number-theory.archimedean-property-integer-fractions.html#2114" class="Bound">y</a> <a id="2187" href="elementary-number-theory.archimedean-property-integer-fractions.html#2116" class="Bound">pos-x</a><a id="2192" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

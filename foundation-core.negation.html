@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negation</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="negation">Negation</h1>
+<pre class="Agda"><a id="21" class="Keyword">module</a> <a id="28" href="foundation-core.negation.html" class="Module">foundation-core.negation</a> <a id="53" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="109" class="Keyword">open</a> <a id="114" class="Keyword">import</a> <a id="121" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="149" class="Keyword">open</a> <a id="154" class="Keyword">import</a> <a id="161" href="foundation-core.empty-types.html" class="Module">foundation-core.empty-types</a>
+<a id="189" class="Keyword">open</a> <a id="194" class="Keyword">import</a> <a id="201" href="foundation-core.logical-equivalences.html" class="Module">foundation-core.logical-equivalences</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The
+<a href="https://en.wikipedia.org/wiki/Curry–Howard_correspondence">Curry–Howard interpretation</a>
+of <em>negation</em> in type theory is the interpretation of the proposition <code>P ⇒ ⊥</code>
+using propositions as types. Thus, the
+<strong>negation</strong>
+of a type <code>A</code> is the type <code>A → empty</code>.</p>
+<h2 id="definitions">Definitions</h2>
+<pre class="Agda"><a id="632" class="Keyword">infix</a> <a id="638" class="Number">25</a> <a id="641" href="foundation-core.negation.html#645" class="Function Operator">¬_</a>
+
+<a id="¬_"></a><a id="645" href="foundation-core.negation.html#645" class="Function Operator">¬_</a> <a id="648" class="Symbol">:</a> <a id="650" class="Symbol">{</a><a id="651" href="foundation-core.negation.html#651" class="Bound">l</a> <a id="653" class="Symbol">:</a> <a id="655" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="660" class="Symbol">}</a> <a id="662" class="Symbol">→</a> <a id="664" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="667" href="foundation-core.negation.html#651" class="Bound">l</a> <a id="669" class="Symbol">→</a> <a id="671" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="674" href="foundation-core.negation.html#651" class="Bound">l</a>
+<a id="676" href="foundation-core.negation.html#645" class="Function Operator">¬</a> <a id="678" href="foundation-core.negation.html#678" class="Bound">A</a> <a id="680" class="Symbol">=</a> <a id="682" href="foundation-core.negation.html#678" class="Bound">A</a> <a id="684" class="Symbol">→</a> <a id="686" href="foundation-core.empty-types.html#801" class="Datatype">empty</a>
+
+<a id="map-neg"></a><a id="693" href="foundation-core.negation.html#693" class="Function">map-neg</a> <a id="701" class="Symbol">:</a>
+  <a id="705" class="Symbol">{</a><a id="706" href="foundation-core.negation.html#706" class="Bound">l1</a> <a id="709" href="foundation-core.negation.html#709" class="Bound">l2</a> <a id="712" class="Symbol">:</a> <a id="714" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="719" class="Symbol">}</a> <a id="721" class="Symbol">{</a><a id="722" href="foundation-core.negation.html#722" class="Bound">P</a> <a id="724" class="Symbol">:</a> <a id="726" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="729" href="foundation-core.negation.html#706" class="Bound">l1</a><a id="731" class="Symbol">}</a> <a id="733" class="Symbol">{</a><a id="734" href="foundation-core.negation.html#734" class="Bound">Q</a> <a id="736" class="Symbol">:</a> <a id="738" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="741" href="foundation-core.negation.html#709" class="Bound">l2</a><a id="743" class="Symbol">}</a> <a id="745" class="Symbol">→</a>
+  <a id="749" class="Symbol">(</a><a id="750" href="foundation-core.negation.html#722" class="Bound">P</a> <a id="752" class="Symbol">→</a> <a id="754" href="foundation-core.negation.html#734" class="Bound">Q</a><a id="755" class="Symbol">)</a> <a id="757" class="Symbol">→</a> <a id="759" class="Symbol">(</a><a id="760" href="foundation-core.negation.html#645" class="Function Operator">¬</a> <a id="762" href="foundation-core.negation.html#734" class="Bound">Q</a> <a id="764" class="Symbol">→</a> <a id="766" href="foundation-core.negation.html#645" class="Function Operator">¬</a> <a id="768" href="foundation-core.negation.html#722" class="Bound">P</a><a id="769" class="Symbol">)</a>
+<a id="771" href="foundation-core.negation.html#693" class="Function">map-neg</a> <a id="779" href="foundation-core.negation.html#779" class="Bound">f</a> <a id="781" href="foundation-core.negation.html#781" class="Bound">nq</a> <a id="784" href="foundation-core.negation.html#784" class="Bound">p</a> <a id="786" class="Symbol">=</a> <a id="788" href="foundation-core.negation.html#781" class="Bound">nq</a> <a id="791" class="Symbol">(</a><a id="792" href="foundation-core.negation.html#779" class="Bound">f</a> <a id="794" href="foundation-core.negation.html#784" class="Bound">p</a><a id="795" class="Symbol">)</a>
+</pre>
+<h3 id="reductio-ad-absurdum">Reductio ad absurdum</h3>
+<pre class="Agda"><a id="reductio-ad-absurdum"></a><a id="836" href="foundation-core.negation.html#836" class="Function">reductio-ad-absurdum</a> <a id="857" class="Symbol">:</a> <a id="859" class="Symbol">{</a><a id="860" href="foundation-core.negation.html#860" class="Bound">l1</a> <a id="863" href="foundation-core.negation.html#863" class="Bound">l2</a> <a id="866" class="Symbol">:</a> <a id="868" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="873" class="Symbol">}</a> <a id="875" class="Symbol">{</a><a id="876" href="foundation-core.negation.html#876" class="Bound">P</a> <a id="878" class="Symbol">:</a> <a id="880" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="883" href="foundation-core.negation.html#860" class="Bound">l1</a><a id="885" class="Symbol">}</a> <a id="887" class="Symbol">{</a><a id="888" href="foundation-core.negation.html#888" class="Bound">Q</a> <a id="890" class="Symbol">:</a> <a id="892" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="895" href="foundation-core.negation.html#863" class="Bound">l2</a><a id="897" class="Symbol">}</a> <a id="899" class="Symbol">→</a> <a id="901" href="foundation-core.negation.html#876" class="Bound">P</a> <a id="903" class="Symbol">→</a> <a id="905" href="foundation-core.negation.html#645" class="Function Operator">¬</a> <a id="907" href="foundation-core.negation.html#876" class="Bound">P</a> <a id="909" class="Symbol">→</a> <a id="911" href="foundation-core.negation.html#888" class="Bound">Q</a>
+<a id="913" href="foundation-core.negation.html#836" class="Function">reductio-ad-absurdum</a> <a id="934" href="foundation-core.negation.html#934" class="Bound">p</a> <a id="936" href="foundation-core.negation.html#936" class="Bound">np</a> <a id="939" class="Symbol">=</a> <a id="941" href="foundation-core.empty-types.html#904" class="Function">ex-falso</a> <a id="950" class="Symbol">(</a><a id="951" href="foundation-core.negation.html#936" class="Bound">np</a> <a id="954" href="foundation-core.negation.html#934" class="Bound">p</a><a id="955" class="Symbol">)</a>
+</pre>
+<h3 id="negation-has-no-fixed-points">Negation has no fixed points</h3>
+<pre class="Agda"><a id="no-fixed-points-neg"></a><a id="1004" href="foundation-core.negation.html#1004" class="Function">no-fixed-points-neg</a> <a id="1024" class="Symbol">:</a>
+  <a id="1028" class="Symbol">{</a><a id="1029" href="foundation-core.negation.html#1029" class="Bound">l</a> <a id="1031" class="Symbol">:</a> <a id="1033" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1038" class="Symbol">}</a> <a id="1040" class="Symbol">(</a><a id="1041" href="foundation-core.negation.html#1041" class="Bound">A</a> <a id="1043" class="Symbol">:</a> <a id="1045" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1048" href="foundation-core.negation.html#1029" class="Bound">l</a><a id="1049" class="Symbol">)</a> <a id="1051" class="Symbol">→</a> <a id="1053" href="foundation-core.negation.html#645" class="Function Operator">¬</a> <a id="1055" class="Symbol">(</a><a id="1056" href="foundation-core.negation.html#1041" class="Bound">A</a> <a id="1058" href="foundation-core.logical-equivalences.html#1498" class="Function Operator">↔</a> <a id="1060" href="foundation-core.negation.html#645" class="Function Operator">¬</a> <a id="1062" href="foundation-core.negation.html#1041" class="Bound">A</a><a id="1063" class="Symbol">)</a>
+<a id="1065" href="foundation-core.negation.html#1004" class="Function">no-fixed-points-neg</a> <a id="1085" href="foundation-core.negation.html#1085" class="Bound">A</a> <a id="1087" href="foundation-core.negation.html#1087" class="Bound">e</a> <a id="1089" class="Symbol">=</a>
+  <a id="1093" class="Symbol">(</a> <a id="1095" class="Symbol">λ</a> <a id="1097" class="Symbol">(</a><a id="1098" href="foundation-core.negation.html#1098" class="Bound">h</a> <a id="1100" class="Symbol">:</a> <a id="1102" href="foundation-core.negation.html#645" class="Function Operator">¬</a> <a id="1104" href="foundation-core.negation.html#1085" class="Bound">A</a><a id="1105" class="Symbol">)</a> <a id="1107" class="Symbol">→</a> <a id="1109" href="foundation-core.negation.html#1098" class="Bound">h</a> <a id="1111" class="Symbol">(</a><a id="1112" href="foundation-core.logical-equivalences.html#1697" class="Function">backward-implication</a> <a id="1133" href="foundation-core.negation.html#1087" class="Bound">e</a> <a id="1135" href="foundation-core.negation.html#1098" class="Bound">h</a><a id="1136" class="Symbol">))</a>
+  <a id="1141" class="Symbol">(</a> <a id="1143" class="Symbol">λ</a> <a id="1145" class="Symbol">(</a><a id="1146" href="foundation-core.negation.html#1146" class="Bound">a</a> <a id="1148" class="Symbol">:</a> <a id="1150" href="foundation-core.negation.html#1085" class="Bound">A</a><a id="1151" class="Symbol">)</a> <a id="1153" class="Symbol">→</a> <a id="1155" href="foundation-core.logical-equivalences.html#1636" class="Function">forward-implication</a> <a id="1175" href="foundation-core.negation.html#1087" class="Bound">e</a> <a id="1177" href="foundation-core.negation.html#1146" class="Bound">a</a> <a id="1179" href="foundation-core.negation.html#1146" class="Bound">a</a><a id="1180" class="Symbol">)</a>
+</pre>
+<h2 id="external-links">External links</h2>
+<ul>
+<li><a href="https://ncatlab.org/nlab/show/negation">negation</a> at $n$Lab</li>
+<li><a href="https://en.wikipedia.org/wiki/Negation">Negation</a> at Wikipedia</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

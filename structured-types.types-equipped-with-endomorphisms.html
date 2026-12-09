@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Types equipped with endomorphisms</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="types-equipped-with-endomorphisms">Types equipped with endomorphisms</h1>
+<pre class="Agda"><a id="46" class="Keyword">module</a> <a id="53" href="structured-types.types-equipped-with-endomorphisms.html" class="Module">structured-types.types-equipped-with-endomorphisms</a> <a id="104" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="160" class="Keyword">open</a> <a id="165" class="Keyword">import</a> <a id="172" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="204" class="Keyword">open</a> <a id="209" class="Keyword">import</a> <a id="216" href="foundation.raising-universe-levels-unit-type.html" class="Module">foundation.raising-universe-levels-unit-type</a>
+<a id="261" class="Keyword">open</a> <a id="266" class="Keyword">import</a> <a id="273" href="foundation.unit-type.html" class="Module">foundation.unit-type</a>
+<a id="294" class="Keyword">open</a> <a id="299" class="Keyword">import</a> <a id="306" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="334" class="Keyword">open</a> <a id="339" class="Keyword">import</a> <a id="346" href="foundation-core.endomorphisms.html" class="Module">foundation-core.endomorphisms</a>
+<a id="376" class="Keyword">open</a> <a id="381" class="Keyword">import</a> <a id="388" href="foundation-core.function-types.html" class="Module">foundation-core.function-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>type equipped with an endomorphism</strong>
+consists of a type <code>A</code> <a href="foundation.structure.html">equipped</a> with a map <code>A → A</code>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="types-equipped-with-endomorphisms_1">Types equipped with endomorphisms</h3>
+<pre class="Agda"><a id="Type-With-Endomorphism"></a><a id="668" href="structured-types.types-equipped-with-endomorphisms.html#668" class="Function">Type-With-Endomorphism</a> <a id="691" class="Symbol">:</a> <a id="693" class="Symbol">(</a><a id="694" href="structured-types.types-equipped-with-endomorphisms.html#694" class="Bound">l</a> <a id="696" class="Symbol">:</a> <a id="698" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="703" class="Symbol">)</a> <a id="705" class="Symbol">→</a> <a id="707" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="710" class="Symbol">(</a><a id="711" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="716" href="structured-types.types-equipped-with-endomorphisms.html#694" class="Bound">l</a><a id="717" class="Symbol">)</a>
+<a id="719" href="structured-types.types-equipped-with-endomorphisms.html#668" class="Function">Type-With-Endomorphism</a> <a id="742" href="structured-types.types-equipped-with-endomorphisms.html#742" class="Bound">l</a> <a id="744" class="Symbol">=</a> <a id="746" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="748" class="Symbol">(</a><a id="749" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="752" href="structured-types.types-equipped-with-endomorphisms.html#742" class="Bound">l</a><a id="753" class="Symbol">)</a> <a id="755" href="foundation-core.endomorphisms.html#564" class="Function">endo</a>
+
+<a id="761" class="Keyword">module</a> <a id="768" href="structured-types.types-equipped-with-endomorphisms.html#768" class="Module">_</a>
+  <a id="772" class="Symbol">{</a><a id="773" href="structured-types.types-equipped-with-endomorphisms.html#773" class="Bound">l</a> <a id="775" class="Symbol">:</a> <a id="777" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="782" class="Symbol">}</a> <a id="784" class="Symbol">(</a><a id="785" href="structured-types.types-equipped-with-endomorphisms.html#785" class="Bound">X</a> <a id="787" class="Symbol">:</a> <a id="789" href="structured-types.types-equipped-with-endomorphisms.html#668" class="Function">Type-With-Endomorphism</a> <a id="812" href="structured-types.types-equipped-with-endomorphisms.html#773" class="Bound">l</a><a id="813" class="Symbol">)</a>
+  <a id="817" class="Keyword">where</a>
+
+  <a id="826" href="structured-types.types-equipped-with-endomorphisms.html#826" class="Function">type-Type-With-Endomorphism</a> <a id="854" class="Symbol">:</a> <a id="856" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="859" href="structured-types.types-equipped-with-endomorphisms.html#773" class="Bound">l</a>
+  <a id="863" href="structured-types.types-equipped-with-endomorphisms.html#826" class="Function">type-Type-With-Endomorphism</a> <a id="891" class="Symbol">=</a> <a id="893" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="897" href="structured-types.types-equipped-with-endomorphisms.html#785" class="Bound">X</a>
+
+  <a id="902" href="structured-types.types-equipped-with-endomorphisms.html#902" class="Function">endomorphism-Type-With-Endomorphism</a> <a id="938" class="Symbol">:</a>
+    <a id="944" href="structured-types.types-equipped-with-endomorphisms.html#826" class="Function">type-Type-With-Endomorphism</a> <a id="972" class="Symbol">→</a> <a id="974" href="structured-types.types-equipped-with-endomorphisms.html#826" class="Function">type-Type-With-Endomorphism</a>
+  <a id="1004" href="structured-types.types-equipped-with-endomorphisms.html#902" class="Function">endomorphism-Type-With-Endomorphism</a> <a id="1040" class="Symbol">=</a> <a id="1042" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1046" href="structured-types.types-equipped-with-endomorphisms.html#785" class="Bound">X</a>
+</pre>
+<h2 id="example">Example</h2>
+<h3 id="unit-type-equipped-with-endomorphisms">Unit type equipped with endomorphisms</h3>
+<pre class="Agda"><a id="trivial-Type-With-Endomorphism"></a><a id="1116" href="structured-types.types-equipped-with-endomorphisms.html#1116" class="Function">trivial-Type-With-Endomorphism</a> <a id="1147" class="Symbol">:</a> <a id="1149" class="Symbol">{</a><a id="1150" href="structured-types.types-equipped-with-endomorphisms.html#1150" class="Bound">l</a> <a id="1152" class="Symbol">:</a> <a id="1154" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1159" class="Symbol">}</a> <a id="1161" class="Symbol">→</a> <a id="1163" href="structured-types.types-equipped-with-endomorphisms.html#668" class="Function">Type-With-Endomorphism</a> <a id="1186" href="structured-types.types-equipped-with-endomorphisms.html#1150" class="Bound">l</a>
+<a id="1188" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1192" class="Symbol">(</a><a id="1193" href="structured-types.types-equipped-with-endomorphisms.html#1116" class="Function">trivial-Type-With-Endomorphism</a> <a id="1224" class="Symbol">{</a><a id="1225" href="structured-types.types-equipped-with-endomorphisms.html#1225" class="Bound">l</a><a id="1226" class="Symbol">})</a> <a id="1229" class="Symbol">=</a> <a id="1231" href="foundation.raising-universe-levels-unit-type.html#1077" class="Function">raise-unit</a> <a id="1242" href="structured-types.types-equipped-with-endomorphisms.html#1225" class="Bound">l</a>
+<a id="1244" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1248" href="structured-types.types-equipped-with-endomorphisms.html#1116" class="Function">trivial-Type-With-Endomorphism</a> <a id="1279" class="Symbol">=</a> <a id="1281" href="foundation-core.function-types.html#307" class="Function">id</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

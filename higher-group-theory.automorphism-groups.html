@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automorphism groups</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="automorphism-groups">Automorphism groups</h1>
+<pre class="Agda"><a id="32" class="Keyword">module</a> <a id="39" href="higher-group-theory.automorphism-groups.html" class="Module">higher-group-theory.automorphism-groups</a> <a id="79" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="135" class="Keyword">open</a> <a id="140" class="Keyword">import</a> <a id="147" href="foundation.0-connected-types.html" class="Module">foundation.0-connected-types</a>
+<a id="176" class="Keyword">open</a> <a id="181" class="Keyword">import</a> <a id="188" href="foundation.connected-components.html" class="Module">foundation.connected-components</a>
+<a id="220" class="Keyword">open</a> <a id="225" class="Keyword">import</a> <a id="232" href="foundation.contractible-types.html" class="Module">foundation.contractible-types</a>
+<a id="262" class="Keyword">open</a> <a id="267" class="Keyword">import</a> <a id="274" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="306" class="Keyword">open</a> <a id="311" class="Keyword">import</a> <a id="318" href="foundation.dependent-products-contractible-types.html" class="Module">foundation.dependent-products-contractible-types</a>
+<a id="367" class="Keyword">open</a> <a id="372" class="Keyword">import</a> <a id="379" href="foundation.equivalences.html" class="Module">foundation.equivalences</a>
+<a id="403" class="Keyword">open</a> <a id="408" class="Keyword">import</a> <a id="415" href="foundation.fundamental-theorem-of-identity-types.html" class="Module">foundation.fundamental-theorem-of-identity-types</a>
+<a id="464" class="Keyword">open</a> <a id="469" class="Keyword">import</a> <a id="476" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="502" class="Keyword">open</a> <a id="507" class="Keyword">import</a> <a id="514" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="551" class="Keyword">open</a> <a id="556" class="Keyword">import</a> <a id="563" href="foundation.subtype-identity-principle.html" class="Module">foundation.subtype-identity-principle</a>
+<a id="601" class="Keyword">open</a> <a id="606" class="Keyword">import</a> <a id="613" href="foundation.torsorial-type-families.html" class="Module">foundation.torsorial-type-families</a>
+<a id="648" class="Keyword">open</a> <a id="653" class="Keyword">import</a> <a id="660" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="688" class="Keyword">open</a> <a id="693" class="Keyword">import</a> <a id="700" href="higher-group-theory.equivalences-higher-groups.html" class="Module">higher-group-theory.equivalences-higher-groups</a>
+<a id="747" class="Keyword">open</a> <a id="752" class="Keyword">import</a> <a id="759" href="higher-group-theory.higher-groups.html" class="Module">higher-group-theory.higher-groups</a>
+
+<a id="794" class="Keyword">open</a> <a id="799" class="Keyword">import</a> <a id="806" href="structured-types.pointed-types.html" class="Module">structured-types.pointed-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The
+<strong>automorphim ∞-group</strong>
+of an element <code>a</code> of a type <code>A</code> is the
+<a href="higher-group-theory.higher-groups.html">∞-group</a> of
+<a href="foundation-core.identity-types.html">symmetries</a> of <code>a</code> in <code>A</code>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="automorphism-groups-of-a-type">Automorphism ∞-groups of a type</h3>
+<pre class="Agda"><a id="1178" class="Keyword">module</a> <a id="1185" href="higher-group-theory.automorphism-groups.html#1185" class="Module">_</a>
+  <a id="1189" class="Symbol">{</a><a id="1190" href="higher-group-theory.automorphism-groups.html#1190" class="Bound">l</a> <a id="1192" class="Symbol">:</a> <a id="1194" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1199" class="Symbol">}</a> <a id="1201" class="Symbol">{</a><a id="1202" href="higher-group-theory.automorphism-groups.html#1202" class="Bound">A</a> <a id="1204" class="Symbol">:</a> <a id="1206" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1209" href="higher-group-theory.automorphism-groups.html#1190" class="Bound">l</a><a id="1210" class="Symbol">}</a> <a id="1212" class="Symbol">(</a><a id="1213" href="higher-group-theory.automorphism-groups.html#1213" class="Bound">a</a> <a id="1215" class="Symbol">:</a> <a id="1217" href="higher-group-theory.automorphism-groups.html#1202" class="Bound">A</a><a id="1218" class="Symbol">)</a>
+  <a id="1222" class="Keyword">where</a>
+
+  <a id="1231" href="higher-group-theory.automorphism-groups.html#1231" class="Function">classifying-type-Automorphism-∞-Group</a> <a id="1269" class="Symbol">:</a> <a id="1271" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1274" href="higher-group-theory.automorphism-groups.html#1190" class="Bound">l</a>
+  <a id="1278" href="higher-group-theory.automorphism-groups.html#1231" class="Function">classifying-type-Automorphism-∞-Group</a> <a id="1316" class="Symbol">=</a> <a id="1318" href="foundation.connected-components.html#1809" class="Function">connected-component</a> <a id="1338" href="higher-group-theory.automorphism-groups.html#1202" class="Bound">A</a> <a id="1340" href="higher-group-theory.automorphism-groups.html#1213" class="Bound">a</a>
+
+  <a id="1345" href="higher-group-theory.automorphism-groups.html#1345" class="Function">shape-Automorphism-∞-Group</a> <a id="1372" class="Symbol">:</a> <a id="1374" href="higher-group-theory.automorphism-groups.html#1231" class="Function">classifying-type-Automorphism-∞-Group</a>
+  <a id="1414" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1418" href="higher-group-theory.automorphism-groups.html#1345" class="Function">shape-Automorphism-∞-Group</a> <a id="1445" class="Symbol">=</a> <a id="1447" href="higher-group-theory.automorphism-groups.html#1213" class="Bound">a</a>
+  <a id="1451" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1455" href="higher-group-theory.automorphism-groups.html#1345" class="Function">shape-Automorphism-∞-Group</a> <a id="1482" class="Symbol">=</a> <a id="1484" href="foundation.propositional-truncations.html#1825" class="Function">unit-trunc-Prop</a> <a id="1500" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+
+  <a id="1508" href="higher-group-theory.automorphism-groups.html#1508" class="Function">classifying-pointed-type-Automorphism-∞-Group</a> <a id="1554" class="Symbol">:</a> <a id="1556" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="1569" href="higher-group-theory.automorphism-groups.html#1190" class="Bound">l</a>
+  <a id="1573" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1577" href="higher-group-theory.automorphism-groups.html#1508" class="Function">classifying-pointed-type-Automorphism-∞-Group</a> <a id="1623" class="Symbol">=</a>
+    <a id="1629" href="higher-group-theory.automorphism-groups.html#1231" class="Function">classifying-type-Automorphism-∞-Group</a>
+  <a id="1669" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1673" href="higher-group-theory.automorphism-groups.html#1508" class="Function">classifying-pointed-type-Automorphism-∞-Group</a> <a id="1719" class="Symbol">=</a>
+    <a id="1725" href="higher-group-theory.automorphism-groups.html#1345" class="Function">shape-Automorphism-∞-Group</a>
+
+  <a id="1755" href="higher-group-theory.automorphism-groups.html#1755" class="Function">is-0-connected-classifying-type-Automorphism-∞-Group</a> <a id="1808" class="Symbol">:</a>
+    <a id="1814" href="foundation.0-connected-types.html#2093" class="Function">is-0-connected</a> <a id="1829" href="higher-group-theory.automorphism-groups.html#1231" class="Function">classifying-type-Automorphism-∞-Group</a>
+  <a id="1869" href="higher-group-theory.automorphism-groups.html#1755" class="Function">is-0-connected-classifying-type-Automorphism-∞-Group</a> <a id="1922" class="Symbol">=</a>
+    <a id="1928" href="foundation.connected-components.html#2555" class="Function">is-0-connected-connected-component</a> <a id="1963" href="higher-group-theory.automorphism-groups.html#1202" class="Bound">A</a> <a id="1965" href="higher-group-theory.automorphism-groups.html#1213" class="Bound">a</a>
+
+  <a id="1970" href="higher-group-theory.automorphism-groups.html#1970" class="Function">Automorphism-∞-Group</a> <a id="1991" class="Symbol">:</a> <a id="1993" href="higher-group-theory.higher-groups.html#1048" class="Function">∞-Group</a> <a id="2001" href="higher-group-theory.automorphism-groups.html#1190" class="Bound">l</a>
+  <a id="2005" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2009" href="higher-group-theory.automorphism-groups.html#1970" class="Function">Automorphism-∞-Group</a> <a id="2030" class="Symbol">=</a> <a id="2032" href="higher-group-theory.automorphism-groups.html#1508" class="Function">classifying-pointed-type-Automorphism-∞-Group</a>
+  <a id="2080" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2084" href="higher-group-theory.automorphism-groups.html#1970" class="Function">Automorphism-∞-Group</a> <a id="2105" class="Symbol">=</a>
+    <a id="2111" href="higher-group-theory.automorphism-groups.html#1755" class="Function">is-0-connected-classifying-type-Automorphism-∞-Group</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="characerizing-the-identity-type-of-automorphism-group">Characerizing the identity type of <code>Automorphism-∞-Group</code></h3>
+<pre class="Agda"><a id="2255" class="Keyword">module</a> <a id="2262" href="higher-group-theory.automorphism-groups.html#2262" class="Module">_</a>
+  <a id="2266" class="Symbol">{</a><a id="2267" href="higher-group-theory.automorphism-groups.html#2267" class="Bound">l</a> <a id="2269" class="Symbol">:</a> <a id="2271" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2276" class="Symbol">}</a> <a id="2278" class="Symbol">{</a><a id="2279" href="higher-group-theory.automorphism-groups.html#2279" class="Bound">A</a> <a id="2281" class="Symbol">:</a> <a id="2283" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2286" href="higher-group-theory.automorphism-groups.html#2267" class="Bound">l</a><a id="2287" class="Symbol">}</a> <a id="2289" class="Symbol">(</a><a id="2290" href="higher-group-theory.automorphism-groups.html#2290" class="Bound">a</a> <a id="2292" class="Symbol">:</a> <a id="2294" href="higher-group-theory.automorphism-groups.html#2279" class="Bound">A</a><a id="2295" class="Symbol">)</a>
+  <a id="2299" class="Keyword">where</a>
+
+  <a id="2308" href="higher-group-theory.automorphism-groups.html#2308" class="Function">Eq-classifying-type-Automorphism-∞-Group</a> <a id="2349" class="Symbol">:</a>
+    <a id="2355" class="Symbol">(</a><a id="2356" href="higher-group-theory.automorphism-groups.html#2356" class="Bound">X</a> <a id="2358" href="higher-group-theory.automorphism-groups.html#2358" class="Bound">Y</a> <a id="2360" class="Symbol">:</a> <a id="2362" href="higher-group-theory.automorphism-groups.html#1231" class="Function">classifying-type-Automorphism-∞-Group</a> <a id="2400" href="higher-group-theory.automorphism-groups.html#2290" class="Bound">a</a><a id="2401" class="Symbol">)</a> <a id="2403" class="Symbol">→</a> <a id="2405" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2408" href="higher-group-theory.automorphism-groups.html#2267" class="Bound">l</a>
+  <a id="2412" href="higher-group-theory.automorphism-groups.html#2308" class="Function">Eq-classifying-type-Automorphism-∞-Group</a> <a id="2453" href="higher-group-theory.automorphism-groups.html#2453" class="Bound">X</a> <a id="2455" href="higher-group-theory.automorphism-groups.html#2455" class="Bound">Y</a> <a id="2457" class="Symbol">=</a> <a id="2459" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2463" href="higher-group-theory.automorphism-groups.html#2453" class="Bound">X</a> <a id="2465" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2467" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2471" href="higher-group-theory.automorphism-groups.html#2455" class="Bound">Y</a>
+
+  <a id="2476" href="higher-group-theory.automorphism-groups.html#2476" class="Function">refl-Eq-classifying-type-Automorphism-∞-Group</a> <a id="2522" class="Symbol">:</a>
+    <a id="2528" class="Symbol">(</a><a id="2529" href="higher-group-theory.automorphism-groups.html#2529" class="Bound">X</a> <a id="2531" class="Symbol">:</a> <a id="2533" href="higher-group-theory.automorphism-groups.html#1231" class="Function">classifying-type-Automorphism-∞-Group</a> <a id="2571" href="higher-group-theory.automorphism-groups.html#2290" class="Bound">a</a><a id="2572" class="Symbol">)</a> <a id="2574" class="Symbol">→</a>
+    <a id="2580" href="higher-group-theory.automorphism-groups.html#2308" class="Function">Eq-classifying-type-Automorphism-∞-Group</a> <a id="2621" href="higher-group-theory.automorphism-groups.html#2529" class="Bound">X</a> <a id="2623" href="higher-group-theory.automorphism-groups.html#2529" class="Bound">X</a>
+  <a id="2627" href="higher-group-theory.automorphism-groups.html#2476" class="Function">refl-Eq-classifying-type-Automorphism-∞-Group</a> <a id="2673" href="higher-group-theory.automorphism-groups.html#2673" class="Bound">X</a> <a id="2675" class="Symbol">=</a> <a id="2677" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+
+  <a id="2685" href="higher-group-theory.automorphism-groups.html#2685" class="Function">is-torsorial-Eq-classifying-type-Automorphism-∞-Group</a> <a id="2739" class="Symbol">:</a>
+    <a id="2745" class="Symbol">(</a><a id="2746" href="higher-group-theory.automorphism-groups.html#2746" class="Bound">X</a> <a id="2748" class="Symbol">:</a> <a id="2750" href="higher-group-theory.automorphism-groups.html#1231" class="Function">classifying-type-Automorphism-∞-Group</a> <a id="2788" href="higher-group-theory.automorphism-groups.html#2290" class="Bound">a</a><a id="2789" class="Symbol">)</a> <a id="2791" class="Symbol">→</a>
+    <a id="2797" href="foundation-core.contractible-types.html#866" class="Function">is-contr</a>
+      <a id="2812" class="Symbol">(</a> <a id="2814" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="2816" class="Symbol">(</a> <a id="2818" href="higher-group-theory.automorphism-groups.html#1231" class="Function">classifying-type-Automorphism-∞-Group</a> <a id="2856" href="higher-group-theory.automorphism-groups.html#2290" class="Bound">a</a><a id="2857" class="Symbol">)</a>
+          <a id="2869" class="Symbol">(</a> <a id="2871" href="higher-group-theory.automorphism-groups.html#2308" class="Function">Eq-classifying-type-Automorphism-∞-Group</a> <a id="2912" href="higher-group-theory.automorphism-groups.html#2746" class="Bound">X</a><a id="2913" class="Symbol">))</a>
+  <a id="2918" href="higher-group-theory.automorphism-groups.html#2685" class="Function">is-torsorial-Eq-classifying-type-Automorphism-∞-Group</a> <a id="2972" href="higher-group-theory.automorphism-groups.html#2972" class="Bound">X</a> <a id="2974" class="Symbol">=</a>
+    <a id="2980" href="foundation.subtype-identity-principle.html#1383" class="Function">is-torsorial-Eq-subtype</a>
+      <a id="3010" class="Symbol">(</a> <a id="3012" href="foundation-core.torsorial-type-families.html#2901" class="Function">is-torsorial-Id</a> <a id="3028" class="Symbol">(</a><a id="3029" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="3033" href="higher-group-theory.automorphism-groups.html#2972" class="Bound">X</a><a id="3034" class="Symbol">))</a>
+      <a id="3043" class="Symbol">(</a> <a id="3045" class="Symbol">λ</a> <a id="3047" href="higher-group-theory.automorphism-groups.html#3047" class="Bound">a</a> <a id="3049" class="Symbol">→</a> <a id="3051" href="foundation.propositional-truncations.html#1910" class="Function">is-prop-type-trunc-Prop</a><a id="3074" class="Symbol">)</a>
+      <a id="3082" class="Symbol">(</a> <a id="3084" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="3088" href="higher-group-theory.automorphism-groups.html#2972" class="Bound">X</a><a id="3089" class="Symbol">)</a>
+      <a id="3097" class="Symbol">(</a> <a id="3099" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a><a id="3103" class="Symbol">)</a>
+      <a id="3111" class="Symbol">(</a> <a id="3113" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="3117" href="higher-group-theory.automorphism-groups.html#2972" class="Bound">X</a><a id="3118" class="Symbol">)</a>
+
+  <a id="3123" href="higher-group-theory.automorphism-groups.html#3123" class="Function">Eq-eq-classifying-type-Automorphism-∞-Group</a> <a id="3167" class="Symbol">:</a>
+    <a id="3173" class="Symbol">(</a><a id="3174" href="higher-group-theory.automorphism-groups.html#3174" class="Bound">X</a> <a id="3176" href="higher-group-theory.automorphism-groups.html#3176" class="Bound">Y</a> <a id="3178" class="Symbol">:</a> <a id="3180" href="higher-group-theory.automorphism-groups.html#1231" class="Function">classifying-type-Automorphism-∞-Group</a> <a id="3218" href="higher-group-theory.automorphism-groups.html#2290" class="Bound">a</a><a id="3219" class="Symbol">)</a> <a id="3221" class="Symbol">→</a>
+    <a id="3227" class="Symbol">(</a><a id="3228" href="higher-group-theory.automorphism-groups.html#3174" class="Bound">X</a> <a id="3230" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="3232" href="higher-group-theory.automorphism-groups.html#3176" class="Bound">Y</a><a id="3233" class="Symbol">)</a> <a id="3235" class="Symbol">→</a> <a id="3237" href="higher-group-theory.automorphism-groups.html#2308" class="Function">Eq-classifying-type-Automorphism-∞-Group</a> <a id="3278" href="higher-group-theory.automorphism-groups.html#3174" class="Bound">X</a> <a id="3280" href="higher-group-theory.automorphism-groups.html#3176" class="Bound">Y</a>
+  <a id="3284" href="higher-group-theory.automorphism-groups.html#3123" class="Function">Eq-eq-classifying-type-Automorphism-∞-Group</a> <a id="3328" href="higher-group-theory.automorphism-groups.html#3328" class="Bound">X</a> <a id="3330" class="DottedPattern Symbol">.</a><a id="3331" href="higher-group-theory.automorphism-groups.html#3328" class="DottedPattern Bound">X</a> <a id="3333" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a> <a id="3338" class="Symbol">=</a>
+    <a id="3344" href="higher-group-theory.automorphism-groups.html#2476" class="Function">refl-Eq-classifying-type-Automorphism-∞-Group</a> <a id="3390" href="higher-group-theory.automorphism-groups.html#3328" class="Bound">X</a>
+
+  <a id="3395" href="higher-group-theory.automorphism-groups.html#3395" class="Function">is-equiv-Eq-eq-classifying-type-Automorphism-∞-Group</a> <a id="3448" class="Symbol">:</a>
+    <a id="3454" class="Symbol">(</a><a id="3455" href="higher-group-theory.automorphism-groups.html#3455" class="Bound">X</a> <a id="3457" href="higher-group-theory.automorphism-groups.html#3457" class="Bound">Y</a> <a id="3459" class="Symbol">:</a> <a id="3461" href="higher-group-theory.automorphism-groups.html#1231" class="Function">classifying-type-Automorphism-∞-Group</a> <a id="3499" href="higher-group-theory.automorphism-groups.html#2290" class="Bound">a</a><a id="3500" class="Symbol">)</a> <a id="3502" class="Symbol">→</a>
+    <a id="3508" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="3517" class="Symbol">(</a><a id="3518" href="higher-group-theory.automorphism-groups.html#3123" class="Function">Eq-eq-classifying-type-Automorphism-∞-Group</a> <a id="3562" href="higher-group-theory.automorphism-groups.html#3455" class="Bound">X</a> <a id="3564" href="higher-group-theory.automorphism-groups.html#3457" class="Bound">Y</a><a id="3565" class="Symbol">)</a>
+  <a id="3569" href="higher-group-theory.automorphism-groups.html#3395" class="Function">is-equiv-Eq-eq-classifying-type-Automorphism-∞-Group</a> <a id="3622" href="higher-group-theory.automorphism-groups.html#3622" class="Bound">X</a> <a id="3624" class="Symbol">=</a>
+    <a id="3630" href="foundation.fundamental-theorem-of-identity-types.html#2094" class="Function">fundamental-theorem-id</a>
+      <a id="3659" class="Symbol">(</a> <a id="3661" href="higher-group-theory.automorphism-groups.html#2685" class="Function">is-torsorial-Eq-classifying-type-Automorphism-∞-Group</a> <a id="3715" href="higher-group-theory.automorphism-groups.html#3622" class="Bound">X</a><a id="3716" class="Symbol">)</a>
+      <a id="3724" class="Symbol">(</a> <a id="3726" href="higher-group-theory.automorphism-groups.html#3123" class="Function">Eq-eq-classifying-type-Automorphism-∞-Group</a> <a id="3770" href="higher-group-theory.automorphism-groups.html#3622" class="Bound">X</a><a id="3771" class="Symbol">)</a>
+
+  <a id="3776" href="higher-group-theory.automorphism-groups.html#3776" class="Function">extensionality-classifying-type-Automorphism-∞-Group</a> <a id="3829" class="Symbol">:</a>
+    <a id="3835" class="Symbol">(</a><a id="3836" href="higher-group-theory.automorphism-groups.html#3836" class="Bound">X</a> <a id="3838" href="higher-group-theory.automorphism-groups.html#3838" class="Bound">Y</a> <a id="3840" class="Symbol">:</a> <a id="3842" href="higher-group-theory.automorphism-groups.html#1231" class="Function">classifying-type-Automorphism-∞-Group</a> <a id="3880" href="higher-group-theory.automorphism-groups.html#2290" class="Bound">a</a><a id="3881" class="Symbol">)</a> <a id="3883" class="Symbol">→</a>
+    <a id="3889" class="Symbol">(</a><a id="3890" href="higher-group-theory.automorphism-groups.html#3836" class="Bound">X</a> <a id="3892" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="3894" href="higher-group-theory.automorphism-groups.html#3838" class="Bound">Y</a><a id="3895" class="Symbol">)</a> <a id="3897" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="3899" href="higher-group-theory.automorphism-groups.html#2308" class="Function">Eq-classifying-type-Automorphism-∞-Group</a> <a id="3940" href="higher-group-theory.automorphism-groups.html#3836" class="Bound">X</a> <a id="3942" href="higher-group-theory.automorphism-groups.html#3838" class="Bound">Y</a>
+  <a id="3946" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="3950" class="Symbol">(</a><a id="3951" href="higher-group-theory.automorphism-groups.html#3776" class="Function">extensionality-classifying-type-Automorphism-∞-Group</a> <a id="4004" href="higher-group-theory.automorphism-groups.html#4004" class="Bound">X</a> <a id="4006" href="higher-group-theory.automorphism-groups.html#4006" class="Bound">Y</a><a id="4007" class="Symbol">)</a> <a id="4009" class="Symbol">=</a>
+    <a id="4015" href="higher-group-theory.automorphism-groups.html#3123" class="Function">Eq-eq-classifying-type-Automorphism-∞-Group</a> <a id="4059" href="higher-group-theory.automorphism-groups.html#4004" class="Bound">X</a> <a id="4061" href="higher-group-theory.automorphism-groups.html#4006" class="Bound">Y</a>
+  <a id="4065" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="4069" class="Symbol">(</a><a id="4070" href="higher-group-theory.automorphism-groups.html#3776" class="Function">extensionality-classifying-type-Automorphism-∞-Group</a> <a id="4123" href="higher-group-theory.automorphism-groups.html#4123" class="Bound">X</a> <a id="4125" href="higher-group-theory.automorphism-groups.html#4125" class="Bound">Y</a><a id="4126" class="Symbol">)</a> <a id="4128" class="Symbol">=</a>
+    <a id="4134" href="higher-group-theory.automorphism-groups.html#3395" class="Function">is-equiv-Eq-eq-classifying-type-Automorphism-∞-Group</a> <a id="4187" href="higher-group-theory.automorphism-groups.html#4123" class="Bound">X</a> <a id="4189" href="higher-group-theory.automorphism-groups.html#4125" class="Bound">Y</a>
+
+  <a id="4194" href="higher-group-theory.automorphism-groups.html#4194" class="Function">eq-Eq-classifying-type-Automorphism-∞-Group</a> <a id="4238" class="Symbol">:</a>
+    <a id="4244" class="Symbol">(</a><a id="4245" href="higher-group-theory.automorphism-groups.html#4245" class="Bound">X</a> <a id="4247" href="higher-group-theory.automorphism-groups.html#4247" class="Bound">Y</a> <a id="4249" class="Symbol">:</a> <a id="4251" href="higher-group-theory.automorphism-groups.html#1231" class="Function">classifying-type-Automorphism-∞-Group</a> <a id="4289" href="higher-group-theory.automorphism-groups.html#2290" class="Bound">a</a><a id="4290" class="Symbol">)</a> <a id="4292" class="Symbol">→</a>
+    <a id="4298" href="higher-group-theory.automorphism-groups.html#2308" class="Function">Eq-classifying-type-Automorphism-∞-Group</a> <a id="4339" href="higher-group-theory.automorphism-groups.html#4245" class="Bound">X</a> <a id="4341" href="higher-group-theory.automorphism-groups.html#4247" class="Bound">Y</a> <a id="4343" class="Symbol">→</a> <a id="4345" href="higher-group-theory.automorphism-groups.html#4245" class="Bound">X</a> <a id="4347" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="4349" href="higher-group-theory.automorphism-groups.html#4247" class="Bound">Y</a>
+  <a id="4353" href="higher-group-theory.automorphism-groups.html#4194" class="Function">eq-Eq-classifying-type-Automorphism-∞-Group</a> <a id="4397" href="higher-group-theory.automorphism-groups.html#4397" class="Bound">X</a> <a id="4399" href="higher-group-theory.automorphism-groups.html#4399" class="Bound">Y</a> <a id="4401" class="Symbol">=</a>
+    <a id="4407" href="foundation-core.equivalences.html#8070" class="Function">map-inv-equiv</a> <a id="4421" class="Symbol">(</a><a id="4422" href="higher-group-theory.automorphism-groups.html#3776" class="Function">extensionality-classifying-type-Automorphism-∞-Group</a> <a id="4475" href="higher-group-theory.automorphism-groups.html#4397" class="Bound">X</a> <a id="4477" href="higher-group-theory.automorphism-groups.html#4399" class="Bound">Y</a><a id="4478" class="Symbol">)</a>
+</pre>
+<h3 id="equal-elements-have-equivalent-automorphism-groups">Equal elements have equivalent automorphism ∞-groups</h3>
+<pre class="Agda"><a id="4551" class="Keyword">module</a> <a id="4558" href="higher-group-theory.automorphism-groups.html#4558" class="Module">_</a>
+  <a id="4562" class="Symbol">{</a><a id="4563" href="higher-group-theory.automorphism-groups.html#4563" class="Bound">l</a> <a id="4565" class="Symbol">:</a> <a id="4567" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="4572" class="Symbol">}</a> <a id="4574" class="Symbol">{</a><a id="4575" href="higher-group-theory.automorphism-groups.html#4575" class="Bound">A</a> <a id="4577" class="Symbol">:</a> <a id="4579" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="4582" href="higher-group-theory.automorphism-groups.html#4563" class="Bound">l</a><a id="4583" class="Symbol">}</a>
+  <a id="4587" class="Keyword">where</a>
+
+  <a id="4596" href="higher-group-theory.automorphism-groups.html#4596" class="Function">equiv-eq-Automorphism-∞-Group</a> <a id="4626" class="Symbol">:</a>
+    <a id="4632" class="Symbol">{</a><a id="4633" href="higher-group-theory.automorphism-groups.html#4633" class="Bound">x</a> <a id="4635" href="higher-group-theory.automorphism-groups.html#4635" class="Bound">y</a> <a id="4637" class="Symbol">:</a> <a id="4639" href="higher-group-theory.automorphism-groups.html#4575" class="Bound">A</a><a id="4640" class="Symbol">}</a> <a id="4642" class="Symbol">(</a><a id="4643" href="higher-group-theory.automorphism-groups.html#4643" class="Bound">p</a> <a id="4645" class="Symbol">:</a> <a id="4647" href="higher-group-theory.automorphism-groups.html#4633" class="Bound">x</a> <a id="4649" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="4651" href="higher-group-theory.automorphism-groups.html#4635" class="Bound">y</a><a id="4652" class="Symbol">)</a> <a id="4654" class="Symbol">→</a>
+    <a id="4660" href="higher-group-theory.equivalences-higher-groups.html#1010" class="Function">equiv-∞-Group</a> <a id="4674" class="Symbol">(</a><a id="4675" href="higher-group-theory.automorphism-groups.html#1970" class="Function">Automorphism-∞-Group</a> <a id="4696" href="higher-group-theory.automorphism-groups.html#4633" class="Bound">x</a><a id="4697" class="Symbol">)</a> <a id="4699" class="Symbol">(</a><a id="4700" href="higher-group-theory.automorphism-groups.html#1970" class="Function">Automorphism-∞-Group</a> <a id="4721" href="higher-group-theory.automorphism-groups.html#4635" class="Bound">y</a><a id="4722" class="Symbol">)</a>
+  <a id="4726" href="higher-group-theory.automorphism-groups.html#4596" class="Function">equiv-eq-Automorphism-∞-Group</a> <a id="4756" class="Symbol">{</a><a id="4757" href="higher-group-theory.automorphism-groups.html#4757" class="Bound">x</a><a id="4758" class="Symbol">}</a> <a id="4760" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a> <a id="4765" class="Symbol">=</a>
+    <a id="4771" href="higher-group-theory.equivalences-higher-groups.html#1717" class="Function">id-equiv-∞-Group</a> <a id="4788" class="Symbol">(</a><a id="4789" href="higher-group-theory.automorphism-groups.html#1970" class="Function">Automorphism-∞-Group</a> <a id="4810" href="higher-group-theory.automorphism-groups.html#4757" class="Bound">x</a><a id="4811" class="Symbol">)</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="group-theory.automorphism-groups.html">Automorphism groups of 1-types</a></li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

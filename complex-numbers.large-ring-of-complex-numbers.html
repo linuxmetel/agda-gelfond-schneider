@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The large ring of complex numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-large-ring-of-complex-numbers">The large ring of complex numbers</h1>
+<pre class="Agda"><a id="46" class="Keyword">module</a> <a id="53" href="complex-numbers.large-ring-of-complex-numbers.html" class="Module">complex-numbers.large-ring-of-complex-numbers</a> <a id="99" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="155" class="Keyword">open</a> <a id="160" class="Keyword">import</a> <a id="167" href="commutative-algebra.commutative-rings.html" class="Module">commutative-algebra.commutative-rings</a>
+<a id="205" class="Keyword">open</a> <a id="210" class="Keyword">import</a> <a id="217" href="commutative-algebra.homomorphisms-commutative-rings.html" class="Module">commutative-algebra.homomorphisms-commutative-rings</a>
+<a id="269" class="Keyword">open</a> <a id="274" class="Keyword">import</a> <a id="281" href="commutative-algebra.large-commutative-rings.html" class="Module">commutative-algebra.large-commutative-rings</a>
+
+<a id="326" class="Keyword">open</a> <a id="331" class="Keyword">import</a> <a id="338" href="complex-numbers.complex-numbers.html" class="Module">complex-numbers.complex-numbers</a>
+<a id="370" class="Keyword">open</a> <a id="375" class="Keyword">import</a> <a id="382" href="complex-numbers.large-additive-group-of-complex-numbers.html" class="Module">complex-numbers.large-additive-group-of-complex-numbers</a>
+<a id="438" class="Keyword">open</a> <a id="443" class="Keyword">import</a> <a id="450" href="complex-numbers.multiplication-complex-numbers.html" class="Module">complex-numbers.multiplication-complex-numbers</a>
+
+<a id="498" class="Keyword">open</a> <a id="503" class="Keyword">import</a> <a id="510" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="542" class="Keyword">open</a> <a id="547" class="Keyword">import</a> <a id="554" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="580" class="Keyword">open</a> <a id="585" class="Keyword">import</a> <a id="592" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="620" class="Keyword">open</a> <a id="625" class="Keyword">import</a> <a id="632" href="real-numbers.large-ring-of-real-numbers.html" class="Module">real-numbers.large-ring-of-real-numbers</a>
+
+<a id="673" class="Keyword">open</a> <a id="678" class="Keyword">import</a> <a id="685" href="ring-theory.large-rings.html" class="Module">ring-theory.large-rings</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The <a href="complex-numbers.complex-numbers.html">complex numbers</a> form a
+<a href="commutative-algebra.large-commutative-rings.html">large commutative ring</a> under
+<a href="complex-numbers.addition-complex-numbers.html">addition</a> and
+<a href="complex-numbers.multiplication-complex-numbers.html">multiplication</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="large-ring-ℂ"></a><a id="1032" href="complex-numbers.large-ring-of-complex-numbers.html#1032" class="Function">large-ring-ℂ</a> <a id="1045" class="Symbol">:</a> <a id="1047" href="ring-theory.large-rings.html#1212" class="Record">Large-Ring</a> <a id="1058" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1063" class="Symbol">(</a><a id="1064" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="1067" class="Symbol">)</a>
+<a id="1069" href="complex-numbers.large-ring-of-complex-numbers.html#1032" class="Function">large-ring-ℂ</a> <a id="1082" class="Symbol">=</a>
+  <a id="1086" href="ring-theory.large-rings.html#1302" class="InductiveConstructor">make-Large-Ring</a>
+    <a id="1106" class="Symbol">(</a> <a id="1108" href="complex-numbers.large-additive-group-of-complex-numbers.html#2316" class="Function">large-ab-add-ℂ</a><a id="1122" class="Symbol">)</a>
+    <a id="1128" class="Symbol">(</a> <a id="1130" href="complex-numbers.multiplication-complex-numbers.html#1390" class="Function">mul-ℂ</a><a id="1135" class="Symbol">)</a>
+    <a id="1141" class="Symbol">(</a> <a id="1143" class="Symbol">λ</a> <a id="1145" href="complex-numbers.large-ring-of-complex-numbers.html#1145" class="Bound">_</a> <a id="1147" href="complex-numbers.large-ring-of-complex-numbers.html#1147" class="Bound">_</a> <a id="1149" href="complex-numbers.large-ring-of-complex-numbers.html#1149" class="Bound">z~z&#39;</a> <a id="1154" href="complex-numbers.large-ring-of-complex-numbers.html#1154" class="Bound">_</a> <a id="1156" href="complex-numbers.large-ring-of-complex-numbers.html#1156" class="Bound">_</a> <a id="1158" class="Symbol">→</a> <a id="1160" href="complex-numbers.multiplication-complex-numbers.html#10064" class="Function">preserves-sim-mul-ℂ</a> <a id="1180" href="complex-numbers.large-ring-of-complex-numbers.html#1149" class="Bound">z~z&#39;</a><a id="1184" class="Symbol">)</a>
+    <a id="1190" class="Symbol">(</a> <a id="1192" href="complex-numbers.complex-numbers.html#2279" class="Function">one-ℂ</a><a id="1197" class="Symbol">)</a>
+    <a id="1203" class="Symbol">(</a> <a id="1205" href="complex-numbers.multiplication-complex-numbers.html#2144" class="Function">associative-mul-ℂ</a><a id="1222" class="Symbol">)</a>
+    <a id="1228" class="Symbol">(</a> <a id="1230" href="complex-numbers.multiplication-complex-numbers.html#4513" class="Function">left-unit-law-mul-ℂ</a><a id="1249" class="Symbol">)</a>
+    <a id="1255" class="Symbol">(</a> <a id="1257" href="complex-numbers.multiplication-complex-numbers.html#5219" class="Function">right-unit-law-mul-ℂ</a><a id="1277" class="Symbol">)</a>
+    <a id="1283" class="Symbol">(</a> <a id="1285" href="complex-numbers.multiplication-complex-numbers.html#5431" class="Function">left-distributive-mul-add-ℂ</a><a id="1312" class="Symbol">)</a>
+    <a id="1318" class="Symbol">(</a> <a id="1320" href="complex-numbers.multiplication-complex-numbers.html#6334" class="Function">right-distributive-mul-add-ℂ</a><a id="1348" class="Symbol">)</a>
+
+<a id="large-commutative-ring-ℂ"></a><a id="1351" href="complex-numbers.large-ring-of-complex-numbers.html#1351" class="Function">large-commutative-ring-ℂ</a> <a id="1376" class="Symbol">:</a> <a id="1378" href="commutative-algebra.large-commutative-rings.html#808" class="Record">Large-Commutative-Ring</a> <a id="1401" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1406" class="Symbol">(</a><a id="1407" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="1410" class="Symbol">)</a>
+<a id="1412" href="complex-numbers.large-ring-of-complex-numbers.html#1351" class="Function">large-commutative-ring-ℂ</a> <a id="1437" class="Symbol">=</a>
+  <a id="1441" href="commutative-algebra.large-commutative-rings.html#912" class="InductiveConstructor">make-Large-Commutative-Ring</a>
+    <a id="1473" class="Symbol">(</a> <a id="1475" href="complex-numbers.large-ring-of-complex-numbers.html#1032" class="Function">large-ring-ℂ</a><a id="1487" class="Symbol">)</a>
+    <a id="1493" class="Symbol">(</a> <a id="1495" href="complex-numbers.multiplication-complex-numbers.html#1791" class="Function">commutative-mul-ℂ</a><a id="1512" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-commutative-ring-of-complex-numbers-at-a-universe-level">The commutative ring of complex numbers at a universe level</h3>
+<pre class="Agda"><a id="commutative-ring-ℂ"></a><a id="1607" href="complex-numbers.large-ring-of-complex-numbers.html#1607" class="Function">commutative-ring-ℂ</a> <a id="1626" class="Symbol">:</a> <a id="1628" class="Symbol">(</a><a id="1629" href="complex-numbers.large-ring-of-complex-numbers.html#1629" class="Bound">l</a> <a id="1631" class="Symbol">:</a> <a id="1633" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1638" class="Symbol">)</a> <a id="1640" class="Symbol">→</a> <a id="1642" href="commutative-algebra.commutative-rings.html#2155" class="Function">Commutative-Ring</a> <a id="1659" class="Symbol">(</a><a id="1660" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1665" href="complex-numbers.large-ring-of-complex-numbers.html#1629" class="Bound">l</a><a id="1666" class="Symbol">)</a>
+<a id="1668" href="complex-numbers.large-ring-of-complex-numbers.html#1607" class="Function">commutative-ring-ℂ</a> <a id="1687" class="Symbol">=</a>
+  <a id="1691" href="commutative-algebra.large-commutative-rings.html#3160" class="Function">commutative-ring-Large-Commutative-Ring</a> <a id="1731" href="complex-numbers.large-ring-of-complex-numbers.html#1351" class="Function">large-commutative-ring-ℂ</a>
+</pre>
+<h3 id="the-canonical-ring-homomorphism-from-the-real-numbers-to-the-complex-numbers">The canonical ring homomorphism from the real numbers to the complex numbers</h3>
+<pre class="Agda"><a id="hom-ring-complex-ℝ"></a><a id="1851" href="complex-numbers.large-ring-of-complex-numbers.html#1851" class="Function">hom-ring-complex-ℝ</a> <a id="1870" class="Symbol">:</a>
+  <a id="1874" class="Symbol">(</a><a id="1875" href="complex-numbers.large-ring-of-complex-numbers.html#1875" class="Bound">l</a> <a id="1877" class="Symbol">:</a> <a id="1879" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1884" class="Symbol">)</a> <a id="1886" class="Symbol">→</a>
+  <a id="1890" href="commutative-algebra.homomorphisms-commutative-rings.html#2351" class="Function">hom-Commutative-Ring</a> <a id="1911" class="Symbol">(</a><a id="1912" href="real-numbers.large-ring-of-real-numbers.html#1707" class="Function">commutative-ring-ℝ</a> <a id="1931" href="complex-numbers.large-ring-of-complex-numbers.html#1875" class="Bound">l</a><a id="1932" class="Symbol">)</a> <a id="1934" class="Symbol">(</a><a id="1935" href="complex-numbers.large-ring-of-complex-numbers.html#1607" class="Function">commutative-ring-ℂ</a> <a id="1954" href="complex-numbers.large-ring-of-complex-numbers.html#1875" class="Bound">l</a><a id="1955" class="Symbol">)</a>
+<a id="1957" href="complex-numbers.large-ring-of-complex-numbers.html#1851" class="Function">hom-ring-complex-ℝ</a> <a id="1976" href="complex-numbers.large-ring-of-complex-numbers.html#1976" class="Bound">l</a> <a id="1978" class="Symbol">=</a> <a id="1980" class="Symbol">(</a><a id="1981" href="complex-numbers.large-additive-group-of-complex-numbers.html#2720" class="Function">hom-add-ab-complex-ℝ</a> <a id="2002" href="complex-numbers.large-ring-of-complex-numbers.html#1976" class="Bound">l</a> <a id="2004" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2006" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="2010" class="Symbol">(</a><a id="2011" href="complex-numbers.multiplication-complex-numbers.html#8636" class="Function">mul-complex-ℝ</a> <a id="2025" class="Symbol">_</a> <a id="2027" class="Symbol">_)</a> <a id="2030" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2032" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a><a id="2036" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

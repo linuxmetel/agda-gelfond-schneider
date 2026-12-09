@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nontrivial rings</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="nontrivial-rings">Nontrivial rings</h1>
+<pre class="Agda"><a id="29" class="Keyword">module</a> <a id="36" href="ring-theory.nontrivial-rings.html" class="Module">ring-theory.nontrivial-rings</a> <a id="65" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="121" class="Keyword">open</a> <a id="126" class="Keyword">import</a> <a id="133" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="180" class="Keyword">open</a> <a id="185" class="Keyword">import</a> <a id="192" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="224" class="Keyword">open</a> <a id="229" class="Keyword">import</a> <a id="236" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="262" class="Keyword">open</a> <a id="267" class="Keyword">import</a> <a id="274" href="foundation.negated-equality.html" class="Module">foundation.negated-equality</a>
+<a id="302" class="Keyword">open</a> <a id="307" class="Keyword">import</a> <a id="314" href="foundation.negation.html" class="Module">foundation.negation</a>
+<a id="334" class="Keyword">open</a> <a id="339" class="Keyword">import</a> <a id="346" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="370" class="Keyword">open</a> <a id="375" class="Keyword">import</a> <a id="382" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="410" class="Keyword">open</a> <a id="415" class="Keyword">import</a> <a id="422" href="ring-theory.invertible-elements-rings.html" class="Module">ring-theory.invertible-elements-rings</a>
+<a id="460" class="Keyword">open</a> <a id="465" class="Keyword">import</a> <a id="472" href="ring-theory.rings.html" class="Module">ring-theory.rings</a>
+<a id="490" class="Keyword">open</a> <a id="495" class="Keyword">import</a> <a id="502" href="ring-theory.trivial-rings.html" class="Module">ring-theory.trivial-rings</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p><strong>Nontrivial rings</strong> are
+<a href="ring-theory.rings.html">rings</a> in which <code>0 ≠ 1</code>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="is-nontrivial-ring-Prop"></a><a id="686" href="ring-theory.nontrivial-rings.html#686" class="Function">is-nontrivial-ring-Prop</a> <a id="710" class="Symbol">:</a> <a id="712" class="Symbol">{</a><a id="713" href="ring-theory.nontrivial-rings.html#713" class="Bound">l</a> <a id="715" class="Symbol">:</a> <a id="717" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="722" class="Symbol">}</a> <a id="724" class="Symbol">→</a> <a id="726" href="ring-theory.rings.html#2303" class="Function">Ring</a> <a id="731" href="ring-theory.nontrivial-rings.html#713" class="Bound">l</a> <a id="733" class="Symbol">→</a> <a id="735" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="740" href="ring-theory.nontrivial-rings.html#713" class="Bound">l</a>
+<a id="742" href="ring-theory.nontrivial-rings.html#686" class="Function">is-nontrivial-ring-Prop</a> <a id="766" href="ring-theory.nontrivial-rings.html#766" class="Bound">R</a> <a id="768" class="Symbol">=</a>
+  <a id="772" href="foundation.negation.html#1036" class="Function">neg-Prop</a> <a id="781" class="Symbol">(</a><a id="782" href="ring-theory.trivial-rings.html#739" class="Function">is-trivial-ring-Prop</a> <a id="803" href="ring-theory.nontrivial-rings.html#766" class="Bound">R</a><a id="804" class="Symbol">)</a>
+
+<a id="is-nontrivial-Ring"></a><a id="807" href="ring-theory.nontrivial-rings.html#807" class="Function">is-nontrivial-Ring</a> <a id="826" class="Symbol">:</a> <a id="828" class="Symbol">{</a><a id="829" href="ring-theory.nontrivial-rings.html#829" class="Bound">l</a> <a id="831" class="Symbol">:</a> <a id="833" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="838" class="Symbol">}</a> <a id="840" class="Symbol">→</a> <a id="842" href="ring-theory.rings.html#2303" class="Function">Ring</a> <a id="847" href="ring-theory.nontrivial-rings.html#829" class="Bound">l</a> <a id="849" class="Symbol">→</a> <a id="851" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="854" href="ring-theory.nontrivial-rings.html#829" class="Bound">l</a>
+<a id="856" href="ring-theory.nontrivial-rings.html#807" class="Function">is-nontrivial-Ring</a> <a id="875" href="ring-theory.nontrivial-rings.html#875" class="Bound">R</a> <a id="877" class="Symbol">=</a> <a id="879" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="889" class="Symbol">(</a><a id="890" href="ring-theory.nontrivial-rings.html#686" class="Function">is-nontrivial-ring-Prop</a> <a id="914" href="ring-theory.nontrivial-rings.html#875" class="Bound">R</a><a id="915" class="Symbol">)</a>
+
+<a id="is-prop-is-nontrivial-Ring"></a><a id="918" href="ring-theory.nontrivial-rings.html#918" class="Function">is-prop-is-nontrivial-Ring</a> <a id="945" class="Symbol">:</a>
+  <a id="949" class="Symbol">{</a><a id="950" href="ring-theory.nontrivial-rings.html#950" class="Bound">l</a> <a id="952" class="Symbol">:</a> <a id="954" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="959" class="Symbol">}</a> <a id="961" class="Symbol">(</a><a id="962" href="ring-theory.nontrivial-rings.html#962" class="Bound">R</a> <a id="964" class="Symbol">:</a> <a id="966" href="ring-theory.rings.html#2303" class="Function">Ring</a> <a id="971" href="ring-theory.nontrivial-rings.html#950" class="Bound">l</a><a id="972" class="Symbol">)</a> <a id="974" class="Symbol">→</a> <a id="976" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="984" class="Symbol">(</a><a id="985" href="ring-theory.nontrivial-rings.html#807" class="Function">is-nontrivial-Ring</a> <a id="1004" href="ring-theory.nontrivial-rings.html#962" class="Bound">R</a><a id="1005" class="Symbol">)</a>
+<a id="1007" href="ring-theory.nontrivial-rings.html#918" class="Function">is-prop-is-nontrivial-Ring</a> <a id="1034" href="ring-theory.nontrivial-rings.html#1034" class="Bound">R</a> <a id="1036" class="Symbol">=</a> <a id="1038" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="1056" class="Symbol">(</a><a id="1057" href="ring-theory.nontrivial-rings.html#686" class="Function">is-nontrivial-ring-Prop</a> <a id="1081" href="ring-theory.nontrivial-rings.html#1034" class="Bound">R</a><a id="1082" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="invertible-elements-of-nontrivial-rings-are-not-equal-to-zero">Invertible elements of nontrivial rings are not equal to zero</h3>
+<pre class="Agda"><a id="1179" class="Keyword">module</a> <a id="1186" href="ring-theory.nontrivial-rings.html#1186" class="Module">_</a>
+  <a id="1190" class="Symbol">{</a><a id="1191" href="ring-theory.nontrivial-rings.html#1191" class="Bound">l</a> <a id="1193" class="Symbol">:</a> <a id="1195" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1200" class="Symbol">}</a> <a id="1202" class="Symbol">(</a><a id="1203" href="ring-theory.nontrivial-rings.html#1203" class="Bound">R</a> <a id="1205" class="Symbol">:</a> <a id="1207" href="ring-theory.rings.html#2303" class="Function">Ring</a> <a id="1212" href="ring-theory.nontrivial-rings.html#1191" class="Bound">l</a><a id="1213" class="Symbol">)</a> <a id="1215" class="Symbol">(</a><a id="1216" href="ring-theory.nontrivial-rings.html#1216" class="Bound">H</a> <a id="1218" class="Symbol">:</a> <a id="1220" href="ring-theory.nontrivial-rings.html#807" class="Function">is-nontrivial-Ring</a> <a id="1239" href="ring-theory.nontrivial-rings.html#1203" class="Bound">R</a><a id="1240" class="Symbol">)</a> <a id="1242" class="Symbol">(</a><a id="1243" href="ring-theory.nontrivial-rings.html#1243" class="Bound">x</a> <a id="1245" class="Symbol">:</a> <a id="1247" href="ring-theory.rings.html#2851" class="Function">type-Ring</a> <a id="1257" href="ring-theory.nontrivial-rings.html#1203" class="Bound">R</a><a id="1258" class="Symbol">)</a>
+  <a id="1262" class="Keyword">where</a>
+
+  <a id="1271" href="ring-theory.nontrivial-rings.html#1271" class="Function">is-nonzero-is-invertible-element-nontrivial-Ring</a> <a id="1320" class="Symbol">:</a>
+    <a id="1326" href="ring-theory.invertible-elements-rings.html#3841" class="Function">is-invertible-element-Ring</a> <a id="1353" href="ring-theory.nontrivial-rings.html#1203" class="Bound">R</a> <a id="1355" href="ring-theory.nontrivial-rings.html#1243" class="Bound">x</a> <a id="1357" class="Symbol">→</a> <a id="1359" href="ring-theory.rings.html#7859" class="Function">zero-Ring</a> <a id="1369" href="ring-theory.nontrivial-rings.html#1203" class="Bound">R</a> <a id="1371" href="foundation.negated-equality.html#739" class="Function Operator">≠</a> <a id="1373" href="ring-theory.nontrivial-rings.html#1243" class="Bound">x</a>
+  <a id="1377" href="ring-theory.nontrivial-rings.html#1271" class="Function">is-nonzero-is-invertible-element-nontrivial-Ring</a> <a id="1426" class="Symbol">(</a><a id="1427" href="ring-theory.nontrivial-rings.html#1427" class="Bound">y</a> <a id="1429" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1431" href="ring-theory.nontrivial-rings.html#1431" class="Bound">P</a> <a id="1433" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1435" class="Symbol">_)</a> <a id="1438" href="ring-theory.nontrivial-rings.html#1438" class="Bound">K</a> <a id="1440" class="Symbol">=</a>
+    <a id="1446" href="ring-theory.nontrivial-rings.html#1216" class="Bound">H</a> <a id="1448" class="Symbol">(</a> <a id="1450" class="Symbol">(</a> <a id="1452" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="1456" class="Symbol">(</a><a id="1457" href="ring-theory.rings.html#12858" class="Function">left-zero-law-mul-Ring</a> <a id="1480" href="ring-theory.nontrivial-rings.html#1203" class="Bound">R</a> <a id="1482" href="ring-theory.nontrivial-rings.html#1427" class="Bound">y</a><a id="1483" class="Symbol">))</a> <a id="1486" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+        <a id="1496" class="Symbol">(</a> <a id="1498" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="1501" class="Symbol">(</a><a id="1502" href="ring-theory.rings.html#11066" class="Function">mul-Ring&#39;</a> <a id="1512" href="ring-theory.nontrivial-rings.html#1203" class="Bound">R</a> <a id="1514" href="ring-theory.nontrivial-rings.html#1427" class="Bound">y</a><a id="1515" class="Symbol">)</a> <a id="1517" href="ring-theory.nontrivial-rings.html#1438" class="Bound">K</a><a id="1518" class="Symbol">)</a> <a id="1520" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+        <a id="1530" class="Symbol">(</a> <a id="1532" href="ring-theory.nontrivial-rings.html#1431" class="Bound">P</a><a id="1533" class="Symbol">))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

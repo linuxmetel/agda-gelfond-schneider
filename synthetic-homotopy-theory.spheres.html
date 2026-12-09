@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spheres</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="spheres">Spheres</h1>
+<pre class="Agda"><a id="20" class="Keyword">module</a> <a id="27" href="synthetic-homotopy-theory.spheres.html" class="Module">synthetic-homotopy-theory.spheres</a> <a id="61" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="117" class="Keyword">open</a> <a id="122" class="Keyword">import</a> <a id="129" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="171" class="Keyword">open</a> <a id="176" class="Keyword">import</a> <a id="183" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="215" class="Keyword">open</a> <a id="220" class="Keyword">import</a> <a id="227" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="253" class="Keyword">open</a> <a id="258" class="Keyword">import</a> <a id="265" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="291" class="Keyword">open</a> <a id="296" class="Keyword">import</a> <a id="303" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="331" class="Keyword">open</a> <a id="336" class="Keyword">import</a> <a id="343" href="structured-types.pointed-types.html" class="Module">structured-types.pointed-types</a>
+
+<a id="375" class="Keyword">open</a> <a id="380" class="Keyword">import</a> <a id="387" href="synthetic-homotopy-theory.iterated-suspensions-of-pointed-types.html" class="Module">synthetic-homotopy-theory.iterated-suspensions-of-pointed-types</a>
+<a id="451" class="Keyword">open</a> <a id="456" class="Keyword">import</a> <a id="463" href="synthetic-homotopy-theory.suspensions-of-types.html" class="Module">synthetic-homotopy-theory.suspensions-of-types</a>
+
+<a id="511" class="Keyword">open</a> <a id="516" class="Keyword">import</a> <a id="523" href="univalent-combinatorics.standard-finite-types.html" class="Module">univalent-combinatorics.standard-finite-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The <strong>spheres</strong> are defined as
+<a href="synthetic-homotopy-theory.iterated-suspensions-of-pointed-types.html">iterated suspensions</a>
+of the
+<a href="univalent-combinatorics.standard-finite-types.html">standard two-element type <code>Fin 2</code></a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="sphere-Pointed-Type"></a><a id="835" href="synthetic-homotopy-theory.spheres.html#835" class="Function">sphere-Pointed-Type</a> <a id="855" class="Symbol">:</a> <a id="857" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="859" class="Symbol">→</a> <a id="861" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="874" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="880" href="synthetic-homotopy-theory.spheres.html#835" class="Function">sphere-Pointed-Type</a> <a id="900" href="synthetic-homotopy-theory.spheres.html#900" class="Bound">n</a> <a id="902" class="Symbol">=</a> <a id="904" href="synthetic-homotopy-theory.iterated-suspensions-of-pointed-types.html#710" class="Function">iterated-suspension-Pointed-Type</a> <a id="937" href="synthetic-homotopy-theory.spheres.html#900" class="Bound">n</a> <a id="939" class="Symbol">(</a><a id="940" href="univalent-combinatorics.standard-finite-types.html#2581" class="Function">Fin</a> <a id="944" class="Number">2</a> <a id="946" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="948" href="univalent-combinatorics.standard-finite-types.html#6139" class="Function">zero-Fin</a> <a id="957" class="Number">1</a><a id="958" class="Symbol">)</a>
+
+<a id="sphere"></a><a id="961" href="synthetic-homotopy-theory.spheres.html#961" class="Function">sphere</a> <a id="968" class="Symbol">:</a> <a id="970" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="972" class="Symbol">→</a> <a id="974" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="977" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="983" href="synthetic-homotopy-theory.spheres.html#961" class="Function">sphere</a> <a id="990" class="Symbol">=</a> <a id="992" href="structured-types.pointed-types.html#577" class="Function">type-Pointed-Type</a> <a id="1010" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="1012" href="synthetic-homotopy-theory.spheres.html#835" class="Function">sphere-Pointed-Type</a>
+
+<a id="north-sphere"></a><a id="1033" href="synthetic-homotopy-theory.spheres.html#1033" class="Function">north-sphere</a> <a id="1046" class="Symbol">:</a> <a id="1048" class="Symbol">(</a><a id="1049" href="synthetic-homotopy-theory.spheres.html#1049" class="Bound">n</a> <a id="1051" class="Symbol">:</a> <a id="1053" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="1054" class="Symbol">)</a> <a id="1056" class="Symbol">→</a> <a id="1058" href="synthetic-homotopy-theory.spheres.html#961" class="Function">sphere</a> <a id="1065" href="synthetic-homotopy-theory.spheres.html#1049" class="Bound">n</a>
+<a id="1067" href="synthetic-homotopy-theory.spheres.html#1033" class="Function">north-sphere</a> <a id="1080" href="elementary-number-theory.natural-numbers.html#846" class="InductiveConstructor">zero-ℕ</a> <a id="1087" class="Symbol">=</a> <a id="1089" href="univalent-combinatorics.standard-finite-types.html#6139" class="Function">zero-Fin</a> <a id="1098" class="Number">1</a>
+<a id="1100" href="synthetic-homotopy-theory.spheres.html#1033" class="Function">north-sphere</a> <a id="1113" class="Symbol">(</a><a id="1114" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="1121" href="synthetic-homotopy-theory.spheres.html#1121" class="Bound">n</a><a id="1122" class="Symbol">)</a> <a id="1124" class="Symbol">=</a> <a id="1126" href="synthetic-homotopy-theory.suspensions-of-types.html#2555" class="Function">north-suspension</a>
+
+<a id="south-sphere"></a><a id="1144" href="synthetic-homotopy-theory.spheres.html#1144" class="Function">south-sphere</a> <a id="1157" class="Symbol">:</a> <a id="1159" class="Symbol">(</a><a id="1160" href="synthetic-homotopy-theory.spheres.html#1160" class="Bound">n</a> <a id="1162" class="Symbol">:</a> <a id="1164" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="1165" class="Symbol">)</a> <a id="1167" class="Symbol">→</a> <a id="1169" href="synthetic-homotopy-theory.spheres.html#961" class="Function">sphere</a> <a id="1176" href="synthetic-homotopy-theory.spheres.html#1160" class="Bound">n</a>
+<a id="1178" href="synthetic-homotopy-theory.spheres.html#1144" class="Function">south-sphere</a> <a id="1191" href="elementary-number-theory.natural-numbers.html#846" class="InductiveConstructor">zero-ℕ</a> <a id="1198" class="Symbol">=</a> <a id="1200" href="univalent-combinatorics.standard-finite-types.html#9666" class="Function">one-Fin</a> <a id="1208" class="Number">1</a>
+<a id="1210" href="synthetic-homotopy-theory.spheres.html#1144" class="Function">south-sphere</a> <a id="1223" class="Symbol">(</a><a id="1224" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="1231" href="synthetic-homotopy-theory.spheres.html#1231" class="Bound">n</a><a id="1232" class="Symbol">)</a> <a id="1234" class="Symbol">=</a> <a id="1236" href="synthetic-homotopy-theory.suspensions-of-types.html#2695" class="Function">south-suspension</a>
+
+<a id="meridian-sphere"></a><a id="1254" href="synthetic-homotopy-theory.spheres.html#1254" class="Function">meridian-sphere</a> <a id="1270" class="Symbol">:</a>
+  <a id="1274" class="Symbol">(</a><a id="1275" href="synthetic-homotopy-theory.spheres.html#1275" class="Bound">n</a> <a id="1277" class="Symbol">:</a> <a id="1279" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="1280" class="Symbol">)</a> <a id="1282" class="Symbol">→</a> <a id="1284" href="synthetic-homotopy-theory.spheres.html#961" class="Function">sphere</a> <a id="1291" href="synthetic-homotopy-theory.spheres.html#1275" class="Bound">n</a> <a id="1293" class="Symbol">→</a> <a id="1295" href="synthetic-homotopy-theory.spheres.html#1033" class="Function">north-sphere</a> <a id="1308" class="Symbol">(</a><a id="1309" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="1316" href="synthetic-homotopy-theory.spheres.html#1275" class="Bound">n</a><a id="1317" class="Symbol">)</a> <a id="1319" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1321" href="synthetic-homotopy-theory.spheres.html#1144" class="Function">south-sphere</a> <a id="1334" class="Symbol">(</a><a id="1335" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="1342" href="synthetic-homotopy-theory.spheres.html#1275" class="Bound">n</a><a id="1343" class="Symbol">)</a>
+<a id="1345" href="synthetic-homotopy-theory.spheres.html#1254" class="Function">meridian-sphere</a> <a id="1361" href="synthetic-homotopy-theory.spheres.html#1361" class="Bound">n</a> <a id="1363" class="Symbol">=</a> <a id="1365" href="synthetic-homotopy-theory.suspensions-of-types.html#2835" class="Function">meridian-suspension</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

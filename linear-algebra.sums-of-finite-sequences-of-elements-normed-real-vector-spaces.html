@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sums of finite sequences of elements in normed real vector spaces</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="sums-of-finite-sequences-of-elements-in-normed-real-vector-spaces">Sums of finite sequences of elements in normed real vector spaces</h1>
+<pre class="Agda"><a id="78" class="Keyword">module</a> <a id="85" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html" class="Module">linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces</a> <a id="163" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="219" class="Keyword">open</a> <a id="224" class="Keyword">import</a> <a id="231" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="273" class="Keyword">open</a> <a id="278" class="Keyword">import</a> <a id="285" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="311" class="Keyword">open</a> <a id="316" class="Keyword">import</a> <a id="323" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="351" class="Keyword">open</a> <a id="356" class="Keyword">import</a> <a id="363" href="group-theory.sums-of-finite-sequences-of-elements-abelian-groups.html" class="Module">group-theory.sums-of-finite-sequences-of-elements-abelian-groups</a>
+
+<a id="429" class="Keyword">open</a> <a id="434" class="Keyword">import</a> <a id="441" href="linear-algebra.normed-real-vector-spaces.html" class="Module">linear-algebra.normed-real-vector-spaces</a>
+
+<a id="483" class="Keyword">open</a> <a id="488" class="Keyword">import</a> <a id="495" href="lists.finite-sequences.html" class="Module">lists.finite-sequences</a>
+
+<a id="519" class="Keyword">open</a> <a id="524" class="Keyword">import</a> <a id="531" href="order-theory.large-posets.html" class="Module">order-theory.large-posets</a>
+
+<a id="558" class="Keyword">open</a> <a id="563" class="Keyword">import</a> <a id="570" href="real-numbers.addition-real-numbers.html" class="Module">real-numbers.addition-real-numbers</a>
+<a id="605" class="Keyword">open</a> <a id="610" class="Keyword">import</a> <a id="617" href="real-numbers.dedekind-real-numbers.html" class="Module">real-numbers.dedekind-real-numbers</a>
+<a id="652" class="Keyword">open</a> <a id="657" class="Keyword">import</a> <a id="664" href="real-numbers.inequalities-addition-and-subtraction-real-numbers.html" class="Module">real-numbers.inequalities-addition-and-subtraction-real-numbers</a>
+<a id="728" class="Keyword">open</a> <a id="733" class="Keyword">import</a> <a id="740" href="real-numbers.inequality-real-numbers.html" class="Module">real-numbers.inequality-real-numbers</a>
+<a id="777" class="Keyword">open</a> <a id="782" class="Keyword">import</a> <a id="789" href="real-numbers.sums-of-finite-sequences-of-real-numbers.html" class="Module">real-numbers.sums-of-finite-sequences-of-real-numbers</a>
+
+<a id="844" class="Keyword">open</a> <a id="849" class="Keyword">import</a> <a id="856" href="univalent-combinatorics.standard-finite-types.html" class="Module">univalent-combinatorics.standard-finite-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The
+<strong>sum</strong>
+of a <a href="lists.finite-sequences.html">finite sequence</a> of elements of a
+<a href="linear-algebra.normed-real-vector-spaces.html">normed vector space</a> over the
+<a href="real-numbers.dedekind-real-numbers.html">real numbers</a> is the
+<a href="group-theory.sums-of-finite-sequences-of-elements-abelian-groups.html">sum of the sequence</a>
+in the <a href="group-theory.abelian-groups.html">abelian group</a> of the vector space under
+addition.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="sum-fin-sequence-type-Normed-ℝ-Vector-Space"></a><a id="1492" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1492" class="Function">sum-fin-sequence-type-Normed-ℝ-Vector-Space</a> <a id="1536" class="Symbol">:</a>
+  <a id="1540" class="Symbol">{</a><a id="1541" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1541" class="Bound">l1</a> <a id="1544" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1544" class="Bound">l2</a> <a id="1547" class="Symbol">:</a> <a id="1549" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1554" class="Symbol">}</a> <a id="1556" class="Symbol">(</a><a id="1557" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1557" class="Bound">V</a> <a id="1559" class="Symbol">:</a> <a id="1561" href="linear-algebra.normed-real-vector-spaces.html#3146" class="Function">Normed-ℝ-Vector-Space</a> <a id="1583" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1541" class="Bound">l1</a> <a id="1586" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1544" class="Bound">l2</a><a id="1588" class="Symbol">)</a> <a id="1590" class="Symbol">(</a><a id="1591" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1591" class="Bound">n</a> <a id="1593" class="Symbol">:</a> <a id="1595" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="1596" class="Symbol">)</a> <a id="1598" class="Symbol">→</a>
+  <a id="1602" href="lists.finite-sequences.html#1340" class="Function">fin-sequence</a> <a id="1615" class="Symbol">(</a><a id="1616" href="linear-algebra.normed-real-vector-spaces.html#4245" class="Function">type-Normed-ℝ-Vector-Space</a> <a id="1643" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1557" class="Bound">V</a><a id="1644" class="Symbol">)</a> <a id="1646" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1591" class="Bound">n</a> <a id="1648" class="Symbol">→</a> <a id="1650" href="linear-algebra.normed-real-vector-spaces.html#4245" class="Function">type-Normed-ℝ-Vector-Space</a> <a id="1677" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1557" class="Bound">V</a>
+<a id="1679" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1492" class="Function">sum-fin-sequence-type-Normed-ℝ-Vector-Space</a> <a id="1723" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1723" class="Bound">V</a> <a id="1725" class="Symbol">=</a>
+  <a id="1729" href="group-theory.sums-of-finite-sequences-of-elements-abelian-groups.html#1938" class="Function">sum-fin-sequence-type-Ab</a> <a id="1754" class="Symbol">(</a><a id="1755" href="linear-algebra.normed-real-vector-spaces.html#3492" class="Function">ab-Normed-ℝ-Vector-Space</a> <a id="1780" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1723" class="Bound">V</a><a id="1781" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-norm-of-the-sum-of-a-finite-sequence-is-at-most-the-sum-of-the-norms-of-the-terms-of-the-sequence">The norm of the sum of a finite sequence is at most the sum of the norms of the terms of the sequence</h3>
+<pre class="Agda"><a id="1918" class="Keyword">module</a> <a id="1925" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1925" class="Module">_</a>
+  <a id="1929" class="Symbol">{</a><a id="1930" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1930" class="Bound">l1</a> <a id="1933" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1933" class="Bound">l2</a> <a id="1936" class="Symbol">:</a> <a id="1938" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1943" class="Symbol">}</a>
+  <a id="1947" class="Symbol">(</a><a id="1948" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1948" class="Bound">V</a> <a id="1950" class="Symbol">:</a> <a id="1952" href="linear-algebra.normed-real-vector-spaces.html#3146" class="Function">Normed-ℝ-Vector-Space</a> <a id="1974" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1930" class="Bound">l1</a> <a id="1977" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1933" class="Bound">l2</a><a id="1979" class="Symbol">)</a>
+  <a id="1983" class="Keyword">where</a>
+
+  <a id="1992" class="Keyword">abstract</a>
+    <a id="2005" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2005" class="Function">triangle-inequality-norm-sum-fin-sequence-type-Normed-ℝ-Vector-Space</a> <a id="2074" class="Symbol">:</a>
+      <a id="2082" class="Symbol">(</a><a id="2083" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2083" class="Bound">n</a> <a id="2085" class="Symbol">:</a> <a id="2087" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="2088" class="Symbol">)</a> <a id="2090" class="Symbol">(</a><a id="2091" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2091" class="Bound">σ</a> <a id="2093" class="Symbol">:</a> <a id="2095" href="lists.finite-sequences.html#1340" class="Function">fin-sequence</a> <a id="2108" class="Symbol">(</a><a id="2109" href="linear-algebra.normed-real-vector-spaces.html#4245" class="Function">type-Normed-ℝ-Vector-Space</a> <a id="2136" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1948" class="Bound">V</a><a id="2137" class="Symbol">)</a> <a id="2139" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2083" class="Bound">n</a><a id="2140" class="Symbol">)</a> <a id="2142" class="Symbol">→</a>
+      <a id="2150" href="real-numbers.inequality-real-numbers.html#2789" class="Function">leq-ℝ</a>
+        <a id="2164" class="Symbol">(</a> <a id="2166" href="linear-algebra.normed-real-vector-spaces.html#6862" class="Function">map-norm-Normed-ℝ-Vector-Space</a> <a id="2197" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1948" class="Bound">V</a>
+          <a id="2209" class="Symbol">(</a> <a id="2211" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1492" class="Function">sum-fin-sequence-type-Normed-ℝ-Vector-Space</a> <a id="2255" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1948" class="Bound">V</a> <a id="2257" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2083" class="Bound">n</a> <a id="2259" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2091" class="Bound">σ</a><a id="2260" class="Symbol">))</a>
+        <a id="2271" class="Symbol">(</a> <a id="2273" href="real-numbers.sums-of-finite-sequences-of-real-numbers.html#1642" class="Function">sum-fin-sequence-ℝ</a> <a id="2292" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2083" class="Bound">n</a> <a id="2294" class="Symbol">(</a><a id="2295" href="linear-algebra.normed-real-vector-spaces.html#6862" class="Function">map-norm-Normed-ℝ-Vector-Space</a> <a id="2326" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1948" class="Bound">V</a> <a id="2328" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="2330" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2091" class="Bound">σ</a><a id="2331" class="Symbol">))</a>
+    <a id="2338" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2005" class="Function">triangle-inequality-norm-sum-fin-sequence-type-Normed-ℝ-Vector-Space</a> <a id="2407" class="Number">0</a> <a id="2409" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2409" class="Bound">σ</a> <a id="2411" class="Symbol">=</a>
+      <a id="2419" href="real-numbers.inequality-real-numbers.html#5468" class="Function">leq-eq-ℝ</a> <a id="2428" class="Symbol">(</a><a id="2429" href="linear-algebra.normed-real-vector-spaces.html#14765" class="Function">eq-zero-norm-zero-Normed-ℝ-Vector-Space</a> <a id="2469" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1948" class="Bound">V</a><a id="2470" class="Symbol">)</a>
+    <a id="2476" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2005" class="Function">triangle-inequality-norm-sum-fin-sequence-type-Normed-ℝ-Vector-Space</a>
+      <a id="2551" class="Symbol">(</a><a id="2552" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="2559" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2559" class="Bound">n</a><a id="2560" class="Symbol">)</a> <a id="2562" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2562" class="Bound">σ</a> <a id="2564" class="Symbol">=</a>
+      <a id="2572" class="Keyword">let</a>
+        <a id="2584" class="Keyword">open</a> <a id="2589" href="order-theory.large-posets.html#7151" class="Module">inequality-reasoning-Large-Poset</a> <a id="2622" href="real-numbers.inequality-real-numbers.html#6913" class="Function">ℝ-Large-Poset</a>
+      <a id="2642" class="Keyword">in</a>
+        <a id="2653" href="order-theory.large-posets.html#7343" class="Function Operator">chain-of-inequalities</a>
+          <a id="2685" href="linear-algebra.normed-real-vector-spaces.html#6862" class="Function">map-norm-Normed-ℝ-Vector-Space</a> <a id="2716" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1948" class="Bound">V</a>
+            <a id="2730" class="Symbol">(</a> <a id="2732" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1492" class="Function">sum-fin-sequence-type-Normed-ℝ-Vector-Space</a> <a id="2776" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1948" class="Bound">V</a> <a id="2778" class="Symbol">(</a><a id="2779" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="2786" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2559" class="Bound">n</a><a id="2787" class="Symbol">)</a> <a id="2789" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2562" class="Bound">σ</a><a id="2790" class="Symbol">)</a>
+          <a id="2802" href="order-theory.large-posets.html#7488" class="Function">≤</a> <a id="2804" class="Symbol">(</a> <a id="2806" href="linear-algebra.normed-real-vector-spaces.html#6862" class="Function">map-norm-Normed-ℝ-Vector-Space</a> <a id="2837" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1948" class="Bound">V</a>
+              <a id="2853" class="Symbol">(</a> <a id="2855" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1492" class="Function">sum-fin-sequence-type-Normed-ℝ-Vector-Space</a> <a id="2899" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1948" class="Bound">V</a>
+                <a id="2917" class="Symbol">(</a> <a id="2919" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2559" class="Bound">n</a><a id="2920" class="Symbol">)</a>
+                <a id="2938" class="Symbol">(</a> <a id="2940" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2562" class="Bound">σ</a> <a id="2942" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="2944" href="univalent-combinatorics.standard-finite-types.html#2712" class="Function">inl-Fin</a> <a id="2952" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2559" class="Bound">n</a><a id="2953" class="Symbol">)))</a> <a id="2957" href="real-numbers.addition-real-numbers.html#4910" class="Function Operator">+ℝ</a>
+            <a id="2972" class="Symbol">(</a> <a id="2974" href="linear-algebra.normed-real-vector-spaces.html#6862" class="Function">map-norm-Normed-ℝ-Vector-Space</a> <a id="3005" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1948" class="Bound">V</a> <a id="3007" class="Symbol">(</a><a id="3008" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2562" class="Bound">σ</a> <a id="3010" class="Symbol">(</a><a id="3011" href="univalent-combinatorics.standard-finite-types.html#2887" class="Function">neg-one-Fin</a> <a id="3023" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2559" class="Bound">n</a><a id="3024" class="Symbol">)))</a>
+            <a id="3040" href="order-theory.large-posets.html#7488" class="Function">by</a> <a id="3043" href="linear-algebra.normed-real-vector-spaces.html#8991" class="Function">triangular-norm-Normed-ℝ-Vector-Space</a> <a id="3081" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1948" class="Bound">V</a> <a id="3083" class="Symbol">_</a> <a id="3085" class="Symbol">_</a>
+          <a id="3097" href="order-theory.large-posets.html#7488" class="Function">≤</a> <a id="3099" href="real-numbers.sums-of-finite-sequences-of-real-numbers.html#1642" class="Function">sum-fin-sequence-ℝ</a> <a id="3118" class="Symbol">(</a><a id="3119" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="3126" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2559" class="Bound">n</a><a id="3127" class="Symbol">)</a> <a id="3129" class="Symbol">(</a><a id="3130" href="linear-algebra.normed-real-vector-spaces.html#6862" class="Function">map-norm-Normed-ℝ-Vector-Space</a> <a id="3161" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1948" class="Bound">V</a> <a id="3163" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="3165" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2562" class="Bound">σ</a><a id="3166" class="Symbol">)</a>
+            <a id="3180" href="order-theory.large-posets.html#7488" class="Function">by</a>
+              <a id="3197" href="real-numbers.inequalities-addition-and-subtraction-real-numbers.html#1467" class="Function">preserves-leq-right-add-ℝ</a> <a id="3223" class="Symbol">_</a> <a id="3225" class="Symbol">_</a> <a id="3227" class="Symbol">_</a>
+                <a id="3245" class="Symbol">(</a> <a id="3247" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2005" class="Function">triangle-inequality-norm-sum-fin-sequence-type-Normed-ℝ-Vector-Space</a>
+                  <a id="3334" class="Symbol">(</a> <a id="3336" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2559" class="Bound">n</a><a id="3337" class="Symbol">)</a>
+                  <a id="3357" class="Symbol">(</a> <a id="3359" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2562" class="Bound">σ</a> <a id="3361" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="3363" href="univalent-combinatorics.standard-finite-types.html#2712" class="Function">inl-Fin</a> <a id="3371" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2559" class="Bound">n</a><a id="3372" class="Symbol">))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

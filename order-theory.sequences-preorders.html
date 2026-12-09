@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sequences in preorders</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="sequences-in-preorders">Sequences in preorders</h1>
+<pre class="Agda"><a id="35" class="Keyword">module</a> <a id="42" href="order-theory.sequences-preorders.html" class="Module">order-theory.sequences-preorders</a> <a id="75" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="131" class="Keyword">open</a> <a id="136" class="Keyword">import</a> <a id="143" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="185" class="Keyword">open</a> <a id="190" class="Keyword">import</a> <a id="197" href="foundation.binary-relations.html" class="Module">foundation.binary-relations</a>
+<a id="225" class="Keyword">open</a> <a id="230" class="Keyword">import</a> <a id="237" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="269" class="Keyword">open</a> <a id="274" class="Keyword">import</a> <a id="281" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="324" class="Keyword">open</a> <a id="329" class="Keyword">import</a> <a id="336" href="foundation.function-extensionality.html" class="Module">foundation.function-extensionality</a>
+<a id="371" class="Keyword">open</a> <a id="376" class="Keyword">import</a> <a id="383" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="409" class="Keyword">open</a> <a id="414" class="Keyword">import</a> <a id="421" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="445" class="Keyword">open</a> <a id="450" class="Keyword">import</a> <a id="457" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="485" class="Keyword">open</a> <a id="490" class="Keyword">import</a> <a id="497" href="lists.sequences.html" class="Module">lists.sequences</a>
+
+<a id="514" class="Keyword">open</a> <a id="519" class="Keyword">import</a> <a id="526" href="order-theory.preorders.html" class="Module">order-theory.preorders</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A
+<strong>sequence</strong>
+in a <a href="order-theory.preorders.html">preorder</a> is a <a href="lists.sequences.html">sequence</a>
+in its underlying type.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="sequences-in-preorders_1">Sequences in preorders</h3>
+<pre class="Agda"><a id="816" class="Keyword">module</a> <a id="823" href="order-theory.sequences-preorders.html#823" class="Module">_</a>
+  <a id="827" class="Symbol">{</a><a id="828" href="order-theory.sequences-preorders.html#828" class="Bound">l1</a> <a id="831" href="order-theory.sequences-preorders.html#831" class="Bound">l2</a> <a id="834" class="Symbol">:</a> <a id="836" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="841" class="Symbol">}</a> <a id="843" class="Symbol">(</a><a id="844" href="order-theory.sequences-preorders.html#844" class="Bound">P</a> <a id="846" class="Symbol">:</a> <a id="848" href="order-theory.preorders.html#1215" class="Function">Preorder</a> <a id="857" href="order-theory.sequences-preorders.html#828" class="Bound">l1</a> <a id="860" href="order-theory.sequences-preorders.html#831" class="Bound">l2</a><a id="862" class="Symbol">)</a>
+  <a id="866" class="Keyword">where</a>
+
+  <a id="875" href="order-theory.sequences-preorders.html#875" class="Function">sequence-type-Preorder</a> <a id="898" class="Symbol">:</a> <a id="900" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="903" href="order-theory.sequences-preorders.html#828" class="Bound">l1</a>
+  <a id="908" href="order-theory.sequences-preorders.html#875" class="Function">sequence-type-Preorder</a> <a id="931" class="Symbol">=</a> <a id="933" href="lists.sequences.html#865" class="Function">sequence</a> <a id="942" class="Symbol">(</a><a id="943" href="order-theory.preorders.html#1415" class="Function">type-Preorder</a> <a id="957" href="order-theory.sequences-preorders.html#844" class="Bound">P</a><a id="958" class="Symbol">)</a>
+</pre>
+<h3 id="pointwise-comparison-on-sequences-in-preorders">Pointwise comparison on sequences in preorders</h3>
+<pre class="Agda"><a id="1025" class="Keyword">module</a> <a id="1032" href="order-theory.sequences-preorders.html#1032" class="Module">_</a>
+  <a id="1036" class="Symbol">{</a><a id="1037" href="order-theory.sequences-preorders.html#1037" class="Bound">l1</a> <a id="1040" href="order-theory.sequences-preorders.html#1040" class="Bound">l2</a> <a id="1043" class="Symbol">:</a> <a id="1045" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1050" class="Symbol">}</a> <a id="1052" class="Symbol">(</a><a id="1053" href="order-theory.sequences-preorders.html#1053" class="Bound">P</a> <a id="1055" class="Symbol">:</a> <a id="1057" href="order-theory.preorders.html#1215" class="Function">Preorder</a> <a id="1066" href="order-theory.sequences-preorders.html#1037" class="Bound">l1</a> <a id="1069" href="order-theory.sequences-preorders.html#1040" class="Bound">l2</a><a id="1071" class="Symbol">)</a> <a id="1073" class="Symbol">(</a><a id="1074" href="order-theory.sequences-preorders.html#1074" class="Bound">u</a> <a id="1076" href="order-theory.sequences-preorders.html#1076" class="Bound">v</a> <a id="1078" class="Symbol">:</a> <a id="1080" href="order-theory.sequences-preorders.html#875" class="Function">sequence-type-Preorder</a> <a id="1103" href="order-theory.sequences-preorders.html#1053" class="Bound">P</a><a id="1104" class="Symbol">)</a>
+  <a id="1108" class="Keyword">where</a>
+
+  <a id="1117" href="order-theory.sequences-preorders.html#1117" class="Function">leq-value-prop-sequence-Preorder</a> <a id="1150" class="Symbol">:</a> <a id="1152" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="1154" class="Symbol">→</a> <a id="1156" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1161" href="order-theory.sequences-preorders.html#1040" class="Bound">l2</a>
+  <a id="1166" href="order-theory.sequences-preorders.html#1117" class="Function">leq-value-prop-sequence-Preorder</a> <a id="1199" href="order-theory.sequences-preorders.html#1199" class="Bound">n</a> <a id="1201" class="Symbol">=</a> <a id="1203" href="order-theory.preorders.html#1464" class="Function">leq-prop-Preorder</a> <a id="1221" href="order-theory.sequences-preorders.html#1053" class="Bound">P</a> <a id="1223" class="Symbol">(</a><a id="1224" href="order-theory.sequences-preorders.html#1074" class="Bound">u</a> <a id="1226" href="order-theory.sequences-preorders.html#1199" class="Bound">n</a><a id="1227" class="Symbol">)</a> <a id="1229" class="Symbol">(</a><a id="1230" href="order-theory.sequences-preorders.html#1076" class="Bound">v</a> <a id="1232" href="order-theory.sequences-preorders.html#1199" class="Bound">n</a><a id="1233" class="Symbol">)</a>
+
+  <a id="1238" href="order-theory.sequences-preorders.html#1238" class="Function">leq-value-sequence-Preorder</a> <a id="1266" class="Symbol">:</a> <a id="1268" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="1270" class="Symbol">→</a> <a id="1272" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1275" href="order-theory.sequences-preorders.html#1040" class="Bound">l2</a>
+  <a id="1280" href="order-theory.sequences-preorders.html#1238" class="Function">leq-value-sequence-Preorder</a> <a id="1308" class="Symbol">=</a> <a id="1310" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1320" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="1322" href="order-theory.sequences-preorders.html#1117" class="Function">leq-value-prop-sequence-Preorder</a>
+
+  <a id="1358" href="order-theory.sequences-preorders.html#1358" class="Function">leq-prop-sequence-Preorder</a> <a id="1385" class="Symbol">:</a> <a id="1387" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1392" href="order-theory.sequences-preorders.html#1040" class="Bound">l2</a>
+  <a id="1397" href="order-theory.sequences-preorders.html#1358" class="Function">leq-prop-sequence-Preorder</a> <a id="1424" class="Symbol">=</a> <a id="1426" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a> <a id="1433" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="1435" href="order-theory.sequences-preorders.html#1117" class="Function">leq-value-prop-sequence-Preorder</a>
+
+  <a id="1471" href="order-theory.sequences-preorders.html#1471" class="Function">leq-sequence-Preorder</a> <a id="1493" class="Symbol">:</a> <a id="1495" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1498" href="order-theory.sequences-preorders.html#1040" class="Bound">l2</a>
+  <a id="1503" href="order-theory.sequences-preorders.html#1471" class="Function">leq-sequence-Preorder</a> <a id="1525" class="Symbol">=</a> <a id="1527" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1537" href="order-theory.sequences-preorders.html#1358" class="Function">leq-prop-sequence-Preorder</a>
+
+  <a id="1567" href="order-theory.sequences-preorders.html#1567" class="Function">is-prop-leq-sequence-Preorder</a> <a id="1597" class="Symbol">:</a> <a id="1599" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1607" href="order-theory.sequences-preorders.html#1471" class="Function">leq-sequence-Preorder</a>
+  <a id="1631" href="order-theory.sequences-preorders.html#1567" class="Function">is-prop-leq-sequence-Preorder</a> <a id="1661" class="Symbol">=</a> <a id="1663" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="1681" href="order-theory.sequences-preorders.html#1358" class="Function">leq-prop-sequence-Preorder</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-type-of-sequences-in-a-preorder-is-a-preorder-ordered-by-pointwise-comparison">The type of sequences in a preorder is a preorder ordered by pointwise comparison</h3>
+<pre class="Agda"><a id="1823" class="Keyword">module</a> <a id="1830" href="order-theory.sequences-preorders.html#1830" class="Module">_</a>
+  <a id="1834" class="Symbol">{</a><a id="1835" href="order-theory.sequences-preorders.html#1835" class="Bound">l1</a> <a id="1838" href="order-theory.sequences-preorders.html#1838" class="Bound">l2</a> <a id="1841" class="Symbol">:</a> <a id="1843" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1848" class="Symbol">}</a> <a id="1850" class="Symbol">(</a><a id="1851" href="order-theory.sequences-preorders.html#1851" class="Bound">P</a> <a id="1853" class="Symbol">:</a> <a id="1855" href="order-theory.preorders.html#1215" class="Function">Preorder</a> <a id="1864" href="order-theory.sequences-preorders.html#1835" class="Bound">l1</a> <a id="1867" href="order-theory.sequences-preorders.html#1838" class="Bound">l2</a><a id="1869" class="Symbol">)</a>
+  <a id="1873" class="Keyword">where</a>
+
+  <a id="1882" href="order-theory.sequences-preorders.html#1882" class="Function">refl-leq-sequence-Preorder</a> <a id="1909" class="Symbol">:</a> <a id="1911" href="foundation.binary-relations.html#2457" class="Function">is-reflexive</a> <a id="1924" class="Symbol">(</a><a id="1925" href="order-theory.sequences-preorders.html#1471" class="Function">leq-sequence-Preorder</a> <a id="1947" href="order-theory.sequences-preorders.html#1851" class="Bound">P</a><a id="1948" class="Symbol">)</a>
+  <a id="1952" href="order-theory.sequences-preorders.html#1882" class="Function">refl-leq-sequence-Preorder</a> <a id="1979" href="order-theory.sequences-preorders.html#1979" class="Bound">u</a> <a id="1981" href="order-theory.sequences-preorders.html#1981" class="Bound">n</a> <a id="1983" class="Symbol">=</a> <a id="1985" href="order-theory.preorders.html#3191" class="Function">refl-leq-Preorder</a> <a id="2003" href="order-theory.sequences-preorders.html#1851" class="Bound">P</a> <a id="2005" class="Symbol">(</a><a id="2006" href="order-theory.sequences-preorders.html#1979" class="Bound">u</a> <a id="2008" href="order-theory.sequences-preorders.html#1981" class="Bound">n</a><a id="2009" class="Symbol">)</a>
+
+  <a id="2014" href="order-theory.sequences-preorders.html#2014" class="Function">transitive-leq-sequence-Preorder</a> <a id="2047" class="Symbol">:</a> <a id="2049" href="foundation.binary-relations.html#4570" class="Function">is-transitive</a> <a id="2063" class="Symbol">(</a><a id="2064" href="order-theory.sequences-preorders.html#1471" class="Function">leq-sequence-Preorder</a> <a id="2086" href="order-theory.sequences-preorders.html#1851" class="Bound">P</a><a id="2087" class="Symbol">)</a>
+  <a id="2091" href="order-theory.sequences-preorders.html#2014" class="Function">transitive-leq-sequence-Preorder</a> <a id="2124" href="order-theory.sequences-preorders.html#2124" class="Bound">u</a> <a id="2126" href="order-theory.sequences-preorders.html#2126" class="Bound">v</a> <a id="2128" href="order-theory.sequences-preorders.html#2128" class="Bound">w</a> <a id="2130" href="order-theory.sequences-preorders.html#2130" class="Bound">J</a> <a id="2132" href="order-theory.sequences-preorders.html#2132" class="Bound">I</a> <a id="2134" href="order-theory.sequences-preorders.html#2134" class="Bound">n</a> <a id="2136" class="Symbol">=</a>
+    <a id="2142" href="order-theory.preorders.html#3280" class="Function">transitive-leq-Preorder</a> <a id="2166" href="order-theory.sequences-preorders.html#1851" class="Bound">P</a> <a id="2168" class="Symbol">(</a><a id="2169" href="order-theory.sequences-preorders.html#2124" class="Bound">u</a> <a id="2171" href="order-theory.sequences-preorders.html#2134" class="Bound">n</a><a id="2172" class="Symbol">)</a> <a id="2174" class="Symbol">(</a><a id="2175" href="order-theory.sequences-preorders.html#2126" class="Bound">v</a> <a id="2177" href="order-theory.sequences-preorders.html#2134" class="Bound">n</a><a id="2178" class="Symbol">)</a> <a id="2180" class="Symbol">(</a><a id="2181" href="order-theory.sequences-preorders.html#2128" class="Bound">w</a> <a id="2183" href="order-theory.sequences-preorders.html#2134" class="Bound">n</a><a id="2184" class="Symbol">)</a> <a id="2186" class="Symbol">(</a><a id="2187" href="order-theory.sequences-preorders.html#2130" class="Bound">J</a> <a id="2189" href="order-theory.sequences-preorders.html#2134" class="Bound">n</a><a id="2190" class="Symbol">)</a> <a id="2192" class="Symbol">(</a><a id="2193" href="order-theory.sequences-preorders.html#2132" class="Bound">I</a> <a id="2195" href="order-theory.sequences-preorders.html#2134" class="Bound">n</a><a id="2196" class="Symbol">)</a>
+
+  <a id="2201" href="order-theory.sequences-preorders.html#2201" class="Function">sequence-Preorder</a> <a id="2219" class="Symbol">:</a> <a id="2221" href="order-theory.preorders.html#1215" class="Function">Preorder</a> <a id="2230" href="order-theory.sequences-preorders.html#1835" class="Bound">l1</a> <a id="2233" href="order-theory.sequences-preorders.html#1838" class="Bound">l2</a>
+  <a id="2238" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2242" href="order-theory.sequences-preorders.html#2201" class="Function">sequence-Preorder</a> <a id="2260" class="Symbol">=</a> <a id="2262" href="order-theory.sequences-preorders.html#875" class="Function">sequence-type-Preorder</a> <a id="2285" href="order-theory.sequences-preorders.html#1851" class="Bound">P</a>
+  <a id="2289" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2293" class="Symbol">(</a><a id="2294" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2298" href="order-theory.sequences-preorders.html#2201" class="Function">sequence-Preorder</a><a id="2315" class="Symbol">)</a> <a id="2317" class="Symbol">=</a> <a id="2319" href="order-theory.sequences-preorders.html#1358" class="Function">leq-prop-sequence-Preorder</a> <a id="2346" href="order-theory.sequences-preorders.html#1851" class="Bound">P</a>
+  <a id="2350" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2354" class="Symbol">(</a><a id="2355" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2359" class="Symbol">(</a><a id="2360" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2364" href="order-theory.sequences-preorders.html#2201" class="Function">sequence-Preorder</a><a id="2381" class="Symbol">))</a> <a id="2384" class="Symbol">=</a> <a id="2386" href="order-theory.sequences-preorders.html#1882" class="Function">refl-leq-sequence-Preorder</a>
+  <a id="2415" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2419" class="Symbol">(</a><a id="2420" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2424" class="Symbol">(</a><a id="2425" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2429" href="order-theory.sequences-preorders.html#2201" class="Function">sequence-Preorder</a><a id="2446" class="Symbol">))</a> <a id="2449" class="Symbol">=</a> <a id="2451" href="order-theory.sequences-preorders.html#2014" class="Function">transitive-leq-sequence-Preorder</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

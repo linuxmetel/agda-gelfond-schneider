@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The category of semigroups</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-category-of-semigroups">The category of semigroups</h1>
+<pre class="Agda"><a id="39" class="Keyword">module</a> <a id="46" href="group-theory.category-of-semigroups.html" class="Module">group-theory.category-of-semigroups</a> <a id="82" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="138" class="Keyword">open</a> <a id="143" class="Keyword">import</a> <a id="150" href="category-theory.categories.html" class="Module">category-theory.categories</a>
+<a id="177" class="Keyword">open</a> <a id="182" class="Keyword">import</a> <a id="189" href="category-theory.large-categories.html" class="Module">category-theory.large-categories</a>
+
+<a id="223" class="Keyword">open</a> <a id="228" class="Keyword">import</a> <a id="235" href="foundation.1-types.html" class="Module">foundation.1-types</a>
+<a id="254" class="Keyword">open</a> <a id="259" class="Keyword">import</a> <a id="266" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="298" class="Keyword">open</a> <a id="303" class="Keyword">import</a> <a id="310" href="foundation.equivalences.html" class="Module">foundation.equivalences</a>
+<a id="334" class="Keyword">open</a> <a id="339" class="Keyword">import</a> <a id="346" href="foundation.fundamental-theorem-of-identity-types.html" class="Module">foundation.fundamental-theorem-of-identity-types</a>
+<a id="395" class="Keyword">open</a> <a id="400" class="Keyword">import</a> <a id="407" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="433" class="Keyword">open</a> <a id="438" class="Keyword">import</a> <a id="445" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="473" class="Keyword">open</a> <a id="478" class="Keyword">import</a> <a id="485" href="group-theory.isomorphisms-semigroups.html" class="Module">group-theory.isomorphisms-semigroups</a>
+<a id="522" class="Keyword">open</a> <a id="527" class="Keyword">import</a> <a id="534" href="group-theory.precategory-of-semigroups.html" class="Module">group-theory.precategory-of-semigroups</a>
+<a id="573" class="Keyword">open</a> <a id="578" class="Keyword">import</a> <a id="585" href="group-theory.semigroups.html" class="Module">group-theory.semigroups</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>Since isomorphic semigroups are equal, the precategory of semigroups is a
+category.</p>
+<h2 id="definition">Definition</h2>
+<h3 id="the-large-category-of-semigroups">The large category of semigroups</h3>
+<pre class="Agda"><a id="is-large-category-Semigroup"></a><a id="781" href="group-theory.category-of-semigroups.html#781" class="Function">is-large-category-Semigroup</a> <a id="809" class="Symbol">:</a>
+  <a id="813" href="category-theory.large-categories.html#1350" class="Function">is-large-category-Large-Precategory</a> <a id="849" href="group-theory.precategory-of-semigroups.html#469" class="Function">Semigroup-Large-Precategory</a>
+<a id="877" href="group-theory.category-of-semigroups.html#781" class="Function">is-large-category-Semigroup</a> <a id="905" href="group-theory.category-of-semigroups.html#905" class="Bound">G</a> <a id="907" class="Symbol">=</a>
+  <a id="911" href="foundation.fundamental-theorem-of-identity-types.html#2094" class="Function">fundamental-theorem-id</a> <a id="934" class="Symbol">(</a><a id="935" href="group-theory.isomorphisms-semigroups.html#9512" class="Function">is-torsorial-iso-Semigroup</a> <a id="962" href="group-theory.category-of-semigroups.html#905" class="Bound">G</a><a id="963" class="Symbol">)</a> <a id="965" class="Symbol">(</a><a id="966" href="group-theory.isomorphisms-semigroups.html#9890" class="Function">iso-eq-Semigroup</a> <a id="983" href="group-theory.category-of-semigroups.html#905" class="Bound">G</a><a id="984" class="Symbol">)</a>
+
+<a id="extensionality-Semigroup"></a><a id="987" href="group-theory.category-of-semigroups.html#987" class="Function">extensionality-Semigroup</a> <a id="1012" class="Symbol">:</a>
+  <a id="1016" class="Symbol">{</a><a id="1017" href="group-theory.category-of-semigroups.html#1017" class="Bound">l</a> <a id="1019" class="Symbol">:</a> <a id="1021" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1026" class="Symbol">}</a> <a id="1028" class="Symbol">(</a><a id="1029" href="group-theory.category-of-semigroups.html#1029" class="Bound">G</a> <a id="1031" href="group-theory.category-of-semigroups.html#1031" class="Bound">H</a> <a id="1033" class="Symbol">:</a> <a id="1035" href="group-theory.semigroups.html#878" class="Function">Semigroup</a> <a id="1045" href="group-theory.category-of-semigroups.html#1017" class="Bound">l</a><a id="1046" class="Symbol">)</a> <a id="1048" class="Symbol">→</a> <a id="1050" class="Symbol">(</a><a id="1051" href="group-theory.category-of-semigroups.html#1029" class="Bound">G</a> <a id="1053" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1055" href="group-theory.category-of-semigroups.html#1031" class="Bound">H</a><a id="1056" class="Symbol">)</a> <a id="1058" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="1060" href="group-theory.isomorphisms-semigroups.html#3456" class="Function">iso-Semigroup</a> <a id="1074" href="group-theory.category-of-semigroups.html#1029" class="Bound">G</a> <a id="1076" href="group-theory.category-of-semigroups.html#1031" class="Bound">H</a>
+<a id="1078" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1082" class="Symbol">(</a><a id="1083" href="group-theory.category-of-semigroups.html#987" class="Function">extensionality-Semigroup</a> <a id="1108" href="group-theory.category-of-semigroups.html#1108" class="Bound">G</a> <a id="1110" href="group-theory.category-of-semigroups.html#1110" class="Bound">H</a><a id="1111" class="Symbol">)</a> <a id="1113" class="Symbol">=</a> <a id="1115" href="group-theory.isomorphisms-semigroups.html#9890" class="Function">iso-eq-Semigroup</a> <a id="1132" href="group-theory.category-of-semigroups.html#1108" class="Bound">G</a> <a id="1134" href="group-theory.category-of-semigroups.html#1110" class="Bound">H</a>
+<a id="1136" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1140" class="Symbol">(</a><a id="1141" href="group-theory.category-of-semigroups.html#987" class="Function">extensionality-Semigroup</a> <a id="1166" href="group-theory.category-of-semigroups.html#1166" class="Bound">G</a> <a id="1168" href="group-theory.category-of-semigroups.html#1168" class="Bound">H</a><a id="1169" class="Symbol">)</a> <a id="1171" class="Symbol">=</a> <a id="1173" href="group-theory.category-of-semigroups.html#781" class="Function">is-large-category-Semigroup</a> <a id="1201" href="group-theory.category-of-semigroups.html#1166" class="Bound">G</a> <a id="1203" href="group-theory.category-of-semigroups.html#1168" class="Bound">H</a>
+
+<a id="eq-iso-Semigroup"></a><a id="1206" href="group-theory.category-of-semigroups.html#1206" class="Function">eq-iso-Semigroup</a> <a id="1223" class="Symbol">:</a>
+  <a id="1227" class="Symbol">{</a><a id="1228" href="group-theory.category-of-semigroups.html#1228" class="Bound">l</a> <a id="1230" class="Symbol">:</a> <a id="1232" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1237" class="Symbol">}</a> <a id="1239" class="Symbol">(</a><a id="1240" href="group-theory.category-of-semigroups.html#1240" class="Bound">G</a> <a id="1242" href="group-theory.category-of-semigroups.html#1242" class="Bound">H</a> <a id="1244" class="Symbol">:</a> <a id="1246" href="group-theory.semigroups.html#878" class="Function">Semigroup</a> <a id="1256" href="group-theory.category-of-semigroups.html#1228" class="Bound">l</a><a id="1257" class="Symbol">)</a> <a id="1259" class="Symbol">→</a> <a id="1261" href="group-theory.isomorphisms-semigroups.html#3456" class="Function">iso-Semigroup</a> <a id="1275" href="group-theory.category-of-semigroups.html#1240" class="Bound">G</a> <a id="1277" href="group-theory.category-of-semigroups.html#1242" class="Bound">H</a> <a id="1279" class="Symbol">→</a> <a id="1281" href="group-theory.category-of-semigroups.html#1240" class="Bound">G</a> <a id="1283" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1285" href="group-theory.category-of-semigroups.html#1242" class="Bound">H</a>
+<a id="1287" href="group-theory.category-of-semigroups.html#1206" class="Function">eq-iso-Semigroup</a> <a id="1304" href="group-theory.category-of-semigroups.html#1304" class="Bound">G</a> <a id="1306" href="group-theory.category-of-semigroups.html#1306" class="Bound">H</a> <a id="1308" class="Symbol">=</a> <a id="1310" href="foundation-core.equivalences.html#6985" class="Function">map-inv-is-equiv</a> <a id="1327" class="Symbol">(</a><a id="1328" href="group-theory.category-of-semigroups.html#781" class="Function">is-large-category-Semigroup</a> <a id="1356" href="group-theory.category-of-semigroups.html#1304" class="Bound">G</a> <a id="1358" href="group-theory.category-of-semigroups.html#1306" class="Bound">H</a><a id="1359" class="Symbol">)</a>
+
+<a id="Semigroup-Large-Category"></a><a id="1362" href="group-theory.category-of-semigroups.html#1362" class="Function">Semigroup-Large-Category</a> <a id="1387" class="Symbol">:</a> <a id="1389" href="category-theory.large-categories.html#1672" class="Record">Large-Category</a> <a id="1404" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1409" class="Symbol">(</a><a id="1410" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="1413" class="Symbol">)</a>
+<a id="1415" href="category-theory.large-categories.html#1800" class="Field">large-precategory-Large-Category</a> <a id="1448" href="group-theory.category-of-semigroups.html#1362" class="Function">Semigroup-Large-Category</a> <a id="1473" class="Symbol">=</a>
+  <a id="1477" href="group-theory.precategory-of-semigroups.html#469" class="Function">Semigroup-Large-Precategory</a>
+<a id="1505" href="category-theory.large-categories.html#1868" class="Field">is-large-category-Large-Category</a> <a id="1538" href="group-theory.category-of-semigroups.html#1362" class="Function">Semigroup-Large-Category</a> <a id="1563" class="Symbol">=</a>
+  <a id="1567" href="group-theory.category-of-semigroups.html#781" class="Function">is-large-category-Semigroup</a>
+</pre>
+<h3 id="the-category-of-small-semigroups">The category of small semigroups</h3>
+<pre class="Agda"><a id="Semigroup-Category"></a><a id="1646" href="group-theory.category-of-semigroups.html#1646" class="Function">Semigroup-Category</a> <a id="1665" class="Symbol">:</a> <a id="1667" class="Symbol">(</a><a id="1668" href="group-theory.category-of-semigroups.html#1668" class="Bound">l</a> <a id="1670" class="Symbol">:</a> <a id="1672" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1677" class="Symbol">)</a> <a id="1679" class="Symbol">→</a> <a id="1681" href="category-theory.categories.html#2345" class="Function">Category</a> <a id="1690" class="Symbol">(</a><a id="1691" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1696" href="group-theory.category-of-semigroups.html#1668" class="Bound">l</a><a id="1697" class="Symbol">)</a> <a id="1699" href="group-theory.category-of-semigroups.html#1668" class="Bound">l</a>
+<a id="1701" href="group-theory.category-of-semigroups.html#1646" class="Function">Semigroup-Category</a> <a id="1720" class="Symbol">=</a> <a id="1722" href="category-theory.large-categories.html#7051" class="Function">category-Large-Category</a> <a id="1746" href="group-theory.category-of-semigroups.html#1362" class="Function">Semigroup-Large-Category</a>
+</pre>
+<h2 id="corollaries">Corollaries</h2>
+<h3 id="the-type-of-semigroups-is-a-1-type">The type of semigroups is a 1-type</h3>
+<pre class="Agda"><a id="is-1-type-Semigroup"></a><a id="1840" href="group-theory.category-of-semigroups.html#1840" class="Function">is-1-type-Semigroup</a> <a id="1860" class="Symbol">:</a> <a id="1862" class="Symbol">{</a><a id="1863" href="group-theory.category-of-semigroups.html#1863" class="Bound">l</a> <a id="1865" class="Symbol">:</a> <a id="1867" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1872" class="Symbol">}</a> <a id="1874" class="Symbol">→</a> <a id="1876" href="foundation-core.1-types.html#678" class="Function">is-1-type</a> <a id="1886" class="Symbol">(</a><a id="1887" href="group-theory.semigroups.html#878" class="Function">Semigroup</a> <a id="1897" href="group-theory.category-of-semigroups.html#1863" class="Bound">l</a><a id="1898" class="Symbol">)</a>
+<a id="1900" href="group-theory.category-of-semigroups.html#1840" class="Function">is-1-type-Semigroup</a> <a id="1920" class="Symbol">{</a><a id="1921" href="group-theory.category-of-semigroups.html#1921" class="Bound">l</a><a id="1922" class="Symbol">}</a> <a id="1924" class="Symbol">=</a> <a id="1926" href="category-theory.categories.html#7691" class="Function">is-1-type-obj-Category</a> <a id="1949" class="Symbol">(</a><a id="1950" href="group-theory.category-of-semigroups.html#1646" class="Function">Semigroup-Category</a> <a id="1969" href="group-theory.category-of-semigroups.html#1921" class="Bound">l</a><a id="1970" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

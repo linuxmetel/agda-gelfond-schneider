@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The group of integers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-group-of-integers">The group of integers</h1>
+<pre class="Agda"><a id="34" class="Keyword">module</a> <a id="41" href="elementary-number-theory.group-of-integers.html" class="Module">elementary-number-theory.group-of-integers</a> <a id="84" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="140" class="Keyword">open</a> <a id="145" class="Keyword">import</a> <a id="152" href="elementary-number-theory.addition-integers.html" class="Module">elementary-number-theory.addition-integers</a>
+<a id="195" class="Keyword">open</a> <a id="200" class="Keyword">import</a> <a id="207" href="elementary-number-theory.equality-integers.html" class="Module">elementary-number-theory.equality-integers</a>
+<a id="250" class="Keyword">open</a> <a id="255" class="Keyword">import</a> <a id="262" href="elementary-number-theory.integers.html" class="Module">elementary-number-theory.integers</a>
+
+<a id="297" class="Keyword">open</a> <a id="302" class="Keyword">import</a> <a id="309" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="341" class="Keyword">open</a> <a id="346" class="Keyword">import</a> <a id="353" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="381" class="Keyword">open</a> <a id="386" class="Keyword">import</a> <a id="393" href="group-theory.abelian-groups.html" class="Module">group-theory.abelian-groups</a>
+<a id="421" class="Keyword">open</a> <a id="426" class="Keyword">import</a> <a id="433" href="group-theory.groups.html" class="Module">group-theory.groups</a>
+<a id="453" class="Keyword">open</a> <a id="458" class="Keyword">import</a> <a id="465" href="group-theory.semigroups.html" class="Module">group-theory.semigroups</a>
+
+<a id="490" class="Keyword">open</a> <a id="495" class="Keyword">import</a> <a id="502" href="structured-types.types-equipped-with-endomorphisms.html" class="Module">structured-types.types-equipped-with-endomorphisms</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The type of <a href="elementary-number-theory.integers.html">integers</a>, equipped with
+zero, <a href="elementary-number-theory.addition-integers.html">addition</a>, and negation,
+forms a <a href="group-theory.groups.html">group</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="ℤ-Type-With-Endomorphism"></a><a id="799" href="elementary-number-theory.group-of-integers.html#799" class="Function">ℤ-Type-With-Endomorphism</a> <a id="824" class="Symbol">:</a> <a id="826" href="structured-types.types-equipped-with-endomorphisms.html#668" class="Function">Type-With-Endomorphism</a> <a id="849" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="855" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="859" href="elementary-number-theory.group-of-integers.html#799" class="Function">ℤ-Type-With-Endomorphism</a> <a id="884" class="Symbol">=</a> <a id="886" href="elementary-number-theory.integers.html#1180" class="Function">ℤ</a>
+<a id="888" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="892" href="elementary-number-theory.group-of-integers.html#799" class="Function">ℤ-Type-With-Endomorphism</a> <a id="917" class="Symbol">=</a> <a id="919" href="elementary-number-theory.integers.html#2775" class="Function">succ-ℤ</a>
+
+<a id="ℤ-Semigroup"></a><a id="927" href="elementary-number-theory.group-of-integers.html#927" class="Function">ℤ-Semigroup</a> <a id="939" class="Symbol">:</a> <a id="941" href="group-theory.semigroups.html#878" class="Function">Semigroup</a> <a id="951" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="957" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="961" href="elementary-number-theory.group-of-integers.html#927" class="Function">ℤ-Semigroup</a> <a id="973" class="Symbol">=</a> <a id="975" href="elementary-number-theory.equality-integers.html#3071" class="Function">ℤ-Set</a>
+<a id="981" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="985" class="Symbol">(</a><a id="986" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="990" href="elementary-number-theory.group-of-integers.html#927" class="Function">ℤ-Semigroup</a><a id="1001" class="Symbol">)</a> <a id="1003" class="Symbol">=</a> <a id="1005" href="elementary-number-theory.addition-integers.html#1312" class="Function">add-ℤ</a>
+<a id="1011" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1015" class="Symbol">(</a><a id="1016" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1020" href="elementary-number-theory.group-of-integers.html#927" class="Function">ℤ-Semigroup</a><a id="1031" class="Symbol">)</a> <a id="1033" class="Symbol">=</a> <a id="1035" href="elementary-number-theory.addition-integers.html#6495" class="Function">associative-add-ℤ</a>
+
+<a id="ℤ-Group"></a><a id="1054" href="elementary-number-theory.group-of-integers.html#1054" class="Function">ℤ-Group</a> <a id="1062" class="Symbol">:</a> <a id="1064" href="group-theory.groups.html#2391" class="Function">Group</a> <a id="1070" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="1076" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1080" href="elementary-number-theory.group-of-integers.html#1054" class="Function">ℤ-Group</a> <a id="1088" class="Symbol">=</a> <a id="1090" href="elementary-number-theory.group-of-integers.html#927" class="Function">ℤ-Semigroup</a>
+<a id="1102" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1106" class="Symbol">(</a><a id="1107" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1111" class="Symbol">(</a><a id="1112" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1116" href="elementary-number-theory.group-of-integers.html#1054" class="Function">ℤ-Group</a><a id="1123" class="Symbol">))</a> <a id="1126" class="Symbol">=</a> <a id="1128" href="elementary-number-theory.integers.html#1496" class="Function">zero-ℤ</a>
+<a id="1135" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1139" class="Symbol">(</a><a id="1140" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1144" class="Symbol">(</a><a id="1145" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1149" class="Symbol">(</a><a id="1150" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1154" href="elementary-number-theory.group-of-integers.html#1054" class="Function">ℤ-Group</a><a id="1161" class="Symbol">)))</a> <a id="1165" class="Symbol">=</a> <a id="1167" href="elementary-number-theory.addition-integers.html#1774" class="Function">left-unit-law-add-ℤ</a>
+<a id="1187" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1191" class="Symbol">(</a><a id="1192" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1196" class="Symbol">(</a><a id="1197" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1201" class="Symbol">(</a><a id="1202" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1206" href="elementary-number-theory.group-of-integers.html#1054" class="Function">ℤ-Group</a><a id="1213" class="Symbol">)))</a> <a id="1217" class="Symbol">=</a> <a id="1219" href="elementary-number-theory.addition-integers.html#1856" class="Function">right-unit-law-add-ℤ</a>
+<a id="1240" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1244" class="Symbol">(</a><a id="1245" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1249" class="Symbol">(</a><a id="1250" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1254" href="elementary-number-theory.group-of-integers.html#1054" class="Function">ℤ-Group</a><a id="1261" class="Symbol">))</a> <a id="1264" class="Symbol">=</a> <a id="1266" href="elementary-number-theory.integers.html#3144" class="Function">neg-ℤ</a>
+<a id="1272" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1276" class="Symbol">(</a><a id="1277" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1281" class="Symbol">(</a><a id="1282" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1286" class="Symbol">(</a><a id="1287" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1291" href="elementary-number-theory.group-of-integers.html#1054" class="Function">ℤ-Group</a><a id="1298" class="Symbol">)))</a> <a id="1302" class="Symbol">=</a> <a id="1304" href="elementary-number-theory.addition-integers.html#9643" class="Function">left-inverse-law-add-ℤ</a>
+<a id="1327" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1331" class="Symbol">(</a><a id="1332" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1336" class="Symbol">(</a><a id="1337" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1341" class="Symbol">(</a><a id="1342" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1346" href="elementary-number-theory.group-of-integers.html#1054" class="Function">ℤ-Group</a><a id="1353" class="Symbol">)))</a> <a id="1357" class="Symbol">=</a> <a id="1359" href="elementary-number-theory.addition-integers.html#10421" class="Function">right-inverse-law-add-ℤ</a>
+
+<a id="ℤ-Ab"></a><a id="1384" href="elementary-number-theory.group-of-integers.html#1384" class="Function">ℤ-Ab</a> <a id="1389" class="Symbol">:</a> <a id="1391" href="group-theory.abelian-groups.html#2585" class="Function">Ab</a> <a id="1394" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="1400" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1404" href="elementary-number-theory.group-of-integers.html#1384" class="Function">ℤ-Ab</a> <a id="1409" class="Symbol">=</a> <a id="1411" href="elementary-number-theory.group-of-integers.html#1054" class="Function">ℤ-Group</a>
+<a id="1419" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1423" href="elementary-number-theory.group-of-integers.html#1384" class="Function">ℤ-Ab</a> <a id="1428" class="Symbol">=</a> <a id="1430" href="elementary-number-theory.addition-integers.html#8342" class="Function">commutative-add-ℤ</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

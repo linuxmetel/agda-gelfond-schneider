@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opposite posets</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="opposite-posets">Opposite posets</h1>
+<pre class="Agda"><a id="28" class="Keyword">module</a> <a id="35" href="order-theory.opposite-posets.html" class="Module">order-theory.opposite-posets</a> <a id="64" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="120" class="Keyword">open</a> <a id="125" class="Keyword">import</a> <a id="132" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="164" class="Keyword">open</a> <a id="169" class="Keyword">import</a> <a id="176" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="219" class="Keyword">open</a> <a id="224" class="Keyword">import</a> <a id="231" href="foundation.equivalences.html" class="Module">foundation.equivalences</a>
+<a id="255" class="Keyword">open</a> <a id="260" class="Keyword">import</a> <a id="267" href="foundation.homotopies.html" class="Module">foundation.homotopies</a>
+<a id="289" class="Keyword">open</a> <a id="294" class="Keyword">import</a> <a id="301" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="327" class="Keyword">open</a> <a id="332" class="Keyword">import</a> <a id="339" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="363" class="Keyword">open</a> <a id="368" class="Keyword">import</a> <a id="375" href="foundation.sets.html" class="Module">foundation.sets</a>
+<a id="391" class="Keyword">open</a> <a id="396" class="Keyword">import</a> <a id="403" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="431" class="Keyword">open</a> <a id="436" class="Keyword">import</a> <a id="443" href="order-theory.opposite-preorders.html" class="Module">order-theory.opposite-preorders</a>
+<a id="475" class="Keyword">open</a> <a id="480" class="Keyword">import</a> <a id="487" href="order-theory.order-preserving-maps-posets.html" class="Module">order-theory.order-preserving-maps-posets</a>
+<a id="529" class="Keyword">open</a> <a id="534" class="Keyword">import</a> <a id="541" href="order-theory.posets.html" class="Module">order-theory.posets</a>
+<a id="561" class="Keyword">open</a> <a id="566" class="Keyword">import</a> <a id="573" href="order-theory.preorders.html" class="Module">order-theory.preorders</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>Let <code>X</code> be a <a href="order-theory.posets.html">poset</a>, its
+<strong>opposite</strong> <code>Xᵒᵖ</code> is
+given by reversing the relation.</p>
+<h2 id="definition">Definition</h2>
+<h3 id="the-opposite-poset">The opposite poset</h3>
+<pre class="Agda"><a id="829" class="Keyword">module</a> <a id="836" href="order-theory.opposite-posets.html#836" class="Module">_</a>
+  <a id="840" class="Symbol">{</a><a id="841" href="order-theory.opposite-posets.html#841" class="Bound">l1</a> <a id="844" href="order-theory.opposite-posets.html#844" class="Bound">l2</a> <a id="847" class="Symbol">:</a> <a id="849" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="854" class="Symbol">}</a> <a id="856" class="Symbol">(</a><a id="857" href="order-theory.opposite-posets.html#857" class="Bound">P</a> <a id="859" class="Symbol">:</a> <a id="861" href="order-theory.posets.html#1170" class="Function">Poset</a> <a id="867" href="order-theory.opposite-posets.html#841" class="Bound">l1</a> <a id="870" href="order-theory.opposite-posets.html#844" class="Bound">l2</a><a id="872" class="Symbol">)</a>
+  <a id="876" class="Keyword">where</a>
+
+  <a id="885" href="order-theory.opposite-posets.html#885" class="Function">preorder-opposite-Poset</a> <a id="909" class="Symbol">:</a> <a id="911" href="order-theory.preorders.html#1215" class="Function">Preorder</a> <a id="920" href="order-theory.opposite-posets.html#841" class="Bound">l1</a> <a id="923" href="order-theory.opposite-posets.html#844" class="Bound">l2</a>
+  <a id="928" href="order-theory.opposite-posets.html#885" class="Function">preorder-opposite-Poset</a> <a id="952" class="Symbol">=</a>
+    <a id="958" href="order-theory.opposite-preorders.html#1598" class="Function">opposite-Preorder</a> <a id="976" class="Symbol">(</a><a id="977" href="order-theory.posets.html#1343" class="Function">preorder-Poset</a> <a id="992" href="order-theory.opposite-posets.html#857" class="Bound">P</a><a id="993" class="Symbol">)</a>
+
+  <a id="998" href="order-theory.opposite-posets.html#998" class="Function">type-opposite-Poset</a> <a id="1018" class="Symbol">:</a> <a id="1020" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1023" href="order-theory.opposite-posets.html#841" class="Bound">l1</a>
+  <a id="1028" href="order-theory.opposite-posets.html#998" class="Function">type-opposite-Poset</a> <a id="1048" class="Symbol">=</a> <a id="1050" href="order-theory.preorders.html#1415" class="Function">type-Preorder</a> <a id="1064" href="order-theory.opposite-posets.html#885" class="Function">preorder-opposite-Poset</a>
+
+  <a id="1091" href="order-theory.opposite-posets.html#1091" class="Function">leq-prop-opposite-Poset</a> <a id="1115" class="Symbol">:</a> <a id="1117" class="Symbol">(</a><a id="1118" href="order-theory.opposite-posets.html#1118" class="Bound">X</a> <a id="1120" href="order-theory.opposite-posets.html#1120" class="Bound">Y</a> <a id="1122" class="Symbol">:</a> <a id="1124" href="order-theory.opposite-posets.html#998" class="Function">type-opposite-Poset</a><a id="1143" class="Symbol">)</a> <a id="1145" class="Symbol">→</a> <a id="1147" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1152" href="order-theory.opposite-posets.html#844" class="Bound">l2</a>
+  <a id="1157" href="order-theory.opposite-posets.html#1091" class="Function">leq-prop-opposite-Poset</a> <a id="1181" class="Symbol">=</a>
+    <a id="1187" href="order-theory.preorders.html#1464" class="Function">leq-prop-Preorder</a> <a id="1205" href="order-theory.opposite-posets.html#885" class="Function">preorder-opposite-Poset</a>
+
+  <a id="1232" href="order-theory.opposite-posets.html#1232" class="Function">leq-opposite-Poset</a> <a id="1251" class="Symbol">:</a> <a id="1253" class="Symbol">(</a><a id="1254" href="order-theory.opposite-posets.html#1254" class="Bound">X</a> <a id="1256" href="order-theory.opposite-posets.html#1256" class="Bound">Y</a> <a id="1258" class="Symbol">:</a> <a id="1260" href="order-theory.opposite-posets.html#998" class="Function">type-opposite-Poset</a><a id="1279" class="Symbol">)</a> <a id="1281" class="Symbol">→</a> <a id="1283" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1286" href="order-theory.opposite-posets.html#844" class="Bound">l2</a>
+  <a id="1291" href="order-theory.opposite-posets.html#1232" class="Function">leq-opposite-Poset</a> <a id="1310" class="Symbol">=</a>
+    <a id="1316" href="order-theory.preorders.html#1552" class="Function">leq-Preorder</a> <a id="1329" href="order-theory.opposite-posets.html#885" class="Function">preorder-opposite-Poset</a>
+
+  <a id="1356" href="order-theory.opposite-posets.html#1356" class="Function">transitive-leq-opposite-Poset</a> <a id="1386" class="Symbol">:</a>
+    <a id="1392" class="Symbol">(</a><a id="1393" href="order-theory.opposite-posets.html#1393" class="Bound">X</a> <a id="1395" href="order-theory.opposite-posets.html#1395" class="Bound">Y</a> <a id="1397" href="order-theory.opposite-posets.html#1397" class="Bound">Z</a> <a id="1399" class="Symbol">:</a> <a id="1401" href="order-theory.opposite-posets.html#998" class="Function">type-opposite-Poset</a><a id="1420" class="Symbol">)</a> <a id="1422" class="Symbol">→</a>
+    <a id="1428" href="order-theory.opposite-posets.html#1232" class="Function">leq-opposite-Poset</a> <a id="1447" href="order-theory.opposite-posets.html#1395" class="Bound">Y</a> <a id="1449" href="order-theory.opposite-posets.html#1397" class="Bound">Z</a> <a id="1451" class="Symbol">→</a>
+    <a id="1457" href="order-theory.opposite-posets.html#1232" class="Function">leq-opposite-Poset</a> <a id="1476" href="order-theory.opposite-posets.html#1393" class="Bound">X</a> <a id="1478" href="order-theory.opposite-posets.html#1395" class="Bound">Y</a> <a id="1480" class="Symbol">→</a>
+    <a id="1486" href="order-theory.opposite-posets.html#1232" class="Function">leq-opposite-Poset</a> <a id="1505" href="order-theory.opposite-posets.html#1393" class="Bound">X</a> <a id="1507" href="order-theory.opposite-posets.html#1397" class="Bound">Z</a>
+  <a id="1511" href="order-theory.opposite-posets.html#1356" class="Function">transitive-leq-opposite-Poset</a> <a id="1541" class="Symbol">=</a>
+    <a id="1547" href="order-theory.preorders.html#3280" class="Function">transitive-leq-Preorder</a> <a id="1571" href="order-theory.opposite-posets.html#885" class="Function">preorder-opposite-Poset</a>
+
+  <a id="1598" href="order-theory.opposite-posets.html#1598" class="Function">refl-leq-opposite-Poset</a> <a id="1622" class="Symbol">:</a>
+    <a id="1628" class="Symbol">(</a><a id="1629" href="order-theory.opposite-posets.html#1629" class="Bound">X</a> <a id="1631" class="Symbol">:</a> <a id="1633" href="order-theory.opposite-posets.html#998" class="Function">type-opposite-Poset</a><a id="1652" class="Symbol">)</a> <a id="1654" class="Symbol">→</a> <a id="1656" href="order-theory.opposite-posets.html#1232" class="Function">leq-opposite-Poset</a> <a id="1675" href="order-theory.opposite-posets.html#1629" class="Bound">X</a> <a id="1677" href="order-theory.opposite-posets.html#1629" class="Bound">X</a>
+  <a id="1681" href="order-theory.opposite-posets.html#1598" class="Function">refl-leq-opposite-Poset</a> <a id="1705" class="Symbol">=</a>
+    <a id="1711" href="order-theory.preorders.html#3191" class="Function">refl-leq-Preorder</a> <a id="1729" href="order-theory.opposite-posets.html#885" class="Function">preorder-opposite-Poset</a>
+
+  <a id="1756" href="order-theory.opposite-posets.html#1756" class="Function">antisymmetric-leq-opposite-Poset</a> <a id="1789" class="Symbol">:</a>
+    <a id="1795" class="Symbol">(</a><a id="1796" href="order-theory.opposite-posets.html#1796" class="Bound">X</a> <a id="1798" href="order-theory.opposite-posets.html#1798" class="Bound">Y</a> <a id="1800" class="Symbol">:</a> <a id="1802" href="order-theory.opposite-posets.html#998" class="Function">type-opposite-Poset</a><a id="1821" class="Symbol">)</a> <a id="1823" class="Symbol">→</a>
+    <a id="1829" href="order-theory.opposite-posets.html#1232" class="Function">leq-opposite-Poset</a> <a id="1848" href="order-theory.opposite-posets.html#1796" class="Bound">X</a> <a id="1850" href="order-theory.opposite-posets.html#1798" class="Bound">Y</a> <a id="1852" class="Symbol">→</a>
+    <a id="1858" href="order-theory.opposite-posets.html#1232" class="Function">leq-opposite-Poset</a> <a id="1877" href="order-theory.opposite-posets.html#1798" class="Bound">Y</a> <a id="1879" href="order-theory.opposite-posets.html#1796" class="Bound">X</a> <a id="1881" class="Symbol">→</a>
+    <a id="1887" href="order-theory.opposite-posets.html#1796" class="Bound">X</a> <a id="1889" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1891" href="order-theory.opposite-posets.html#1798" class="Bound">Y</a>
+  <a id="1895" href="order-theory.opposite-posets.html#1756" class="Function">antisymmetric-leq-opposite-Poset</a> <a id="1928" href="order-theory.opposite-posets.html#1928" class="Bound">X</a> <a id="1930" href="order-theory.opposite-posets.html#1930" class="Bound">Y</a> <a id="1932" href="order-theory.opposite-posets.html#1932" class="Bound">p</a> <a id="1934" href="order-theory.opposite-posets.html#1934" class="Bound">q</a> <a id="1936" class="Symbol">=</a>
+    <a id="1942" href="order-theory.posets.html#3187" class="Function">antisymmetric-leq-Poset</a> <a id="1966" href="order-theory.opposite-posets.html#857" class="Bound">P</a> <a id="1968" href="order-theory.opposite-posets.html#1928" class="Bound">X</a> <a id="1970" href="order-theory.opposite-posets.html#1930" class="Bound">Y</a> <a id="1972" href="order-theory.opposite-posets.html#1934" class="Bound">q</a> <a id="1974" href="order-theory.opposite-posets.html#1932" class="Bound">p</a>
+
+  <a id="1979" href="order-theory.opposite-posets.html#1979" class="Function">opposite-Poset</a> <a id="1994" class="Symbol">:</a> <a id="1996" href="order-theory.posets.html#1170" class="Function">Poset</a> <a id="2002" href="order-theory.opposite-posets.html#841" class="Bound">l1</a> <a id="2005" href="order-theory.opposite-posets.html#844" class="Bound">l2</a>
+  <a id="2010" href="order-theory.opposite-posets.html#1979" class="Function">opposite-Poset</a> <a id="2025" class="Symbol">=</a>
+    <a id="2031" class="Symbol">(</a> <a id="2033" href="order-theory.opposite-posets.html#885" class="Function">preorder-opposite-Poset</a> <a id="2057" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2059" href="order-theory.opposite-posets.html#1756" class="Function">antisymmetric-leq-opposite-Poset</a><a id="2091" class="Symbol">)</a>
+</pre>
+<h3 id="the-opposite-functorial-action-on-order-preserving-maps-of-posets">The opposite functorial action on order preserving maps of posets</h3>
+<pre class="Agda"><a id="2177" class="Keyword">module</a> <a id="2184" href="order-theory.opposite-posets.html#2184" class="Module">_</a>
+  <a id="2188" class="Symbol">{</a><a id="2189" href="order-theory.opposite-posets.html#2189" class="Bound">l1</a> <a id="2192" href="order-theory.opposite-posets.html#2192" class="Bound">l2</a> <a id="2195" href="order-theory.opposite-posets.html#2195" class="Bound">l3</a> <a id="2198" href="order-theory.opposite-posets.html#2198" class="Bound">l4</a> <a id="2201" class="Symbol">:</a> <a id="2203" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2208" class="Symbol">}</a> <a id="2210" class="Symbol">(</a><a id="2211" href="order-theory.opposite-posets.html#2211" class="Bound">P</a> <a id="2213" class="Symbol">:</a> <a id="2215" href="order-theory.posets.html#1170" class="Function">Poset</a> <a id="2221" href="order-theory.opposite-posets.html#2189" class="Bound">l1</a> <a id="2224" href="order-theory.opposite-posets.html#2192" class="Bound">l2</a><a id="2226" class="Symbol">)</a> <a id="2228" class="Symbol">(</a><a id="2229" href="order-theory.opposite-posets.html#2229" class="Bound">Q</a> <a id="2231" class="Symbol">:</a> <a id="2233" href="order-theory.posets.html#1170" class="Function">Poset</a> <a id="2239" href="order-theory.opposite-posets.html#2195" class="Bound">l3</a> <a id="2242" href="order-theory.opposite-posets.html#2198" class="Bound">l4</a><a id="2244" class="Symbol">)</a>
+  <a id="2248" class="Keyword">where</a>
+
+  <a id="2257" href="order-theory.opposite-posets.html#2257" class="Function">opposite-hom-Poset</a> <a id="2276" class="Symbol">:</a>
+    <a id="2282" href="order-theory.order-preserving-maps-posets.html#1823" class="Function">hom-Poset</a> <a id="2292" href="order-theory.opposite-posets.html#2211" class="Bound">P</a> <a id="2294" href="order-theory.opposite-posets.html#2229" class="Bound">Q</a> <a id="2296" class="Symbol">→</a> <a id="2298" href="order-theory.order-preserving-maps-posets.html#1823" class="Function">hom-Poset</a> <a id="2308" class="Symbol">(</a><a id="2309" href="order-theory.opposite-posets.html#1979" class="Function">opposite-Poset</a> <a id="2324" href="order-theory.opposite-posets.html#2211" class="Bound">P</a><a id="2325" class="Symbol">)</a> <a id="2327" class="Symbol">(</a><a id="2328" href="order-theory.opposite-posets.html#1979" class="Function">opposite-Poset</a> <a id="2343" href="order-theory.opposite-posets.html#2229" class="Bound">Q</a><a id="2344" class="Symbol">)</a>
+  <a id="2348" href="order-theory.opposite-posets.html#2257" class="Function">opposite-hom-Poset</a> <a id="2367" class="Symbol">=</a>
+    <a id="2373" href="order-theory.opposite-preorders.html#1969" class="Function">opposite-hom-Preorder</a> <a id="2395" class="Symbol">(</a><a id="2396" href="order-theory.posets.html#1343" class="Function">preorder-Poset</a> <a id="2411" href="order-theory.opposite-posets.html#2211" class="Bound">P</a><a id="2412" class="Symbol">)</a> <a id="2414" class="Symbol">(</a><a id="2415" href="order-theory.posets.html#1343" class="Function">preorder-Poset</a> <a id="2430" href="order-theory.opposite-posets.html#2229" class="Bound">Q</a><a id="2431" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-opposite-poset-construction-is-a-strict-involution">The opposite poset construction is a strict involution</h3>
+<pre class="Agda"><a id="2521" class="Keyword">module</a> <a id="2528" href="order-theory.opposite-posets.html#2528" class="Module">_</a>
+  <a id="2532" class="Symbol">{</a><a id="2533" href="order-theory.opposite-posets.html#2533" class="Bound">l1</a> <a id="2536" href="order-theory.opposite-posets.html#2536" class="Bound">l2</a> <a id="2539" class="Symbol">:</a> <a id="2541" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2546" class="Symbol">}</a> <a id="2548" class="Symbol">(</a><a id="2549" href="order-theory.opposite-posets.html#2549" class="Bound">P</a> <a id="2551" class="Symbol">:</a> <a id="2553" href="order-theory.posets.html#1170" class="Function">Poset</a> <a id="2559" href="order-theory.opposite-posets.html#2533" class="Bound">l1</a> <a id="2562" href="order-theory.opposite-posets.html#2536" class="Bound">l2</a><a id="2564" class="Symbol">)</a>
+  <a id="2568" class="Keyword">where</a>
+
+  <a id="2577" href="order-theory.opposite-posets.html#2577" class="Function">is-involution-opposite-Poset</a> <a id="2606" class="Symbol">:</a> <a id="2608" href="order-theory.opposite-posets.html#1979" class="Function">opposite-Poset</a> <a id="2623" class="Symbol">(</a><a id="2624" href="order-theory.opposite-posets.html#1979" class="Function">opposite-Poset</a> <a id="2639" href="order-theory.opposite-posets.html#2549" class="Bound">P</a><a id="2640" class="Symbol">)</a> <a id="2642" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2644" href="order-theory.opposite-posets.html#2549" class="Bound">P</a>
+  <a id="2648" href="order-theory.opposite-posets.html#2577" class="Function">is-involution-opposite-Poset</a> <a id="2677" class="Symbol">=</a> <a id="2679" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+
+<a id="2685" class="Keyword">module</a> <a id="2692" href="order-theory.opposite-posets.html#2692" class="Module">_</a>
+  <a id="2696" class="Symbol">{</a><a id="2697" href="order-theory.opposite-posets.html#2697" class="Bound">l1</a> <a id="2700" href="order-theory.opposite-posets.html#2700" class="Bound">l2</a> <a id="2703" href="order-theory.opposite-posets.html#2703" class="Bound">l3</a> <a id="2706" href="order-theory.opposite-posets.html#2706" class="Bound">l4</a> <a id="2709" class="Symbol">:</a> <a id="2711" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2716" class="Symbol">}</a>
+  <a id="2720" class="Symbol">(</a><a id="2721" href="order-theory.opposite-posets.html#2721" class="Bound">P</a> <a id="2723" class="Symbol">:</a> <a id="2725" href="order-theory.posets.html#1170" class="Function">Poset</a> <a id="2731" href="order-theory.opposite-posets.html#2697" class="Bound">l1</a> <a id="2734" href="order-theory.opposite-posets.html#2700" class="Bound">l2</a><a id="2736" class="Symbol">)</a> <a id="2738" class="Symbol">(</a><a id="2739" href="order-theory.opposite-posets.html#2739" class="Bound">Q</a> <a id="2741" class="Symbol">:</a> <a id="2743" href="order-theory.posets.html#1170" class="Function">Poset</a> <a id="2749" href="order-theory.opposite-posets.html#2703" class="Bound">l3</a> <a id="2752" href="order-theory.opposite-posets.html#2706" class="Bound">l4</a><a id="2754" class="Symbol">)</a>
+  <a id="2758" class="Symbol">(</a><a id="2759" href="order-theory.opposite-posets.html#2759" class="Bound">f</a> <a id="2761" class="Symbol">:</a> <a id="2763" href="order-theory.order-preserving-maps-posets.html#1823" class="Function">hom-Poset</a> <a id="2773" href="order-theory.opposite-posets.html#2721" class="Bound">P</a> <a id="2775" href="order-theory.opposite-posets.html#2739" class="Bound">Q</a><a id="2776" class="Symbol">)</a>
+  <a id="2780" class="Keyword">where</a>
+
+  <a id="2789" href="order-theory.opposite-posets.html#2789" class="Function">is-involution-opposite-hom-Poset</a> <a id="2822" class="Symbol">:</a>
+    <a id="2828" href="order-theory.opposite-posets.html#2257" class="Function">opposite-hom-Poset</a>
+      <a id="2853" class="Symbol">(</a> <a id="2855" href="order-theory.opposite-posets.html#1979" class="Function">opposite-Poset</a> <a id="2870" href="order-theory.opposite-posets.html#2721" class="Bound">P</a><a id="2871" class="Symbol">)</a>
+      <a id="2879" class="Symbol">(</a> <a id="2881" href="order-theory.opposite-posets.html#1979" class="Function">opposite-Poset</a> <a id="2896" href="order-theory.opposite-posets.html#2739" class="Bound">Q</a><a id="2897" class="Symbol">)</a>
+      <a id="2905" class="Symbol">(</a> <a id="2907" href="order-theory.opposite-posets.html#2257" class="Function">opposite-hom-Poset</a> <a id="2926" href="order-theory.opposite-posets.html#2721" class="Bound">P</a> <a id="2928" href="order-theory.opposite-posets.html#2739" class="Bound">Q</a> <a id="2930" href="order-theory.opposite-posets.html#2759" class="Bound">f</a><a id="2931" class="Symbol">)</a> <a id="2933" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+    <a id="2939" href="order-theory.opposite-posets.html#2759" class="Bound">f</a>
+  <a id="2943" href="order-theory.opposite-posets.html#2789" class="Function">is-involution-opposite-hom-Poset</a> <a id="2976" class="Symbol">=</a> <a id="2978" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Archimedean property of `ℚ`</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-archimedean-property-of-ℚ">The Archimedean property of <a href="elementary-number-theory.rational-numbers.html#ℚ"><code>ℚ</code></a></h1>
+<pre class="Agda"><a id="44" class="Symbol">{-#</a> <a id="48" class="Keyword">OPTIONS</a> <a id="56" class="Pragma">--lossy-unification</a> <a id="76" class="Symbol">#-}</a>
+
+<a id="81" class="Keyword">module</a> <a id="88" href="elementary-number-theory.archimedean-property-rational-numbers.html" class="Module">elementary-number-theory.archimedean-property-rational-numbers</a> <a id="151" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="207" class="Keyword">open</a> <a id="212" class="Keyword">import</a> <a id="219" href="elementary-number-theory.archimedean-property-integer-fractions.html" class="Module">elementary-number-theory.archimedean-property-integer-fractions</a>
+<a id="283" class="Keyword">open</a> <a id="288" class="Keyword">import</a> <a id="295" href="elementary-number-theory.integer-fractions.html" class="Module">elementary-number-theory.integer-fractions</a>
+<a id="338" class="Keyword">open</a> <a id="343" class="Keyword">import</a> <a id="350" href="elementary-number-theory.integers.html" class="Module">elementary-number-theory.integers</a>
+<a id="384" class="Keyword">open</a> <a id="389" class="Keyword">import</a> <a id="396" href="elementary-number-theory.multiplication-integer-fractions.html" class="Module">elementary-number-theory.multiplication-integer-fractions</a>
+<a id="454" class="Keyword">open</a> <a id="459" class="Keyword">import</a> <a id="466" href="elementary-number-theory.multiplication-rational-numbers.html" class="Module">elementary-number-theory.multiplication-rational-numbers</a>
+<a id="523" class="Keyword">open</a> <a id="528" class="Keyword">import</a> <a id="535" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+<a id="576" class="Keyword">open</a> <a id="581" class="Keyword">import</a> <a id="588" href="elementary-number-theory.positive-rational-numbers.html" class="Module">elementary-number-theory.positive-rational-numbers</a>
+<a id="639" class="Keyword">open</a> <a id="644" class="Keyword">import</a> <a id="651" href="elementary-number-theory.rational-numbers.html" class="Module">elementary-number-theory.rational-numbers</a>
+<a id="693" class="Keyword">open</a> <a id="698" class="Keyword">import</a> <a id="705" href="elementary-number-theory.strict-inequality-rational-numbers.html" class="Module">elementary-number-theory.strict-inequality-rational-numbers</a>
+
+<a id="766" class="Keyword">open</a> <a id="771" class="Keyword">import</a> <a id="778" href="foundation.action-on-identifications-binary-functions.html" class="Module">foundation.action-on-identifications-binary-functions</a>
+<a id="832" class="Keyword">open</a> <a id="837" class="Keyword">import</a> <a id="844" href="foundation.binary-transport.html" class="Module">foundation.binary-transport</a>
+<a id="872" class="Keyword">open</a> <a id="877" class="Keyword">import</a> <a id="884" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="916" class="Keyword">open</a> <a id="921" class="Keyword">import</a> <a id="928" href="foundation.existential-quantification.html" class="Module">foundation.existential-quantification</a>
+<a id="966" class="Keyword">open</a> <a id="971" class="Keyword">import</a> <a id="978" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="1004" class="Keyword">open</a> <a id="1009" class="Keyword">import</a> <a id="1016" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="1053" class="Keyword">open</a> <a id="1058" class="Keyword">import</a> <a id="1065" href="foundation.transport-along-identifications.html" class="Module">foundation.transport-along-identifications</a>
+
+<a id="1109" class="Keyword">open</a> <a id="1114" class="Keyword">import</a> <a id="1121" href="logic.functoriality-existential-quantification.html" class="Module">logic.functoriality-existential-quantification</a>
+</pre>
+
+
+</details>
+
+<h2 id="definition">Definition</h2>
+<p>The
+<strong>Archimedean property</strong>
+of <a href="elementary-number-theory.rational-numbers.html#ℚ"><code>ℚ</code></a> is that for any two
+<a href="elementary-number-theory.rational-numbers.html">rational numbers</a> <code>x y : ℚ</code>, with
+<a href="elementary-number-theory.positive-rational-numbers.html">positive</a> <code>x</code>, there is
+an <code>n : ℕ</code> such that <code>y</code> is less than <code>n</code> as a rational number times <code>x</code>.</p>
+<pre class="Agda"><a id="1573" class="Keyword">opaque</a>
+  <a id="1582" class="Keyword">unfolding</a> <a id="1592" href="elementary-number-theory.positive-rational-numbers.html#2607" class="Function">is-positive-ℚ</a>
+
+  <a id="bound-archimedean-property-ℚ"></a><a id="1609" href="elementary-number-theory.archimedean-property-rational-numbers.html#1609" class="Function">bound-archimedean-property-ℚ</a> <a id="1638" class="Symbol">:</a>
+    <a id="1644" class="Symbol">(</a><a id="1645" href="elementary-number-theory.archimedean-property-rational-numbers.html#1645" class="Bound">x</a> <a id="1647" href="elementary-number-theory.archimedean-property-rational-numbers.html#1647" class="Bound">y</a> <a id="1649" class="Symbol">:</a> <a id="1651" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a><a id="1652" class="Symbol">)</a> <a id="1654" class="Symbol">→</a>
+    <a id="1660" href="elementary-number-theory.positive-rational-numbers.html#2607" class="Function">is-positive-ℚ</a> <a id="1674" href="elementary-number-theory.archimedean-property-rational-numbers.html#1645" class="Bound">x</a> <a id="1676" class="Symbol">→</a>
+    <a id="1682" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1684" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="1686" class="Symbol">(λ</a> <a id="1689" href="elementary-number-theory.archimedean-property-rational-numbers.html#1689" class="Bound">n</a> <a id="1691" class="Symbol">→</a> <a id="1693" href="elementary-number-theory.strict-inequality-rational-numbers.html#3141" class="Function">le-ℚ</a> <a id="1698" href="elementary-number-theory.archimedean-property-rational-numbers.html#1647" class="Bound">y</a> <a id="1700" class="Symbol">(</a><a id="1701" href="elementary-number-theory.rational-numbers.html#3322" class="Function">rational-ℤ</a> <a id="1712" class="Symbol">(</a><a id="1713" href="elementary-number-theory.integers.html#1914" class="Function">int-ℕ</a> <a id="1719" href="elementary-number-theory.archimedean-property-rational-numbers.html#1689" class="Bound">n</a><a id="1720" class="Symbol">)</a> <a id="1722" href="elementary-number-theory.multiplication-rational-numbers.html#2037" class="Function Operator">*ℚ</a> <a id="1725" href="elementary-number-theory.archimedean-property-rational-numbers.html#1645" class="Bound">x</a><a id="1726" class="Symbol">))</a>
+  <a id="1731" href="elementary-number-theory.archimedean-property-rational-numbers.html#1609" class="Function">bound-archimedean-property-ℚ</a> <a id="1760" href="elementary-number-theory.archimedean-property-rational-numbers.html#1760" class="Bound">x</a> <a id="1762" href="elementary-number-theory.archimedean-property-rational-numbers.html#1762" class="Bound">y</a> <a id="1764" href="elementary-number-theory.archimedean-property-rational-numbers.html#1764" class="Bound">pos-x</a> <a id="1770" class="Symbol">=</a>
+    <a id="1776" class="Keyword">let</a>
+      <a id="1786" class="Symbol">(</a><a id="1787" href="elementary-number-theory.archimedean-property-rational-numbers.html#1787" class="Bound">n</a> <a id="1789" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1791" href="elementary-number-theory.archimedean-property-rational-numbers.html#1791" class="Bound">nx&lt;y</a><a id="1795" class="Symbol">)</a> <a id="1797" class="Symbol">=</a>
+        <a id="1807" href="elementary-number-theory.archimedean-property-integer-fractions.html#1337" class="Function">bound-archimedean-property-fraction-ℤ</a>
+          <a id="1855" class="Symbol">(</a> <a id="1857" href="elementary-number-theory.rational-numbers.html#2555" class="Function">fraction-ℚ</a> <a id="1868" href="elementary-number-theory.archimedean-property-rational-numbers.html#1760" class="Bound">x</a><a id="1869" class="Symbol">)</a>
+          <a id="1881" class="Symbol">(</a> <a id="1883" href="elementary-number-theory.rational-numbers.html#2555" class="Function">fraction-ℚ</a> <a id="1894" href="elementary-number-theory.archimedean-property-rational-numbers.html#1762" class="Bound">y</a><a id="1895" class="Symbol">)</a>
+          <a id="1907" class="Symbol">(</a> <a id="1909" href="elementary-number-theory.archimedean-property-rational-numbers.html#1764" class="Bound">pos-x</a><a id="1914" class="Symbol">)</a>
+    <a id="1920" class="Keyword">in</a>
+      <a id="1929" href="elementary-number-theory.archimedean-property-rational-numbers.html#1787" class="Bound">n</a> <a id="1931" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="1939" href="foundation.binary-transport.html#801" class="Function">binary-tr</a>
+        <a id="1957" class="Symbol">(</a> <a id="1959" href="elementary-number-theory.strict-inequality-rational-numbers.html#3141" class="Function">le-ℚ</a><a id="1963" class="Symbol">)</a>
+        <a id="1973" class="Symbol">(</a> <a id="1975" href="elementary-number-theory.rational-numbers.html#6202" class="Function">is-retraction-rational-fraction-ℚ</a> <a id="2009" href="elementary-number-theory.archimedean-property-rational-numbers.html#1762" class="Bound">y</a><a id="2010" class="Symbol">)</a>
+        <a id="2020" class="Symbol">(</a> <a id="2022" href="foundation-core.identity-types.html#6356" class="Function">inv</a>
+          <a id="2036" class="Symbol">(</a> <a id="2038" href="elementary-number-theory.multiplication-rational-numbers.html#12276" class="Function">mul-rational-fraction-ℤ</a>
+            <a id="2074" class="Symbol">(</a> <a id="2076" href="elementary-number-theory.integer-fractions.html#2010" class="Function">in-fraction-ℤ</a> <a id="2090" class="Symbol">(</a><a id="2091" href="elementary-number-theory.integers.html#1914" class="Function">int-ℕ</a> <a id="2097" href="elementary-number-theory.archimedean-property-rational-numbers.html#1787" class="Bound">n</a><a id="2098" class="Symbol">))</a>
+            <a id="2113" class="Symbol">(</a> <a id="2115" href="elementary-number-theory.rational-numbers.html#2555" class="Function">fraction-ℚ</a> <a id="2126" href="elementary-number-theory.archimedean-property-rational-numbers.html#1760" class="Bound">x</a><a id="2127" class="Symbol">))</a> <a id="2130" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+          <a id="2142" href="foundation.action-on-identifications-binary-functions.html#1521" class="Function">ap-binary</a>
+            <a id="2164" class="Symbol">(</a> <a id="2166" href="elementary-number-theory.multiplication-rational-numbers.html#1893" class="Function">mul-ℚ</a><a id="2171" class="Symbol">)</a>
+            <a id="2185" class="Symbol">(</a> <a id="2187" href="elementary-number-theory.rational-numbers.html#6202" class="Function">is-retraction-rational-fraction-ℚ</a> <a id="2221" class="Symbol">(</a><a id="2222" href="elementary-number-theory.rational-numbers.html#3322" class="Function">rational-ℤ</a> <a id="2233" class="Symbol">(</a><a id="2234" href="elementary-number-theory.integers.html#1914" class="Function">int-ℕ</a> <a id="2240" href="elementary-number-theory.archimedean-property-rational-numbers.html#1787" class="Bound">n</a><a id="2241" class="Symbol">)))</a>
+            <a id="2257" class="Symbol">(</a> <a id="2259" href="elementary-number-theory.rational-numbers.html#6202" class="Function">is-retraction-rational-fraction-ℚ</a> <a id="2293" href="elementary-number-theory.archimedean-property-rational-numbers.html#1760" class="Bound">x</a><a id="2294" class="Symbol">))</a>
+        <a id="2305" class="Symbol">(</a> <a id="2307" href="elementary-number-theory.strict-inequality-rational-numbers.html#5666" class="Function">preserves-le-rational-fraction-ℤ</a>
+          <a id="2350" class="Symbol">(</a> <a id="2352" href="elementary-number-theory.rational-numbers.html#2555" class="Function">fraction-ℚ</a> <a id="2363" href="elementary-number-theory.archimedean-property-rational-numbers.html#1762" class="Bound">y</a><a id="2364" class="Symbol">)</a>
+          <a id="2376" class="Symbol">(</a> <a id="2378" href="elementary-number-theory.integer-fractions.html#2010" class="Function">in-fraction-ℤ</a> <a id="2392" class="Symbol">(</a><a id="2393" href="elementary-number-theory.integers.html#1914" class="Function">int-ℕ</a> <a id="2399" href="elementary-number-theory.archimedean-property-rational-numbers.html#1787" class="Bound">n</a><a id="2400" class="Symbol">)</a> <a id="2402" href="elementary-number-theory.multiplication-integer-fractions.html#1725" class="Function Operator">*fraction-ℤ</a> <a id="2414" href="elementary-number-theory.rational-numbers.html#2555" class="Function">fraction-ℚ</a> <a id="2425" href="elementary-number-theory.archimedean-property-rational-numbers.html#1760" class="Bound">x</a><a id="2426" class="Symbol">)</a> <a id="2428" href="elementary-number-theory.archimedean-property-rational-numbers.html#1791" class="Bound">nx&lt;y</a><a id="2432" class="Symbol">)</a>
+
+  <a id="archimedean-property-ℚ"></a><a id="2437" href="elementary-number-theory.archimedean-property-rational-numbers.html#2437" class="Function">archimedean-property-ℚ</a> <a id="2460" class="Symbol">:</a>
+    <a id="2466" class="Symbol">(</a><a id="2467" href="elementary-number-theory.archimedean-property-rational-numbers.html#2467" class="Bound">x</a> <a id="2469" href="elementary-number-theory.archimedean-property-rational-numbers.html#2469" class="Bound">y</a> <a id="2471" class="Symbol">:</a> <a id="2473" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a><a id="2474" class="Symbol">)</a> <a id="2476" class="Symbol">→</a>
+      <a id="2484" href="elementary-number-theory.positive-rational-numbers.html#2607" class="Function">is-positive-ℚ</a> <a id="2498" href="elementary-number-theory.archimedean-property-rational-numbers.html#2467" class="Bound">x</a> <a id="2500" class="Symbol">→</a>
+      <a id="2508" href="foundation.existential-quantification.html#4081" class="Function">exists</a> <a id="2515" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="2517" class="Symbol">(λ</a> <a id="2520" href="elementary-number-theory.archimedean-property-rational-numbers.html#2520" class="Bound">n</a> <a id="2522" class="Symbol">→</a> <a id="2524" href="elementary-number-theory.strict-inequality-rational-numbers.html#3054" class="Function">le-ℚ-Prop</a> <a id="2534" href="elementary-number-theory.archimedean-property-rational-numbers.html#2469" class="Bound">y</a> <a id="2536" class="Symbol">(</a><a id="2537" href="elementary-number-theory.rational-numbers.html#3322" class="Function">rational-ℤ</a> <a id="2548" class="Symbol">(</a><a id="2549" href="elementary-number-theory.integers.html#1914" class="Function">int-ℕ</a> <a id="2555" href="elementary-number-theory.archimedean-property-rational-numbers.html#2520" class="Bound">n</a><a id="2556" class="Symbol">)</a> <a id="2558" href="elementary-number-theory.multiplication-rational-numbers.html#2037" class="Function Operator">*ℚ</a> <a id="2561" href="elementary-number-theory.archimedean-property-rational-numbers.html#2467" class="Bound">x</a><a id="2562" class="Symbol">))</a>
+  <a id="2567" href="elementary-number-theory.archimedean-property-rational-numbers.html#2437" class="Function">archimedean-property-ℚ</a> <a id="2590" href="elementary-number-theory.archimedean-property-rational-numbers.html#2590" class="Bound">x</a> <a id="2592" href="elementary-number-theory.archimedean-property-rational-numbers.html#2592" class="Bound">y</a> <a id="2594" href="elementary-number-theory.archimedean-property-rational-numbers.html#2594" class="Bound">pos-x</a> <a id="2600" class="Symbol">=</a>
+    <a id="2606" href="foundation.propositional-truncations.html#1825" class="Function">unit-trunc-Prop</a> <a id="2622" class="Symbol">(</a><a id="2623" href="elementary-number-theory.archimedean-property-rational-numbers.html#1609" class="Function">bound-archimedean-property-ℚ</a> <a id="2652" href="elementary-number-theory.archimedean-property-rational-numbers.html#2590" class="Bound">x</a> <a id="2654" href="elementary-number-theory.archimedean-property-rational-numbers.html#2592" class="Bound">y</a> <a id="2656" href="elementary-number-theory.archimedean-property-rational-numbers.html#2594" class="Bound">pos-x</a><a id="2661" class="Symbol">)</a>
+</pre>
+<h2 id="corollaries">Corollaries</h2>
+<h3 id="for-any-rational-q-there-exists-a-natural-number-n-with-q-n">For any rational <code>q</code>, there exists a natural number <code>n</code> with <code>q &lt; n</code></h3>
+<pre class="Agda"><a id="2766" class="Keyword">abstract</a>
+  <a id="exists-greater-natural-ℚ"></a><a id="2777" href="elementary-number-theory.archimedean-property-rational-numbers.html#2777" class="Function">exists-greater-natural-ℚ</a> <a id="2802" class="Symbol">:</a>
+    <a id="2808" class="Symbol">(</a><a id="2809" href="elementary-number-theory.archimedean-property-rational-numbers.html#2809" class="Bound">q</a> <a id="2811" class="Symbol">:</a> <a id="2813" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a><a id="2814" class="Symbol">)</a> <a id="2816" class="Symbol">→</a> <a id="2818" href="foundation.existential-quantification.html#4081" class="Function">exists</a> <a id="2825" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="2827" class="Symbol">(λ</a> <a id="2830" href="elementary-number-theory.archimedean-property-rational-numbers.html#2830" class="Bound">n</a> <a id="2832" class="Symbol">→</a> <a id="2834" href="elementary-number-theory.strict-inequality-rational-numbers.html#3054" class="Function">le-ℚ-Prop</a> <a id="2844" href="elementary-number-theory.archimedean-property-rational-numbers.html#2809" class="Bound">q</a> <a id="2846" class="Symbol">(</a><a id="2847" href="elementary-number-theory.rational-numbers.html#3504" class="Function">rational-ℕ</a> <a id="2858" href="elementary-number-theory.archimedean-property-rational-numbers.html#2830" class="Bound">n</a><a id="2859" class="Symbol">))</a>
+  <a id="2864" href="elementary-number-theory.archimedean-property-rational-numbers.html#2777" class="Function">exists-greater-natural-ℚ</a> <a id="2889" href="elementary-number-theory.archimedean-property-rational-numbers.html#2889" class="Bound">q</a> <a id="2891" class="Symbol">=</a>
+    <a id="2897" href="logic.functoriality-existential-quantification.html#2555" class="Function">map-tot-exists</a>
+      <a id="2918" class="Symbol">(</a> <a id="2920" class="Symbol">λ</a> <a id="2922" href="elementary-number-theory.archimedean-property-rational-numbers.html#2922" class="Bound">_</a> <a id="2924" class="Symbol">→</a> <a id="2926" href="foundation-core.transport-along-identifications.html#908" class="Function">tr</a> <a id="2929" class="Symbol">(</a><a id="2930" href="elementary-number-theory.strict-inequality-rational-numbers.html#3141" class="Function">le-ℚ</a> <a id="2935" href="elementary-number-theory.archimedean-property-rational-numbers.html#2889" class="Bound">q</a><a id="2936" class="Symbol">)</a> <a id="2938" class="Symbol">(</a><a id="2939" href="elementary-number-theory.multiplication-rational-numbers.html#4439" class="Function">right-unit-law-mul-ℚ</a> <a id="2960" class="Symbol">_))</a>
+      <a id="2970" class="Symbol">(</a> <a id="2972" href="elementary-number-theory.archimedean-property-rational-numbers.html#2437" class="Function">archimedean-property-ℚ</a> <a id="2995" href="elementary-number-theory.rational-numbers.html#3868" class="Function">one-ℚ</a> <a id="3001" href="elementary-number-theory.archimedean-property-rational-numbers.html#2889" class="Bound">q</a> <a id="3003" class="Symbol">(</a><a id="3004" href="elementary-number-theory.positive-rational-numbers.html#3703" class="Function">is-positive-rational-ℚ⁺</a> <a id="3028" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a><a id="3034" class="Symbol">))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

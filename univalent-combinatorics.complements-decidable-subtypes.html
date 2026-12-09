@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complements of decidable subtypes of finite types</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="complements-of-decidable-subtypes-of-finite-types">Complements of decidable subtypes of finite types</h1>
+<pre class="Agda"><a id="62" class="Keyword">module</a> <a id="69" href="univalent-combinatorics.complements-decidable-subtypes.html" class="Module">univalent-combinatorics.complements-decidable-subtypes</a> <a id="124" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="180" class="Keyword">open</a> <a id="185" class="Keyword">import</a> <a id="192" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="220" class="Keyword">open</a> <a id="225" class="Keyword">import</a> <a id="232" href="logic.complements-decidable-subtypes.html" class="Module">logic.complements-decidable-subtypes</a>
+
+<a id="270" class="Keyword">open</a> <a id="275" class="Keyword">import</a> <a id="282" href="univalent-combinatorics.coproduct-types.html" class="Module">univalent-combinatorics.coproduct-types</a>
+<a id="322" class="Keyword">open</a> <a id="327" class="Keyword">import</a> <a id="334" href="univalent-combinatorics.decidable-subtypes.html" class="Module">univalent-combinatorics.decidable-subtypes</a>
+<a id="377" class="Keyword">open</a> <a id="382" class="Keyword">import</a> <a id="389" href="univalent-combinatorics.equivalences.html" class="Module">univalent-combinatorics.equivalences</a>
+<a id="426" class="Keyword">open</a> <a id="431" class="Keyword">import</a> <a id="438" href="univalent-combinatorics.finite-types.html" class="Module">univalent-combinatorics.finite-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The
+<strong>complement</strong>
+of a
+<a href="univalent-combinatorics.decidable-subtypes.html">decidable subtype of a finite type</a>
+is its <a href="logic.complements-decidable-subtypes.html">complement</a> as a
+<a href="foundation.decidable-subtypes.html">decidable subtype</a> of a type.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="complement-subset-Finite-Type"></a><a id="866" href="univalent-combinatorics.complements-decidable-subtypes.html#866" class="Function">complement-subset-Finite-Type</a> <a id="896" class="Symbol">:</a>
+  <a id="900" class="Symbol">{</a><a id="901" href="univalent-combinatorics.complements-decidable-subtypes.html#901" class="Bound">l1</a> <a id="904" href="univalent-combinatorics.complements-decidable-subtypes.html#904" class="Bound">l2</a> <a id="907" class="Symbol">:</a> <a id="909" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="914" class="Symbol">}</a> <a id="916" class="Symbol">→</a> <a id="918" class="Symbol">(</a><a id="919" href="univalent-combinatorics.complements-decidable-subtypes.html#919" class="Bound">X</a> <a id="921" class="Symbol">:</a> <a id="923" href="univalent-combinatorics.finite-types.html#2943" class="Function">Finite-Type</a> <a id="935" href="univalent-combinatorics.complements-decidable-subtypes.html#901" class="Bound">l1</a><a id="937" class="Symbol">)</a> <a id="939" class="Symbol">→</a> <a id="941" href="univalent-combinatorics.decidable-subtypes.html#1313" class="Function">subset-Finite-Type</a> <a id="960" href="univalent-combinatorics.complements-decidable-subtypes.html#904" class="Bound">l2</a> <a id="963" href="univalent-combinatorics.complements-decidable-subtypes.html#919" class="Bound">X</a> <a id="965" class="Symbol">→</a>
+  <a id="969" href="univalent-combinatorics.decidable-subtypes.html#1313" class="Function">subset-Finite-Type</a> <a id="988" href="univalent-combinatorics.complements-decidable-subtypes.html#904" class="Bound">l2</a> <a id="991" href="univalent-combinatorics.complements-decidable-subtypes.html#919" class="Bound">X</a>
+<a id="993" href="univalent-combinatorics.complements-decidable-subtypes.html#866" class="Function">complement-subset-Finite-Type</a> <a id="1023" class="Symbol">_</a> <a id="1025" class="Symbol">=</a> <a id="1027" href="logic.complements-decidable-subtypes.html#1301" class="Function">complement-decidable-subtype</a>
+
+<a id="1057" class="Keyword">module</a> <a id="1064" href="univalent-combinatorics.complements-decidable-subtypes.html#1064" class="Module">_</a>
+  <a id="1068" class="Symbol">{</a><a id="1069" href="univalent-combinatorics.complements-decidable-subtypes.html#1069" class="Bound">l1</a> <a id="1072" href="univalent-combinatorics.complements-decidable-subtypes.html#1072" class="Bound">l2</a> <a id="1075" class="Symbol">:</a> <a id="1077" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1082" class="Symbol">}</a> <a id="1084" class="Symbol">(</a><a id="1085" href="univalent-combinatorics.complements-decidable-subtypes.html#1085" class="Bound">X</a> <a id="1087" class="Symbol">:</a> <a id="1089" href="univalent-combinatorics.finite-types.html#2943" class="Function">Finite-Type</a> <a id="1101" href="univalent-combinatorics.complements-decidable-subtypes.html#1069" class="Bound">l1</a><a id="1103" class="Symbol">)</a> <a id="1105" class="Symbol">(</a><a id="1106" href="univalent-combinatorics.complements-decidable-subtypes.html#1106" class="Bound">P</a> <a id="1108" class="Symbol">:</a> <a id="1110" href="univalent-combinatorics.decidable-subtypes.html#1313" class="Function">subset-Finite-Type</a> <a id="1129" href="univalent-combinatorics.complements-decidable-subtypes.html#1072" class="Bound">l2</a> <a id="1132" href="univalent-combinatorics.complements-decidable-subtypes.html#1085" class="Bound">X</a><a id="1133" class="Symbol">)</a>
+  <a id="1137" class="Keyword">where</a>
+
+  <a id="1146" href="univalent-combinatorics.complements-decidable-subtypes.html#1146" class="Function">type-complement-subset-Finite-Type</a> <a id="1181" class="Symbol">:</a> <a id="1183" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1186" class="Symbol">(</a><a id="1187" href="univalent-combinatorics.complements-decidable-subtypes.html#1069" class="Bound">l1</a> <a id="1190" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1192" href="univalent-combinatorics.complements-decidable-subtypes.html#1072" class="Bound">l2</a><a id="1194" class="Symbol">)</a>
+  <a id="1198" href="univalent-combinatorics.complements-decidable-subtypes.html#1146" class="Function">type-complement-subset-Finite-Type</a> <a id="1233" class="Symbol">=</a>
+    <a id="1239" href="univalent-combinatorics.decidable-subtypes.html#2278" class="Function">type-subset-Finite-Type</a> <a id="1263" href="univalent-combinatorics.complements-decidable-subtypes.html#1085" class="Bound">X</a> <a id="1265" class="Symbol">(</a><a id="1266" href="univalent-combinatorics.complements-decidable-subtypes.html#866" class="Function">complement-subset-Finite-Type</a> <a id="1296" href="univalent-combinatorics.complements-decidable-subtypes.html#1085" class="Bound">X</a> <a id="1298" href="univalent-combinatorics.complements-decidable-subtypes.html#1106" class="Bound">P</a><a id="1299" class="Symbol">)</a>
+
+  <a id="1304" href="univalent-combinatorics.complements-decidable-subtypes.html#1304" class="Function">inclusion-complement-subset-Finite-Type</a> <a id="1344" class="Symbol">:</a>
+    <a id="1350" href="univalent-combinatorics.complements-decidable-subtypes.html#1146" class="Function">type-complement-subset-Finite-Type</a> <a id="1385" class="Symbol">→</a> <a id="1387" href="univalent-combinatorics.finite-types.html#3019" class="Function">type-Finite-Type</a> <a id="1404" href="univalent-combinatorics.complements-decidable-subtypes.html#1085" class="Bound">X</a>
+  <a id="1408" href="univalent-combinatorics.complements-decidable-subtypes.html#1304" class="Function">inclusion-complement-subset-Finite-Type</a> <a id="1448" class="Symbol">=</a>
+    <a id="1454" href="univalent-combinatorics.decidable-subtypes.html#2373" class="Function">inclusion-subset-Finite-Type</a> <a id="1483" href="univalent-combinatorics.complements-decidable-subtypes.html#1085" class="Bound">X</a> <a id="1485" class="Symbol">(</a><a id="1486" href="univalent-combinatorics.complements-decidable-subtypes.html#866" class="Function">complement-subset-Finite-Type</a> <a id="1516" href="univalent-combinatorics.complements-decidable-subtypes.html#1085" class="Bound">X</a> <a id="1518" href="univalent-combinatorics.complements-decidable-subtypes.html#1106" class="Bound">P</a><a id="1519" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-complement-of-a-decidable-subtype-of-a-finite-type-is-finite">The complement of a decidable subtype of a finite type is finite</h3>
+<pre class="Agda"><a id="1619" class="Keyword">module</a> <a id="1626" href="univalent-combinatorics.complements-decidable-subtypes.html#1626" class="Module">_</a>
+  <a id="1630" class="Symbol">{</a><a id="1631" href="univalent-combinatorics.complements-decidable-subtypes.html#1631" class="Bound">l1</a> <a id="1634" href="univalent-combinatorics.complements-decidable-subtypes.html#1634" class="Bound">l2</a> <a id="1637" class="Symbol">:</a> <a id="1639" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1644" class="Symbol">}</a> <a id="1646" class="Symbol">(</a><a id="1647" href="univalent-combinatorics.complements-decidable-subtypes.html#1647" class="Bound">X</a> <a id="1649" class="Symbol">:</a> <a id="1651" href="univalent-combinatorics.finite-types.html#2943" class="Function">Finite-Type</a> <a id="1663" href="univalent-combinatorics.complements-decidable-subtypes.html#1631" class="Bound">l1</a><a id="1665" class="Symbol">)</a> <a id="1667" class="Symbol">(</a><a id="1668" href="univalent-combinatorics.complements-decidable-subtypes.html#1668" class="Bound">P</a> <a id="1670" class="Symbol">:</a> <a id="1672" href="univalent-combinatorics.decidable-subtypes.html#1313" class="Function">subset-Finite-Type</a> <a id="1691" href="univalent-combinatorics.complements-decidable-subtypes.html#1634" class="Bound">l2</a> <a id="1694" href="univalent-combinatorics.complements-decidable-subtypes.html#1647" class="Bound">X</a><a id="1695" class="Symbol">)</a>
+  <a id="1699" class="Keyword">where</a>
+
+  <a id="1708" href="univalent-combinatorics.complements-decidable-subtypes.html#1708" class="Function">finite-type-complement-subset-Finite-Type</a> <a id="1750" class="Symbol">:</a> <a id="1752" href="univalent-combinatorics.finite-types.html#2943" class="Function">Finite-Type</a> <a id="1764" class="Symbol">(</a><a id="1765" href="univalent-combinatorics.complements-decidable-subtypes.html#1631" class="Bound">l1</a> <a id="1768" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1770" href="univalent-combinatorics.complements-decidable-subtypes.html#1634" class="Bound">l2</a><a id="1772" class="Symbol">)</a>
+  <a id="1776" href="univalent-combinatorics.complements-decidable-subtypes.html#1708" class="Function">finite-type-complement-subset-Finite-Type</a> <a id="1818" class="Symbol">=</a>
+    <a id="1824" href="univalent-combinatorics.decidable-subtypes.html#5309" class="Function">finite-type-subset-Finite-Type</a> <a id="1855" href="univalent-combinatorics.complements-decidable-subtypes.html#1647" class="Bound">X</a> <a id="1857" class="Symbol">(</a><a id="1858" href="univalent-combinatorics.complements-decidable-subtypes.html#866" class="Function">complement-subset-Finite-Type</a> <a id="1888" href="univalent-combinatorics.complements-decidable-subtypes.html#1647" class="Bound">X</a> <a id="1890" href="univalent-combinatorics.complements-decidable-subtypes.html#1668" class="Bound">P</a><a id="1891" class="Symbol">)</a>
+</pre>
+<h3 id="the-coproduct-decomposition-associated-to-a-decidable-subset-of-a-finite-type">The coproduct decomposition associated to a decidable subset of a finite type</h3>
+<p>Every decidable subtype <code>P ⊆ A</code> of a finite type <code>A</code> decomposes <code>A</code> into a
+coproduct <code>A ≃ (P + A∖P)</code>.</p>
+<pre class="Agda"><a id="2092" class="Keyword">module</a> <a id="2099" href="univalent-combinatorics.complements-decidable-subtypes.html#2099" class="Module">_</a>
+  <a id="2103" class="Symbol">{</a><a id="2104" href="univalent-combinatorics.complements-decidable-subtypes.html#2104" class="Bound">l1</a> <a id="2107" href="univalent-combinatorics.complements-decidable-subtypes.html#2107" class="Bound">l2</a> <a id="2110" class="Symbol">:</a> <a id="2112" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2117" class="Symbol">}</a> <a id="2119" class="Symbol">(</a><a id="2120" href="univalent-combinatorics.complements-decidable-subtypes.html#2120" class="Bound">A</a> <a id="2122" class="Symbol">:</a> <a id="2124" href="univalent-combinatorics.finite-types.html#2943" class="Function">Finite-Type</a> <a id="2136" href="univalent-combinatorics.complements-decidable-subtypes.html#2104" class="Bound">l1</a><a id="2138" class="Symbol">)</a> <a id="2140" class="Symbol">(</a><a id="2141" href="univalent-combinatorics.complements-decidable-subtypes.html#2141" class="Bound">P</a> <a id="2143" class="Symbol">:</a> <a id="2145" href="univalent-combinatorics.decidable-subtypes.html#1313" class="Function">subset-Finite-Type</a> <a id="2164" href="univalent-combinatorics.complements-decidable-subtypes.html#2107" class="Bound">l2</a> <a id="2167" href="univalent-combinatorics.complements-decidable-subtypes.html#2120" class="Bound">A</a><a id="2168" class="Symbol">)</a>
+  <a id="2172" class="Keyword">where</a>
+
+  <a id="2181" href="univalent-combinatorics.complements-decidable-subtypes.html#2181" class="Function">equiv-coproduct-decomposition-subset-Finite-Type</a> <a id="2230" class="Symbol">:</a>
+    <a id="2236" href="univalent-combinatorics.finite-types.html#19247" class="Function">equiv-Finite-Type</a>
+      <a id="2260" class="Symbol">(</a> <a id="2262" href="univalent-combinatorics.complements-decidable-subtypes.html#2120" class="Bound">A</a><a id="2263" class="Symbol">)</a>
+      <a id="2271" class="Symbol">(</a> <a id="2273" href="univalent-combinatorics.coproduct-types.html#9105" class="Function">coproduct-Finite-Type</a>
+        <a id="2303" class="Symbol">(</a> <a id="2305" href="univalent-combinatorics.decidable-subtypes.html#5309" class="Function">finite-type-subset-Finite-Type</a> <a id="2336" href="univalent-combinatorics.complements-decidable-subtypes.html#2120" class="Bound">A</a> <a id="2338" href="univalent-combinatorics.complements-decidable-subtypes.html#2141" class="Bound">P</a><a id="2339" class="Symbol">)</a>
+        <a id="2349" class="Symbol">(</a> <a id="2351" href="univalent-combinatorics.complements-decidable-subtypes.html#1708" class="Function">finite-type-complement-subset-Finite-Type</a> <a id="2393" href="univalent-combinatorics.complements-decidable-subtypes.html#2120" class="Bound">A</a> <a id="2395" href="univalent-combinatorics.complements-decidable-subtypes.html#2141" class="Bound">P</a><a id="2396" class="Symbol">))</a>
+  <a id="2401" href="univalent-combinatorics.complements-decidable-subtypes.html#2181" class="Function">equiv-coproduct-decomposition-subset-Finite-Type</a> <a id="2450" class="Symbol">=</a>
+    <a id="2456" href="logic.complements-decidable-subtypes.html#3574" class="Function">equiv-coproduct-decomposition-decidable-subtype</a> <a id="2504" href="univalent-combinatorics.complements-decidable-subtypes.html#2141" class="Bound">P</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

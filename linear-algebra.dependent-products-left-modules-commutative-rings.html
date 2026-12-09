@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dependent products of left modules over commutative rings</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="dependent-products-of-left-modules-over-commutative-rings">Dependent products of left modules over commutative rings</h1>
+<pre class="Agda"><a id="70" class="Keyword">module</a> <a id="77" href="linear-algebra.dependent-products-left-modules-commutative-rings.html" class="Module">linear-algebra.dependent-products-left-modules-commutative-rings</a> <a id="142" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="198" class="Keyword">open</a> <a id="203" class="Keyword">import</a> <a id="210" href="commutative-algebra.commutative-rings.html" class="Module">commutative-algebra.commutative-rings</a>
+
+<a id="249" class="Keyword">open</a> <a id="254" class="Keyword">import</a> <a id="261" href="foundation.function-extensionality.html" class="Module">foundation.function-extensionality</a>
+<a id="296" class="Keyword">open</a> <a id="301" class="Keyword">import</a> <a id="308" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="336" class="Keyword">open</a> <a id="341" class="Keyword">import</a> <a id="348" href="linear-algebra.dependent-products-left-modules-rings.html" class="Module">linear-algebra.dependent-products-left-modules-rings</a>
+<a id="401" class="Keyword">open</a> <a id="406" class="Keyword">import</a> <a id="413" href="linear-algebra.left-modules-commutative-rings.html" class="Module">linear-algebra.left-modules-commutative-rings</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>Given a <a href="commutative-algebra.commutative-rings.html">commutative ring</a> <a href="GelfondSchneider.Gelfond.Conclusion.Nodes.html#R"><code>R</code></a> and a
+family of <a href="linear-algebra.left-modules-commutative-rings.html">left modules</a> <code>Mᵢ</code>
+over <a href="GelfondSchneider.Gelfond.Conclusion.Nodes.html#R"><code>R</code></a> indexed by <code>i : I</code>, the dependent product <code>Π (i : I) Mᵢ</code> is a left
+module over <a href="GelfondSchneider.Gelfond.Conclusion.Nodes.html#R"><code>R</code></a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="761" class="Keyword">module</a> <a id="768" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#768" class="Module">_</a>
+  <a id="772" class="Symbol">{</a><a id="773" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#773" class="Bound">l1</a> <a id="776" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#776" class="Bound">l2</a> <a id="779" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#779" class="Bound">l3</a> <a id="782" class="Symbol">:</a> <a id="784" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="789" class="Symbol">}</a> <a id="791" class="Symbol">(</a><a id="792" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#792" class="Bound">R</a> <a id="794" class="Symbol">:</a> <a id="796" href="commutative-algebra.commutative-rings.html#2155" class="Function">Commutative-Ring</a> <a id="813" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#773" class="Bound">l1</a><a id="815" class="Symbol">)</a> <a id="817" class="Symbol">(</a><a id="818" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#818" class="Bound">I</a> <a id="820" class="Symbol">:</a> <a id="822" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="825" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#776" class="Bound">l2</a><a id="827" class="Symbol">)</a>
+  <a id="831" class="Symbol">(</a><a id="832" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#832" class="Bound">M</a> <a id="834" class="Symbol">:</a> <a id="836" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#818" class="Bound">I</a> <a id="838" class="Symbol">→</a> <a id="840" href="linear-algebra.left-modules-commutative-rings.html#936" class="Function">left-module-Commutative-Ring</a> <a id="869" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#779" class="Bound">l3</a> <a id="872" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#792" class="Bound">R</a><a id="873" class="Symbol">)</a>
+  <a id="877" class="Keyword">where</a>
+
+  <a id="886" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#886" class="Function">Π-left-module-Commutative-Ring</a> <a id="917" class="Symbol">:</a> <a id="919" href="linear-algebra.left-modules-commutative-rings.html#936" class="Function">left-module-Commutative-Ring</a> <a id="948" class="Symbol">(</a><a id="949" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#776" class="Bound">l2</a> <a id="952" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="954" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#779" class="Bound">l3</a><a id="956" class="Symbol">)</a> <a id="958" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#792" class="Bound">R</a>
+  <a id="962" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#886" class="Function">Π-left-module-Commutative-Ring</a> <a id="993" class="Symbol">=</a>
+    <a id="999" href="linear-algebra.dependent-products-left-modules-rings.html#2857" class="Function">Π-left-module-Ring</a> <a id="1018" class="Symbol">(</a><a id="1019" href="commutative-algebra.commutative-rings.html#2315" class="Function">ring-Commutative-Ring</a> <a id="1041" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#792" class="Bound">R</a><a id="1042" class="Symbol">)</a> <a id="1044" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#818" class="Bound">I</a> <a id="1046" href="linear-algebra.dependent-products-left-modules-commutative-rings.html#832" class="Bound">M</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

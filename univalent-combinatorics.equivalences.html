@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equivalences between finite types</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="equivalences-between-finite-types">Equivalences between finite types</h1>
+<pre class="Agda"><a id="46" class="Keyword">module</a> <a id="53" href="univalent-combinatorics.equivalences.html" class="Module">univalent-combinatorics.equivalences</a> <a id="90" class="Keyword">where</a>
+
+<a id="97" class="Keyword">open</a> <a id="102" class="Keyword">import</a> <a id="109" href="foundation.equivalences.html" class="Module">foundation.equivalences</a> <a id="133" class="Keyword">public</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="190" class="Keyword">open</a> <a id="195" class="Keyword">import</a> <a id="202" href="foundation.decidable-types.html" class="Module">foundation.decidable-types</a>
+<a id="229" class="Keyword">open</a> <a id="234" class="Keyword">import</a> <a id="241" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="273" class="Keyword">open</a> <a id="278" class="Keyword">import</a> <a id="285" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="313" class="Keyword">open</a> <a id="318" class="Keyword">import</a> <a id="325" href="univalent-combinatorics.embeddings.html" class="Module">univalent-combinatorics.embeddings</a>
+<a id="360" class="Keyword">open</a> <a id="365" class="Keyword">import</a> <a id="372" href="univalent-combinatorics.finite-types.html" class="Module">univalent-combinatorics.finite-types</a>
+<a id="409" class="Keyword">open</a> <a id="414" class="Keyword">import</a> <a id="421" href="univalent-combinatorics.surjective-maps.html" class="Module">univalent-combinatorics.surjective-maps</a>
+</pre>
+
+
+</details>
+
+<h2 id="properties">Properties</h2>
+<h3 id="for-a-map-between-finite-types-being-an-equivalence-is-decidable">For a map between finite types, being an equivalence is decidable</h3>
+<pre class="Agda"><a id="is-decidable-is-equiv-is-finite"></a><a id="572" href="univalent-combinatorics.equivalences.html#572" class="Function">is-decidable-is-equiv-is-finite</a> <a id="604" class="Symbol">:</a>
+  <a id="608" class="Symbol">{</a><a id="609" href="univalent-combinatorics.equivalences.html#609" class="Bound">l1</a> <a id="612" href="univalent-combinatorics.equivalences.html#612" class="Bound">l2</a> <a id="615" class="Symbol">:</a> <a id="617" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="622" class="Symbol">}</a> <a id="624" class="Symbol">{</a><a id="625" href="univalent-combinatorics.equivalences.html#625" class="Bound">A</a> <a id="627" class="Symbol">:</a> <a id="629" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="632" href="univalent-combinatorics.equivalences.html#609" class="Bound">l1</a><a id="634" class="Symbol">}</a> <a id="636" class="Symbol">{</a><a id="637" href="univalent-combinatorics.equivalences.html#637" class="Bound">B</a> <a id="639" class="Symbol">:</a> <a id="641" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="644" href="univalent-combinatorics.equivalences.html#612" class="Bound">l2</a><a id="646" class="Symbol">}</a> <a id="648" class="Symbol">(</a><a id="649" href="univalent-combinatorics.equivalences.html#649" class="Bound">f</a> <a id="651" class="Symbol">:</a> <a id="653" href="univalent-combinatorics.equivalences.html#625" class="Bound">A</a> <a id="655" class="Symbol">→</a> <a id="657" href="univalent-combinatorics.equivalences.html#637" class="Bound">B</a><a id="658" class="Symbol">)</a> <a id="660" class="Symbol">→</a>
+  <a id="664" href="univalent-combinatorics.finite-types.html#2532" class="Function">is-finite</a> <a id="674" href="univalent-combinatorics.equivalences.html#625" class="Bound">A</a> <a id="676" class="Symbol">→</a> <a id="678" href="univalent-combinatorics.finite-types.html#2532" class="Function">is-finite</a> <a id="688" href="univalent-combinatorics.equivalences.html#637" class="Bound">B</a> <a id="690" class="Symbol">→</a> <a id="692" href="foundation.decidable-types.html#1905" class="Function">is-decidable</a> <a id="705" class="Symbol">(</a><a id="706" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="715" href="univalent-combinatorics.equivalences.html#649" class="Bound">f</a><a id="716" class="Symbol">)</a>
+<a id="718" href="univalent-combinatorics.equivalences.html#572" class="Function">is-decidable-is-equiv-is-finite</a> <a id="750" href="univalent-combinatorics.equivalences.html#750" class="Bound">f</a> <a id="752" href="univalent-combinatorics.equivalences.html#752" class="Bound">HA</a> <a id="755" href="univalent-combinatorics.equivalences.html#755" class="Bound">HB</a> <a id="758" class="Symbol">=</a>
+  <a id="762" href="foundation.decidable-types.html#4983" class="Function">is-decidable-iff</a>
+    <a id="783" class="Symbol">(</a> <a id="785" class="Symbol">λ</a> <a id="787" href="univalent-combinatorics.equivalences.html#787" class="Bound">p</a> <a id="789" class="Symbol">→</a> <a id="791" href="foundation.surjective-maps.html#16624" class="Function">is-equiv-is-emb-is-surjective</a> <a id="821" class="Symbol">(</a><a id="822" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="826" href="univalent-combinatorics.equivalences.html#787" class="Bound">p</a><a id="827" class="Symbol">)</a> <a id="829" class="Symbol">(</a><a id="830" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="834" href="univalent-combinatorics.equivalences.html#787" class="Bound">p</a><a id="835" class="Symbol">))</a>
+    <a id="842" class="Symbol">(</a> <a id="844" class="Symbol">λ</a> <a id="846" href="univalent-combinatorics.equivalences.html#846" class="Bound">K</a> <a id="848" class="Symbol">→</a> <a id="850" href="foundation.dependent-pair-types.html#664" class="InductiveConstructor">pair</a> <a id="855" class="Symbol">(</a><a id="856" href="foundation.surjective-maps.html#9551" class="Function">is-surjective-is-equiv</a> <a id="879" href="univalent-combinatorics.equivalences.html#846" class="Bound">K</a><a id="880" class="Symbol">)</a> <a id="882" class="Symbol">(</a><a id="883" href="foundation-core.equivalences.html#20671" class="Function">is-emb-is-equiv</a> <a id="899" href="univalent-combinatorics.equivalences.html#846" class="Bound">K</a><a id="900" class="Symbol">))</a>
+    <a id="907" class="Symbol">(</a> <a id="909" href="foundation.decidable-types.html#2634" class="Function">is-decidable-product</a>
+      <a id="936" class="Symbol">(</a> <a id="938" href="univalent-combinatorics.surjective-maps.html#1501" class="Function">is-decidable-is-surjective-is-finite</a> <a id="975" href="univalent-combinatorics.equivalences.html#750" class="Bound">f</a> <a id="977" href="univalent-combinatorics.equivalences.html#752" class="Bound">HA</a> <a id="980" href="univalent-combinatorics.equivalences.html#755" class="Bound">HB</a><a id="982" class="Symbol">)</a>
+      <a id="990" class="Symbol">(</a> <a id="992" href="univalent-combinatorics.embeddings.html#1078" class="Function">is-decidable-is-emb-is-finite</a> <a id="1022" href="univalent-combinatorics.equivalences.html#750" class="Bound">f</a> <a id="1024" href="univalent-combinatorics.equivalences.html#752" class="Bound">HA</a> <a id="1027" href="univalent-combinatorics.equivalences.html#755" class="Bound">HB</a><a id="1029" class="Symbol">))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

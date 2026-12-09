@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The multiplicative monoid of nonnegative rational numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-multiplicative-monoid-of-nonnegative-rational-numbers">The multiplicative monoid of nonnegative rational numbers</h1>
+<pre class="Agda"><a id="70" class="Symbol">{-#</a> <a id="74" class="Keyword">OPTIONS</a> <a id="82" class="Pragma">--lossy-unification</a> <a id="102" class="Symbol">#-}</a>
+
+<a id="107" class="Keyword">module</a> <a id="114" href="elementary-number-theory.multiplicative-monoid-of-nonnegative-rational-numbers.html" class="Module">elementary-number-theory.multiplicative-monoid-of-nonnegative-rational-numbers</a> <a id="193" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="249" class="Keyword">open</a> <a id="254" class="Keyword">import</a> <a id="261" href="elementary-number-theory.multiplication-nonnegative-rational-numbers.html" class="Module">elementary-number-theory.multiplication-nonnegative-rational-numbers</a>
+<a id="330" class="Keyword">open</a> <a id="335" class="Keyword">import</a> <a id="342" href="elementary-number-theory.multiplicative-monoid-of-rational-numbers.html" class="Module">elementary-number-theory.multiplicative-monoid-of-rational-numbers</a>
+<a id="409" class="Keyword">open</a> <a id="414" class="Keyword">import</a> <a id="421" href="elementary-number-theory.nonnegative-rational-numbers.html" class="Module">elementary-number-theory.nonnegative-rational-numbers</a>
+
+<a id="476" class="Keyword">open</a> <a id="481" class="Keyword">import</a> <a id="488" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="520" class="Keyword">open</a> <a id="525" class="Keyword">import</a> <a id="532" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="560" class="Keyword">open</a> <a id="565" class="Keyword">import</a> <a id="572" href="group-theory.commutative-monoids.html" class="Module">group-theory.commutative-monoids</a>
+<a id="605" class="Keyword">open</a> <a id="610" class="Keyword">import</a> <a id="617" href="group-theory.monoids.html" class="Module">group-theory.monoids</a>
+<a id="638" class="Keyword">open</a> <a id="643" class="Keyword">import</a> <a id="650" href="group-theory.submonoids-commutative-monoids.html" class="Module">group-theory.submonoids-commutative-monoids</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The type of
+<a href="elementary-number-theory.nonnegative-rational-numbers.html">nonnegative</a>
+<a href="elementary-number-theory.rational-numbers.html">rational numbers</a> equipped with
+<a href="elementary-number-theory.multiplication-nonnegative-rational-numbers.html">multiplication</a>
+is a <a href="group-theory.commutative-monoids.html">commutative monoid</a> with unit
+<a href="elementary-number-theory.nonnegative-rational-numbers.html#one-ℚ⁰⁺"><code>one-ℚ⁰⁺</code></a>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-multiplicative-commutative-monoid-of-nonnegative-rational-numbers">The multiplicative commutative monoid of nonnegative rational numbers</h3>
+<pre class="Agda"><a id="nonnegative-submonoid-commutative-monoid-mul-ℚ"></a><a id="1157" href="elementary-number-theory.multiplicative-monoid-of-nonnegative-rational-numbers.html#1157" class="Function">nonnegative-submonoid-commutative-monoid-mul-ℚ</a> <a id="1204" class="Symbol">:</a>
+  <a id="1208" href="group-theory.submonoids-commutative-monoids.html#1613" class="Function">Commutative-Submonoid</a> <a id="1230" href="Agda.Primitive.html#973" class="Primitive">lzero</a> <a id="1236" href="elementary-number-theory.multiplicative-monoid-of-rational-numbers.html#1443" class="Function">commutative-monoid-mul-ℚ</a>
+<a id="1261" href="elementary-number-theory.multiplicative-monoid-of-nonnegative-rational-numbers.html#1157" class="Function">nonnegative-submonoid-commutative-monoid-mul-ℚ</a> <a id="1308" class="Symbol">=</a>
+  <a id="1312" class="Symbol">(</a> <a id="1314" href="elementary-number-theory.nonnegative-rational-numbers.html#2409" class="Function">is-nonnegative-prop-ℚ</a> <a id="1336" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="1342" href="elementary-number-theory.nonnegative-rational-numbers.html#4764" class="Function">is-nonnegative-one-ℚ</a> <a id="1363" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="1369" class="Symbol">λ</a> <a id="1371" href="elementary-number-theory.multiplicative-monoid-of-nonnegative-rational-numbers.html#1371" class="Bound">_</a> <a id="1373" href="elementary-number-theory.multiplicative-monoid-of-nonnegative-rational-numbers.html#1373" class="Bound">_</a> <a id="1375" class="Symbol">→</a> <a id="1377" href="elementary-number-theory.multiplication-nonnegative-rational-numbers.html#1833" class="Function">is-nonnegative-mul-ℚ</a><a id="1397" class="Symbol">)</a>
+
+<a id="commutative-monoid-mul-ℚ⁰⁺"></a><a id="1400" href="elementary-number-theory.multiplicative-monoid-of-nonnegative-rational-numbers.html#1400" class="Function">commutative-monoid-mul-ℚ⁰⁺</a> <a id="1427" class="Symbol">:</a> <a id="1429" href="group-theory.commutative-monoids.html#1547" class="Function">Commutative-Monoid</a> <a id="1448" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="1454" href="elementary-number-theory.multiplicative-monoid-of-nonnegative-rational-numbers.html#1400" class="Function">commutative-monoid-mul-ℚ⁰⁺</a> <a id="1481" class="Symbol">=</a>
+  <a id="1485" href="group-theory.submonoids-commutative-monoids.html#6718" class="Function">commutative-monoid-Commutative-Submonoid</a>
+    <a id="1530" class="Symbol">(</a> <a id="1532" href="elementary-number-theory.multiplicative-monoid-of-rational-numbers.html#1443" class="Function">commutative-monoid-mul-ℚ</a><a id="1556" class="Symbol">)</a>
+    <a id="1562" class="Symbol">(</a> <a id="1564" href="elementary-number-theory.multiplicative-monoid-of-nonnegative-rational-numbers.html#1157" class="Function">nonnegative-submonoid-commutative-monoid-mul-ℚ</a><a id="1610" class="Symbol">)</a>
+
+<a id="monoid-mul-ℚ⁰⁺"></a><a id="1613" href="elementary-number-theory.multiplicative-monoid-of-nonnegative-rational-numbers.html#1613" class="Function">monoid-mul-ℚ⁰⁺</a> <a id="1628" class="Symbol">:</a> <a id="1630" href="group-theory.monoids.html#890" class="Function">Monoid</a> <a id="1637" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="1643" href="elementary-number-theory.multiplicative-monoid-of-nonnegative-rational-numbers.html#1613" class="Function">monoid-mul-ℚ⁰⁺</a> <a id="1658" class="Symbol">=</a> <a id="1660" href="group-theory.commutative-monoids.html#1714" class="Function">monoid-Commutative-Monoid</a> <a id="1686" href="elementary-number-theory.multiplicative-monoid-of-nonnegative-rational-numbers.html#1400" class="Function">commutative-monoid-mul-ℚ⁰⁺</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

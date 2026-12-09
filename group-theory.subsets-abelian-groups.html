@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subsets of abelian groups</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="subsets-of-abelian-groups">Subsets of abelian groups</h1>
+<pre class="Agda"><a id="38" class="Keyword">module</a> <a id="45" href="group-theory.subsets-abelian-groups.html" class="Module">group-theory.subsets-abelian-groups</a> <a id="81" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="137" class="Keyword">open</a> <a id="142" class="Keyword">import</a> <a id="149" href="foundation.large-locale-of-subtypes.html" class="Module">foundation.large-locale-of-subtypes</a>
+<a id="185" class="Keyword">open</a> <a id="190" class="Keyword">import</a> <a id="197" href="foundation.powersets.html" class="Module">foundation.powersets</a>
+<a id="218" class="Keyword">open</a> <a id="223" class="Keyword">import</a> <a id="230" href="foundation.sets.html" class="Module">foundation.sets</a>
+<a id="246" class="Keyword">open</a> <a id="251" class="Keyword">import</a> <a id="258" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="286" class="Keyword">open</a> <a id="291" class="Keyword">import</a> <a id="298" href="group-theory.abelian-groups.html" class="Module">group-theory.abelian-groups</a>
+<a id="326" class="Keyword">open</a> <a id="331" class="Keyword">import</a> <a id="338" href="group-theory.subsets-groups.html" class="Module">group-theory.subsets-groups</a>
+
+<a id="367" class="Keyword">open</a> <a id="372" class="Keyword">import</a> <a id="379" href="order-theory.large-locales.html" class="Module">order-theory.large-locales</a>
+<a id="406" class="Keyword">open</a> <a id="411" class="Keyword">import</a> <a id="418" href="order-theory.large-posets.html" class="Module">order-theory.large-posets</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>subset</strong> of an <a href="group-theory.abelian-groups.html">abelian group</a> <code>A</code> is a
+<a href="foundation.subtypes.html">subtype</a> of the underlying type of <code>A</code>. The
+<a href="order-theory.large-posets.html">large poset</a> of all subsets of <code>A</code> is called the
+<strong>powerset</strong> of <code>A</code>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-large-locale-of-subsets-of-an-abelian-group">The large locale of subsets of an abelian group</h3>
+<pre class="Agda"><a id="794" class="Keyword">module</a> <a id="801" href="group-theory.subsets-abelian-groups.html#801" class="Module">_</a>
+  <a id="805" class="Symbol">{</a><a id="806" href="group-theory.subsets-abelian-groups.html#806" class="Bound">l1</a> <a id="809" class="Symbol">:</a> <a id="811" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="816" class="Symbol">}</a> <a id="818" class="Symbol">(</a><a id="819" href="group-theory.subsets-abelian-groups.html#819" class="Bound">G</a> <a id="821" class="Symbol">:</a> <a id="823" href="group-theory.abelian-groups.html#2585" class="Function">Ab</a> <a id="826" href="group-theory.subsets-abelian-groups.html#806" class="Bound">l1</a><a id="828" class="Symbol">)</a>
+  <a id="832" class="Keyword">where</a>
+
+  <a id="841" href="group-theory.subsets-abelian-groups.html#841" class="Function">powerset-large-locale-Ab</a> <a id="866" class="Symbol">:</a>
+    <a id="872" href="order-theory.large-locales.html#1051" class="Function">Large-Locale</a> <a id="885" class="Symbol">(λ</a> <a id="888" href="group-theory.subsets-abelian-groups.html#888" class="Bound">l2</a> <a id="891" class="Symbol">→</a> <a id="893" href="group-theory.subsets-abelian-groups.html#806" class="Bound">l1</a> <a id="896" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="898" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="903" href="group-theory.subsets-abelian-groups.html#888" class="Bound">l2</a><a id="905" class="Symbol">)</a> <a id="907" class="Symbol">(λ</a> <a id="910" href="group-theory.subsets-abelian-groups.html#910" class="Bound">l2</a> <a id="913" href="group-theory.subsets-abelian-groups.html#913" class="Bound">l3</a> <a id="916" class="Symbol">→</a> <a id="918" href="group-theory.subsets-abelian-groups.html#806" class="Bound">l1</a> <a id="921" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="923" href="group-theory.subsets-abelian-groups.html#910" class="Bound">l2</a> <a id="926" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="928" href="group-theory.subsets-abelian-groups.html#913" class="Bound">l3</a><a id="930" class="Symbol">)</a> <a id="932" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+  <a id="940" href="group-theory.subsets-abelian-groups.html#841" class="Function">powerset-large-locale-Ab</a> <a id="965" class="Symbol">=</a> <a id="967" href="foundation.large-locale-of-subtypes.html#1106" class="Function">powerset-Large-Locale</a> <a id="989" class="Symbol">(</a><a id="990" href="group-theory.abelian-groups.html#2787" class="Function">type-Ab</a> <a id="998" href="group-theory.subsets-abelian-groups.html#819" class="Bound">G</a><a id="999" class="Symbol">)</a>
+</pre>
+<h3 id="the-large-poset-of-subsets-of-an-abelian-group">The large poset of subsets of an abelian group</h3>
+<pre class="Agda"><a id="1066" class="Keyword">module</a> <a id="1073" href="group-theory.subsets-abelian-groups.html#1073" class="Module">_</a>
+  <a id="1077" class="Symbol">{</a><a id="1078" href="group-theory.subsets-abelian-groups.html#1078" class="Bound">l1</a> <a id="1081" class="Symbol">:</a> <a id="1083" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1088" class="Symbol">}</a> <a id="1090" class="Symbol">(</a><a id="1091" href="group-theory.subsets-abelian-groups.html#1091" class="Bound">G</a> <a id="1093" class="Symbol">:</a> <a id="1095" href="group-theory.abelian-groups.html#2585" class="Function">Ab</a> <a id="1098" href="group-theory.subsets-abelian-groups.html#1078" class="Bound">l1</a><a id="1100" class="Symbol">)</a>
+  <a id="1104" class="Keyword">where</a>
+
+  <a id="1113" href="group-theory.subsets-abelian-groups.html#1113" class="Function">powerset-large-poset-Ab</a> <a id="1137" class="Symbol">:</a>
+    <a id="1143" href="order-theory.large-posets.html#1115" class="Record">Large-Poset</a> <a id="1155" class="Symbol">(λ</a> <a id="1158" href="group-theory.subsets-abelian-groups.html#1158" class="Bound">l2</a> <a id="1161" class="Symbol">→</a> <a id="1163" href="group-theory.subsets-abelian-groups.html#1078" class="Bound">l1</a> <a id="1166" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1168" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1173" href="group-theory.subsets-abelian-groups.html#1158" class="Bound">l2</a><a id="1175" class="Symbol">)</a> <a id="1177" class="Symbol">(λ</a> <a id="1180" href="group-theory.subsets-abelian-groups.html#1180" class="Bound">l2</a> <a id="1183" href="group-theory.subsets-abelian-groups.html#1183" class="Bound">l3</a> <a id="1186" class="Symbol">→</a> <a id="1188" href="group-theory.subsets-abelian-groups.html#1078" class="Bound">l1</a> <a id="1191" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1193" href="group-theory.subsets-abelian-groups.html#1180" class="Bound">l2</a> <a id="1196" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1198" href="group-theory.subsets-abelian-groups.html#1183" class="Bound">l3</a><a id="1200" class="Symbol">)</a>
+  <a id="1204" href="group-theory.subsets-abelian-groups.html#1113" class="Function">powerset-large-poset-Ab</a> <a id="1228" class="Symbol">=</a>
+    <a id="1234" href="order-theory.large-locales.html#1271" class="Function">large-poset-Large-Locale</a> <a id="1259" class="Symbol">(</a><a id="1260" href="group-theory.subsets-abelian-groups.html#841" class="Function">powerset-large-locale-Ab</a> <a id="1285" href="group-theory.subsets-abelian-groups.html#1091" class="Bound">G</a><a id="1286" class="Symbol">)</a>
+</pre>
+<h3 id="subsets-of-abelian-groups_1">Subsets of abelian groups</h3>
+<pre class="Agda"><a id="subset-Ab"></a><a id="1332" href="group-theory.subsets-abelian-groups.html#1332" class="Function">subset-Ab</a> <a id="1342" class="Symbol">:</a>
+  <a id="1346" class="Symbol">(</a><a id="1347" href="group-theory.subsets-abelian-groups.html#1347" class="Bound">l</a> <a id="1349" class="Symbol">:</a> <a id="1351" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1356" class="Symbol">)</a> <a id="1358" class="Symbol">{</a><a id="1359" href="group-theory.subsets-abelian-groups.html#1359" class="Bound">l1</a> <a id="1362" class="Symbol">:</a> <a id="1364" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1369" class="Symbol">}</a> <a id="1371" class="Symbol">(</a><a id="1372" href="group-theory.subsets-abelian-groups.html#1372" class="Bound">A</a> <a id="1374" class="Symbol">:</a> <a id="1376" href="group-theory.abelian-groups.html#2585" class="Function">Ab</a> <a id="1379" href="group-theory.subsets-abelian-groups.html#1359" class="Bound">l1</a><a id="1381" class="Symbol">)</a> <a id="1383" class="Symbol">→</a> <a id="1385" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1388" class="Symbol">(</a><a id="1389" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1394" href="group-theory.subsets-abelian-groups.html#1347" class="Bound">l</a> <a id="1396" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1398" href="group-theory.subsets-abelian-groups.html#1359" class="Bound">l1</a><a id="1400" class="Symbol">)</a>
+<a id="1402" href="group-theory.subsets-abelian-groups.html#1332" class="Function">subset-Ab</a> <a id="1412" href="group-theory.subsets-abelian-groups.html#1412" class="Bound">l</a> <a id="1414" href="group-theory.subsets-abelian-groups.html#1414" class="Bound">A</a> <a id="1416" class="Symbol">=</a> <a id="1418" href="group-theory.subsets-groups.html#1216" class="Function">subset-Group</a> <a id="1431" href="group-theory.subsets-abelian-groups.html#1412" class="Bound">l</a> <a id="1433" class="Symbol">(</a><a id="1434" href="group-theory.abelian-groups.html#2698" class="Function">group-Ab</a> <a id="1443" href="group-theory.subsets-abelian-groups.html#1414" class="Bound">A</a><a id="1444" class="Symbol">)</a>
+
+<a id="is-set-subset-Ab"></a><a id="1447" href="group-theory.subsets-abelian-groups.html#1447" class="Function">is-set-subset-Ab</a> <a id="1464" class="Symbol">:</a>
+  <a id="1468" class="Symbol">(</a><a id="1469" href="group-theory.subsets-abelian-groups.html#1469" class="Bound">l</a> <a id="1471" class="Symbol">:</a> <a id="1473" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1478" class="Symbol">)</a> <a id="1480" class="Symbol">{</a><a id="1481" href="group-theory.subsets-abelian-groups.html#1481" class="Bound">l1</a> <a id="1484" class="Symbol">:</a> <a id="1486" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1491" class="Symbol">}</a> <a id="1493" class="Symbol">(</a><a id="1494" href="group-theory.subsets-abelian-groups.html#1494" class="Bound">A</a> <a id="1496" class="Symbol">:</a> <a id="1498" href="group-theory.abelian-groups.html#2585" class="Function">Ab</a> <a id="1501" href="group-theory.subsets-abelian-groups.html#1481" class="Bound">l1</a><a id="1503" class="Symbol">)</a> <a id="1505" class="Symbol">→</a> <a id="1507" href="foundation-core.sets.html#808" class="Function">is-set</a> <a id="1514" class="Symbol">(</a><a id="1515" href="group-theory.subsets-abelian-groups.html#1332" class="Function">subset-Ab</a> <a id="1525" href="group-theory.subsets-abelian-groups.html#1469" class="Bound">l</a> <a id="1527" href="group-theory.subsets-abelian-groups.html#1494" class="Bound">A</a><a id="1528" class="Symbol">)</a>
+<a id="1530" href="group-theory.subsets-abelian-groups.html#1447" class="Function">is-set-subset-Ab</a> <a id="1547" href="group-theory.subsets-abelian-groups.html#1547" class="Bound">l</a> <a id="1549" href="group-theory.subsets-abelian-groups.html#1549" class="Bound">A</a> <a id="1551" class="Symbol">=</a> <a id="1553" href="group-theory.subsets-groups.html#1364" class="Function">is-set-subset-Group</a> <a id="1573" class="Symbol">(</a><a id="1574" href="group-theory.abelian-groups.html#2698" class="Function">group-Ab</a> <a id="1583" href="group-theory.subsets-abelian-groups.html#1549" class="Bound">A</a><a id="1584" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

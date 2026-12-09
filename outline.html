@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>証明のアウトライン</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="証明のアウトライン">証明のアウトライン</h1>
+<p>Gelfond–Schneider の定理の証明の流れを，数学の言葉で述べる．
+各段階に，それを形式化したモジュールへのリンクを付けた．
+モジュールの構成と補題の名前の詳しい対応は <a href="structure.html">全体の構造</a> にある．</p>
+<p>証明は Waldschmidt, <em>Transcendence Methods</em>（1979）§2.1 の Gelfond の方法に従う．
+ただし，形式化しやすいように次の点を変えている．</p>
+<ul>
+<li>
+<p>複素解析（周回積分，Schwarz の補題の通常の証明，零点の位数）を使わない．
+  整函数を冪級数の係数の列で表し，重み付き $\ell^1$ ノルム $\lVert g\rVert_R := \sum_k \lvert g_k\rvert R^k$ で評価する．</p>
+</li>
+<li>
+<p>「零点の位数が最小になる点を選ぶ」操作を使わない．代わりに，零点の範囲を一段ずつ広げる帰納法にする．</p>
+</li>
+<li>代数的数の共役や特性多項式を使わない．Liouville 型の不等式は，Siegel の補題で作った多項式から示す．</li>
+<li>肯定形の主定理では，代数学の基本定理（多項式の根の存在）を使わない．</li>
+</ul>
+<h2 id="0-主張と記号">0. 主張と記号</h2>
+<p>$E$ を複素指数函数，$\lambda, \beta \in \mathbb{C}$ とし，$\alpha = E(\lambda)$，$\gamma = E(\beta\lambda)$ とおく．
+$\lambda \ne 0$，$\alpha$ と $\beta$ は代数的，$\beta \notin \mathbb{Q}$ とする．</p>
+<ul>
+<li>
+<p><strong>否定形</strong>（<a href="GelfondSchneider.Theorem.html"><code>Theorem</code></a>）：$\gamma$ が代数的だと仮定して矛盾を導く．
+  これで「$f(\gamma) = 0$ なら $f = 0$」が言える（多項式が $0$ かどうかは決定可能なので，$f \ne 0$ から矛盾を出せばよい）．</p>
+</li>
+<li>
+<p><strong>肯定形</strong>（<a href="GelfondSchneider.StrongTheorem.html"><code>StrongTheorem</code></a>）：$f \ne 0$ のとき $\lvert f(\gamma)\rvert &gt; 0$ を示す．
+  $\gamma$ が代数的だと仮定することはできないので，§3 の量的な議論が要る．</p>
+</li>
+</ul>
+<h2 id="1-道具">1. 道具</h2>
+<ul>
+<li>
+<p><strong>指数函数</strong>（<a href="GelfondSchneider.Analysis.Exponential.html"><code>Analysis.Exponential</code></a>）：
+  $E$ は部分和 $\sum_{k&lt;n} z^k/k!$ の極限として指定する．その存在，一意性，加法公式 $E(z + w) = E(z)E(w)$ を示す．
+  証明で使う $E$ の性質は加法公式と，係数の列 $1/k!$ だけである．</p>
+</li>
+<li>
+<p><strong>座標系</strong>（<a href="GelfondSchneider.Gelfond.Coordinates.html"><code>Gelfond.Coordinates</code></a>，<a href="GelfondSchneider.Gelfond.CoordinateArithmetic.html"><code>Gelfond.CoordinateArithmetic</code></a>）：
+  代数的数 $x_1, \ldots, x_m$ の多項式の値を，整数の座標ベクトルで表す仕組み．
+  $x_i$ の整数係数多項式の主係数を $a_i$ とすると，$a_i x_i$ はモニックな整数係数多項式の根なので，
+  単項式 $\prod_i (a_i x_i)^{n_i}$（$n_i &lt; \deg$）の整数係数の一次結合で積が閉じる．
+  積の座標のノルムは $\lVert \mathrm{coord}(xy)\rVert_1 \le C\,\lVert \mathrm{coord}\,x\rVert_1 \lVert \mathrm{coord}\,y\rVert_1$ で抑えられる．
+  生成元は基底でなくてよく，座標から $\mathbb{C}$ への評価だけを使う．</p>
+</li>
+<li>
+<p><strong>Siegel の補題</strong>（<a href="GelfondSchneider.Combinatorics.Siegel.html"><code>Combinatorics.Siegel</code></a>）：
+  未知数が方程式より多い整数係数の一次方程式系は，係数の大きさで抑えられた $0$ でない整数解をもつ（鳩の巣原理）．</p>
+</li>
+<li>
+<p><strong>Liouville 型の不等式</strong>（<a href="GelfondSchneider.Gelfond.Liouville.html"><code>Gelfond.Liouville</code></a>）：
+  座標が小さい元 $\xi$ の値 $\lvert\xi\rvert$ が十分小さければ $\xi = 0$．
+  座標の冪 $1, \xi, \ldots, \xi^D$ に Siegel の補題を使って，$P(\xi) = 0$ となる整数係数の $P \ne 0$ を作る．
+  $P = X^k P'$（$P'(0) \ne 0$）と分けると，$\lvert P'(\xi) - P'(0)\rvert &lt; 1 \le \lvert P'(0)\rvert$ から矛盾が出る．</p>
+</li>
+<li>
+<p><strong>$\ell^1$ 形の Schwarz の補題と Cauchy の不等式</strong>（<a href="GelfondSchneider.Gelfond.Schwarz.html"><code>Gelfond.Schwarz</code></a>）：
+  冪級数 $g$ が点 $\zeta$ で $0$ になれば $g = (z - \zeta)q$ と割れて，$q$ の $\ell^1$ ノルムは $g$ の $\ell^1$ ノルムで抑えられる．
+  これを繰り返すと，多くの零点をもつ冪級数は小さい円の上で小さい，という評価が得られる．</p>
+</li>
+<li>
+<p><strong>Vandermonde 型の一意性</strong>（<a href="GelfondSchneider.Combinatorics.Vandermonde.html"><code>Combinatorics.Vandermonde</code></a>）：
+  互いに離れた節点 $w_1, \ldots, w_n$ について，$\sum_j c_j w_j^t = 0$（$t &lt; n$）なら $c = 0$．</p>
+</li>
+</ul>
+<h2 id="2-否定形の証明gelfond">2. 否定形の証明（<a href="GelfondSchneider.Gelfond.Core.html"><code>Gelfond</code></a>）</h2>
+<p>$\alpha, \beta, \gamma$ がすべて代数的だと仮定して，矛盾を導く．
+$(\alpha, \beta, \gamma)$ の座標系を一つ固定する．</p>
+<h3 id="21-補助函数gelfondauxiliaryseries">2.1 補助函数（<a href="GelfondSchneider.Gelfond.AuxiliarySeries.html"><code>Gelfond.AuxiliarySeries</code></a>）</h3>
+<p>整数 $p(a, b)$（$0 \le a, b \le L$）を係数とする
+$$
+F(z) = \sum_{0 \le a, b \le L} p(a,b)\,E\bigl((a + b\beta)\lambda z\bigr)
+$$
+を考える．加法公式から，$F$ の $t$ 階微分の整数点 $h$ での値を $\lambda^t$ で割ったものは
+$$
+F_t(h) = \sum_{a,b} p(a,b)\,(a + b\beta)^t\,\alpha^{ah}\gamma^{bh}
+$$
+で，これは $\alpha, \beta, \gamma$ の整数係数多項式の値なので，座標系の上で整数の座標をもつ．</p>
+<p>パラメータは，大きな $N$ に対して $L = N^4$，$T = N^6$，$H = N$ と取る（<a href="GelfondSchneider.Gelfond.Parameters.html"><code>Gelfond.Parameters</code></a>）．
+$M \ge N$ についての主張 $(\mathrm{II})_M$ を「$t &lt; M^6$，$h &lt; M$ のすべてで $F_t(h) = 0$」とする．</p>
+<h3 id="22-出発点siegel-の補題gelfondsiegel">2.2 出発点：Siegel の補題（<a href="GelfondSchneider.Gelfond.Siegel.html"><code>Gelfond.Siegel</code></a>）</h3>
+<p>$(\mathrm{II})_N$ の各式 $F_t(h) = 0$ を座標ごとに書くと，未知数 $p(a,b)$ についての整数係数の一次方程式になる．
+未知数は $(L+1)^2 \approx N^8$ 個，方程式は（座標系の次元）$\times N^7$ 個程度なので，$N$ が大きければ未知数のほうが多い．
+Siegel の補題から，$(\mathrm{II})_N$ を満たし，大きさが抑えられた $p \ne 0$ が得られる．</p>
+<h3 id="23-外挿82gelfondextrapolation">2.3 外挿：$(\mathrm{II})_M \Rightarrow (\mathrm{II})_{M+1}$（<a href="GelfondSchneider.Gelfond.Extrapolation.html"><code>Gelfond.Extrapolation</code></a>）</h3>
+<p>$t_1 &lt; (M+1)^6$，$h_1 \le M$ について $F_{t_1}(h_1) = 0$ を示す．次の二つの評価が両立しないことによる．</p>
+<ul>
+<li>
+<p><strong>解析的な上界</strong>：$(\mathrm{II})_M$ から，$F$ の $t_1$ 階微分は $0, 1, \ldots, M-1$ の各点で高い位数の零点をもつ．
+  $\ell^1$ 形の Schwarz の補題（半径 $R = M^3$）と Cauchy の不等式から，$\lvert F_{t_1}(h_1)\rvert$ はおよそ $M^{-2M^7}$ 以下になる．</p>
+</li>
+<li>
+<p><strong>算術的な下界</strong>：$F_{t_1}(h_1)$ は座標の大きさが抑えられた元なので，Liouville 型の不等式から，$0$ でなければある量より大きい．</p>
+</li>
+</ul>
+<p>パラメータの不等式（<a href="GelfondSchneider.Gelfond.Parameters.html"><code>Gelfond.Parameters</code></a>）から，$N$ が大きければ上界が下界より小さくなるので，$F_{t_1}(h_1) = 0$ である．
+この不等式は，自然数の冪の単調性だけで示している．</p>
+<h3 id="24-結論vandermondegelfondconclusion">2.4 結論：Vandermonde（<a href="GelfondSchneider.Gelfond.Conclusion.html"><code>Gelfond.Conclusion</code></a>）</h3>
+<p>外挿を $M = N, \ldots, N^2 - 1$ と繰り返すと $(\mathrm{II})_{N^2}$ が得られる．特に $h = 0$，$t &lt; (L+1)^2 \le N^{12}$ で
+$$
+F_t(0) = \sum_{a,b} p(a,b)\,(a + b\beta)^t = 0 .
+$$
+$\beta \notin \mathbb{Q}$ なので，節点 $a + b\beta$ は互いに等しくない．
+目標が否定形なので，二重否定の中で「等しくない」から「離れている」に移れる．
+Vandermonde 型の一意性から $p = 0$ となり，$p \ne 0$ に矛盾する．</p>
+<p><a href="GelfondSchneider.Gelfond.Core.html"><code>Gelfond.Core</code></a> の <a href="GelfondSchneider.Gelfond.Core.html#gelfond-core"><code>gelfond-core</code></a> がこの流れを組み立てたもので，<a href="GelfondSchneider.Theorem.html"><code>Theorem</code></a> はそこから主定理を導く．</p>
+<h2 id="3-肯定形の証明gelfondapproximate">3. 肯定形の証明（<a href="GelfondSchneider.Gelfond.Approximate.Core.html"><code>Gelfond.Approximate</code></a>）</h2>
+<h3 id="31-簡約">3.1 簡約</h3>
+<p>$f \ne 0$ を固定する．データから計算できる自然数 $Q$ があって，
+$$
+\neg\bigl((Q+1)\lvert f(\gamma)\rvert &lt; 1\bigr)
+$$
+となることを示す（<a href="GelfondSchneider.Gelfond.Approximate.Core.html#gelfond-core-approximate"><code>gelfond-core-approximate</code></a>）．
+実数は位置づけられている（$a &lt; b$ なら任意の $x$ について $a &lt; x$ か $x &lt; b$）ので，$x = (Q+1)\lvert f(\gamma)\rvert$ と $0 &lt; 1$ に使うと，
+$x &lt; 1$ の場合は上の主張に矛盾し，$0 &lt; x$ の場合は $\lvert f(\gamma)\rvert &gt; 0$ が得られる．
+これが <a href="GelfondSchneider.StrongTheorem.html"><code>StrongTheorem</code></a> の組み立てである．</p>
+<p>大事なのは，$Q$ が $\lvert f(\gamma)\rvert$ を知らずに決まることである．
+そのため，否定形の証明で「$\gamma$ は代数的」を使っていた箇所を，すべて誤差つきの議論に置き換える．</p>
+<h3 id="32-近似座標系gelfondapproximatedefinitions">3.2 近似座標系（<a href="GelfondSchneider.Gelfond.Approximate.Definitions.html"><code>Gelfond.Approximate.Definitions</code></a>）</h3>
+<p><strong>近似座標系</strong>とは，§1 の座標系と同じ整数データで，積の構造定数の等式だけが誤差 $\eta$ つきの不等式になったものである．</p>
+<ul>
+<li>$(\alpha, \beta)$ は本当に代数的なので，厳密な座標系を使う．</li>
+<li>
+<p>$\gamma$ については，$f(\gamma)$ が小さいことから，$z = a_f\gamma$ がモニックな多項式の「ほぼ根」であることを使う．
+  欠損は $a_f^{D}\gamma f(\gamma)$ で，これが誤差になる（<a href="GelfondSchneider.Gelfond.Approximate.SingleCoordinates.html"><code>Gelfond.Approximate.SingleCoordinates</code></a>）．</p>
+</li>
+<li>
+<p>二つのテンソル積を取ると，誤差 $\eta = C\lvert f(\gamma)\rvert$ の近似座標系が得られる（<a href="GelfondSchneider.Gelfond.Approximate.Coordinates.html"><code>Gelfond.Approximate.Coordinates</code></a>）．</p>
+</li>
+</ul>
+<p>和と整数倍の値は厳密なまま，積と冪の値には $\eta$ に比例する誤差が乗る（<a href="GelfondSchneider.Gelfond.Approximate.Errors.html"><code>Gelfond.Approximate.Errors</code></a>）．</p>
+<h3 id="33-gelfond-の方法をやり直す">3.3 Gelfond の方法をやり直す</h3>
+<ol>
+<li>
+<p><strong>近似 Liouville</strong>（<a href="GelfondSchneider.Gelfond.Approximate.SmallRoots.html"><code>Gelfond.Approximate.SmallRoots</code></a>，<a href="GelfondSchneider.Gelfond.Approximate.Liouville.html"><code>Gelfond.Approximate.Liouville</code></a>）：
+   座標の小さい元の値が十分小さければ，その値は $\eta$ で抑えられる．
+   出力が入力の誤差によらず $\eta$ だけで決まるので，外挿の各段で値を「$\eta$ 程度」に戻せる．そのため，誤差が段ごとに積み重ならない．</p>
+</li>
+<li>
+<p><strong>Siegel の補題</strong>（<a href="GelfondSchneider.Gelfond.Approximate.Siegel.html"><code>Gelfond.Approximate.Siegel</code></a>）：
+   座標の上では否定形と同じ方程式が厳密に解け，値には誤差が残る．
+   これから最初の段「$t &lt; N^6$，$h &lt; N$ で $\Delta\lvert F_t(h)\rvert \le 1$」を得る．</p>
+</li>
+<li>
+<p><strong>近似零点の Schwarz–Cauchy</strong>（<a href="GelfondSchneider.Gelfond.Approximate.Schwarz.html"><code>Gelfond.Approximate.Schwarz</code></a>）：
+   §1 の割り算の反復に誤差項を持たせ，各点での値が $1/\Delta$ 以下という仮定から冪級数の値を上から抑える．</p>
+</li>
+<li>
+<p><strong>外挿</strong>（<a href="GelfondSchneider.Gelfond.Approximate.Extrapolation.html"><code>Gelfond.Approximate.Extrapolation</code></a>）：
+   3 の上界，否定形と同じパラメータの不等式，近似 Liouville を組み合わせて，段を一つ進める．</p>
+</li>
+<li>
+<p><strong>$h = 0$ での結論</strong>（<a href="GelfondSchneider.Gelfond.Approximate.VanishingAtZero.html"><code>Gelfond.Approximate.VanishingAtZero</code></a>）：
+   $F_t(0) = \sum p(a,b)(a + b\beta)^t$ は $\gamma$ によらない．$(\alpha, \beta)$ の厳密な座標系と Liouville 型の不等式から $F_t(0) = 0$ となり，
+   §2.4 と同じく Vandermonde から $p = 0$ となって矛盾する．</p>
+</li>
+<li>
+<p><strong>精度の選び方</strong>（<a href="GelfondSchneider.Gelfond.Approximate.Precision.html"><code>Gelfond.Approximate.Precision</code></a>）：
+   各段の条件をまとめて満たすように，精度 $\Delta$ と誤差の予算 $\mathcal{E}$ を決める．
+   $Q + 1 := \mathcal{E} \cdot C$ とおけば，$(Q+1)\lvert f(\gamma)\rvert &lt; 1$ のとき $\mathcal{E}\eta &lt; 1$ となり，上の議論がすべて通る．</p>
+</li>
+</ol>
+<p><a href="GelfondSchneider.Gelfond.Approximate.Core.html"><code>Gelfond.Approximate.Core</code></a> の <a href="GelfondSchneider.Gelfond.Approximate.Core.html#gelfond-core-approximate"><code>gelfond-core-approximate</code></a> がこれを組み立てたものである．</p>
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>
+<p>M. Waldschmidt, <em>Transcendence Methods</em>, Queen's Papers in Pure and Applied Mathematics 52（1979），
+  <a href="https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/QueensPaper52.pdf">https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/QueensPaper52.pdf</a>
+  — §2.1 Theorem 2.1.1 pp. 2.1–2.5（証明の全体），Lemma 1.1.2（Liouville），Lemma 1.2.1（Siegel），Lemma 1.3.1（Schwarz）．</p>
+</li>
+<li>
+<p>$\ell^1$ ノルムによる冪級数の評価，特性多項式を使わない Liouville 型の不等式，肯定形のための近似座標系は，このプロジェクトでの構成で，特定の文献には依っていない．</p>
+</li>
+<li>そのほかの文献は <a href="structure.html">全体の構造</a> の §6 にある．</li>
+</ul>
+<footer>Gelfond–Schneider の定理の構成的形式化．<a href="licenses.html#license-this-project">MIT License</a>．第三者の成果物については <a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

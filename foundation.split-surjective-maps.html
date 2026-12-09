@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split surjective maps</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="split-surjective-maps">Split surjective maps</h1>
+<pre class="Agda"><a id="34" class="Keyword">module</a> <a id="41" href="foundation.split-surjective-maps.html" class="Module">foundation.split-surjective-maps</a> <a id="74" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="130" class="Keyword">open</a> <a id="135" class="Keyword">import</a> <a id="142" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="174" class="Keyword">open</a> <a id="179" class="Keyword">import</a> <a id="186" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="214" class="Keyword">open</a> <a id="219" class="Keyword">import</a> <a id="226" href="foundation-core.cartesian-product-types.html" class="Module">foundation-core.cartesian-product-types</a>
+<a id="266" class="Keyword">open</a> <a id="271" class="Keyword">import</a> <a id="278" href="foundation-core.equivalences.html" class="Module">foundation-core.equivalences</a>
+<a id="307" class="Keyword">open</a> <a id="312" class="Keyword">import</a> <a id="319" href="foundation-core.fibers-of-maps.html" class="Module">foundation-core.fibers-of-maps</a>
+<a id="350" class="Keyword">open</a> <a id="355" class="Keyword">import</a> <a id="362" href="foundation-core.function-types.html" class="Module">foundation-core.function-types</a>
+<a id="393" class="Keyword">open</a> <a id="398" class="Keyword">import</a> <a id="405" href="foundation-core.injective-maps.html" class="Module">foundation-core.injective-maps</a>
+<a id="436" class="Keyword">open</a> <a id="441" class="Keyword">import</a> <a id="448" href="foundation-core.retractions.html" class="Module">foundation-core.retractions</a>
+<a id="476" class="Keyword">open</a> <a id="481" class="Keyword">import</a> <a id="488" href="foundation-core.sections.html" class="Module">foundation-core.sections</a>
+<a id="513" class="Keyword">open</a> <a id="518" class="Keyword">import</a> <a id="525" href="foundation-core.type-theoretic-principle-of-choice.html" class="Module">foundation-core.type-theoretic-principle-of-choice</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A map <code>f : A → B</code> is
+<strong>split surjective</strong>
+if we can construct for every <code>b : B</code> an element in the
+<a href="foundation-core.fibers-of-maps.html">fiber</a> of <code>b</code>, meaning an element <code>a : A</code>
+<a href="foundation.structure.html">equipped</a> with an
+<a href="foundation-core.identity-types.html">identification</a> <code>f a ＝ b</code>.</p>
+<h2 id="warning">Warning</h2>
+<p>Note that split surjectivity is the
+<a href="https://en.wikipedia.org/wiki/Curry–Howard_correspondence">Curry–Howard interpretation</a>
+of <a href="foundation.surjective-maps.html">surjectivity</a>. However, this is not a
+<a href="foundation-core.propositions.html">property</a>, and the split surjective maps don't
+fit in a factorization system along with the injective maps.</p>
+<h2 id="definition">Definition</h2>
+<h3 id="split-surjective-maps_1">Split surjective maps</h3>
+<pre class="Agda"><a id="1355" class="Keyword">module</a> <a id="1362" href="foundation.split-surjective-maps.html#1362" class="Module">_</a>
+  <a id="1366" class="Symbol">{</a><a id="1367" href="foundation.split-surjective-maps.html#1367" class="Bound">l1</a> <a id="1370" href="foundation.split-surjective-maps.html#1370" class="Bound">l2</a> <a id="1373" class="Symbol">:</a> <a id="1375" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1380" class="Symbol">}</a> <a id="1382" class="Symbol">{</a><a id="1383" href="foundation.split-surjective-maps.html#1383" class="Bound">A</a> <a id="1385" class="Symbol">:</a> <a id="1387" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1390" href="foundation.split-surjective-maps.html#1367" class="Bound">l1</a><a id="1392" class="Symbol">}</a> <a id="1394" class="Symbol">{</a><a id="1395" href="foundation.split-surjective-maps.html#1395" class="Bound">B</a> <a id="1397" class="Symbol">:</a> <a id="1399" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1402" href="foundation.split-surjective-maps.html#1370" class="Bound">l2</a><a id="1404" class="Symbol">}</a>
+  <a id="1408" class="Keyword">where</a>
+
+  <a id="1417" href="foundation.split-surjective-maps.html#1417" class="Function">is-split-surjective</a> <a id="1437" class="Symbol">:</a> <a id="1439" class="Symbol">(</a><a id="1440" href="foundation.split-surjective-maps.html#1383" class="Bound">A</a> <a id="1442" class="Symbol">→</a> <a id="1444" href="foundation.split-surjective-maps.html#1395" class="Bound">B</a><a id="1445" class="Symbol">)</a> <a id="1447" class="Symbol">→</a> <a id="1449" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1452" class="Symbol">(</a><a id="1453" href="foundation.split-surjective-maps.html#1367" class="Bound">l1</a> <a id="1456" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1458" href="foundation.split-surjective-maps.html#1370" class="Bound">l2</a><a id="1460" class="Symbol">)</a>
+  <a id="1464" href="foundation.split-surjective-maps.html#1417" class="Function">is-split-surjective</a> <a id="1484" href="foundation.split-surjective-maps.html#1484" class="Bound">f</a> <a id="1486" class="Symbol">=</a> <a id="1488" class="Symbol">(</a><a id="1489" href="foundation.split-surjective-maps.html#1489" class="Bound">b</a> <a id="1491" class="Symbol">:</a> <a id="1493" href="foundation.split-surjective-maps.html#1395" class="Bound">B</a><a id="1494" class="Symbol">)</a> <a id="1496" class="Symbol">→</a> <a id="1498" href="foundation-core.fibers-of-maps.html#1013" class="Function">fiber</a> <a id="1504" href="foundation.split-surjective-maps.html#1484" class="Bound">f</a> <a id="1506" href="foundation.split-surjective-maps.html#1489" class="Bound">b</a>
+
+  <a id="1511" href="foundation.split-surjective-maps.html#1511" class="Function">split-surjection</a> <a id="1528" class="Symbol">:</a> <a id="1530" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1533" class="Symbol">(</a><a id="1534" href="foundation.split-surjective-maps.html#1367" class="Bound">l1</a> <a id="1537" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1539" href="foundation.split-surjective-maps.html#1370" class="Bound">l2</a><a id="1541" class="Symbol">)</a>
+  <a id="1545" href="foundation.split-surjective-maps.html#1511" class="Function">split-surjection</a> <a id="1562" class="Symbol">=</a> <a id="1564" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1566" class="Symbol">(</a><a id="1567" href="foundation.split-surjective-maps.html#1383" class="Bound">A</a> <a id="1569" class="Symbol">→</a> <a id="1571" href="foundation.split-surjective-maps.html#1395" class="Bound">B</a><a id="1572" class="Symbol">)</a> <a id="1574" href="foundation.split-surjective-maps.html#1417" class="Function">is-split-surjective</a>
+
+  <a id="1597" href="foundation.split-surjective-maps.html#1597" class="Function">map-split-surjection</a> <a id="1618" class="Symbol">:</a> <a id="1620" href="foundation.split-surjective-maps.html#1511" class="Function">split-surjection</a> <a id="1637" class="Symbol">→</a> <a id="1639" class="Symbol">(</a><a id="1640" href="foundation.split-surjective-maps.html#1383" class="Bound">A</a> <a id="1642" class="Symbol">→</a> <a id="1644" href="foundation.split-surjective-maps.html#1395" class="Bound">B</a><a id="1645" class="Symbol">)</a>
+  <a id="1649" href="foundation.split-surjective-maps.html#1597" class="Function">map-split-surjection</a> <a id="1670" class="Symbol">=</a> <a id="1672" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a>
+
+  <a id="1679" href="foundation.split-surjective-maps.html#1679" class="Function">is-split-surjective-split-surjection</a> <a id="1716" class="Symbol">:</a>
+    <a id="1722" class="Symbol">(</a><a id="1723" href="foundation.split-surjective-maps.html#1723" class="Bound">f</a> <a id="1725" class="Symbol">:</a> <a id="1727" href="foundation.split-surjective-maps.html#1511" class="Function">split-surjection</a><a id="1743" class="Symbol">)</a> <a id="1745" class="Symbol">→</a> <a id="1747" href="foundation.split-surjective-maps.html#1417" class="Function">is-split-surjective</a> <a id="1767" class="Symbol">(</a><a id="1768" href="foundation.split-surjective-maps.html#1597" class="Function">map-split-surjection</a> <a id="1789" href="foundation.split-surjective-maps.html#1723" class="Bound">f</a><a id="1790" class="Symbol">)</a>
+  <a id="1794" href="foundation.split-surjective-maps.html#1679" class="Function">is-split-surjective-split-surjection</a> <a id="1831" class="Symbol">=</a> <a id="1833" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="split-surjections-are-equivalent-to-maps-equipped-with-a-section">Split surjections are equivalent to maps equipped with a section</h3>
+<pre class="Agda"><a id="1935" class="Keyword">module</a> <a id="1942" href="foundation.split-surjective-maps.html#1942" class="Module">_</a>
+  <a id="1946" class="Symbol">{</a><a id="1947" href="foundation.split-surjective-maps.html#1947" class="Bound">l1</a> <a id="1950" href="foundation.split-surjective-maps.html#1950" class="Bound">l2</a> <a id="1953" class="Symbol">:</a> <a id="1955" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1960" class="Symbol">}</a> <a id="1962" class="Symbol">{</a><a id="1963" href="foundation.split-surjective-maps.html#1963" class="Bound">A</a> <a id="1965" class="Symbol">:</a> <a id="1967" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1970" href="foundation.split-surjective-maps.html#1947" class="Bound">l1</a><a id="1972" class="Symbol">}</a> <a id="1974" class="Symbol">{</a><a id="1975" href="foundation.split-surjective-maps.html#1975" class="Bound">B</a> <a id="1977" class="Symbol">:</a> <a id="1979" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1982" href="foundation.split-surjective-maps.html#1950" class="Bound">l2</a><a id="1984" class="Symbol">}</a> <a id="1986" class="Symbol">(</a><a id="1987" href="foundation.split-surjective-maps.html#1987" class="Bound">f</a> <a id="1989" class="Symbol">:</a> <a id="1991" href="foundation.split-surjective-maps.html#1963" class="Bound">A</a> <a id="1993" class="Symbol">→</a> <a id="1995" href="foundation.split-surjective-maps.html#1975" class="Bound">B</a><a id="1996" class="Symbol">)</a>
+  <a id="2000" class="Keyword">where</a>
+
+  <a id="2009" href="foundation.split-surjective-maps.html#2009" class="Function">section-is-split-surjective</a> <a id="2037" class="Symbol">:</a> <a id="2039" href="foundation.split-surjective-maps.html#1417" class="Function">is-split-surjective</a> <a id="2059" href="foundation.split-surjective-maps.html#1987" class="Bound">f</a> <a id="2061" class="Symbol">→</a> <a id="2063" href="foundation-core.sections.html#1373" class="Function">section</a> <a id="2071" href="foundation.split-surjective-maps.html#1987" class="Bound">f</a>
+  <a id="2075" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2079" class="Symbol">(</a><a id="2080" href="foundation.split-surjective-maps.html#2009" class="Function">section-is-split-surjective</a> <a id="2108" href="foundation.split-surjective-maps.html#2108" class="Bound">s</a><a id="2109" class="Symbol">)</a> <a id="2111" class="Symbol">=</a> <a id="2113" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2117" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="2119" href="foundation.split-surjective-maps.html#2108" class="Bound">s</a>
+  <a id="2123" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2127" class="Symbol">(</a><a id="2128" href="foundation.split-surjective-maps.html#2009" class="Function">section-is-split-surjective</a> <a id="2156" href="foundation.split-surjective-maps.html#2156" class="Bound">s</a><a id="2157" class="Symbol">)</a> <a id="2159" class="Symbol">=</a> <a id="2161" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2165" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="2167" href="foundation.split-surjective-maps.html#2156" class="Bound">s</a>
+
+  <a id="2172" href="foundation.split-surjective-maps.html#2172" class="Function">is-split-surjective-section</a> <a id="2200" class="Symbol">:</a> <a id="2202" href="foundation-core.sections.html#1373" class="Function">section</a> <a id="2210" href="foundation.split-surjective-maps.html#1987" class="Bound">f</a> <a id="2212" class="Symbol">→</a> <a id="2214" href="foundation.split-surjective-maps.html#1417" class="Function">is-split-surjective</a> <a id="2234" href="foundation.split-surjective-maps.html#1987" class="Bound">f</a>
+  <a id="2238" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2242" class="Symbol">(</a><a id="2243" href="foundation.split-surjective-maps.html#2172" class="Function">is-split-surjective-section</a> <a id="2271" href="foundation.split-surjective-maps.html#2271" class="Bound">s</a> <a id="2273" href="foundation.split-surjective-maps.html#2273" class="Bound">b</a><a id="2274" class="Symbol">)</a> <a id="2276" class="Symbol">=</a> <a id="2278" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2282" href="foundation.split-surjective-maps.html#2271" class="Bound">s</a> <a id="2284" href="foundation.split-surjective-maps.html#2273" class="Bound">b</a>
+  <a id="2288" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2292" class="Symbol">(</a><a id="2293" href="foundation.split-surjective-maps.html#2172" class="Function">is-split-surjective-section</a> <a id="2321" href="foundation.split-surjective-maps.html#2321" class="Bound">s</a> <a id="2323" href="foundation.split-surjective-maps.html#2323" class="Bound">b</a><a id="2324" class="Symbol">)</a> <a id="2326" class="Symbol">=</a> <a id="2328" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2332" href="foundation.split-surjective-maps.html#2321" class="Bound">s</a> <a id="2334" href="foundation.split-surjective-maps.html#2323" class="Bound">b</a>
+
+  <a id="2339" href="foundation.split-surjective-maps.html#2339" class="Function">equiv-section-is-split-surjective</a> <a id="2373" class="Symbol">:</a> <a id="2375" href="foundation.split-surjective-maps.html#1417" class="Function">is-split-surjective</a> <a id="2395" href="foundation.split-surjective-maps.html#1987" class="Bound">f</a> <a id="2397" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="2399" href="foundation-core.sections.html#1373" class="Function">section</a> <a id="2407" href="foundation.split-surjective-maps.html#1987" class="Bound">f</a>
+  <a id="2411" href="foundation.split-surjective-maps.html#2339" class="Function">equiv-section-is-split-surjective</a> <a id="2445" class="Symbol">=</a> <a id="2447" href="foundation-core.type-theoretic-principle-of-choice.html#2895" class="Function">distributive-Π-Σ</a>
+
+  <a id="2467" href="foundation.split-surjective-maps.html#2467" class="Function">equiv-is-split-surjective-section</a> <a id="2501" class="Symbol">:</a> <a id="2503" href="foundation-core.sections.html#1373" class="Function">section</a> <a id="2511" href="foundation.split-surjective-maps.html#1987" class="Bound">f</a> <a id="2513" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="2515" href="foundation.split-surjective-maps.html#1417" class="Function">is-split-surjective</a> <a id="2535" href="foundation.split-surjective-maps.html#1987" class="Bound">f</a>
+  <a id="2539" href="foundation.split-surjective-maps.html#2467" class="Function">equiv-is-split-surjective-section</a> <a id="2573" class="Symbol">=</a> <a id="2575" href="foundation-core.type-theoretic-principle-of-choice.html#3347" class="Function">inv-distributive-Π-Σ</a>
+</pre>
+<h3 id="a-map-is-an-equivalence-if-and-only-if-it-is-injective-and-split-surjective">A map is an equivalence if and only if it is injective and split surjective</h3>
+<pre class="Agda"><a id="2690" class="Keyword">module</a> <a id="2697" href="foundation.split-surjective-maps.html#2697" class="Module">_</a>
+  <a id="2701" class="Symbol">{</a><a id="2702" href="foundation.split-surjective-maps.html#2702" class="Bound">l1</a> <a id="2705" href="foundation.split-surjective-maps.html#2705" class="Bound">l2</a> <a id="2708" class="Symbol">:</a> <a id="2710" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2715" class="Symbol">}</a> <a id="2717" class="Symbol">{</a><a id="2718" href="foundation.split-surjective-maps.html#2718" class="Bound">X</a> <a id="2720" class="Symbol">:</a> <a id="2722" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2725" href="foundation.split-surjective-maps.html#2702" class="Bound">l1</a><a id="2727" class="Symbol">}</a> <a id="2729" class="Symbol">{</a><a id="2730" href="foundation.split-surjective-maps.html#2730" class="Bound">Y</a> <a id="2732" class="Symbol">:</a> <a id="2734" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2737" href="foundation.split-surjective-maps.html#2705" class="Bound">l2</a><a id="2739" class="Symbol">}</a> <a id="2741" class="Symbol">(</a><a id="2742" href="foundation.split-surjective-maps.html#2742" class="Bound">f</a> <a id="2744" class="Symbol">:</a> <a id="2746" href="foundation.split-surjective-maps.html#2718" class="Bound">X</a> <a id="2748" class="Symbol">→</a> <a id="2750" href="foundation.split-surjective-maps.html#2730" class="Bound">Y</a><a id="2751" class="Symbol">)</a>
+  <a id="2755" class="Keyword">where</a>
+
+  <a id="2764" href="foundation.split-surjective-maps.html#2764" class="Function">retraction-is-split-surjective-is-injective</a> <a id="2808" class="Symbol">:</a>
+    <a id="2814" href="foundation-core.injective-maps.html#1182" class="Function">is-injective</a> <a id="2827" href="foundation.split-surjective-maps.html#2742" class="Bound">f</a> <a id="2829" class="Symbol">→</a> <a id="2831" href="foundation.split-surjective-maps.html#1417" class="Function">is-split-surjective</a> <a id="2851" href="foundation.split-surjective-maps.html#2742" class="Bound">f</a> <a id="2853" class="Symbol">→</a> <a id="2855" href="foundation-core.retractions.html#874" class="Function">retraction</a> <a id="2866" href="foundation.split-surjective-maps.html#2742" class="Bound">f</a>
+  <a id="2870" href="foundation.split-surjective-maps.html#2764" class="Function">retraction-is-split-surjective-is-injective</a> <a id="2914" href="foundation.split-surjective-maps.html#2914" class="Bound">l</a> <a id="2916" href="foundation.split-surjective-maps.html#2916" class="Bound">s</a> <a id="2918" class="Symbol">=</a> <a id="2920" class="Symbol">(</a><a id="2921" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2925" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="2927" href="foundation.split-surjective-maps.html#2916" class="Bound">s</a> <a id="2929" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2931" href="foundation.split-surjective-maps.html#2914" class="Bound">l</a> <a id="2933" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="2935" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2939" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="2941" href="foundation.split-surjective-maps.html#2916" class="Bound">s</a> <a id="2943" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="2945" href="foundation.split-surjective-maps.html#2742" class="Bound">f</a><a id="2946" class="Symbol">)</a>
+
+  <a id="2951" href="foundation.split-surjective-maps.html#2951" class="Function">is-equiv-is-split-surjective-is-injective</a> <a id="2993" class="Symbol">:</a>
+    <a id="2999" href="foundation-core.injective-maps.html#1182" class="Function">is-injective</a> <a id="3012" href="foundation.split-surjective-maps.html#2742" class="Bound">f</a> <a id="3014" class="Symbol">→</a> <a id="3016" href="foundation.split-surjective-maps.html#1417" class="Function">is-split-surjective</a> <a id="3036" href="foundation.split-surjective-maps.html#2742" class="Bound">f</a> <a id="3038" class="Symbol">→</a> <a id="3040" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="3049" href="foundation.split-surjective-maps.html#2742" class="Bound">f</a>
+  <a id="3053" href="foundation.split-surjective-maps.html#2951" class="Function">is-equiv-is-split-surjective-is-injective</a> <a id="3095" href="foundation.split-surjective-maps.html#3095" class="Bound">l</a> <a id="3097" href="foundation.split-surjective-maps.html#3097" class="Bound">s</a> <a id="3099" class="Symbol">=</a>
+    <a id="3105" class="Symbol">(</a> <a id="3107" href="foundation.split-surjective-maps.html#2009" class="Function">section-is-split-surjective</a> <a id="3135" href="foundation.split-surjective-maps.html#2742" class="Bound">f</a> <a id="3137" href="foundation.split-surjective-maps.html#3097" class="Bound">s</a> <a id="3139" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="3147" href="foundation.split-surjective-maps.html#2764" class="Function">retraction-is-split-surjective-is-injective</a> <a id="3191" href="foundation.split-surjective-maps.html#3095" class="Bound">l</a> <a id="3193" href="foundation.split-surjective-maps.html#3097" class="Bound">s</a><a id="3194" class="Symbol">)</a>
+
+  <a id="3199" href="foundation.split-surjective-maps.html#3199" class="Function">is-split-surjective-is-equiv</a> <a id="3228" class="Symbol">:</a> <a id="3230" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="3239" href="foundation.split-surjective-maps.html#2742" class="Bound">f</a> <a id="3241" class="Symbol">→</a> <a id="3243" href="foundation.split-surjective-maps.html#1417" class="Function">is-split-surjective</a> <a id="3263" href="foundation.split-surjective-maps.html#2742" class="Bound">f</a>
+  <a id="3267" href="foundation.split-surjective-maps.html#3199" class="Function">is-split-surjective-is-equiv</a> <a id="3296" class="Symbol">=</a> <a id="3298" href="foundation.split-surjective-maps.html#2172" class="Function">is-split-surjective-section</a> <a id="3326" href="foundation.split-surjective-maps.html#2742" class="Bound">f</a> <a id="3328" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="3330" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a>
+
+  <a id="3337" href="foundation.split-surjective-maps.html#3337" class="Function">is-split-surjective-is-injective-is-equiv</a> <a id="3379" class="Symbol">:</a>
+    <a id="3385" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="3394" href="foundation.split-surjective-maps.html#2742" class="Bound">f</a> <a id="3396" class="Symbol">→</a> <a id="3398" href="foundation-core.injective-maps.html#1182" class="Function">is-injective</a> <a id="3411" href="foundation.split-surjective-maps.html#2742" class="Bound">f</a> <a id="3413" href="foundation-core.cartesian-product-types.html#585" class="Function Operator">×</a> <a id="3415" href="foundation.split-surjective-maps.html#1417" class="Function">is-split-surjective</a> <a id="3435" href="foundation.split-surjective-maps.html#2742" class="Bound">f</a>
+  <a id="3439" href="foundation.split-surjective-maps.html#3337" class="Function">is-split-surjective-is-injective-is-equiv</a> <a id="3481" href="foundation.split-surjective-maps.html#3481" class="Bound">is-equiv-f</a> <a id="3492" class="Symbol">=</a>
+    <a id="3498" class="Symbol">(</a> <a id="3500" href="foundation-core.injective-maps.html#4209" class="Function">is-injective-is-equiv</a> <a id="3522" href="foundation.split-surjective-maps.html#3481" class="Bound">is-equiv-f</a> <a id="3533" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="3541" href="foundation.split-surjective-maps.html#3199" class="Function">is-split-surjective-is-equiv</a> <a id="3570" href="foundation.split-surjective-maps.html#3481" class="Bound">is-equiv-f</a><a id="3580" class="Symbol">)</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="foundation.surjective-maps.html">Surjective maps</a></li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

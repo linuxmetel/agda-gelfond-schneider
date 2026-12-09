@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images of metric spaces under uniformly continuous maps</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="images-of-metric-spaces-under-uniformly-continuous-maps">Images of metric spaces under uniformly continuous maps</h1>
+<pre class="Agda"><a id="68" class="Keyword">module</a> <a id="75" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html" class="Module">metric-spaces.images-uniformly-continuous-maps-metric-spaces</a> <a id="136" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="192" class="Keyword">open</a> <a id="197" class="Keyword">import</a> <a id="204" href="elementary-number-theory.positive-rational-numbers.html" class="Module">elementary-number-theory.positive-rational-numbers</a>
+
+<a id="256" class="Keyword">open</a> <a id="261" class="Keyword">import</a> <a id="268" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="300" class="Keyword">open</a> <a id="305" class="Keyword">import</a> <a id="312" href="foundation.images.html" class="Module">foundation.images</a>
+<a id="330" class="Keyword">open</a> <a id="335" class="Keyword">import</a> <a id="342" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="370" class="Keyword">open</a> <a id="375" class="Keyword">import</a> <a id="382" href="metric-spaces.images-metric-spaces.html" class="Module">metric-spaces.images-metric-spaces</a>
+<a id="417" class="Keyword">open</a> <a id="422" class="Keyword">import</a> <a id="429" href="metric-spaces.maps-metric-spaces.html" class="Module">metric-spaces.maps-metric-spaces</a>
+<a id="462" class="Keyword">open</a> <a id="467" class="Keyword">import</a> <a id="474" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+<a id="502" class="Keyword">open</a> <a id="507" class="Keyword">import</a> <a id="514" href="metric-spaces.modulated-uniformly-continuous-maps-metric-spaces.html" class="Module">metric-spaces.modulated-uniformly-continuous-maps-metric-spaces</a>
+<a id="578" class="Keyword">open</a> <a id="583" class="Keyword">import</a> <a id="590" href="metric-spaces.uniformly-continuous-maps-metric-spaces.html" class="Module">metric-spaces.uniformly-continuous-maps-metric-spaces</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>Given a
+<a href="metric-spaces.uniformly-continuous-maps-metric-spaces.html">uniformly continuous map</a>
+between <a href="metric-spaces.metric-spaces.html">metric spaces</a> <code>f : X → Y</code>, the unit
+map of the <a href="metric-spaces.images-metric-spaces.html">image</a> of <code>f</code> is uniformly
+continuous. Any modulus of uniform continuity for <code>f</code> is a modulus of uniform
+continuity for the unit map of the image.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="1063" class="Keyword">module</a> <a id="1070" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1070" class="Module">_</a>
+  <a id="1074" class="Symbol">{</a><a id="1075" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1075" class="Bound">l1</a> <a id="1078" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1078" class="Bound">l2</a> <a id="1081" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1081" class="Bound">l3</a> <a id="1084" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1084" class="Bound">l4</a> <a id="1087" class="Symbol">:</a> <a id="1089" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1094" class="Symbol">}</a> <a id="1096" class="Symbol">(</a><a id="1097" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1097" class="Bound">X</a> <a id="1099" class="Symbol">:</a> <a id="1101" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1114" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1075" class="Bound">l1</a> <a id="1117" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1078" class="Bound">l2</a><a id="1119" class="Symbol">)</a> <a id="1121" class="Symbol">(</a><a id="1122" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1122" class="Bound">Y</a> <a id="1124" class="Symbol">:</a> <a id="1126" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1139" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1081" class="Bound">l3</a> <a id="1142" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1084" class="Bound">l4</a><a id="1144" class="Symbol">)</a>
+  <a id="1148" class="Symbol">(</a><a id="1149" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1149" class="Bound">f</a> <a id="1151" class="Symbol">:</a> <a id="1153" href="metric-spaces.uniformly-continuous-maps-metric-spaces.html#2734" class="Function">uniformly-continuous-map-Metric-Space</a> <a id="1191" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1097" class="Bound">X</a> <a id="1193" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1122" class="Bound">Y</a><a id="1194" class="Symbol">)</a>
+  <a id="1198" class="Keyword">where</a>
+
+  <a id="1207" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1207" class="Function">im-uniformly-continuous-map-Metric-Space</a> <a id="1248" class="Symbol">:</a> <a id="1250" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1263" class="Symbol">(</a><a id="1264" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1075" class="Bound">l1</a> <a id="1267" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1269" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1081" class="Bound">l3</a><a id="1271" class="Symbol">)</a> <a id="1273" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1084" class="Bound">l4</a>
+  <a id="1278" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1207" class="Function">im-uniformly-continuous-map-Metric-Space</a> <a id="1319" class="Symbol">=</a>
+    <a id="1325" href="metric-spaces.images-metric-spaces.html#749" class="Function">im-Metric-Space</a> <a id="1341" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1097" class="Bound">X</a> <a id="1343" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1122" class="Bound">Y</a> <a id="1345" class="Symbol">(</a><a id="1346" href="metric-spaces.uniformly-continuous-maps-metric-spaces.html#2911" class="Function">map-uniformly-continuous-map-Metric-Space</a> <a id="1388" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1097" class="Bound">X</a> <a id="1390" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1122" class="Bound">Y</a> <a id="1392" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1149" class="Bound">f</a><a id="1393" class="Symbol">)</a>
+
+  <a id="1398" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1398" class="Function">map-unit-im-uniformly-continuous-map-Metric-Space</a> <a id="1448" class="Symbol">:</a>
+    <a id="1454" href="metric-spaces.maps-metric-spaces.html#859" class="Function">map-Metric-Space</a> <a id="1471" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1097" class="Bound">X</a> <a id="1473" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1207" class="Function">im-uniformly-continuous-map-Metric-Space</a>
+  <a id="1516" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1398" class="Function">map-unit-im-uniformly-continuous-map-Metric-Space</a> <a id="1566" class="Symbol">=</a>
+    <a id="1572" href="foundation.images.html#1894" class="Function">map-unit-im</a> <a id="1584" class="Symbol">(</a><a id="1585" href="metric-spaces.uniformly-continuous-maps-metric-spaces.html#2911" class="Function">map-uniformly-continuous-map-Metric-Space</a> <a id="1627" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1097" class="Bound">X</a> <a id="1629" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1122" class="Bound">Y</a> <a id="1631" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1149" class="Bound">f</a><a id="1632" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="any-modulus-of-uniform-continuity-for-a-map-is-a-modulus-of-uniform-continuity-for-the-unit-map-of-its-image">Any modulus of uniform continuity for a map is a modulus of uniform continuity for the unit map of its image</h3>
+<pre class="Agda"><a id="1776" class="Keyword">module</a> <a id="1783" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1783" class="Module">_</a>
+  <a id="1787" class="Symbol">{</a><a id="1788" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1788" class="Bound">l1</a> <a id="1791" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1791" class="Bound">l2</a> <a id="1794" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1794" class="Bound">l3</a> <a id="1797" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1797" class="Bound">l4</a> <a id="1800" class="Symbol">:</a> <a id="1802" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1807" class="Symbol">}</a> <a id="1809" class="Symbol">(</a><a id="1810" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1810" class="Bound">X</a> <a id="1812" class="Symbol">:</a> <a id="1814" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1827" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1788" class="Bound">l1</a> <a id="1830" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1791" class="Bound">l2</a><a id="1832" class="Symbol">)</a> <a id="1834" class="Symbol">(</a><a id="1835" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1835" class="Bound">Y</a> <a id="1837" class="Symbol">:</a> <a id="1839" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1852" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1794" class="Bound">l3</a> <a id="1855" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1797" class="Bound">l4</a><a id="1857" class="Symbol">)</a>
+  <a id="1861" class="Symbol">(</a><a id="1862" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1862" class="Bound">f</a> <a id="1864" class="Symbol">:</a> <a id="1866" href="metric-spaces.maps-metric-spaces.html#859" class="Function">map-Metric-Space</a> <a id="1883" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1810" class="Bound">X</a> <a id="1885" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1835" class="Bound">Y</a><a id="1886" class="Symbol">)</a>
+  <a id="1890" class="Keyword">where</a>
+
+  <a id="1899" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1899" class="Function">is-modulus-of-uniform-continuity-map-unit-im-modulus-of-uniform-continuity-map-Metric-Space</a> <a id="1991" class="Symbol">:</a>
+    <a id="1997" class="Symbol">{</a><a id="1998" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1998" class="Bound">μ</a> <a id="2000" class="Symbol">:</a> <a id="2002" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a> <a id="2005" class="Symbol">→</a> <a id="2007" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a><a id="2009" class="Symbol">}</a> <a id="2011" class="Symbol">→</a>
+    <a id="2017" href="metric-spaces.modulated-uniformly-continuous-maps-metric-spaces.html#2418" class="Function">is-modulus-of-uniform-continuity-map-Metric-Space</a> <a id="2067" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1810" class="Bound">X</a> <a id="2069" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1835" class="Bound">Y</a> <a id="2071" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1862" class="Bound">f</a> <a id="2073" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1998" class="Bound">μ</a> <a id="2075" class="Symbol">→</a>
+    <a id="2081" href="metric-spaces.modulated-uniformly-continuous-maps-metric-spaces.html#2418" class="Function">is-modulus-of-uniform-continuity-map-Metric-Space</a>
+      <a id="2137" class="Symbol">(</a> <a id="2139" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1810" class="Bound">X</a><a id="2140" class="Symbol">)</a>
+      <a id="2148" class="Symbol">(</a> <a id="2150" href="metric-spaces.images-metric-spaces.html#749" class="Function">im-Metric-Space</a> <a id="2166" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1810" class="Bound">X</a> <a id="2168" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1835" class="Bound">Y</a> <a id="2170" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1862" class="Bound">f</a><a id="2171" class="Symbol">)</a>
+      <a id="2179" class="Symbol">(</a> <a id="2181" href="foundation.images.html#1894" class="Function">map-unit-im</a> <a id="2193" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1862" class="Bound">f</a><a id="2194" class="Symbol">)</a>
+      <a id="2202" class="Symbol">(</a> <a id="2204" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1998" class="Bound">μ</a><a id="2205" class="Symbol">)</a>
+  <a id="2209" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1899" class="Function">is-modulus-of-uniform-continuity-map-unit-im-modulus-of-uniform-continuity-map-Metric-Space</a>
+    <a id="2305" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2305" class="Bound">is-modulus-μ</a> <a id="2318" class="Symbol">=</a> <a id="2320" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2305" class="Bound">is-modulus-μ</a>
+</pre>
+<h3 id="the-unit-map-of-a-uniformly-continuous-map-is-uniformly-continuous">The unit map of a uniformly continuous map is uniformly continuous</h3>
+<pre class="Agda"><a id="2418" class="Keyword">module</a> <a id="2425" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2425" class="Module">_</a>
+  <a id="2429" class="Symbol">{</a><a id="2430" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2430" class="Bound">l1</a> <a id="2433" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2433" class="Bound">l2</a> <a id="2436" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2436" class="Bound">l3</a> <a id="2439" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2439" class="Bound">l4</a> <a id="2442" class="Symbol">:</a> <a id="2444" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2449" class="Symbol">}</a> <a id="2451" class="Symbol">(</a><a id="2452" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2452" class="Bound">X</a> <a id="2454" class="Symbol">:</a> <a id="2456" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="2469" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2430" class="Bound">l1</a> <a id="2472" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2433" class="Bound">l2</a><a id="2474" class="Symbol">)</a> <a id="2476" class="Symbol">(</a><a id="2477" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2477" class="Bound">Y</a> <a id="2479" class="Symbol">:</a> <a id="2481" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="2494" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2436" class="Bound">l3</a> <a id="2497" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2439" class="Bound">l4</a><a id="2499" class="Symbol">)</a>
+  <a id="2503" class="Symbol">(</a><a id="2504" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2504" class="Bound">f</a> <a id="2506" class="Symbol">:</a> <a id="2508" href="metric-spaces.uniformly-continuous-maps-metric-spaces.html#2734" class="Function">uniformly-continuous-map-Metric-Space</a> <a id="2546" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2452" class="Bound">X</a> <a id="2548" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2477" class="Bound">Y</a><a id="2549" class="Symbol">)</a>
+  <a id="2553" class="Keyword">where</a>
+
+  <a id="2562" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2562" class="Function">is-uniformly-continuous-map-unit-im-Metric-Space</a> <a id="2611" class="Symbol">:</a>
+    <a id="2617" href="metric-spaces.uniformly-continuous-maps-metric-spaces.html#2396" class="Function">is-uniformly-continuous-map-Metric-Space</a>
+      <a id="2664" class="Symbol">(</a> <a id="2666" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2452" class="Bound">X</a><a id="2667" class="Symbol">)</a>
+      <a id="2675" class="Symbol">(</a> <a id="2677" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1207" class="Function">im-uniformly-continuous-map-Metric-Space</a> <a id="2718" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2452" class="Bound">X</a> <a id="2720" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2477" class="Bound">Y</a> <a id="2722" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2504" class="Bound">f</a><a id="2723" class="Symbol">)</a>
+      <a id="2731" class="Symbol">(</a> <a id="2733" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1398" class="Function">map-unit-im-uniformly-continuous-map-Metric-Space</a> <a id="2783" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2452" class="Bound">X</a> <a id="2785" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2477" class="Bound">Y</a> <a id="2787" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2504" class="Bound">f</a><a id="2788" class="Symbol">)</a>
+  <a id="2792" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2562" class="Function">is-uniformly-continuous-map-unit-im-Metric-Space</a> <a id="2841" class="Symbol">=</a>
+    <a id="2847" href="metric-spaces.uniformly-continuous-maps-metric-spaces.html#3077" class="Function">is-uniformly-continuous-map-uniformly-continuous-map-Metric-Space</a> <a id="2913" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2452" class="Bound">X</a> <a id="2915" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2477" class="Bound">Y</a> <a id="2917" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2504" class="Bound">f</a>
+
+  <a id="2922" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2922" class="Function">uniformly-continuous-map-unit-im-Metric-Space</a> <a id="2968" class="Symbol">:</a>
+    <a id="2974" href="metric-spaces.uniformly-continuous-maps-metric-spaces.html#2734" class="Function">uniformly-continuous-map-Metric-Space</a>
+      <a id="3018" class="Symbol">(</a> <a id="3020" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2452" class="Bound">X</a><a id="3021" class="Symbol">)</a>
+      <a id="3029" class="Symbol">(</a> <a id="3031" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1207" class="Function">im-uniformly-continuous-map-Metric-Space</a> <a id="3072" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2452" class="Bound">X</a> <a id="3074" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2477" class="Bound">Y</a> <a id="3076" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2504" class="Bound">f</a><a id="3077" class="Symbol">)</a>
+  <a id="3081" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2922" class="Function">uniformly-continuous-map-unit-im-Metric-Space</a> <a id="3127" class="Symbol">=</a>
+    <a id="3133" class="Symbol">(</a> <a id="3135" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#1398" class="Function">map-unit-im-uniformly-continuous-map-Metric-Space</a> <a id="3185" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2452" class="Bound">X</a> <a id="3187" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2477" class="Bound">Y</a> <a id="3189" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2504" class="Bound">f</a> <a id="3191" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="3199" href="metric-spaces.images-uniformly-continuous-maps-metric-spaces.html#2562" class="Function">is-uniformly-continuous-map-unit-im-Metric-Space</a><a id="3247" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top elements in preorders</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="top-elements-in-preorders">Top elements in preorders</h1>
+<pre class="Agda"><a id="38" class="Keyword">module</a> <a id="45" href="order-theory.top-elements-preorders.html" class="Module">order-theory.top-elements-preorders</a> <a id="81" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="137" class="Keyword">open</a> <a id="142" class="Keyword">import</a> <a id="149" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="181" class="Keyword">open</a> <a id="186" class="Keyword">import</a> <a id="193" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="236" class="Keyword">open</a> <a id="241" class="Keyword">import</a> <a id="248" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="272" class="Keyword">open</a> <a id="277" class="Keyword">import</a> <a id="284" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="312" class="Keyword">open</a> <a id="317" class="Keyword">import</a> <a id="324" href="order-theory.preorders.html" class="Module">order-theory.preorders</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A
+<strong>largest element</strong>
+in a <a href="order-theory.preorders.html">preorder</a> <code>P</code> is an element <code>t</code> such that
+<code>x ≤ t</code> holds for every <code>x : P</code>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="646" class="Keyword">module</a> <a id="653" href="order-theory.top-elements-preorders.html#653" class="Module">_</a>
+  <a id="657" class="Symbol">{</a><a id="658" href="order-theory.top-elements-preorders.html#658" class="Bound">l1</a> <a id="661" href="order-theory.top-elements-preorders.html#661" class="Bound">l2</a> <a id="664" class="Symbol">:</a> <a id="666" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="671" class="Symbol">}</a> <a id="673" class="Symbol">(</a><a id="674" href="order-theory.top-elements-preorders.html#674" class="Bound">X</a> <a id="676" class="Symbol">:</a> <a id="678" href="order-theory.preorders.html#1215" class="Function">Preorder</a> <a id="687" href="order-theory.top-elements-preorders.html#658" class="Bound">l1</a> <a id="690" href="order-theory.top-elements-preorders.html#661" class="Bound">l2</a><a id="692" class="Symbol">)</a>
+  <a id="696" class="Keyword">where</a>
+
+  <a id="705" href="order-theory.top-elements-preorders.html#705" class="Function">is-top-element-prop-Preorder</a> <a id="734" class="Symbol">:</a> <a id="736" href="order-theory.preorders.html#1415" class="Function">type-Preorder</a> <a id="750" href="order-theory.top-elements-preorders.html#674" class="Bound">X</a> <a id="752" class="Symbol">→</a> <a id="754" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="759" class="Symbol">(</a><a id="760" href="order-theory.top-elements-preorders.html#658" class="Bound">l1</a> <a id="763" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="765" href="order-theory.top-elements-preorders.html#661" class="Bound">l2</a><a id="767" class="Symbol">)</a>
+  <a id="771" href="order-theory.top-elements-preorders.html#705" class="Function">is-top-element-prop-Preorder</a> <a id="800" href="order-theory.top-elements-preorders.html#800" class="Bound">x</a> <a id="802" class="Symbol">=</a>
+    <a id="808" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a> <a id="815" class="Symbol">(</a><a id="816" href="order-theory.preorders.html#1415" class="Function">type-Preorder</a> <a id="830" href="order-theory.top-elements-preorders.html#674" class="Bound">X</a><a id="831" class="Symbol">)</a> <a id="833" class="Symbol">(λ</a> <a id="836" href="order-theory.top-elements-preorders.html#836" class="Bound">y</a> <a id="838" class="Symbol">→</a> <a id="840" href="order-theory.preorders.html#1464" class="Function">leq-prop-Preorder</a> <a id="858" href="order-theory.top-elements-preorders.html#674" class="Bound">X</a> <a id="860" href="order-theory.top-elements-preorders.html#836" class="Bound">y</a> <a id="862" href="order-theory.top-elements-preorders.html#800" class="Bound">x</a><a id="863" class="Symbol">)</a>
+
+  <a id="868" href="order-theory.top-elements-preorders.html#868" class="Function">is-top-element-Preorder</a> <a id="892" class="Symbol">:</a> <a id="894" href="order-theory.preorders.html#1415" class="Function">type-Preorder</a> <a id="908" href="order-theory.top-elements-preorders.html#674" class="Bound">X</a> <a id="910" class="Symbol">→</a> <a id="912" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="915" class="Symbol">(</a><a id="916" href="order-theory.top-elements-preorders.html#658" class="Bound">l1</a> <a id="919" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="921" href="order-theory.top-elements-preorders.html#661" class="Bound">l2</a><a id="923" class="Symbol">)</a>
+  <a id="927" href="order-theory.top-elements-preorders.html#868" class="Function">is-top-element-Preorder</a> <a id="951" href="order-theory.top-elements-preorders.html#951" class="Bound">x</a> <a id="953" class="Symbol">=</a> <a id="955" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="965" class="Symbol">(</a><a id="966" href="order-theory.top-elements-preorders.html#705" class="Function">is-top-element-prop-Preorder</a> <a id="995" href="order-theory.top-elements-preorders.html#951" class="Bound">x</a><a id="996" class="Symbol">)</a>
+
+  <a id="1001" href="order-theory.top-elements-preorders.html#1001" class="Function">is-prop-is-top-element-Preorder</a> <a id="1033" class="Symbol">:</a>
+    <a id="1039" class="Symbol">(</a><a id="1040" href="order-theory.top-elements-preorders.html#1040" class="Bound">x</a> <a id="1042" class="Symbol">:</a> <a id="1044" href="order-theory.preorders.html#1415" class="Function">type-Preorder</a> <a id="1058" href="order-theory.top-elements-preorders.html#674" class="Bound">X</a><a id="1059" class="Symbol">)</a> <a id="1061" class="Symbol">→</a> <a id="1063" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1071" class="Symbol">(</a><a id="1072" href="order-theory.top-elements-preorders.html#868" class="Function">is-top-element-Preorder</a> <a id="1096" href="order-theory.top-elements-preorders.html#1040" class="Bound">x</a><a id="1097" class="Symbol">)</a>
+  <a id="1101" href="order-theory.top-elements-preorders.html#1001" class="Function">is-prop-is-top-element-Preorder</a> <a id="1133" href="order-theory.top-elements-preorders.html#1133" class="Bound">x</a> <a id="1135" class="Symbol">=</a>
+    <a id="1141" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="1159" class="Symbol">(</a><a id="1160" href="order-theory.top-elements-preorders.html#705" class="Function">is-top-element-prop-Preorder</a> <a id="1189" href="order-theory.top-elements-preorders.html#1133" class="Bound">x</a><a id="1190" class="Symbol">)</a>
+
+  <a id="1195" href="order-theory.top-elements-preorders.html#1195" class="Function">has-top-element-Preorder</a> <a id="1220" class="Symbol">:</a> <a id="1222" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1225" class="Symbol">(</a><a id="1226" href="order-theory.top-elements-preorders.html#658" class="Bound">l1</a> <a id="1229" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1231" href="order-theory.top-elements-preorders.html#661" class="Bound">l2</a><a id="1233" class="Symbol">)</a>
+  <a id="1237" href="order-theory.top-elements-preorders.html#1195" class="Function">has-top-element-Preorder</a> <a id="1262" class="Symbol">=</a> <a id="1264" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1266" class="Symbol">(</a><a id="1267" href="order-theory.preorders.html#1415" class="Function">type-Preorder</a> <a id="1281" href="order-theory.top-elements-preorders.html#674" class="Bound">X</a><a id="1282" class="Symbol">)</a> <a id="1284" href="order-theory.top-elements-preorders.html#868" class="Function">is-top-element-Preorder</a>
+</pre>
+<h2 id="external-links">External links</h2>
+<ul>
+<li>
+<p><a href="https://en.wikipedia.org/wiki/Maximal_and_minimal_elements">Maximal and minimal elements</a>
+  at Wikipedia</p>
+</li>
+<li>
+<p><a href="https://ncatlab.org/nlab/show/maximal+element">maximal element</a> at $n$Lab</p>
+</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

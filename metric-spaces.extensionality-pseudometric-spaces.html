@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extensionality of pseudometric spaces</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="extensionality-of-pseudometric-spaces">Extensionality of pseudometric spaces</h1>
+<pre class="Agda"><a id="50" class="Keyword">module</a> <a id="57" href="metric-spaces.extensionality-pseudometric-spaces.html" class="Module">metric-spaces.extensionality-pseudometric-spaces</a> <a id="106" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="162" class="Keyword">open</a> <a id="167" class="Keyword">import</a> <a id="174" href="elementary-number-theory.positive-rational-numbers.html" class="Module">elementary-number-theory.positive-rational-numbers</a>
+
+<a id="226" class="Keyword">open</a> <a id="231" class="Keyword">import</a> <a id="238" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="270" class="Keyword">open</a> <a id="275" class="Keyword">import</a> <a id="282" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="325" class="Keyword">open</a> <a id="330" class="Keyword">import</a> <a id="337" href="foundation.equivalences.html" class="Module">foundation.equivalences</a>
+<a id="361" class="Keyword">open</a> <a id="366" class="Keyword">import</a> <a id="373" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="399" class="Keyword">open</a> <a id="404" class="Keyword">import</a> <a id="411" href="foundation.fundamental-theorem-of-identity-types.html" class="Module">foundation.fundamental-theorem-of-identity-types</a>
+<a id="460" class="Keyword">open</a> <a id="465" class="Keyword">import</a> <a id="472" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="498" class="Keyword">open</a> <a id="503" class="Keyword">import</a> <a id="510" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="534" class="Keyword">open</a> <a id="539" class="Keyword">import</a> <a id="546" href="foundation.sets.html" class="Module">foundation.sets</a>
+<a id="562" class="Keyword">open</a> <a id="567" class="Keyword">import</a> <a id="574" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="594" class="Keyword">open</a> <a id="599" class="Keyword">import</a> <a id="606" href="foundation.subuniverse-of-propositions.html" class="Module">foundation.subuniverse-of-propositions</a>
+<a id="645" class="Keyword">open</a> <a id="650" class="Keyword">import</a> <a id="657" href="foundation.torsorial-type-families.html" class="Module">foundation.torsorial-type-families</a>
+<a id="692" class="Keyword">open</a> <a id="697" class="Keyword">import</a> <a id="704" href="foundation.transport-along-identifications.html" class="Module">foundation.transport-along-identifications</a>
+<a id="747" class="Keyword">open</a> <a id="752" class="Keyword">import</a> <a id="759" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="787" class="Keyword">open</a> <a id="792" class="Keyword">import</a> <a id="799" href="metric-spaces.pseudometric-spaces.html" class="Module">metric-spaces.pseudometric-spaces</a>
+<a id="833" class="Keyword">open</a> <a id="838" class="Keyword">import</a> <a id="845" href="metric-spaces.similarity-of-elements-pseudometric-spaces.html" class="Module">metric-spaces.similarity-of-elements-pseudometric-spaces</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <a href="metric-spaces.pseudometric-spaces.html">pseudometric space</a> is called
+<strong>extensional</strong>
+if the similarity relation has <a href="foundation.propositions.html">propositional</a>
+fibers. This is equivalent to the following conditions:</p>
+<ul>
+<li>
+<p><a href="metric-spaces.similarity-of-elements-pseudometric-spaces.html">similar</a>
+  elements are <a href="foundation-core.identity-types.html">identical</a>;</p>
+</li>
+<li>
+<p>the similarity relation is <a href="foundation.torsorial-type-families.html">torsorial</a>.</p>
+</li>
+</ul>
+<p>The carrier type of an extensional pseudometric space is a
+<a href="foundation.sets.html">set</a>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-property-of-being-an-extensional-pseudometric-space">The property of being an extensional pseudometric space</h3>
+<pre class="Agda"><a id="1623" class="Keyword">module</a> <a id="1630" href="metric-spaces.extensionality-pseudometric-spaces.html#1630" class="Module">_</a>
+  <a id="1634" class="Symbol">{</a><a id="1635" href="metric-spaces.extensionality-pseudometric-spaces.html#1635" class="Bound">l1</a> <a id="1638" href="metric-spaces.extensionality-pseudometric-spaces.html#1638" class="Bound">l2</a> <a id="1641" class="Symbol">:</a> <a id="1643" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1648" class="Symbol">}</a> <a id="1650" class="Symbol">(</a><a id="1651" href="metric-spaces.extensionality-pseudometric-spaces.html#1651" class="Bound">A</a> <a id="1653" class="Symbol">:</a> <a id="1655" href="metric-spaces.pseudometric-spaces.html#5714" class="Function">Pseudometric-Space</a> <a id="1674" href="metric-spaces.extensionality-pseudometric-spaces.html#1635" class="Bound">l1</a> <a id="1677" href="metric-spaces.extensionality-pseudometric-spaces.html#1638" class="Bound">l2</a><a id="1679" class="Symbol">)</a>
+  <a id="1683" class="Keyword">where</a>
+
+  <a id="1692" href="metric-spaces.extensionality-pseudometric-spaces.html#1692" class="Function">is-extensional-prop-Pseudometric-Space</a> <a id="1731" class="Symbol">:</a> <a id="1733" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1738" class="Symbol">(</a><a id="1739" href="metric-spaces.extensionality-pseudometric-spaces.html#1635" class="Bound">l1</a> <a id="1742" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1744" href="metric-spaces.extensionality-pseudometric-spaces.html#1638" class="Bound">l2</a><a id="1746" class="Symbol">)</a>
+  <a id="1750" href="metric-spaces.extensionality-pseudometric-spaces.html#1692" class="Function">is-extensional-prop-Pseudometric-Space</a> <a id="1789" class="Symbol">=</a>
+    <a id="1795" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a>
+      <a id="1808" class="Symbol">(</a> <a id="1810" href="metric-spaces.pseudometric-spaces.html#5911" class="Function">type-Pseudometric-Space</a> <a id="1834" href="metric-spaces.extensionality-pseudometric-spaces.html#1651" class="Bound">A</a><a id="1835" class="Symbol">)</a>
+      <a id="1843" class="Symbol">(</a> <a id="1845" href="foundation.subuniverse-of-propositions.html#890" class="Function">is-prop-Prop</a> <a id="1858" href="foundation-core.function-types.html#504" class="Function Operator">∘</a>
+        <a id="1868" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1870" class="Symbol">(</a><a id="1871" href="metric-spaces.pseudometric-spaces.html#5911" class="Function">type-Pseudometric-Space</a> <a id="1895" href="metric-spaces.extensionality-pseudometric-spaces.html#1651" class="Bound">A</a><a id="1896" class="Symbol">)</a> <a id="1898" href="foundation-core.function-types.html#504" class="Function Operator">∘</a>
+        <a id="1908" href="metric-spaces.similarity-of-elements-pseudometric-spaces.html#1952" class="Function">sim-Pseudometric-Space</a> <a id="1931" href="metric-spaces.extensionality-pseudometric-spaces.html#1651" class="Bound">A</a><a id="1932" class="Symbol">)</a>
+
+  <a id="1937" href="metric-spaces.extensionality-pseudometric-spaces.html#1937" class="Function">is-extensional-Pseudometric-Space</a> <a id="1971" class="Symbol">:</a> <a id="1973" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1976" class="Symbol">(</a><a id="1977" href="metric-spaces.extensionality-pseudometric-spaces.html#1635" class="Bound">l1</a> <a id="1980" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1982" href="metric-spaces.extensionality-pseudometric-spaces.html#1638" class="Bound">l2</a><a id="1984" class="Symbol">)</a>
+  <a id="1988" href="metric-spaces.extensionality-pseudometric-spaces.html#1937" class="Function">is-extensional-Pseudometric-Space</a> <a id="2022" class="Symbol">=</a>
+    <a id="2028" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="2038" href="metric-spaces.extensionality-pseudometric-spaces.html#1692" class="Function">is-extensional-prop-Pseudometric-Space</a>
+
+  <a id="2080" href="metric-spaces.extensionality-pseudometric-spaces.html#2080" class="Function">is-prop-is-extensional-Pseudometric-Space</a> <a id="2122" class="Symbol">:</a>
+    <a id="2128" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="2136" href="metric-spaces.extensionality-pseudometric-spaces.html#1937" class="Function">is-extensional-Pseudometric-Space</a>
+  <a id="2172" href="metric-spaces.extensionality-pseudometric-spaces.html#2080" class="Function">is-prop-is-extensional-Pseudometric-Space</a> <a id="2214" class="Symbol">=</a>
+    <a id="2220" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="2238" href="metric-spaces.extensionality-pseudometric-spaces.html#1692" class="Function">is-extensional-prop-Pseudometric-Space</a>
+</pre>
+<h3 id="tightness-of-a-pseudometric-space">Tightness of a pseudometric space</h3>
+<p>A pseudometric space is
+<strong>tight</strong>
+if any two
+<a href="metric-spaces.similarity-of-elements-pseudometric-spaces.html">similar</a> elements
+are <a href="foundation-core.identity-types.html">equal</a>.</p>
+<pre class="Agda"><a id="2577" class="Keyword">module</a> <a id="2584" href="metric-spaces.extensionality-pseudometric-spaces.html#2584" class="Module">_</a>
+  <a id="2588" class="Symbol">{</a><a id="2589" href="metric-spaces.extensionality-pseudometric-spaces.html#2589" class="Bound">l1</a> <a id="2592" href="metric-spaces.extensionality-pseudometric-spaces.html#2592" class="Bound">l2</a> <a id="2595" class="Symbol">:</a> <a id="2597" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2602" class="Symbol">}</a> <a id="2604" class="Symbol">(</a><a id="2605" href="metric-spaces.extensionality-pseudometric-spaces.html#2605" class="Bound">A</a> <a id="2607" class="Symbol">:</a> <a id="2609" href="metric-spaces.pseudometric-spaces.html#5714" class="Function">Pseudometric-Space</a> <a id="2628" href="metric-spaces.extensionality-pseudometric-spaces.html#2589" class="Bound">l1</a> <a id="2631" href="metric-spaces.extensionality-pseudometric-spaces.html#2592" class="Bound">l2</a><a id="2633" class="Symbol">)</a>
+  <a id="2637" class="Keyword">where</a>
+
+  <a id="2646" href="metric-spaces.extensionality-pseudometric-spaces.html#2646" class="Function">is-tight-Pseudometric-Space</a> <a id="2674" class="Symbol">:</a> <a id="2676" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2679" class="Symbol">(</a><a id="2680" href="metric-spaces.extensionality-pseudometric-spaces.html#2589" class="Bound">l1</a> <a id="2683" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2685" href="metric-spaces.extensionality-pseudometric-spaces.html#2592" class="Bound">l2</a><a id="2687" class="Symbol">)</a>
+  <a id="2691" href="metric-spaces.extensionality-pseudometric-spaces.html#2646" class="Function">is-tight-Pseudometric-Space</a> <a id="2719" class="Symbol">=</a>
+    <a id="2725" class="Symbol">(</a><a id="2726" href="metric-spaces.extensionality-pseudometric-spaces.html#2726" class="Bound">x</a> <a id="2728" href="metric-spaces.extensionality-pseudometric-spaces.html#2728" class="Bound">y</a> <a id="2730" class="Symbol">:</a> <a id="2732" href="metric-spaces.pseudometric-spaces.html#5911" class="Function">type-Pseudometric-Space</a> <a id="2756" href="metric-spaces.extensionality-pseudometric-spaces.html#2605" class="Bound">A</a><a id="2757" class="Symbol">)</a> <a id="2759" class="Symbol">→</a>
+    <a id="2765" href="metric-spaces.similarity-of-elements-pseudometric-spaces.html#1952" class="Function">sim-Pseudometric-Space</a> <a id="2788" href="metric-spaces.extensionality-pseudometric-spaces.html#2605" class="Bound">A</a> <a id="2790" href="metric-spaces.extensionality-pseudometric-spaces.html#2726" class="Bound">x</a> <a id="2792" href="metric-spaces.extensionality-pseudometric-spaces.html#2728" class="Bound">y</a> <a id="2794" class="Symbol">→</a>
+    <a id="2800" href="metric-spaces.extensionality-pseudometric-spaces.html#2726" class="Bound">x</a> <a id="2802" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2804" href="metric-spaces.extensionality-pseudometric-spaces.html#2728" class="Bound">y</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="tight-pseudometric-spaces-are-extensional">Tight pseudometric spaces are extensional</h3>
+<pre class="Agda"><a id="2881" class="Keyword">module</a> <a id="2888" href="metric-spaces.extensionality-pseudometric-spaces.html#2888" class="Module">_</a>
+  <a id="2892" class="Symbol">{</a><a id="2893" href="metric-spaces.extensionality-pseudometric-spaces.html#2893" class="Bound">l1</a> <a id="2896" href="metric-spaces.extensionality-pseudometric-spaces.html#2896" class="Bound">l2</a> <a id="2899" class="Symbol">:</a> <a id="2901" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2906" class="Symbol">}</a> <a id="2908" class="Symbol">(</a><a id="2909" href="metric-spaces.extensionality-pseudometric-spaces.html#2909" class="Bound">A</a> <a id="2911" class="Symbol">:</a> <a id="2913" href="metric-spaces.pseudometric-spaces.html#5714" class="Function">Pseudometric-Space</a> <a id="2932" href="metric-spaces.extensionality-pseudometric-spaces.html#2893" class="Bound">l1</a> <a id="2935" href="metric-spaces.extensionality-pseudometric-spaces.html#2896" class="Bound">l2</a><a id="2937" class="Symbol">)</a>
+  <a id="2941" class="Symbol">(</a><a id="2942" href="metric-spaces.extensionality-pseudometric-spaces.html#2942" class="Bound">T</a> <a id="2944" class="Symbol">:</a> <a id="2946" href="metric-spaces.extensionality-pseudometric-spaces.html#2646" class="Function">is-tight-Pseudometric-Space</a> <a id="2974" href="metric-spaces.extensionality-pseudometric-spaces.html#2909" class="Bound">A</a><a id="2975" class="Symbol">)</a>
+  <a id="2979" class="Keyword">where</a>
+
+  <a id="2988" href="metric-spaces.extensionality-pseudometric-spaces.html#2988" class="Function">is-extensional-is-tight-Pseudometric-Space</a> <a id="3031" class="Symbol">:</a>
+    <a id="3037" href="metric-spaces.extensionality-pseudometric-spaces.html#1937" class="Function">is-extensional-Pseudometric-Space</a> <a id="3071" href="metric-spaces.extensionality-pseudometric-spaces.html#2909" class="Bound">A</a>
+  <a id="3075" href="metric-spaces.extensionality-pseudometric-spaces.html#2988" class="Function">is-extensional-is-tight-Pseudometric-Space</a> <a id="3118" href="metric-spaces.extensionality-pseudometric-spaces.html#3118" class="Bound">x</a> <a id="3120" class="Symbol">=</a>
+    <a id="3126" href="foundation-core.propositions.html#2232" class="Function">is-prop-all-elements-equal</a>
+      <a id="3159" class="Symbol">(</a> <a id="3161" class="Symbol">λ</a> <a id="3163" class="Symbol">(</a><a id="3164" href="metric-spaces.extensionality-pseudometric-spaces.html#3164" class="Bound">u</a> <a id="3166" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="3168" href="metric-spaces.extensionality-pseudometric-spaces.html#3168" class="Bound">I</a><a id="3169" class="Symbol">)</a> <a id="3171" class="Symbol">(</a><a id="3172" href="metric-spaces.extensionality-pseudometric-spaces.html#3172" class="Bound">v</a> <a id="3174" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="3176" href="metric-spaces.extensionality-pseudometric-spaces.html#3176" class="Bound">J</a><a id="3177" class="Symbol">)</a> <a id="3179" class="Symbol">→</a>
+        <a id="3189" href="foundation-core.subtypes.html#4031" class="Function">eq-type-subtype</a>
+          <a id="3215" class="Symbol">(</a> <a id="3217" href="metric-spaces.similarity-of-elements-pseudometric-spaces.html#1768" class="Function">sim-prop-Pseudometric-Space</a> <a id="3245" href="metric-spaces.extensionality-pseudometric-spaces.html#2909" class="Bound">A</a> <a id="3247" href="metric-spaces.extensionality-pseudometric-spaces.html#3118" class="Bound">x</a><a id="3248" class="Symbol">)</a>
+          <a id="3260" class="Symbol">(</a> <a id="3262" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="3266" class="Symbol">(</a><a id="3267" href="metric-spaces.extensionality-pseudometric-spaces.html#2942" class="Bound">T</a> <a id="3269" href="metric-spaces.extensionality-pseudometric-spaces.html#3118" class="Bound">x</a> <a id="3271" href="metric-spaces.extensionality-pseudometric-spaces.html#3164" class="Bound">u</a> <a id="3273" href="metric-spaces.extensionality-pseudometric-spaces.html#3168" class="Bound">I</a><a id="3274" class="Symbol">)</a> <a id="3276" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a> <a id="3278" href="metric-spaces.extensionality-pseudometric-spaces.html#2942" class="Bound">T</a> <a id="3280" href="metric-spaces.extensionality-pseudometric-spaces.html#3118" class="Bound">x</a> <a id="3282" href="metric-spaces.extensionality-pseudometric-spaces.html#3172" class="Bound">v</a> <a id="3284" href="metric-spaces.extensionality-pseudometric-spaces.html#3176" class="Bound">J</a><a id="3285" class="Symbol">))</a>
+</pre>
+<h3 id="characterization-of-equality-in-an-extensional-pseudometric-space">Characterization of equality in an extensional pseudometric space</h3>
+<pre class="Agda"><a id="3372" class="Keyword">module</a> <a id="3379" href="metric-spaces.extensionality-pseudometric-spaces.html#3379" class="Module">_</a>
+  <a id="3383" class="Symbol">{</a><a id="3384" href="metric-spaces.extensionality-pseudometric-spaces.html#3384" class="Bound">l1</a> <a id="3387" href="metric-spaces.extensionality-pseudometric-spaces.html#3387" class="Bound">l2</a> <a id="3390" class="Symbol">:</a> <a id="3392" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3397" class="Symbol">}</a> <a id="3399" class="Symbol">(</a><a id="3400" href="metric-spaces.extensionality-pseudometric-spaces.html#3400" class="Bound">A</a> <a id="3402" class="Symbol">:</a> <a id="3404" href="metric-spaces.pseudometric-spaces.html#5714" class="Function">Pseudometric-Space</a> <a id="3423" href="metric-spaces.extensionality-pseudometric-spaces.html#3384" class="Bound">l1</a> <a id="3426" href="metric-spaces.extensionality-pseudometric-spaces.html#3387" class="Bound">l2</a><a id="3428" class="Symbol">)</a>
+  <a id="3432" class="Symbol">(</a><a id="3433" href="metric-spaces.extensionality-pseudometric-spaces.html#3433" class="Bound">E</a> <a id="3435" class="Symbol">:</a> <a id="3437" href="metric-spaces.extensionality-pseudometric-spaces.html#1937" class="Function">is-extensional-Pseudometric-Space</a> <a id="3471" href="metric-spaces.extensionality-pseudometric-spaces.html#3400" class="Bound">A</a><a id="3472" class="Symbol">)</a>
+  <a id="3476" class="Keyword">where</a>
+
+  <a id="3485" href="metric-spaces.extensionality-pseudometric-spaces.html#3485" class="Function">is-torsorial-sim-is-extensional-Pseudometric-Space</a> <a id="3536" class="Symbol">:</a>
+    <a id="3542" class="Symbol">(</a><a id="3543" href="metric-spaces.extensionality-pseudometric-spaces.html#3543" class="Bound">x</a> <a id="3545" class="Symbol">:</a> <a id="3547" href="metric-spaces.pseudometric-spaces.html#5911" class="Function">type-Pseudometric-Space</a> <a id="3571" href="metric-spaces.extensionality-pseudometric-spaces.html#3400" class="Bound">A</a><a id="3572" class="Symbol">)</a> <a id="3574" class="Symbol">→</a>
+    <a id="3580" href="foundation-core.torsorial-type-families.html#2474" class="Function">is-torsorial</a> <a id="3593" class="Symbol">(</a><a id="3594" href="metric-spaces.similarity-of-elements-pseudometric-spaces.html#1952" class="Function">sim-Pseudometric-Space</a> <a id="3617" href="metric-spaces.extensionality-pseudometric-spaces.html#3400" class="Bound">A</a> <a id="3619" href="metric-spaces.extensionality-pseudometric-spaces.html#3543" class="Bound">x</a><a id="3620" class="Symbol">)</a>
+  <a id="3624" href="metric-spaces.extensionality-pseudometric-spaces.html#3485" class="Function">is-torsorial-sim-is-extensional-Pseudometric-Space</a> <a id="3675" href="metric-spaces.extensionality-pseudometric-spaces.html#3675" class="Bound">x</a> <a id="3677" class="Symbol">=</a>
+    <a id="3683" href="foundation-core.propositions.html#2874" class="Function">is-proof-irrelevant-is-prop</a>
+      <a id="3717" class="Symbol">(</a> <a id="3719" href="metric-spaces.extensionality-pseudometric-spaces.html#3433" class="Bound">E</a> <a id="3721" href="metric-spaces.extensionality-pseudometric-spaces.html#3675" class="Bound">x</a><a id="3722" class="Symbol">)</a>
+      <a id="3730" class="Symbol">(</a> <a id="3732" href="metric-spaces.extensionality-pseudometric-spaces.html#3675" class="Bound">x</a> <a id="3734" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="3736" href="metric-spaces.similarity-of-elements-pseudometric-spaces.html#2591" class="Function">refl-sim-Pseudometric-Space</a> <a id="3764" href="metric-spaces.extensionality-pseudometric-spaces.html#3400" class="Bound">A</a> <a id="3766" href="metric-spaces.extensionality-pseudometric-spaces.html#3675" class="Bound">x</a><a id="3767" class="Symbol">)</a>
+
+  <a id="3772" href="metric-spaces.extensionality-pseudometric-spaces.html#3772" class="Function">is-fiberwise-equiv-sim-eq-is-extensional-Pseudometric-Space</a> <a id="3832" class="Symbol">:</a>
+    <a id="3838" class="Symbol">(</a><a id="3839" href="metric-spaces.extensionality-pseudometric-spaces.html#3839" class="Bound">x</a> <a id="3841" href="metric-spaces.extensionality-pseudometric-spaces.html#3841" class="Bound">y</a> <a id="3843" class="Symbol">:</a> <a id="3845" href="metric-spaces.pseudometric-spaces.html#5911" class="Function">type-Pseudometric-Space</a> <a id="3869" href="metric-spaces.extensionality-pseudometric-spaces.html#3400" class="Bound">A</a><a id="3870" class="Symbol">)</a> <a id="3872" class="Symbol">→</a>
+    <a id="3878" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="3887" class="Symbol">(</a><a id="3888" href="metric-spaces.similarity-of-elements-pseudometric-spaces.html#2778" class="Function">sim-eq-Pseudometric-Space</a> <a id="3914" href="metric-spaces.extensionality-pseudometric-spaces.html#3400" class="Bound">A</a> <a id="3916" href="metric-spaces.extensionality-pseudometric-spaces.html#3839" class="Bound">x</a> <a id="3918" href="metric-spaces.extensionality-pseudometric-spaces.html#3841" class="Bound">y</a><a id="3919" class="Symbol">)</a>
+  <a id="3923" href="metric-spaces.extensionality-pseudometric-spaces.html#3772" class="Function">is-fiberwise-equiv-sim-eq-is-extensional-Pseudometric-Space</a> <a id="3983" href="metric-spaces.extensionality-pseudometric-spaces.html#3983" class="Bound">x</a> <a id="3985" class="Symbol">=</a>
+    <a id="3991" href="foundation.fundamental-theorem-of-identity-types.html#2094" class="Function">fundamental-theorem-id</a>
+      <a id="4020" class="Symbol">(</a> <a id="4022" href="metric-spaces.extensionality-pseudometric-spaces.html#3485" class="Function">is-torsorial-sim-is-extensional-Pseudometric-Space</a> <a id="4073" href="metric-spaces.extensionality-pseudometric-spaces.html#3983" class="Bound">x</a><a id="4074" class="Symbol">)</a>
+      <a id="4082" class="Symbol">(</a> <a id="4084" href="metric-spaces.similarity-of-elements-pseudometric-spaces.html#2778" class="Function">sim-eq-Pseudometric-Space</a> <a id="4110" href="metric-spaces.extensionality-pseudometric-spaces.html#3400" class="Bound">A</a> <a id="4112" href="metric-spaces.extensionality-pseudometric-spaces.html#3983" class="Bound">x</a><a id="4113" class="Symbol">)</a>
+
+  <a id="4118" href="metric-spaces.extensionality-pseudometric-spaces.html#4118" class="Function">equiv-sim-eq-is-extensional-Pseudometric-Space</a> <a id="4165" class="Symbol">:</a>
+    <a id="4171" class="Symbol">(</a><a id="4172" href="metric-spaces.extensionality-pseudometric-spaces.html#4172" class="Bound">x</a> <a id="4174" href="metric-spaces.extensionality-pseudometric-spaces.html#4174" class="Bound">y</a> <a id="4176" class="Symbol">:</a> <a id="4178" href="metric-spaces.pseudometric-spaces.html#5911" class="Function">type-Pseudometric-Space</a> <a id="4202" href="metric-spaces.extensionality-pseudometric-spaces.html#3400" class="Bound">A</a><a id="4203" class="Symbol">)</a> <a id="4205" class="Symbol">→</a>
+    <a id="4211" class="Symbol">(</a><a id="4212" href="metric-spaces.extensionality-pseudometric-spaces.html#4172" class="Bound">x</a> <a id="4214" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="4216" href="metric-spaces.extensionality-pseudometric-spaces.html#4174" class="Bound">y</a><a id="4217" class="Symbol">)</a> <a id="4219" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="4221" class="Symbol">(</a><a id="4222" href="metric-spaces.similarity-of-elements-pseudometric-spaces.html#1952" class="Function">sim-Pseudometric-Space</a> <a id="4245" href="metric-spaces.extensionality-pseudometric-spaces.html#3400" class="Bound">A</a> <a id="4247" href="metric-spaces.extensionality-pseudometric-spaces.html#4172" class="Bound">x</a> <a id="4249" href="metric-spaces.extensionality-pseudometric-spaces.html#4174" class="Bound">y</a><a id="4250" class="Symbol">)</a>
+  <a id="4254" href="metric-spaces.extensionality-pseudometric-spaces.html#4118" class="Function">equiv-sim-eq-is-extensional-Pseudometric-Space</a> <a id="4301" href="metric-spaces.extensionality-pseudometric-spaces.html#4301" class="Bound">x</a> <a id="4303" href="metric-spaces.extensionality-pseudometric-spaces.html#4303" class="Bound">y</a> <a id="4305" class="Symbol">=</a>
+    <a id="4311" class="Symbol">(</a> <a id="4313" href="metric-spaces.similarity-of-elements-pseudometric-spaces.html#2778" class="Function">sim-eq-Pseudometric-Space</a> <a id="4339" href="metric-spaces.extensionality-pseudometric-spaces.html#3400" class="Bound">A</a> <a id="4341" href="metric-spaces.extensionality-pseudometric-spaces.html#4301" class="Bound">x</a> <a id="4343" href="metric-spaces.extensionality-pseudometric-spaces.html#4303" class="Bound">y</a><a id="4344" class="Symbol">)</a> <a id="4346" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="4352" class="Symbol">(</a> <a id="4354" href="metric-spaces.extensionality-pseudometric-spaces.html#3772" class="Function">is-fiberwise-equiv-sim-eq-is-extensional-Pseudometric-Space</a> <a id="4414" href="metric-spaces.extensionality-pseudometric-spaces.html#4301" class="Bound">x</a> <a id="4416" href="metric-spaces.extensionality-pseudometric-spaces.html#4303" class="Bound">y</a><a id="4417" class="Symbol">)</a>
+
+  <a id="4422" href="metric-spaces.extensionality-pseudometric-spaces.html#4422" class="Function">eq-sim-is-extensional-Pseudometric-Space</a> <a id="4463" class="Symbol">:</a>
+    <a id="4469" class="Symbol">(</a><a id="4470" href="metric-spaces.extensionality-pseudometric-spaces.html#4470" class="Bound">x</a> <a id="4472" href="metric-spaces.extensionality-pseudometric-spaces.html#4472" class="Bound">y</a> <a id="4474" class="Symbol">:</a> <a id="4476" href="metric-spaces.pseudometric-spaces.html#5911" class="Function">type-Pseudometric-Space</a> <a id="4500" href="metric-spaces.extensionality-pseudometric-spaces.html#3400" class="Bound">A</a><a id="4501" class="Symbol">)</a> <a id="4503" class="Symbol">→</a>
+    <a id="4509" href="metric-spaces.similarity-of-elements-pseudometric-spaces.html#1952" class="Function">sim-Pseudometric-Space</a> <a id="4532" href="metric-spaces.extensionality-pseudometric-spaces.html#3400" class="Bound">A</a> <a id="4534" href="metric-spaces.extensionality-pseudometric-spaces.html#4470" class="Bound">x</a> <a id="4536" href="metric-spaces.extensionality-pseudometric-spaces.html#4472" class="Bound">y</a> <a id="4538" class="Symbol">→</a>
+    <a id="4544" href="metric-spaces.extensionality-pseudometric-spaces.html#4470" class="Bound">x</a> <a id="4546" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="4548" href="metric-spaces.extensionality-pseudometric-spaces.html#4472" class="Bound">y</a>
+  <a id="4552" href="metric-spaces.extensionality-pseudometric-spaces.html#4422" class="Function">eq-sim-is-extensional-Pseudometric-Space</a> <a id="4593" href="metric-spaces.extensionality-pseudometric-spaces.html#4593" class="Bound">x</a> <a id="4595" href="metric-spaces.extensionality-pseudometric-spaces.html#4595" class="Bound">y</a> <a id="4597" class="Symbol">=</a>
+    <a id="4603" href="foundation-core.equivalences.html#8070" class="Function">map-inv-equiv</a> <a id="4617" class="Symbol">(</a><a id="4618" href="metric-spaces.extensionality-pseudometric-spaces.html#4118" class="Function">equiv-sim-eq-is-extensional-Pseudometric-Space</a> <a id="4665" href="metric-spaces.extensionality-pseudometric-spaces.html#4593" class="Bound">x</a> <a id="4667" href="metric-spaces.extensionality-pseudometric-spaces.html#4595" class="Bound">y</a><a id="4668" class="Symbol">)</a>
+</pre>
+<h3 id="extensional-pseudometric-spaces-are-tight">Extensional pseudometric spaces are tight</h3>
+<pre class="Agda"><a id="4730" class="Keyword">module</a> <a id="4737" href="metric-spaces.extensionality-pseudometric-spaces.html#4737" class="Module">_</a>
+  <a id="4741" class="Symbol">{</a><a id="4742" href="metric-spaces.extensionality-pseudometric-spaces.html#4742" class="Bound">l1</a> <a id="4745" href="metric-spaces.extensionality-pseudometric-spaces.html#4745" class="Bound">l2</a> <a id="4748" class="Symbol">:</a> <a id="4750" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="4755" class="Symbol">}</a> <a id="4757" class="Symbol">(</a><a id="4758" href="metric-spaces.extensionality-pseudometric-spaces.html#4758" class="Bound">A</a> <a id="4760" class="Symbol">:</a> <a id="4762" href="metric-spaces.pseudometric-spaces.html#5714" class="Function">Pseudometric-Space</a> <a id="4781" href="metric-spaces.extensionality-pseudometric-spaces.html#4742" class="Bound">l1</a> <a id="4784" href="metric-spaces.extensionality-pseudometric-spaces.html#4745" class="Bound">l2</a><a id="4786" class="Symbol">)</a>
+  <a id="4790" class="Symbol">(</a><a id="4791" href="metric-spaces.extensionality-pseudometric-spaces.html#4791" class="Bound">E</a> <a id="4793" class="Symbol">:</a> <a id="4795" href="metric-spaces.extensionality-pseudometric-spaces.html#1937" class="Function">is-extensional-Pseudometric-Space</a> <a id="4829" href="metric-spaces.extensionality-pseudometric-spaces.html#4758" class="Bound">A</a><a id="4830" class="Symbol">)</a>
+  <a id="4834" class="Keyword">where</a>
+
+  <a id="4843" href="metric-spaces.extensionality-pseudometric-spaces.html#4843" class="Function">is-tight-is-extensional-Pseudometric-Space</a> <a id="4886" class="Symbol">:</a>
+    <a id="4892" href="metric-spaces.extensionality-pseudometric-spaces.html#2646" class="Function">is-tight-Pseudometric-Space</a> <a id="4920" href="metric-spaces.extensionality-pseudometric-spaces.html#4758" class="Bound">A</a>
+  <a id="4924" href="metric-spaces.extensionality-pseudometric-spaces.html#4843" class="Function">is-tight-is-extensional-Pseudometric-Space</a> <a id="4967" class="Symbol">=</a>
+    <a id="4973" href="metric-spaces.extensionality-pseudometric-spaces.html#4422" class="Function">eq-sim-is-extensional-Pseudometric-Space</a> <a id="5014" href="metric-spaces.extensionality-pseudometric-spaces.html#4758" class="Bound">A</a> <a id="5016" href="metric-spaces.extensionality-pseudometric-spaces.html#4791" class="Bound">E</a>
+</pre>
+<h3 id="the-carrier-type-of-an-extensional-pseudometric-space-is-a-set">The carrier type of an extensional pseudometric space is a set</h3>
+<pre class="Agda"><a id="5099" class="Keyword">module</a> <a id="5106" href="metric-spaces.extensionality-pseudometric-spaces.html#5106" class="Module">_</a>
+  <a id="5110" class="Symbol">{</a><a id="5111" href="metric-spaces.extensionality-pseudometric-spaces.html#5111" class="Bound">l1</a> <a id="5114" href="metric-spaces.extensionality-pseudometric-spaces.html#5114" class="Bound">l2</a> <a id="5117" class="Symbol">:</a> <a id="5119" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="5124" class="Symbol">}</a> <a id="5126" class="Symbol">(</a><a id="5127" href="metric-spaces.extensionality-pseudometric-spaces.html#5127" class="Bound">A</a> <a id="5129" class="Symbol">:</a> <a id="5131" href="metric-spaces.pseudometric-spaces.html#5714" class="Function">Pseudometric-Space</a> <a id="5150" href="metric-spaces.extensionality-pseudometric-spaces.html#5111" class="Bound">l1</a> <a id="5153" href="metric-spaces.extensionality-pseudometric-spaces.html#5114" class="Bound">l2</a><a id="5155" class="Symbol">)</a>
+  <a id="5159" class="Symbol">(</a><a id="5160" href="metric-spaces.extensionality-pseudometric-spaces.html#5160" class="Bound">E</a> <a id="5162" class="Symbol">:</a> <a id="5164" href="metric-spaces.extensionality-pseudometric-spaces.html#1937" class="Function">is-extensional-Pseudometric-Space</a> <a id="5198" href="metric-spaces.extensionality-pseudometric-spaces.html#5127" class="Bound">A</a><a id="5199" class="Symbol">)</a>
+  <a id="5203" class="Keyword">where</a>
+
+  <a id="5212" href="metric-spaces.extensionality-pseudometric-spaces.html#5212" class="Function">is-set-type-is-extensional-Pseudometric-Space</a> <a id="5258" class="Symbol">:</a>
+    <a id="5264" href="foundation-core.sets.html#808" class="Function">is-set</a> <a id="5271" class="Symbol">(</a><a id="5272" href="metric-spaces.pseudometric-spaces.html#5911" class="Function">type-Pseudometric-Space</a> <a id="5296" href="metric-spaces.extensionality-pseudometric-spaces.html#5127" class="Bound">A</a><a id="5297" class="Symbol">)</a>
+  <a id="5301" href="metric-spaces.extensionality-pseudometric-spaces.html#5212" class="Function">is-set-type-is-extensional-Pseudometric-Space</a> <a id="5347" href="metric-spaces.extensionality-pseudometric-spaces.html#5347" class="Bound">x</a> <a id="5349" href="metric-spaces.extensionality-pseudometric-spaces.html#5349" class="Bound">y</a> <a id="5351" class="Symbol">=</a>
+    <a id="5357" href="foundation-core.propositions.html#3804" class="Function">is-prop-is-equiv</a>
+      <a id="5380" class="Symbol">(</a> <a id="5382" href="metric-spaces.extensionality-pseudometric-spaces.html#3772" class="Function">is-fiberwise-equiv-sim-eq-is-extensional-Pseudometric-Space</a>
+        <a id="5450" class="Symbol">(</a> <a id="5452" href="metric-spaces.extensionality-pseudometric-spaces.html#5127" class="Bound">A</a><a id="5453" class="Symbol">)</a>
+        <a id="5463" class="Symbol">(</a> <a id="5465" href="metric-spaces.extensionality-pseudometric-spaces.html#5160" class="Bound">E</a><a id="5466" class="Symbol">)</a>
+        <a id="5476" class="Symbol">(</a> <a id="5478" href="metric-spaces.extensionality-pseudometric-spaces.html#5347" class="Bound">x</a><a id="5479" class="Symbol">)</a>
+        <a id="5489" class="Symbol">(</a> <a id="5491" href="metric-spaces.extensionality-pseudometric-spaces.html#5349" class="Bound">y</a><a id="5492" class="Symbol">))</a>
+      <a id="5501" class="Symbol">(</a> <a id="5503" href="metric-spaces.similarity-of-elements-pseudometric-spaces.html#2234" class="Function">is-prop-sim-Pseudometric-Space</a> <a id="5534" href="metric-spaces.extensionality-pseudometric-spaces.html#5127" class="Bound">A</a> <a id="5536" href="metric-spaces.extensionality-pseudometric-spaces.html#5347" class="Bound">x</a> <a id="5538" href="metric-spaces.extensionality-pseudometric-spaces.html#5349" class="Bound">y</a><a id="5539" class="Symbol">)</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li>Extensional pseudometric spaces are called
+  <a href="metric-spaces.metric-spaces.html">metric spaces</a>.</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

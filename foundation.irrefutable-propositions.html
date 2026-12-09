@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irrefutable propositions</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="irrefutable-propositions">Irrefutable propositions</h1>
+<pre class="Agda"><a id="37" class="Keyword">module</a> <a id="44" href="foundation.irrefutable-propositions.html" class="Module">foundation.irrefutable-propositions</a> <a id="80" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="136" class="Keyword">open</a> <a id="141" class="Keyword">import</a> <a id="148" href="foundation.cartesian-product-types.html" class="Module">foundation.cartesian-product-types</a>
+<a id="183" class="Keyword">open</a> <a id="188" class="Keyword">import</a> <a id="195" href="foundation.contractible-types.html" class="Module">foundation.contractible-types</a>
+<a id="225" class="Keyword">open</a> <a id="230" class="Keyword">import</a> <a id="237" href="foundation.decidable-propositions.html" class="Module">foundation.decidable-propositions</a>
+<a id="271" class="Keyword">open</a> <a id="276" class="Keyword">import</a> <a id="283" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="315" class="Keyword">open</a> <a id="320" class="Keyword">import</a> <a id="327" href="foundation.dependent-products-contractible-types.html" class="Module">foundation.dependent-products-contractible-types</a>
+<a id="376" class="Keyword">open</a> <a id="381" class="Keyword">import</a> <a id="388" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="431" class="Keyword">open</a> <a id="436" class="Keyword">import</a> <a id="443" href="foundation.double-negation.html" class="Module">foundation.double-negation</a>
+<a id="470" class="Keyword">open</a> <a id="475" class="Keyword">import</a> <a id="482" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="508" class="Keyword">open</a> <a id="513" class="Keyword">import</a> <a id="520" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="544" class="Keyword">open</a> <a id="549" class="Keyword">import</a> <a id="556" href="foundation.subuniverse-of-propositions.html" class="Module">foundation.subuniverse-of-propositions</a>
+<a id="595" class="Keyword">open</a> <a id="600" class="Keyword">import</a> <a id="607" href="foundation.subuniverses.html" class="Module">foundation.subuniverses</a>
+<a id="631" class="Keyword">open</a> <a id="636" class="Keyword">import</a> <a id="643" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="671" class="Keyword">open</a> <a id="676" class="Keyword">import</a> <a id="683" href="logic.irrefutable-types.html" class="Module">logic.irrefutable-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The <a href="foundation.subuniverses.html">subuniverse</a> of
+<strong>irrefutable propositions</strong>, or
+<strong>double negation dense propositions</strong>,
+consists of <a href="foundation-core.propositions.html">propositions</a> <code>P</code> for which the
+<a href="foundation.double-negation.html">double negation</a> <code>¬¬P</code> is true.</p>
+<p><strong>Terminology.</strong> The term <em>dense</em> used here is in the sense of dense with
+respect to a
+<a href="https://unimath.github.io/agda-unimath/orthogonal-factorization-systems.reflective-global-subuniverses.html">reflective subuniverse</a>/<a href="https://unimath.github.io/agda-unimath/orthogonal-factorization-systems.higher-modalities.html">modality</a>,
+or connected. Here, it means that the double negation of <code>P</code> is contractible.
+Since negations are propositions, it thus suffices that the double negation is
+true.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-predicate-on-a-proposition-of-being-irrefutable">The predicate on a proposition of being irrefutable</h3>
+<pre class="Agda"><a id="1556" class="Keyword">module</a> <a id="1563" href="foundation.irrefutable-propositions.html#1563" class="Module">_</a>
+  <a id="1567" class="Symbol">{</a><a id="1568" href="foundation.irrefutable-propositions.html#1568" class="Bound">l</a> <a id="1570" class="Symbol">:</a> <a id="1572" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1577" class="Symbol">}</a> <a id="1579" class="Symbol">(</a><a id="1580" href="foundation.irrefutable-propositions.html#1580" class="Bound">P</a> <a id="1582" class="Symbol">:</a> <a id="1584" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1589" href="foundation.irrefutable-propositions.html#1568" class="Bound">l</a><a id="1590" class="Symbol">)</a>
+  <a id="1594" class="Keyword">where</a>
+
+  <a id="1603" href="foundation.irrefutable-propositions.html#1603" class="Function">is-irrefutable-Prop</a> <a id="1623" class="Symbol">:</a> <a id="1625" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1630" href="foundation.irrefutable-propositions.html#1568" class="Bound">l</a>
+  <a id="1634" href="foundation.irrefutable-propositions.html#1603" class="Function">is-irrefutable-Prop</a> <a id="1654" class="Symbol">=</a> <a id="1656" href="logic.irrefutable-types.html#1683" class="Function">is-irrefutable-prop-Type</a> <a id="1681" class="Symbol">(</a><a id="1682" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1692" href="foundation.irrefutable-propositions.html#1580" class="Bound">P</a><a id="1693" class="Symbol">)</a>
+
+  <a id="1698" href="foundation.irrefutable-propositions.html#1698" class="Function">is-irrefutable-type-Prop</a> <a id="1723" class="Symbol">:</a> <a id="1725" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1728" href="foundation.irrefutable-propositions.html#1568" class="Bound">l</a>
+  <a id="1732" href="foundation.irrefutable-propositions.html#1698" class="Function">is-irrefutable-type-Prop</a> <a id="1757" class="Symbol">=</a> <a id="1759" href="logic.irrefutable-types.html#1488" class="Function">is-irrefutable</a> <a id="1774" class="Symbol">(</a><a id="1775" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1785" href="foundation.irrefutable-propositions.html#1580" class="Bound">P</a><a id="1786" class="Symbol">)</a>
+</pre>
+<h3 id="the-predicate-on-a-type-of-being-an-irrefutable-proposition">The predicate on a type of being an irrefutable proposition</h3>
+<pre class="Agda"><a id="1866" class="Keyword">module</a> <a id="1873" href="foundation.irrefutable-propositions.html#1873" class="Module">_</a>
+  <a id="1877" class="Symbol">{</a><a id="1878" href="foundation.irrefutable-propositions.html#1878" class="Bound">l</a> <a id="1880" class="Symbol">:</a> <a id="1882" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1887" class="Symbol">}</a> <a id="1889" class="Symbol">(</a><a id="1890" href="foundation.irrefutable-propositions.html#1890" class="Bound">P</a> <a id="1892" class="Symbol">:</a> <a id="1894" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1897" href="foundation.irrefutable-propositions.html#1878" class="Bound">l</a><a id="1898" class="Symbol">)</a>
+  <a id="1902" class="Keyword">where</a>
+
+  <a id="1911" href="foundation.irrefutable-propositions.html#1911" class="Function">is-irrefutable-prop</a> <a id="1931" class="Symbol">:</a> <a id="1933" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1936" href="foundation.irrefutable-propositions.html#1878" class="Bound">l</a>
+  <a id="1940" href="foundation.irrefutable-propositions.html#1911" class="Function">is-irrefutable-prop</a> <a id="1960" class="Symbol">=</a> <a id="1962" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1970" href="foundation.irrefutable-propositions.html#1890" class="Bound">P</a> <a id="1972" href="foundation-core.cartesian-product-types.html#585" class="Function Operator">×</a> <a id="1974" class="Symbol">(</a><a id="1975" href="foundation.double-negation.html#572" class="Function Operator">¬¬</a> <a id="1978" href="foundation.irrefutable-propositions.html#1890" class="Bound">P</a><a id="1979" class="Symbol">)</a>
+
+  <a id="1984" href="foundation.irrefutable-propositions.html#1984" class="Function">is-prop-is-irrefutable-prop</a> <a id="2012" class="Symbol">:</a> <a id="2014" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="2022" href="foundation.irrefutable-propositions.html#1911" class="Function">is-irrefutable-prop</a>
+  <a id="2044" href="foundation.irrefutable-propositions.html#1984" class="Function">is-prop-is-irrefutable-prop</a> <a id="2072" class="Symbol">=</a>
+    <a id="2078" href="foundation-core.propositions.html#5846" class="Function">is-prop-product</a> <a id="2094" class="Symbol">(</a><a id="2095" href="foundation.subuniverse-of-propositions.html#731" class="Function">is-property-is-prop</a> <a id="2115" href="foundation.irrefutable-propositions.html#1890" class="Bound">P</a><a id="2116" class="Symbol">)</a> <a id="2118" href="foundation.double-negation.html#1638" class="Function">is-prop-double-negation</a>
+
+  <a id="2145" href="foundation.irrefutable-propositions.html#2145" class="Function">is-irrefutable-prop-Prop</a> <a id="2170" class="Symbol">:</a> <a id="2172" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="2177" href="foundation.irrefutable-propositions.html#1878" class="Bound">l</a>
+  <a id="2181" href="foundation.irrefutable-propositions.html#2145" class="Function">is-irrefutable-prop-Prop</a> <a id="2206" class="Symbol">=</a> <a id="2208" href="foundation.irrefutable-propositions.html#1911" class="Function">is-irrefutable-prop</a> <a id="2228" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2230" href="foundation.irrefutable-propositions.html#1984" class="Function">is-prop-is-irrefutable-prop</a>
+
+<a id="2259" class="Keyword">module</a> <a id="2266" href="foundation.irrefutable-propositions.html#2266" class="Module">_</a>
+  <a id="2270" class="Symbol">{</a><a id="2271" href="foundation.irrefutable-propositions.html#2271" class="Bound">l</a> <a id="2273" class="Symbol">:</a> <a id="2275" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2280" class="Symbol">}</a> <a id="2282" class="Symbol">{</a><a id="2283" href="foundation.irrefutable-propositions.html#2283" class="Bound">P</a> <a id="2285" class="Symbol">:</a> <a id="2287" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2290" href="foundation.irrefutable-propositions.html#2271" class="Bound">l</a><a id="2291" class="Symbol">}</a> <a id="2293" class="Symbol">(</a><a id="2294" href="foundation.irrefutable-propositions.html#2294" class="Bound">H</a> <a id="2296" class="Symbol">:</a> <a id="2298" href="foundation.irrefutable-propositions.html#1911" class="Function">is-irrefutable-prop</a> <a id="2318" href="foundation.irrefutable-propositions.html#2283" class="Bound">P</a><a id="2319" class="Symbol">)</a>
+  <a id="2323" class="Keyword">where</a>
+
+  <a id="2332" href="foundation.irrefutable-propositions.html#2332" class="Function">is-prop-type-is-irrefutable-prop</a> <a id="2365" class="Symbol">:</a> <a id="2367" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="2375" href="foundation.irrefutable-propositions.html#2283" class="Bound">P</a>
+  <a id="2379" href="foundation.irrefutable-propositions.html#2332" class="Function">is-prop-type-is-irrefutable-prop</a> <a id="2412" class="Symbol">=</a> <a id="2414" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2418" href="foundation.irrefutable-propositions.html#2294" class="Bound">H</a>
+
+  <a id="2423" href="foundation.irrefutable-propositions.html#2423" class="Function">prop-is-irrefutable-prop</a> <a id="2448" class="Symbol">:</a> <a id="2450" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="2455" href="foundation.irrefutable-propositions.html#2271" class="Bound">l</a>
+  <a id="2459" href="foundation.irrefutable-propositions.html#2423" class="Function">prop-is-irrefutable-prop</a> <a id="2484" class="Symbol">=</a> <a id="2486" href="foundation.irrefutable-propositions.html#2283" class="Bound">P</a> <a id="2488" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2490" href="foundation.irrefutable-propositions.html#2332" class="Function">is-prop-type-is-irrefutable-prop</a>
+
+  <a id="2526" href="foundation.irrefutable-propositions.html#2526" class="Function">is-irrefutable-is-irrefutable-prop</a> <a id="2561" class="Symbol">:</a>
+    <a id="2567" href="logic.irrefutable-types.html#1488" class="Function">is-irrefutable</a> <a id="2582" href="foundation.irrefutable-propositions.html#2283" class="Bound">P</a>
+  <a id="2586" href="foundation.irrefutable-propositions.html#2526" class="Function">is-irrefutable-is-irrefutable-prop</a> <a id="2621" class="Symbol">=</a> <a id="2623" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2627" href="foundation.irrefutable-propositions.html#2294" class="Bound">H</a>
+</pre>
+<h3 id="the-subuniverse-of-irrefutable-propositions">The subuniverse of irrefutable propositions</h3>
+<pre class="Agda"><a id="Irrefutable-Prop"></a><a id="2691" href="foundation.irrefutable-propositions.html#2691" class="Function">Irrefutable-Prop</a> <a id="2708" class="Symbol">:</a> <a id="2710" class="Symbol">(</a><a id="2711" href="foundation.irrefutable-propositions.html#2711" class="Bound">l</a> <a id="2713" class="Symbol">:</a> <a id="2715" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2720" class="Symbol">)</a> <a id="2722" class="Symbol">→</a> <a id="2724" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2727" class="Symbol">(</a><a id="2728" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="2733" href="foundation.irrefutable-propositions.html#2711" class="Bound">l</a><a id="2734" class="Symbol">)</a>
+<a id="2736" href="foundation.irrefutable-propositions.html#2691" class="Function">Irrefutable-Prop</a> <a id="2753" href="foundation.irrefutable-propositions.html#2753" class="Bound">l</a> <a id="2755" class="Symbol">=</a> <a id="2757" href="foundation-core.subuniverses.html#1044" class="Function">type-subuniverse</a> <a id="2774" href="foundation.irrefutable-propositions.html#2145" class="Function">is-irrefutable-prop-Prop</a>
+
+<a id="make-Irrefutable-Prop"></a><a id="2800" href="foundation.irrefutable-propositions.html#2800" class="Function">make-Irrefutable-Prop</a> <a id="2822" class="Symbol">:</a>
+  <a id="2826" class="Symbol">{</a><a id="2827" href="foundation.irrefutable-propositions.html#2827" class="Bound">l</a> <a id="2829" class="Symbol">:</a> <a id="2831" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2836" class="Symbol">}</a> <a id="2838" class="Symbol">(</a><a id="2839" href="foundation.irrefutable-propositions.html#2839" class="Bound">P</a> <a id="2841" class="Symbol">:</a> <a id="2843" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="2848" href="foundation.irrefutable-propositions.html#2827" class="Bound">l</a><a id="2849" class="Symbol">)</a> <a id="2851" class="Symbol">→</a> <a id="2853" href="foundation.irrefutable-propositions.html#1698" class="Function">is-irrefutable-type-Prop</a> <a id="2878" href="foundation.irrefutable-propositions.html#2839" class="Bound">P</a> <a id="2880" class="Symbol">→</a> <a id="2882" href="foundation.irrefutable-propositions.html#2691" class="Function">Irrefutable-Prop</a> <a id="2899" href="foundation.irrefutable-propositions.html#2827" class="Bound">l</a>
+<a id="2901" href="foundation.irrefutable-propositions.html#2800" class="Function">make-Irrefutable-Prop</a> <a id="2923" href="foundation.irrefutable-propositions.html#2923" class="Bound">P</a> <a id="2925" href="foundation.irrefutable-propositions.html#2925" class="Bound">is-irrefutable-P</a> <a id="2942" class="Symbol">=</a>
+  <a id="2946" class="Symbol">(</a> <a id="2948" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="2958" href="foundation.irrefutable-propositions.html#2923" class="Bound">P</a> <a id="2960" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2962" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="2980" href="foundation.irrefutable-propositions.html#2923" class="Bound">P</a> <a id="2982" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2984" href="foundation.irrefutable-propositions.html#2925" class="Bound">is-irrefutable-P</a><a id="3000" class="Symbol">)</a>
+
+<a id="3003" class="Keyword">module</a> <a id="3010" href="foundation.irrefutable-propositions.html#3010" class="Module">_</a>
+  <a id="3014" class="Symbol">{</a><a id="3015" href="foundation.irrefutable-propositions.html#3015" class="Bound">l</a> <a id="3017" class="Symbol">:</a> <a id="3019" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3024" class="Symbol">}</a> <a id="3026" class="Symbol">(</a><a id="3027" href="foundation.irrefutable-propositions.html#3027" class="Bound">P</a> <a id="3029" class="Symbol">:</a> <a id="3031" href="foundation.irrefutable-propositions.html#2691" class="Function">Irrefutable-Prop</a> <a id="3048" href="foundation.irrefutable-propositions.html#3015" class="Bound">l</a><a id="3049" class="Symbol">)</a>
+  <a id="3053" class="Keyword">where</a>
+
+  <a id="3062" href="foundation.irrefutable-propositions.html#3062" class="Function">type-Irrefutable-Prop</a> <a id="3084" class="Symbol">:</a> <a id="3086" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3089" href="foundation.irrefutable-propositions.html#3015" class="Bound">l</a>
+  <a id="3093" href="foundation.irrefutable-propositions.html#3062" class="Function">type-Irrefutable-Prop</a> <a id="3115" class="Symbol">=</a> <a id="3117" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="3121" href="foundation.irrefutable-propositions.html#3027" class="Bound">P</a>
+
+  <a id="3126" href="foundation.irrefutable-propositions.html#3126" class="Function">is-irrefutable-prop-type-Irrefutable-Prop</a> <a id="3168" class="Symbol">:</a>
+    <a id="3174" href="foundation.irrefutable-propositions.html#1911" class="Function">is-irrefutable-prop</a> <a id="3194" href="foundation.irrefutable-propositions.html#3062" class="Function">type-Irrefutable-Prop</a>
+  <a id="3218" href="foundation.irrefutable-propositions.html#3126" class="Function">is-irrefutable-prop-type-Irrefutable-Prop</a> <a id="3260" class="Symbol">=</a> <a id="3262" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="3266" href="foundation.irrefutable-propositions.html#3027" class="Bound">P</a>
+
+  <a id="3271" href="foundation.irrefutable-propositions.html#3271" class="Function">is-prop-type-Irrefutable-Prop</a> <a id="3301" class="Symbol">:</a> <a id="3303" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="3311" href="foundation.irrefutable-propositions.html#3062" class="Function">type-Irrefutable-Prop</a>
+  <a id="3335" href="foundation.irrefutable-propositions.html#3271" class="Function">is-prop-type-Irrefutable-Prop</a> <a id="3365" class="Symbol">=</a>
+    <a id="3371" href="foundation.irrefutable-propositions.html#2332" class="Function">is-prop-type-is-irrefutable-prop</a> <a id="3404" href="foundation.irrefutable-propositions.html#3126" class="Function">is-irrefutable-prop-type-Irrefutable-Prop</a>
+
+  <a id="3449" href="foundation.irrefutable-propositions.html#3449" class="Function">prop-Irrefutable-Prop</a> <a id="3471" class="Symbol">:</a> <a id="3473" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="3478" href="foundation.irrefutable-propositions.html#3015" class="Bound">l</a>
+  <a id="3482" href="foundation.irrefutable-propositions.html#3449" class="Function">prop-Irrefutable-Prop</a> <a id="3504" class="Symbol">=</a> <a id="3506" href="foundation.irrefutable-propositions.html#3062" class="Function">type-Irrefutable-Prop</a> <a id="3528" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="3530" href="foundation.irrefutable-propositions.html#3271" class="Function">is-prop-type-Irrefutable-Prop</a>
+
+  <a id="3563" href="foundation.irrefutable-propositions.html#3563" class="Function">is-irrefutable-Irrefutable-Prop</a> <a id="3595" class="Symbol">:</a> <a id="3597" href="logic.irrefutable-types.html#1488" class="Function">is-irrefutable</a> <a id="3612" href="foundation.irrefutable-propositions.html#3062" class="Function">type-Irrefutable-Prop</a>
+  <a id="3636" href="foundation.irrefutable-propositions.html#3563" class="Function">is-irrefutable-Irrefutable-Prop</a> <a id="3668" class="Symbol">=</a>
+    <a id="3674" href="foundation.irrefutable-propositions.html#2526" class="Function">is-irrefutable-is-irrefutable-prop</a> <a id="3709" href="foundation.irrefutable-propositions.html#3126" class="Function">is-irrefutable-prop-type-Irrefutable-Prop</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="contractible-types-are-irrefutable-propositions">Contractible types are irrefutable propositions</h3>
+<pre class="Agda"><a id="is-irrefutable-prop-is-contr"></a><a id="3832" href="foundation.irrefutable-propositions.html#3832" class="Function">is-irrefutable-prop-is-contr</a> <a id="3861" class="Symbol">:</a>
+  <a id="3865" class="Symbol">{</a><a id="3866" href="foundation.irrefutable-propositions.html#3866" class="Bound">l</a> <a id="3868" class="Symbol">:</a> <a id="3870" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3875" class="Symbol">}</a> <a id="3877" class="Symbol">{</a><a id="3878" href="foundation.irrefutable-propositions.html#3878" class="Bound">P</a> <a id="3880" class="Symbol">:</a> <a id="3882" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3885" href="foundation.irrefutable-propositions.html#3866" class="Bound">l</a><a id="3886" class="Symbol">}</a> <a id="3888" class="Symbol">→</a> <a id="3890" href="foundation-core.contractible-types.html#866" class="Function">is-contr</a> <a id="3899" href="foundation.irrefutable-propositions.html#3878" class="Bound">P</a> <a id="3901" class="Symbol">→</a> <a id="3903" href="foundation.irrefutable-propositions.html#1911" class="Function">is-irrefutable-prop</a> <a id="3923" href="foundation.irrefutable-propositions.html#3878" class="Bound">P</a>
+<a id="3925" href="foundation.irrefutable-propositions.html#3832" class="Function">is-irrefutable-prop-is-contr</a> <a id="3954" href="foundation.irrefutable-propositions.html#3954" class="Bound">H</a> <a id="3956" class="Symbol">=</a>
+  <a id="3960" class="Symbol">(</a> <a id="3962" href="foundation-core.contractible-types.html#6046" class="Function">is-prop-is-contr</a> <a id="3979" href="foundation.irrefutable-propositions.html#3954" class="Bound">H</a> <a id="3981" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="3983" href="logic.irrefutable-types.html#2922" class="Function">is-irrefutable-is-contr</a> <a id="4007" href="foundation.irrefutable-propositions.html#3954" class="Bound">H</a><a id="4008" class="Symbol">)</a>
+</pre>
+<h3 id="decidability-is-irrefutable">Decidability is irrefutable</h3>
+<pre class="Agda"><a id="4056" class="Keyword">module</a> <a id="4063" href="foundation.irrefutable-propositions.html#4063" class="Module">_</a>
+  <a id="4067" class="Symbol">{</a><a id="4068" href="foundation.irrefutable-propositions.html#4068" class="Bound">l</a> <a id="4070" class="Symbol">:</a> <a id="4072" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="4077" class="Symbol">}</a> <a id="4079" class="Symbol">(</a><a id="4080" href="foundation.irrefutable-propositions.html#4080" class="Bound">P</a> <a id="4082" class="Symbol">:</a> <a id="4084" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="4089" href="foundation.irrefutable-propositions.html#4068" class="Bound">l</a><a id="4090" class="Symbol">)</a>
+  <a id="4094" class="Keyword">where</a>
+
+  <a id="4103" href="foundation.irrefutable-propositions.html#4103" class="Function">is-irrefutable-is-decidable-Prop</a> <a id="4136" class="Symbol">:</a>
+    <a id="4142" href="foundation.irrefutable-propositions.html#1698" class="Function">is-irrefutable-type-Prop</a> <a id="4167" class="Symbol">(</a><a id="4168" href="foundation-core.decidable-propositions.html#1529" class="Function">is-decidable-Prop</a> <a id="4186" href="foundation.irrefutable-propositions.html#4080" class="Bound">P</a><a id="4187" class="Symbol">)</a>
+  <a id="4191" href="foundation.irrefutable-propositions.html#4103" class="Function">is-irrefutable-is-decidable-Prop</a> <a id="4224" class="Symbol">=</a> <a id="4226" href="logic.irrefutable-types.html#3389" class="Function">is-irrefutable-is-decidable</a>
+
+  <a id="4257" href="foundation.irrefutable-propositions.html#4257" class="Function">is-decidable-prop-Irrefutable-Prop</a> <a id="4292" class="Symbol">:</a> <a id="4294" href="foundation.irrefutable-propositions.html#2691" class="Function">Irrefutable-Prop</a> <a id="4311" href="foundation.irrefutable-propositions.html#4068" class="Bound">l</a>
+  <a id="4315" href="foundation.irrefutable-propositions.html#4257" class="Function">is-decidable-prop-Irrefutable-Prop</a> <a id="4350" class="Symbol">=</a>
+    <a id="4356" href="foundation.irrefutable-propositions.html#2800" class="Function">make-Irrefutable-Prop</a> <a id="4378" class="Symbol">(</a><a id="4379" href="foundation-core.decidable-propositions.html#1529" class="Function">is-decidable-Prop</a> <a id="4397" href="foundation.irrefutable-propositions.html#4080" class="Bound">P</a><a id="4398" class="Symbol">)</a> <a id="4400" href="foundation.irrefutable-propositions.html#4103" class="Function">is-irrefutable-is-decidable-Prop</a>
+</pre>
+<h3 id="dependent-sums-of-irrefutable-propositions">Dependent sums of irrefutable propositions</h3>
+<pre class="Agda"><a id="4494" class="Keyword">module</a> <a id="4501" href="foundation.irrefutable-propositions.html#4501" class="Module">_</a>
+  <a id="4505" class="Symbol">{</a><a id="4506" href="foundation.irrefutable-propositions.html#4506" class="Bound">l1</a> <a id="4509" href="foundation.irrefutable-propositions.html#4509" class="Bound">l2</a> <a id="4512" class="Symbol">:</a> <a id="4514" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="4519" class="Symbol">}</a> <a id="4521" class="Symbol">{</a><a id="4522" href="foundation.irrefutable-propositions.html#4522" class="Bound">A</a> <a id="4524" class="Symbol">:</a> <a id="4526" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="4529" href="foundation.irrefutable-propositions.html#4506" class="Bound">l1</a><a id="4531" class="Symbol">}</a> <a id="4533" class="Symbol">{</a><a id="4534" href="foundation.irrefutable-propositions.html#4534" class="Bound">B</a> <a id="4536" class="Symbol">:</a> <a id="4538" href="foundation.irrefutable-propositions.html#4522" class="Bound">A</a> <a id="4540" class="Symbol">→</a> <a id="4542" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="4545" href="foundation.irrefutable-propositions.html#4509" class="Bound">l2</a><a id="4547" class="Symbol">}</a>
+  <a id="4551" class="Keyword">where</a>
+
+  <a id="4560" href="foundation.irrefutable-propositions.html#4560" class="Function">is-irrefutable-prop-Σ</a> <a id="4582" class="Symbol">:</a>
+    <a id="4588" href="foundation.irrefutable-propositions.html#1911" class="Function">is-irrefutable-prop</a> <a id="4608" href="foundation.irrefutable-propositions.html#4522" class="Bound">A</a> <a id="4610" class="Symbol">→</a> <a id="4612" class="Symbol">((</a><a id="4614" href="foundation.irrefutable-propositions.html#4614" class="Bound">x</a> <a id="4616" class="Symbol">:</a> <a id="4618" href="foundation.irrefutable-propositions.html#4522" class="Bound">A</a><a id="4619" class="Symbol">)</a> <a id="4621" class="Symbol">→</a> <a id="4623" href="foundation.irrefutable-propositions.html#1911" class="Function">is-irrefutable-prop</a> <a id="4643" class="Symbol">(</a><a id="4644" href="foundation.irrefutable-propositions.html#4534" class="Bound">B</a> <a id="4646" href="foundation.irrefutable-propositions.html#4614" class="Bound">x</a><a id="4647" class="Symbol">))</a> <a id="4650" class="Symbol">→</a>
+    <a id="4656" href="foundation.irrefutable-propositions.html#1911" class="Function">is-irrefutable-prop</a> <a id="4676" class="Symbol">(</a><a id="4677" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="4679" href="foundation.irrefutable-propositions.html#4522" class="Bound">A</a> <a id="4681" href="foundation.irrefutable-propositions.html#4534" class="Bound">B</a><a id="4682" class="Symbol">)</a>
+  <a id="4686" href="foundation.irrefutable-propositions.html#4560" class="Function">is-irrefutable-prop-Σ</a> <a id="4708" href="foundation.irrefutable-propositions.html#4708" class="Bound">a</a> <a id="4710" href="foundation.irrefutable-propositions.html#4710" class="Bound">b</a> <a id="4712" class="Symbol">=</a>
+    <a id="4718" class="Symbol">(</a> <a id="4720" href="foundation-core.propositions.html#4581" class="Function">is-prop-Σ</a>
+      <a id="4736" class="Symbol">(</a> <a id="4738" href="foundation.irrefutable-propositions.html#2332" class="Function">is-prop-type-is-irrefutable-prop</a> <a id="4771" href="foundation.irrefutable-propositions.html#4708" class="Bound">a</a><a id="4772" class="Symbol">)</a>
+      <a id="4780" class="Symbol">(</a> <a id="4782" href="foundation.irrefutable-propositions.html#2332" class="Function">is-prop-type-is-irrefutable-prop</a> <a id="4815" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="4817" href="foundation.irrefutable-propositions.html#4710" class="Bound">b</a><a id="4818" class="Symbol">)</a> <a id="4820" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="4826" href="logic.irrefutable-types.html#3903" class="Function">is-irrefutable-Σ</a>
+      <a id="4849" class="Symbol">(</a> <a id="4851" href="foundation.irrefutable-propositions.html#2526" class="Function">is-irrefutable-is-irrefutable-prop</a> <a id="4886" href="foundation.irrefutable-propositions.html#4708" class="Bound">a</a><a id="4887" class="Symbol">)</a>
+      <a id="4895" class="Symbol">(</a> <a id="4897" href="foundation.irrefutable-propositions.html#2526" class="Function">is-irrefutable-is-irrefutable-prop</a> <a id="4932" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="4934" href="foundation.irrefutable-propositions.html#4710" class="Bound">b</a><a id="4935" class="Symbol">))</a>
+</pre>
+<h3 id="products-of-irrefutable-propositions">Products of irrefutable propositions</h3>
+<pre class="Agda"><a id="4993" class="Keyword">module</a> <a id="5000" href="foundation.irrefutable-propositions.html#5000" class="Module">_</a>
+  <a id="5004" class="Symbol">{</a><a id="5005" href="foundation.irrefutable-propositions.html#5005" class="Bound">l1</a> <a id="5008" href="foundation.irrefutable-propositions.html#5008" class="Bound">l2</a> <a id="5011" class="Symbol">:</a> <a id="5013" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="5018" class="Symbol">}</a> <a id="5020" class="Symbol">{</a><a id="5021" href="foundation.irrefutable-propositions.html#5021" class="Bound">A</a> <a id="5023" class="Symbol">:</a> <a id="5025" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="5028" href="foundation.irrefutable-propositions.html#5005" class="Bound">l1</a><a id="5030" class="Symbol">}</a> <a id="5032" class="Symbol">{</a><a id="5033" href="foundation.irrefutable-propositions.html#5033" class="Bound">B</a> <a id="5035" class="Symbol">:</a> <a id="5037" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="5040" href="foundation.irrefutable-propositions.html#5008" class="Bound">l2</a><a id="5042" class="Symbol">}</a>
+  <a id="5046" class="Keyword">where</a>
+
+  <a id="5055" href="foundation.irrefutable-propositions.html#5055" class="Function">is-irrefutable-prop-product</a> <a id="5083" class="Symbol">:</a>
+    <a id="5089" href="foundation.irrefutable-propositions.html#1911" class="Function">is-irrefutable-prop</a> <a id="5109" href="foundation.irrefutable-propositions.html#5021" class="Bound">A</a> <a id="5111" class="Symbol">→</a> <a id="5113" href="foundation.irrefutable-propositions.html#1911" class="Function">is-irrefutable-prop</a> <a id="5133" href="foundation.irrefutable-propositions.html#5033" class="Bound">B</a> <a id="5135" class="Symbol">→</a> <a id="5137" href="foundation.irrefutable-propositions.html#1911" class="Function">is-irrefutable-prop</a> <a id="5157" class="Symbol">(</a><a id="5158" href="foundation.irrefutable-propositions.html#5021" class="Bound">A</a> <a id="5160" href="foundation-core.cartesian-product-types.html#585" class="Function Operator">×</a> <a id="5162" href="foundation.irrefutable-propositions.html#5033" class="Bound">B</a><a id="5163" class="Symbol">)</a>
+  <a id="5167" href="foundation.irrefutable-propositions.html#5055" class="Function">is-irrefutable-prop-product</a> <a id="5195" href="foundation.irrefutable-propositions.html#5195" class="Bound">a</a> <a id="5197" href="foundation.irrefutable-propositions.html#5197" class="Bound">b</a> <a id="5199" class="Symbol">=</a> <a id="5201" href="foundation.irrefutable-propositions.html#4560" class="Function">is-irrefutable-prop-Σ</a> <a id="5223" href="foundation.irrefutable-propositions.html#5195" class="Bound">a</a> <a id="5225" class="Symbol">(λ</a> <a id="5228" href="foundation.irrefutable-propositions.html#5228" class="Bound">_</a> <a id="5230" class="Symbol">→</a> <a id="5232" href="foundation.irrefutable-propositions.html#5197" class="Bound">b</a><a id="5233" class="Symbol">)</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="logic.de-morgans-law.html">De Morgan's law</a> is irrefutable.</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

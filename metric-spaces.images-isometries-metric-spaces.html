@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images of metric spaces under isometries</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="images-of-metric-spaces-under-isometries">Images of metric spaces under isometries</h1>
+<pre class="Agda"><a id="53" class="Keyword">module</a> <a id="60" href="metric-spaces.images-isometries-metric-spaces.html" class="Module">metric-spaces.images-isometries-metric-spaces</a> <a id="106" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="162" class="Keyword">open</a> <a id="167" class="Keyword">import</a> <a id="174" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="206" class="Keyword">open</a> <a id="211" class="Keyword">import</a> <a id="218" href="foundation.equivalences.html" class="Module">foundation.equivalences</a>
+<a id="242" class="Keyword">open</a> <a id="247" class="Keyword">import</a> <a id="254" href="foundation.images.html" class="Module">foundation.images</a>
+<a id="272" class="Keyword">open</a> <a id="277" class="Keyword">import</a> <a id="284" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="312" class="Keyword">open</a> <a id="317" class="Keyword">import</a> <a id="324" href="metric-spaces.equality-of-metric-spaces.html" class="Module">metric-spaces.equality-of-metric-spaces</a>
+<a id="364" class="Keyword">open</a> <a id="369" class="Keyword">import</a> <a id="376" href="metric-spaces.images-metric-spaces.html" class="Module">metric-spaces.images-metric-spaces</a>
+<a id="411" class="Keyword">open</a> <a id="416" class="Keyword">import</a> <a id="423" href="metric-spaces.isometries-metric-spaces.html" class="Module">metric-spaces.isometries-metric-spaces</a>
+<a id="462" class="Keyword">open</a> <a id="467" class="Keyword">import</a> <a id="474" href="metric-spaces.maps-metric-spaces.html" class="Module">metric-spaces.maps-metric-spaces</a>
+<a id="507" class="Keyword">open</a> <a id="512" class="Keyword">import</a> <a id="519" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>Given an <a href="metric-spaces.isometries-metric-spaces.html">isometry</a> between
+<a href="metric-spaces.metric-spaces.html">metric spaces</a> <code>f : X → Y</code>, the unit map of the
+<a href="metric-spaces.images-metric-spaces.html">image</a> of <code>f</code> is an
+<a href="metric-spaces.equality-of-metric-spaces.html">isometric equivalence</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="878" class="Keyword">module</a> <a id="885" href="metric-spaces.images-isometries-metric-spaces.html#885" class="Module">_</a>
+  <a id="889" class="Symbol">{</a><a id="890" href="metric-spaces.images-isometries-metric-spaces.html#890" class="Bound">l1</a> <a id="893" href="metric-spaces.images-isometries-metric-spaces.html#893" class="Bound">l2</a> <a id="896" href="metric-spaces.images-isometries-metric-spaces.html#896" class="Bound">l3</a> <a id="899" href="metric-spaces.images-isometries-metric-spaces.html#899" class="Bound">l4</a> <a id="902" class="Symbol">:</a> <a id="904" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="909" class="Symbol">}</a> <a id="911" class="Symbol">(</a><a id="912" href="metric-spaces.images-isometries-metric-spaces.html#912" class="Bound">X</a> <a id="914" class="Symbol">:</a> <a id="916" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="929" href="metric-spaces.images-isometries-metric-spaces.html#890" class="Bound">l1</a> <a id="932" href="metric-spaces.images-isometries-metric-spaces.html#893" class="Bound">l2</a><a id="934" class="Symbol">)</a> <a id="936" class="Symbol">(</a><a id="937" href="metric-spaces.images-isometries-metric-spaces.html#937" class="Bound">Y</a> <a id="939" class="Symbol">:</a> <a id="941" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="954" href="metric-spaces.images-isometries-metric-spaces.html#896" class="Bound">l3</a> <a id="957" href="metric-spaces.images-isometries-metric-spaces.html#899" class="Bound">l4</a><a id="959" class="Symbol">)</a>
+  <a id="963" class="Symbol">(</a><a id="964" href="metric-spaces.images-isometries-metric-spaces.html#964" class="Bound">f</a> <a id="966" class="Symbol">:</a> <a id="968" href="metric-spaces.isometries-metric-spaces.html#3079" class="Function">isometry-Metric-Space</a> <a id="990" href="metric-spaces.images-isometries-metric-spaces.html#912" class="Bound">X</a> <a id="992" href="metric-spaces.images-isometries-metric-spaces.html#937" class="Bound">Y</a><a id="993" class="Symbol">)</a>
+  <a id="997" class="Keyword">where</a>
+
+  <a id="1006" href="metric-spaces.images-isometries-metric-spaces.html#1006" class="Function">im-isometry-Metric-Space</a> <a id="1031" class="Symbol">:</a> <a id="1033" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1046" class="Symbol">(</a><a id="1047" href="metric-spaces.images-isometries-metric-spaces.html#890" class="Bound">l1</a> <a id="1050" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1052" href="metric-spaces.images-isometries-metric-spaces.html#896" class="Bound">l3</a><a id="1054" class="Symbol">)</a> <a id="1056" href="metric-spaces.images-isometries-metric-spaces.html#899" class="Bound">l4</a>
+  <a id="1061" href="metric-spaces.images-isometries-metric-spaces.html#1006" class="Function">im-isometry-Metric-Space</a> <a id="1086" class="Symbol">=</a>
+    <a id="1092" href="metric-spaces.images-metric-spaces.html#749" class="Function">im-Metric-Space</a> <a id="1108" href="metric-spaces.images-isometries-metric-spaces.html#912" class="Bound">X</a> <a id="1110" href="metric-spaces.images-isometries-metric-spaces.html#937" class="Bound">Y</a> <a id="1112" class="Symbol">(</a><a id="1113" href="metric-spaces.isometries-metric-spaces.html#3466" class="Function">map-isometry-Metric-Space</a> <a id="1139" href="metric-spaces.images-isometries-metric-spaces.html#912" class="Bound">X</a> <a id="1141" href="metric-spaces.images-isometries-metric-spaces.html#937" class="Bound">Y</a> <a id="1143" href="metric-spaces.images-isometries-metric-spaces.html#964" class="Bound">f</a><a id="1144" class="Symbol">)</a>
+
+  <a id="1149" href="metric-spaces.images-isometries-metric-spaces.html#1149" class="Function">type-im-isometry-Metric-Space</a> <a id="1179" class="Symbol">:</a> <a id="1181" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1184" class="Symbol">(</a><a id="1185" href="metric-spaces.images-isometries-metric-spaces.html#890" class="Bound">l1</a> <a id="1188" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1190" href="metric-spaces.images-isometries-metric-spaces.html#896" class="Bound">l3</a><a id="1192" class="Symbol">)</a>
+  <a id="1196" href="metric-spaces.images-isometries-metric-spaces.html#1149" class="Function">type-im-isometry-Metric-Space</a> <a id="1226" class="Symbol">=</a> <a id="1228" href="foundation.images.html#1771" class="Function">im</a> <a id="1231" class="Symbol">(</a><a id="1232" href="metric-spaces.isometries-metric-spaces.html#3466" class="Function">map-isometry-Metric-Space</a> <a id="1258" href="metric-spaces.images-isometries-metric-spaces.html#912" class="Bound">X</a> <a id="1260" href="metric-spaces.images-isometries-metric-spaces.html#937" class="Bound">Y</a> <a id="1262" href="metric-spaces.images-isometries-metric-spaces.html#964" class="Bound">f</a><a id="1263" class="Symbol">)</a>
+
+  <a id="1268" href="metric-spaces.images-isometries-metric-spaces.html#1268" class="Function">equiv-unit-im-isometry-Metric-Space</a> <a id="1304" class="Symbol">:</a>
+    <a id="1310" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="1328" href="metric-spaces.images-isometries-metric-spaces.html#912" class="Bound">X</a> <a id="1330" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="1332" href="metric-spaces.images-isometries-metric-spaces.html#1149" class="Function">type-im-isometry-Metric-Space</a>
+  <a id="1364" href="metric-spaces.images-isometries-metric-spaces.html#1268" class="Function">equiv-unit-im-isometry-Metric-Space</a> <a id="1400" class="Symbol">=</a>
+    <a id="1406" href="foundation.images.html#6607" class="Function">equiv-im-emb</a> <a id="1419" class="Symbol">(</a><a id="1420" href="metric-spaces.isometries-metric-spaces.html#12094" class="Function">emb-map-isometry-Metric-Space</a> <a id="1450" href="metric-spaces.images-isometries-metric-spaces.html#912" class="Bound">X</a> <a id="1452" href="metric-spaces.images-isometries-metric-spaces.html#937" class="Bound">Y</a> <a id="1454" href="metric-spaces.images-isometries-metric-spaces.html#964" class="Bound">f</a><a id="1455" class="Symbol">)</a>
+
+  <a id="1460" href="metric-spaces.images-isometries-metric-spaces.html#1460" class="Function">map-unit-im-isometry-Metric-Space</a> <a id="1494" class="Symbol">:</a>
+    <a id="1500" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="1518" href="metric-spaces.images-isometries-metric-spaces.html#912" class="Bound">X</a> <a id="1520" class="Symbol">→</a> <a id="1522" href="metric-spaces.images-isometries-metric-spaces.html#1149" class="Function">type-im-isometry-Metric-Space</a>
+  <a id="1554" href="metric-spaces.images-isometries-metric-spaces.html#1460" class="Function">map-unit-im-isometry-Metric-Space</a> <a id="1588" class="Symbol">=</a>
+    <a id="1594" href="foundation.images.html#1894" class="Function">map-unit-im</a> <a id="1606" class="Symbol">(</a><a id="1607" href="metric-spaces.isometries-metric-spaces.html#3466" class="Function">map-isometry-Metric-Space</a> <a id="1633" href="metric-spaces.images-isometries-metric-spaces.html#912" class="Bound">X</a> <a id="1635" href="metric-spaces.images-isometries-metric-spaces.html#937" class="Bound">Y</a> <a id="1637" href="metric-spaces.images-isometries-metric-spaces.html#964" class="Bound">f</a><a id="1638" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-unit-map-of-the-image-is-an-isometry">The unit map of the image is an isometry</h3>
+<pre class="Agda"><a id="1714" class="Keyword">module</a> <a id="1721" href="metric-spaces.images-isometries-metric-spaces.html#1721" class="Module">_</a>
+  <a id="1725" class="Symbol">{</a><a id="1726" href="metric-spaces.images-isometries-metric-spaces.html#1726" class="Bound">l1</a> <a id="1729" href="metric-spaces.images-isometries-metric-spaces.html#1729" class="Bound">l2</a> <a id="1732" href="metric-spaces.images-isometries-metric-spaces.html#1732" class="Bound">l3</a> <a id="1735" href="metric-spaces.images-isometries-metric-spaces.html#1735" class="Bound">l4</a> <a id="1738" class="Symbol">:</a> <a id="1740" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1745" class="Symbol">}</a> <a id="1747" class="Symbol">(</a><a id="1748" href="metric-spaces.images-isometries-metric-spaces.html#1748" class="Bound">X</a> <a id="1750" class="Symbol">:</a> <a id="1752" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1765" href="metric-spaces.images-isometries-metric-spaces.html#1726" class="Bound">l1</a> <a id="1768" href="metric-spaces.images-isometries-metric-spaces.html#1729" class="Bound">l2</a><a id="1770" class="Symbol">)</a> <a id="1772" class="Symbol">(</a><a id="1773" href="metric-spaces.images-isometries-metric-spaces.html#1773" class="Bound">Y</a> <a id="1775" class="Symbol">:</a> <a id="1777" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1790" href="metric-spaces.images-isometries-metric-spaces.html#1732" class="Bound">l3</a> <a id="1793" href="metric-spaces.images-isometries-metric-spaces.html#1735" class="Bound">l4</a><a id="1795" class="Symbol">)</a>
+  <a id="1799" class="Symbol">(</a><a id="1800" href="metric-spaces.images-isometries-metric-spaces.html#1800" class="Bound">f</a> <a id="1802" class="Symbol">:</a> <a id="1804" href="metric-spaces.isometries-metric-spaces.html#3079" class="Function">isometry-Metric-Space</a> <a id="1826" href="metric-spaces.images-isometries-metric-spaces.html#1748" class="Bound">X</a> <a id="1828" href="metric-spaces.images-isometries-metric-spaces.html#1773" class="Bound">Y</a><a id="1829" class="Symbol">)</a>
+  <a id="1833" class="Keyword">where</a>
+
+  <a id="1842" href="metric-spaces.images-isometries-metric-spaces.html#1842" class="Function">is-isometry-map-unit-im-isometry-Metric-Space</a> <a id="1888" class="Symbol">:</a>
+    <a id="1894" href="metric-spaces.isometries-metric-spaces.html#2455" class="Function">is-isometry-Metric-Space</a>
+      <a id="1925" class="Symbol">(</a> <a id="1927" href="metric-spaces.images-isometries-metric-spaces.html#1748" class="Bound">X</a><a id="1928" class="Symbol">)</a>
+      <a id="1936" class="Symbol">(</a> <a id="1938" href="metric-spaces.images-isometries-metric-spaces.html#1006" class="Function">im-isometry-Metric-Space</a> <a id="1963" href="metric-spaces.images-isometries-metric-spaces.html#1748" class="Bound">X</a> <a id="1965" href="metric-spaces.images-isometries-metric-spaces.html#1773" class="Bound">Y</a> <a id="1967" href="metric-spaces.images-isometries-metric-spaces.html#1800" class="Bound">f</a><a id="1968" class="Symbol">)</a>
+      <a id="1976" class="Symbol">(</a> <a id="1978" href="metric-spaces.images-isometries-metric-spaces.html#1460" class="Function">map-unit-im-isometry-Metric-Space</a> <a id="2012" href="metric-spaces.images-isometries-metric-spaces.html#1748" class="Bound">X</a> <a id="2014" href="metric-spaces.images-isometries-metric-spaces.html#1773" class="Bound">Y</a> <a id="2016" href="metric-spaces.images-isometries-metric-spaces.html#1800" class="Bound">f</a><a id="2017" class="Symbol">)</a>
+  <a id="2021" href="metric-spaces.images-isometries-metric-spaces.html#1842" class="Function">is-isometry-map-unit-im-isometry-Metric-Space</a> <a id="2067" class="Symbol">=</a>
+    <a id="2073" href="metric-spaces.isometries-metric-spaces.html#3554" class="Function">is-isometry-map-isometry-Metric-Space</a> <a id="2111" href="metric-spaces.images-isometries-metric-spaces.html#1748" class="Bound">X</a> <a id="2113" href="metric-spaces.images-isometries-metric-spaces.html#1773" class="Bound">Y</a> <a id="2115" href="metric-spaces.images-isometries-metric-spaces.html#1800" class="Bound">f</a>
+
+  <a id="2120" href="metric-spaces.images-isometries-metric-spaces.html#2120" class="Function">isometry-map-unit-im-isometry-Metric-Space</a> <a id="2163" class="Symbol">:</a>
+    <a id="2169" href="metric-spaces.isometries-metric-spaces.html#3079" class="Function">isometry-Metric-Space</a> <a id="2191" href="metric-spaces.images-isometries-metric-spaces.html#1748" class="Bound">X</a> <a id="2193" class="Symbol">(</a><a id="2194" href="metric-spaces.images-isometries-metric-spaces.html#1006" class="Function">im-isometry-Metric-Space</a> <a id="2219" href="metric-spaces.images-isometries-metric-spaces.html#1748" class="Bound">X</a> <a id="2221" href="metric-spaces.images-isometries-metric-spaces.html#1773" class="Bound">Y</a> <a id="2223" href="metric-spaces.images-isometries-metric-spaces.html#1800" class="Bound">f</a><a id="2224" class="Symbol">)</a>
+  <a id="2228" href="metric-spaces.images-isometries-metric-spaces.html#2120" class="Function">isometry-map-unit-im-isometry-Metric-Space</a> <a id="2271" class="Symbol">=</a>
+    <a id="2277" class="Symbol">(</a> <a id="2279" href="metric-spaces.images-isometries-metric-spaces.html#1460" class="Function">map-unit-im-isometry-Metric-Space</a> <a id="2313" href="metric-spaces.images-isometries-metric-spaces.html#1748" class="Bound">X</a> <a id="2315" href="metric-spaces.images-isometries-metric-spaces.html#1773" class="Bound">Y</a> <a id="2317" href="metric-spaces.images-isometries-metric-spaces.html#1800" class="Bound">f</a> <a id="2319" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="2327" href="metric-spaces.images-isometries-metric-spaces.html#1842" class="Function">is-isometry-map-unit-im-isometry-Metric-Space</a><a id="2372" class="Symbol">)</a>
+
+  <a id="2377" href="metric-spaces.images-isometries-metric-spaces.html#2377" class="Function">isometric-equiv-im-isometry-Metric-Space</a> <a id="2418" class="Symbol">:</a>
+    <a id="2424" href="metric-spaces.equality-of-metric-spaces.html#2599" class="Function">isometric-equiv-Metric-Space</a> <a id="2453" href="metric-spaces.images-isometries-metric-spaces.html#1748" class="Bound">X</a> <a id="2455" class="Symbol">(</a><a id="2456" href="metric-spaces.images-isometries-metric-spaces.html#1006" class="Function">im-isometry-Metric-Space</a> <a id="2481" href="metric-spaces.images-isometries-metric-spaces.html#1748" class="Bound">X</a> <a id="2483" href="metric-spaces.images-isometries-metric-spaces.html#1773" class="Bound">Y</a> <a id="2485" href="metric-spaces.images-isometries-metric-spaces.html#1800" class="Bound">f</a><a id="2486" class="Symbol">)</a>
+  <a id="2490" href="metric-spaces.images-isometries-metric-spaces.html#2377" class="Function">isometric-equiv-im-isometry-Metric-Space</a> <a id="2531" class="Symbol">=</a>
+    <a id="2537" class="Symbol">(</a> <a id="2539" href="metric-spaces.images-isometries-metric-spaces.html#1268" class="Function">equiv-unit-im-isometry-Metric-Space</a> <a id="2575" href="metric-spaces.images-isometries-metric-spaces.html#1748" class="Bound">X</a> <a id="2577" href="metric-spaces.images-isometries-metric-spaces.html#1773" class="Bound">Y</a> <a id="2579" href="metric-spaces.images-isometries-metric-spaces.html#1800" class="Bound">f</a> <a id="2581" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="2589" href="metric-spaces.images-isometries-metric-spaces.html#1842" class="Function">is-isometry-map-unit-im-isometry-Metric-Space</a><a id="2634" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

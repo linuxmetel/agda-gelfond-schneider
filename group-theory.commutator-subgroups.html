@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commutator subgroups</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="commutator-subgroups">Commutator subgroups</h1>
+<pre class="Agda"><a id="33" class="Keyword">module</a> <a id="40" href="group-theory.commutator-subgroups.html" class="Module">group-theory.commutator-subgroups</a> <a id="74" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="130" class="Keyword">open</a> <a id="135" class="Keyword">import</a> <a id="142" href="foundation.cartesian-product-types.html" class="Module">foundation.cartesian-product-types</a>
+<a id="177" class="Keyword">open</a> <a id="182" class="Keyword">import</a> <a id="189" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="221" class="Keyword">open</a> <a id="226" class="Keyword">import</a> <a id="233" href="foundation.existential-quantification.html" class="Module">foundation.existential-quantification</a>
+<a id="271" class="Keyword">open</a> <a id="276" class="Keyword">import</a> <a id="283" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="309" class="Keyword">open</a> <a id="314" class="Keyword">import</a> <a id="321" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="347" class="Keyword">open</a> <a id="352" class="Keyword">import</a> <a id="359" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="396" class="Keyword">open</a> <a id="401" class="Keyword">import</a> <a id="408" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="436" class="Keyword">open</a> <a id="441" class="Keyword">import</a> <a id="448" href="group-theory.commutators-of-elements-groups.html" class="Module">group-theory.commutators-of-elements-groups</a>
+<a id="492" class="Keyword">open</a> <a id="497" class="Keyword">import</a> <a id="504" href="group-theory.conjugation.html" class="Module">group-theory.conjugation</a>
+<a id="529" class="Keyword">open</a> <a id="534" class="Keyword">import</a> <a id="541" href="group-theory.groups.html" class="Module">group-theory.groups</a>
+<a id="561" class="Keyword">open</a> <a id="566" class="Keyword">import</a> <a id="573" href="group-theory.homomorphisms-groups.html" class="Module">group-theory.homomorphisms-groups</a>
+<a id="607" class="Keyword">open</a> <a id="612" class="Keyword">import</a> <a id="619" href="group-theory.images-of-group-homomorphisms.html" class="Module">group-theory.images-of-group-homomorphisms</a>
+<a id="662" class="Keyword">open</a> <a id="667" class="Keyword">import</a> <a id="674" href="group-theory.normal-subgroups.html" class="Module">group-theory.normal-subgroups</a>
+<a id="704" class="Keyword">open</a> <a id="709" class="Keyword">import</a> <a id="716" href="group-theory.pullbacks-subgroups.html" class="Module">group-theory.pullbacks-subgroups</a>
+<a id="749" class="Keyword">open</a> <a id="754" class="Keyword">import</a> <a id="761" href="group-theory.subgroups.html" class="Module">group-theory.subgroups</a>
+<a id="784" class="Keyword">open</a> <a id="789" class="Keyword">import</a> <a id="796" href="group-theory.subgroups-generated-by-families-of-elements-groups.html" class="Module">group-theory.subgroups-generated-by-families-of-elements-groups</a>
+<a id="860" class="Keyword">open</a> <a id="865" class="Keyword">import</a> <a id="872" href="group-theory.subgroups-generated-by-subsets-groups.html" class="Module">group-theory.subgroups-generated-by-subsets-groups</a>
+<a id="923" class="Keyword">open</a> <a id="928" class="Keyword">import</a> <a id="935" href="group-theory.subsets-groups.html" class="Module">group-theory.subsets-groups</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>Consider a <a href="group-theory.groups.html">group</a> <code>G</code>. The <strong>commutator subgroup</strong>
+<code>[G,G]</code> of <code>G</code> is the
+<a href="group-theory.subgroups-generated-by-families-of-elements-groups.html">subgroup generated by</a>
+the <a href="group-theory.commutators-of-elements-groups.html">commutators</a> of <code>G</code>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-commutator-subgroup-of-a-group">The commutator subgroup of a group</h3>
+<pre class="Agda"><a id="1318" class="Keyword">module</a> <a id="1325" href="group-theory.commutator-subgroups.html#1325" class="Module">_</a>
+  <a id="1329" class="Symbol">{</a><a id="1330" href="group-theory.commutator-subgroups.html#1330" class="Bound">l</a> <a id="1332" class="Symbol">:</a> <a id="1334" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1339" class="Symbol">}</a> <a id="1341" class="Symbol">(</a><a id="1342" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a> <a id="1344" class="Symbol">:</a> <a id="1346" href="group-theory.groups.html#2391" class="Function">Group</a> <a id="1352" href="group-theory.commutator-subgroups.html#1330" class="Bound">l</a><a id="1353" class="Symbol">)</a>
+  <a id="1357" class="Keyword">where</a>
+
+  <a id="1366" href="group-theory.commutator-subgroups.html#1366" class="Function">family-of-commutators-Group</a> <a id="1394" class="Symbol">:</a>
+    <a id="1400" href="group-theory.groups.html#2635" class="Function">type-Group</a> <a id="1411" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a> <a id="1413" href="foundation-core.cartesian-product-types.html#585" class="Function Operator">×</a> <a id="1415" href="group-theory.groups.html#2635" class="Function">type-Group</a> <a id="1426" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a> <a id="1428" class="Symbol">→</a> <a id="1430" href="group-theory.groups.html#2635" class="Function">type-Group</a> <a id="1441" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a>
+  <a id="1445" href="group-theory.commutator-subgroups.html#1366" class="Function">family-of-commutators-Group</a> <a id="1473" href="group-theory.commutator-subgroups.html#1473" class="Bound">x</a> <a id="1475" class="Symbol">=</a>
+    <a id="1481" href="group-theory.commutators-of-elements-groups.html#823" class="Function">commutator-Group</a> <a id="1498" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a> <a id="1500" class="Symbol">(</a><a id="1501" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1505" href="group-theory.commutator-subgroups.html#1473" class="Bound">x</a><a id="1506" class="Symbol">)</a> <a id="1508" class="Symbol">(</a><a id="1509" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1513" href="group-theory.commutator-subgroups.html#1473" class="Bound">x</a><a id="1514" class="Symbol">)</a>
+
+  <a id="1519" href="group-theory.commutator-subgroups.html#1519" class="Function">commutator-subgroup-Group</a> <a id="1545" class="Symbol">:</a> <a id="1547" href="group-theory.subgroups.html#3969" class="Function">Subgroup</a> <a id="1556" href="group-theory.commutator-subgroups.html#1330" class="Bound">l</a> <a id="1558" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a>
+  <a id="1562" href="group-theory.commutator-subgroups.html#1519" class="Function">commutator-subgroup-Group</a> <a id="1588" class="Symbol">=</a>
+    <a id="1594" href="group-theory.subgroups-generated-by-families-of-elements-groups.html#2824" class="Function">subgroup-family-of-elements-Group</a> <a id="1628" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a> <a id="1630" href="group-theory.commutator-subgroups.html#1366" class="Function">family-of-commutators-Group</a>
+
+  <a id="1661" href="group-theory.commutator-subgroups.html#1661" class="Function">generating-subset-commutator-subgroup-Group</a> <a id="1705" class="Symbol">:</a> <a id="1707" href="group-theory.subsets-groups.html#1216" class="Function">subset-Group</a> <a id="1720" href="group-theory.commutator-subgroups.html#1330" class="Bound">l</a> <a id="1722" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a>
+  <a id="1726" href="group-theory.commutator-subgroups.html#1661" class="Function">generating-subset-commutator-subgroup-Group</a> <a id="1770" class="Symbol">=</a>
+    <a id="1776" href="group-theory.subgroups-generated-by-families-of-elements-groups.html#2673" class="Function">generating-subset-subgroup-family-of-elements-Group</a> <a id="1828" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a>
+      <a id="1836" href="group-theory.commutator-subgroups.html#1366" class="Function">family-of-commutators-Group</a>
+
+  <a id="1867" href="group-theory.commutator-subgroups.html#1867" class="Function">subset-commutator-subgroup-Group</a> <a id="1900" class="Symbol">:</a> <a id="1902" href="group-theory.subsets-groups.html#1216" class="Function">subset-Group</a> <a id="1915" href="group-theory.commutator-subgroups.html#1330" class="Bound">l</a> <a id="1917" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a>
+  <a id="1921" href="group-theory.commutator-subgroups.html#1867" class="Function">subset-commutator-subgroup-Group</a> <a id="1954" class="Symbol">=</a>
+    <a id="1960" href="group-theory.subgroups-generated-by-families-of-elements-groups.html#3002" class="Function">subset-subgroup-family-of-elements-Group</a> <a id="2001" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a> <a id="2003" href="group-theory.commutator-subgroups.html#1366" class="Function">family-of-commutators-Group</a>
+
+  <a id="2034" href="group-theory.commutator-subgroups.html#2034" class="Function">is-in-commutator-subgroup-Group</a> <a id="2066" class="Symbol">:</a> <a id="2068" href="group-theory.groups.html#2635" class="Function">type-Group</a> <a id="2079" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a> <a id="2081" class="Symbol">→</a> <a id="2083" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2086" href="group-theory.commutator-subgroups.html#1330" class="Bound">l</a>
+  <a id="2090" href="group-theory.commutator-subgroups.html#2034" class="Function">is-in-commutator-subgroup-Group</a> <a id="2122" class="Symbol">=</a>
+    <a id="2128" href="group-theory.subgroups-generated-by-families-of-elements-groups.html#3174" class="Function">is-in-subgroup-family-of-elements-Group</a> <a id="2168" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a> <a id="2170" href="group-theory.commutator-subgroups.html#1366" class="Function">family-of-commutators-Group</a>
+
+  <a id="2201" href="group-theory.commutator-subgroups.html#2201" class="Function">is-closed-under-eq-commutator-subgroup-Group</a> <a id="2246" class="Symbol">:</a>
+    <a id="2252" class="Symbol">{</a><a id="2253" href="group-theory.commutator-subgroups.html#2253" class="Bound">x</a> <a id="2255" href="group-theory.commutator-subgroups.html#2255" class="Bound">y</a> <a id="2257" class="Symbol">:</a> <a id="2259" href="group-theory.groups.html#2635" class="Function">type-Group</a> <a id="2270" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a><a id="2271" class="Symbol">}</a> <a id="2273" class="Symbol">→</a> <a id="2275" href="group-theory.commutator-subgroups.html#2034" class="Function">is-in-commutator-subgroup-Group</a> <a id="2307" href="group-theory.commutator-subgroups.html#2253" class="Bound">x</a> <a id="2309" class="Symbol">→</a>
+    <a id="2315" href="group-theory.commutator-subgroups.html#2253" class="Bound">x</a> <a id="2317" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2319" href="group-theory.commutator-subgroups.html#2255" class="Bound">y</a> <a id="2321" class="Symbol">→</a> <a id="2323" href="group-theory.commutator-subgroups.html#2034" class="Function">is-in-commutator-subgroup-Group</a> <a id="2355" href="group-theory.commutator-subgroups.html#2255" class="Bound">y</a>
+  <a id="2359" href="group-theory.commutator-subgroups.html#2201" class="Function">is-closed-under-eq-commutator-subgroup-Group</a> <a id="2404" class="Symbol">=</a>
+    <a id="2410" href="group-theory.subgroups-generated-by-families-of-elements-groups.html#3346" class="Function">is-closed-under-eq-subgroup-family-of-elements-Group</a> <a id="2463" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a>
+      <a id="2471" href="group-theory.commutator-subgroups.html#1366" class="Function">family-of-commutators-Group</a>
+
+  <a id="2502" href="group-theory.commutator-subgroups.html#2502" class="Function">is-closed-under-eq-commutator-subgroup-Group&#39;</a> <a id="2548" class="Symbol">:</a>
+    <a id="2554" class="Symbol">{</a><a id="2555" href="group-theory.commutator-subgroups.html#2555" class="Bound">x</a> <a id="2557" href="group-theory.commutator-subgroups.html#2557" class="Bound">y</a> <a id="2559" class="Symbol">:</a> <a id="2561" href="group-theory.groups.html#2635" class="Function">type-Group</a> <a id="2572" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a><a id="2573" class="Symbol">}</a> <a id="2575" class="Symbol">→</a> <a id="2577" href="group-theory.commutator-subgroups.html#2034" class="Function">is-in-commutator-subgroup-Group</a> <a id="2609" href="group-theory.commutator-subgroups.html#2557" class="Bound">y</a> <a id="2611" class="Symbol">→</a>
+    <a id="2617" href="group-theory.commutator-subgroups.html#2555" class="Bound">x</a> <a id="2619" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2621" href="group-theory.commutator-subgroups.html#2557" class="Bound">y</a> <a id="2623" class="Symbol">→</a> <a id="2625" href="group-theory.commutator-subgroups.html#2034" class="Function">is-in-commutator-subgroup-Group</a> <a id="2657" href="group-theory.commutator-subgroups.html#2555" class="Bound">x</a>
+  <a id="2661" href="group-theory.commutator-subgroups.html#2502" class="Function">is-closed-under-eq-commutator-subgroup-Group&#39;</a> <a id="2707" class="Symbol">=</a>
+    <a id="2713" href="group-theory.subgroups-generated-by-families-of-elements-groups.html#3654" class="Function">is-closed-under-eq-subgroup-family-of-elements-Group&#39;</a> <a id="2767" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a>
+      <a id="2775" href="group-theory.commutator-subgroups.html#1366" class="Function">family-of-commutators-Group</a>
+
+  <a id="2806" href="group-theory.commutator-subgroups.html#2806" class="Function">contains-unit-commutator-subgroup-Group</a> <a id="2846" class="Symbol">:</a>
+    <a id="2852" href="group-theory.subgroups.html#1877" class="Function">contains-unit-subset-Group</a> <a id="2879" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a> <a id="2881" href="group-theory.commutator-subgroups.html#1867" class="Function">subset-commutator-subgroup-Group</a>
+  <a id="2916" href="group-theory.commutator-subgroups.html#2806" class="Function">contains-unit-commutator-subgroup-Group</a> <a id="2956" class="Symbol">=</a>
+    <a id="2962" href="group-theory.subgroups-generated-by-families-of-elements-groups.html#3965" class="Function">contains-unit-subgroup-family-of-elements-Group</a> <a id="3010" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a>
+      <a id="3018" href="group-theory.commutator-subgroups.html#1366" class="Function">family-of-commutators-Group</a>
+
+  <a id="3049" href="group-theory.commutator-subgroups.html#3049" class="Function">is-closed-under-multiplication-commutator-subgroup-Group</a> <a id="3106" class="Symbol">:</a>
+    <a id="3112" href="group-theory.subgroups.html#2381" class="Function">is-closed-under-multiplication-subset-Group</a> <a id="3156" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a>
+      <a id="3164" href="group-theory.commutator-subgroups.html#1867" class="Function">subset-commutator-subgroup-Group</a>
+  <a id="3199" href="group-theory.commutator-subgroups.html#3049" class="Function">is-closed-under-multiplication-commutator-subgroup-Group</a> <a id="3256" class="Symbol">=</a>
+    <a id="3262" href="group-theory.subgroups-generated-by-families-of-elements-groups.html#4207" class="Function">is-closed-under-multiplication-subgroup-family-of-elements-Group</a> <a id="3327" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a>
+      <a id="3335" href="group-theory.commutator-subgroups.html#1366" class="Function">family-of-commutators-Group</a>
+
+  <a id="3366" href="group-theory.commutator-subgroups.html#3366" class="Function">is-closed-under-inverses-commutator-subgroup-Group</a> <a id="3417" class="Symbol">:</a>
+    <a id="3423" href="group-theory.subgroups.html#2996" class="Function">is-closed-under-inverses-subset-Group</a> <a id="3461" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a>
+      <a id="3469" href="group-theory.commutator-subgroups.html#1867" class="Function">subset-commutator-subgroup-Group</a>
+  <a id="3504" href="group-theory.commutator-subgroups.html#3366" class="Function">is-closed-under-inverses-commutator-subgroup-Group</a> <a id="3555" class="Symbol">=</a>
+    <a id="3561" href="group-theory.subgroups-generated-by-families-of-elements-groups.html#4523" class="Function">is-closed-under-inverses-subgroup-family-of-elements-Group</a> <a id="3620" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a>
+      <a id="3628" href="group-theory.commutator-subgroups.html#1366" class="Function">family-of-commutators-Group</a>
+
+  <a id="3659" href="group-theory.commutator-subgroups.html#3659" class="Function">contains-commutator-commutator-subgroup-Group</a> <a id="3705" class="Symbol">:</a>
+    <a id="3711" class="Symbol">(</a><a id="3712" href="group-theory.commutator-subgroups.html#3712" class="Bound">x</a> <a id="3714" href="group-theory.commutator-subgroups.html#3714" class="Bound">y</a> <a id="3716" class="Symbol">:</a> <a id="3718" href="group-theory.groups.html#2635" class="Function">type-Group</a> <a id="3729" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a><a id="3730" class="Symbol">)</a> <a id="3732" class="Symbol">→</a>
+    <a id="3738" href="group-theory.commutator-subgroups.html#2034" class="Function">is-in-commutator-subgroup-Group</a> <a id="3770" class="Symbol">(</a><a id="3771" href="group-theory.commutators-of-elements-groups.html#823" class="Function">commutator-Group</a> <a id="3788" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a> <a id="3790" href="group-theory.commutator-subgroups.html#3712" class="Bound">x</a> <a id="3792" href="group-theory.commutator-subgroups.html#3714" class="Bound">y</a><a id="3793" class="Symbol">)</a>
+  <a id="3797" href="group-theory.commutator-subgroups.html#3659" class="Function">contains-commutator-commutator-subgroup-Group</a> <a id="3843" href="group-theory.commutator-subgroups.html#3843" class="Bound">x</a> <a id="3845" href="group-theory.commutator-subgroups.html#3845" class="Bound">y</a> <a id="3847" class="Symbol">=</a>
+    <a id="3853" href="group-theory.subgroups-generated-by-families-of-elements-groups.html#5543" class="Function">contains-element-subgroup-family-of-elements-Group</a> <a id="3904" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a>
+      <a id="3912" class="Symbol">(</a> <a id="3914" href="group-theory.commutator-subgroups.html#1366" class="Function">family-of-commutators-Group</a><a id="3941" class="Symbol">)</a>
+      <a id="3949" class="Symbol">(</a> <a id="3951" href="group-theory.commutator-subgroups.html#3843" class="Bound">x</a> <a id="3953" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="3955" href="group-theory.commutator-subgroups.html#3845" class="Bound">y</a><a id="3956" class="Symbol">)</a>
+
+  <a id="3961" href="group-theory.commutator-subgroups.html#3961" class="Function">is-subgroup-generated-by-family-of-commutators-commutator-subgroup-Group</a> <a id="4034" class="Symbol">:</a>
+    <a id="4040" href="group-theory.subgroups-generated-by-families-of-elements-groups.html#1671" class="Function">is-subgroup-generated-by-family-of-elements-Group</a> <a id="4090" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a>
+      <a id="4098" href="group-theory.commutator-subgroups.html#1366" class="Function">family-of-commutators-Group</a>
+      <a id="4132" href="group-theory.commutator-subgroups.html#1519" class="Function">commutator-subgroup-Group</a>
+  <a id="4160" href="group-theory.commutator-subgroups.html#3961" class="Function">is-subgroup-generated-by-family-of-commutators-commutator-subgroup-Group</a> <a id="4233" class="Symbol">=</a>
+    <a id="4239" href="group-theory.subgroups-generated-by-families-of-elements-groups.html#4828" class="Function">is-subgroup-generated-by-family-of-elements-subgroup-family-of-elements-Group</a>
+      <a id="4323" class="Symbol">(</a> <a id="4325" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a><a id="4326" class="Symbol">)</a>
+      <a id="4334" class="Symbol">(</a> <a id="4336" href="group-theory.commutator-subgroups.html#1366" class="Function">family-of-commutators-Group</a><a id="4363" class="Symbol">)</a>
+
+  <a id="4368" class="Keyword">abstract</a>
+    <a id="4381" href="group-theory.commutator-subgroups.html#4381" class="Function">is-closed-under-conjugation-generating-subset-commutator-subgroup-Group</a> <a id="4453" class="Symbol">:</a>
+      <a id="4461" href="group-theory.conjugation.html#3946" class="Function">is-closed-under-conjugation-subset-Group</a> <a id="4502" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a>
+        <a id="4512" href="group-theory.commutator-subgroups.html#1661" class="Function">generating-subset-commutator-subgroup-Group</a>
+    <a id="4560" href="group-theory.commutator-subgroups.html#4381" class="Function">is-closed-under-conjugation-generating-subset-commutator-subgroup-Group</a>
+      <a id="4638" href="group-theory.commutator-subgroups.html#4638" class="Bound">x</a> <a id="4640" href="group-theory.commutator-subgroups.html#4640" class="Bound">y</a> <a id="4642" href="group-theory.commutator-subgroups.html#4642" class="Bound">H</a> <a id="4644" class="Symbol">=</a>
+      <a id="4652" href="foundation.propositional-truncations.html#6261" class="Function">apply-universal-property-trunc-Prop</a> <a id="4688" href="group-theory.commutator-subgroups.html#4642" class="Bound">H</a>
+        <a id="4698" class="Symbol">(</a> <a id="4700" href="group-theory.commutator-subgroups.html#1661" class="Function">generating-subset-commutator-subgroup-Group</a> <a id="4744" class="Symbol">(</a><a id="4745" href="group-theory.conjugation.html#2275" class="Function">conjugation-Group</a> <a id="4763" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a> <a id="4765" href="group-theory.commutator-subgroups.html#4638" class="Bound">x</a> <a id="4767" href="group-theory.commutator-subgroups.html#4640" class="Bound">y</a><a id="4768" class="Symbol">))</a>
+        <a id="4779" class="Symbol">(</a> <a id="4781" class="Symbol">λ</a> <a id="4783" class="Keyword">where</a>
+          <a id="4799" class="Symbol">(</a> <a id="4801" class="Symbol">(</a><a id="4802" href="group-theory.commutator-subgroups.html#4802" class="Bound">y</a> <a id="4804" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="4806" href="group-theory.commutator-subgroups.html#4806" class="Bound">z</a><a id="4807" class="Symbol">)</a> <a id="4809" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="4811" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a><a id="4815" class="Symbol">)</a> <a id="4817" class="Symbol">→</a>
+            <a id="4831" href="foundation.existential-quantification.html#4412" class="Function">intro-exists</a>
+              <a id="4858" class="Symbol">(</a> <a id="4860" href="group-theory.conjugation.html#2275" class="Function">conjugation-Group</a> <a id="4878" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a> <a id="4880" href="group-theory.commutator-subgroups.html#4638" class="Bound">x</a> <a id="4882" href="group-theory.commutator-subgroups.html#4802" class="Bound">y</a> <a id="4884" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="4886" href="group-theory.conjugation.html#2275" class="Function">conjugation-Group</a> <a id="4904" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a> <a id="4906" href="group-theory.commutator-subgroups.html#4638" class="Bound">x</a> <a id="4908" href="group-theory.commutator-subgroups.html#4806" class="Bound">z</a><a id="4909" class="Symbol">)</a>
+              <a id="4925" class="Symbol">(</a> <a id="4927" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="4931" class="Symbol">(</a><a id="4932" href="group-theory.commutators-of-elements-groups.html#2460" class="Function">distributive-conjugation-commutator-Group</a> <a id="4974" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a> <a id="4976" href="group-theory.commutator-subgroups.html#4638" class="Bound">x</a> <a id="4978" href="group-theory.commutator-subgroups.html#4802" class="Bound">y</a> <a id="4980" href="group-theory.commutator-subgroups.html#4806" class="Bound">z</a><a id="4981" class="Symbol">)))</a>
+
+  <a id="4988" class="Keyword">abstract</a>
+    <a id="5001" href="group-theory.commutator-subgroups.html#5001" class="Function">is-normal-commutator-subgroup-Group</a> <a id="5037" class="Symbol">:</a>
+      <a id="5045" href="group-theory.normal-subgroups.html#1734" class="Function">is-normal-Subgroup</a> <a id="5064" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a> <a id="5066" href="group-theory.commutator-subgroups.html#1519" class="Function">commutator-subgroup-Group</a>
+    <a id="5096" href="group-theory.commutator-subgroups.html#5001" class="Function">is-normal-commutator-subgroup-Group</a> <a id="5132" class="Symbol">=</a>
+      <a id="5140" href="group-theory.subgroups-generated-by-subsets-groups.html#16231" class="Function">is-normal-is-closed-under-conjugation-subgroup-subset-Group</a> <a id="5200" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a>
+        <a id="5210" href="group-theory.commutator-subgroups.html#1661" class="Function">generating-subset-commutator-subgroup-Group</a>
+        <a id="5262" href="group-theory.commutator-subgroups.html#4381" class="Function">is-closed-under-conjugation-generating-subset-commutator-subgroup-Group</a>
+
+  <a id="5337" href="group-theory.commutator-subgroups.html#5337" class="Function">commutator-normal-subgroup-Group</a> <a id="5370" class="Symbol">:</a> <a id="5372" href="group-theory.normal-subgroups.html#2945" class="Function">Normal-Subgroup</a> <a id="5388" href="group-theory.commutator-subgroups.html#1330" class="Bound">l</a> <a id="5390" href="group-theory.commutator-subgroups.html#1342" class="Bound">G</a>
+  <a id="5394" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="5398" href="group-theory.commutator-subgroups.html#5337" class="Function">commutator-normal-subgroup-Group</a> <a id="5431" class="Symbol">=</a> <a id="5433" href="group-theory.commutator-subgroups.html#1519" class="Function">commutator-subgroup-Group</a>
+  <a id="5461" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="5465" href="group-theory.commutator-subgroups.html#5337" class="Function">commutator-normal-subgroup-Group</a> <a id="5498" class="Symbol">=</a> <a id="5500" href="group-theory.commutator-subgroups.html#5001" class="Function">is-normal-commutator-subgroup-Group</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="every-group-homomorphism-f-g-h-maps-gg-to-hh">Every group homomorphism <code>f : G → H</code> maps <code>[G,G]</code> to <code>[H,H]</code></h3>
+<p>There are two equivalent ways to express this fact:</p>
+<ol>
+<li>
+<p>The <a href="group-theory.images-of-group-homomorphisms.html">image</a> <code>im f [G,G]</code> of
+   the commutator subgroup of <code>G</code> is contained in the commutator subgroup of
+   <code>H</code>.</p>
+</li>
+<li>
+<p>The commutator subgroup of <code>G</code> is contained in the
+   <a href="group-theory.pullbacks-subgroups.html">pullback</a> of the commutator subgroup
+   <code>[H,H]</code> along the <a href="group-theory.homomorphisms-groups.html">group homomorphism</a>
+   <code>f</code>.</p>
+</li>
+</ol>
+<p>Indeed, by the image-pullback
+<a href="order-theory.galois-connections-large-posets.html">Galois connection</a> there is a
+<a href="foundation.logical-equivalences.html">logical equivalence</a></p>
+<pre><code class="language-text">  (im f [G,G] ⊆ [H,H]) ↔ ([G,G] ⊆ pullback f [H,H]).
+</code></pre>
+<pre class="Agda"><a id="6302" class="Keyword">module</a> <a id="6309" href="group-theory.commutator-subgroups.html#6309" class="Module">_</a>
+  <a id="6313" class="Symbol">{</a><a id="6314" href="group-theory.commutator-subgroups.html#6314" class="Bound">l1</a> <a id="6317" href="group-theory.commutator-subgroups.html#6317" class="Bound">l2</a> <a id="6320" class="Symbol">:</a> <a id="6322" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="6327" class="Symbol">}</a> <a id="6329" class="Symbol">(</a><a id="6330" href="group-theory.commutator-subgroups.html#6330" class="Bound">G</a> <a id="6332" class="Symbol">:</a> <a id="6334" href="group-theory.groups.html#2391" class="Function">Group</a> <a id="6340" href="group-theory.commutator-subgroups.html#6314" class="Bound">l1</a><a id="6342" class="Symbol">)</a> <a id="6344" class="Symbol">(</a><a id="6345" href="group-theory.commutator-subgroups.html#6345" class="Bound">H</a> <a id="6347" class="Symbol">:</a> <a id="6349" href="group-theory.groups.html#2391" class="Function">Group</a> <a id="6355" href="group-theory.commutator-subgroups.html#6317" class="Bound">l2</a><a id="6357" class="Symbol">)</a> <a id="6359" class="Symbol">(</a><a id="6360" href="group-theory.commutator-subgroups.html#6360" class="Bound">f</a> <a id="6362" class="Symbol">:</a> <a id="6364" href="group-theory.homomorphisms-groups.html#1753" class="Function">hom-Group</a> <a id="6374" href="group-theory.commutator-subgroups.html#6330" class="Bound">G</a> <a id="6376" href="group-theory.commutator-subgroups.html#6345" class="Bound">H</a><a id="6377" class="Symbol">)</a>
+  <a id="6381" class="Keyword">where</a>
+
+  <a id="6390" href="group-theory.commutator-subgroups.html#6390" class="Function">contains-image-commutator-subgroup-hom-Group</a> <a id="6435" class="Symbol">:</a>
+    <a id="6441" href="group-theory.subgroups.html#13937" class="Function">leq-Subgroup</a> <a id="6454" href="group-theory.commutator-subgroups.html#6345" class="Bound">H</a>
+      <a id="6462" class="Symbol">(</a> <a id="6464" href="group-theory.images-of-group-homomorphisms.html#6950" class="Function">im-hom-Subgroup</a> <a id="6480" href="group-theory.commutator-subgroups.html#6330" class="Bound">G</a> <a id="6482" href="group-theory.commutator-subgroups.html#6345" class="Bound">H</a> <a id="6484" href="group-theory.commutator-subgroups.html#6360" class="Bound">f</a> <a id="6486" class="Symbol">(</a><a id="6487" href="group-theory.commutator-subgroups.html#1519" class="Function">commutator-subgroup-Group</a> <a id="6513" href="group-theory.commutator-subgroups.html#6330" class="Bound">G</a><a id="6514" class="Symbol">))</a>
+      <a id="6523" class="Symbol">(</a> <a id="6525" href="group-theory.commutator-subgroups.html#1519" class="Function">commutator-subgroup-Group</a> <a id="6551" href="group-theory.commutator-subgroups.html#6345" class="Bound">H</a><a id="6552" class="Symbol">)</a>
+  <a id="6556" href="group-theory.commutator-subgroups.html#6390" class="Function">contains-image-commutator-subgroup-hom-Group</a> <a id="6601" class="Symbol">=</a>
+    <a id="6607" href="group-theory.subgroups-generated-by-families-of-elements-groups.html#2183" class="Function">leq-subgroup-is-subgroup-generated-by-family-of-elements-Group</a> <a id="6670" href="group-theory.commutator-subgroups.html#6345" class="Bound">H</a>
+      <a id="6678" class="Symbol">(</a> <a id="6680" href="group-theory.homomorphisms-groups.html#1867" class="Function">map-hom-Group</a> <a id="6694" href="group-theory.commutator-subgroups.html#6330" class="Bound">G</a> <a id="6696" href="group-theory.commutator-subgroups.html#6345" class="Bound">H</a> <a id="6698" href="group-theory.commutator-subgroups.html#6360" class="Bound">f</a> <a id="6700" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="6702" href="group-theory.commutator-subgroups.html#1366" class="Function">family-of-commutators-Group</a> <a id="6730" href="group-theory.commutator-subgroups.html#6330" class="Bound">G</a><a id="6731" class="Symbol">)</a>
+      <a id="6739" class="Symbol">(</a> <a id="6741" href="group-theory.images-of-group-homomorphisms.html#6950" class="Function">im-hom-Subgroup</a> <a id="6757" href="group-theory.commutator-subgroups.html#6330" class="Bound">G</a> <a id="6759" href="group-theory.commutator-subgroups.html#6345" class="Bound">H</a> <a id="6761" href="group-theory.commutator-subgroups.html#6360" class="Bound">f</a> <a id="6763" class="Symbol">(</a><a id="6764" href="group-theory.commutator-subgroups.html#1519" class="Function">commutator-subgroup-Group</a> <a id="6790" href="group-theory.commutator-subgroups.html#6330" class="Bound">G</a><a id="6791" class="Symbol">))</a>
+      <a id="6800" class="Symbol">(</a> <a id="6802" href="group-theory.subgroups-generated-by-families-of-elements-groups.html#10488" class="Function">is-subgroup-generated-by-family-of-elements-image-subgroup-family-of-elements-Group</a>
+        <a id="6894" class="Symbol">(</a> <a id="6896" href="group-theory.commutator-subgroups.html#6330" class="Bound">G</a><a id="6897" class="Symbol">)</a>
+        <a id="6907" class="Symbol">(</a> <a id="6909" href="group-theory.commutator-subgroups.html#6345" class="Bound">H</a><a id="6910" class="Symbol">)</a>
+        <a id="6920" class="Symbol">(</a> <a id="6922" href="group-theory.commutator-subgroups.html#6360" class="Bound">f</a><a id="6923" class="Symbol">)</a>
+        <a id="6933" class="Symbol">(</a> <a id="6935" href="group-theory.commutator-subgroups.html#1366" class="Function">family-of-commutators-Group</a> <a id="6963" href="group-theory.commutator-subgroups.html#6330" class="Bound">G</a><a id="6964" class="Symbol">))</a>
+      <a id="6973" class="Symbol">(</a> <a id="6975" href="group-theory.commutator-subgroups.html#1519" class="Function">commutator-subgroup-Group</a> <a id="7001" href="group-theory.commutator-subgroups.html#6345" class="Bound">H</a><a id="7002" class="Symbol">)</a>
+      <a id="7010" class="Symbol">(</a> <a id="7012" class="Symbol">λ</a> <a id="7014" href="group-theory.commutator-subgroups.html#7014" class="Bound">x</a> <a id="7016" class="Symbol">→</a>
+        <a id="7026" href="group-theory.commutator-subgroups.html#2502" class="Function">is-closed-under-eq-commutator-subgroup-Group&#39;</a> <a id="7072" href="group-theory.commutator-subgroups.html#6345" class="Bound">H</a>
+          <a id="7084" class="Symbol">(</a> <a id="7086" href="group-theory.commutator-subgroups.html#3659" class="Function">contains-commutator-commutator-subgroup-Group</a> <a id="7132" href="group-theory.commutator-subgroups.html#6345" class="Bound">H</a> <a id="7134" class="Symbol">_</a> <a id="7136" class="Symbol">_)</a>
+          <a id="7149" class="Symbol">(</a> <a id="7151" href="group-theory.commutators-of-elements-groups.html#3369" class="Function">preserves-commutator-hom-Group</a> <a id="7182" href="group-theory.commutator-subgroups.html#6330" class="Bound">G</a> <a id="7184" href="group-theory.commutator-subgroups.html#6345" class="Bound">H</a> <a id="7186" href="group-theory.commutator-subgroups.html#6360" class="Bound">f</a><a id="7187" class="Symbol">))</a>
+
+  <a id="7193" href="group-theory.commutator-subgroups.html#7193" class="Function">preserves-commutator-subgroup-hom-Group</a> <a id="7233" class="Symbol">:</a>
+    <a id="7239" href="group-theory.subgroups.html#13937" class="Function">leq-Subgroup</a> <a id="7252" href="group-theory.commutator-subgroups.html#6330" class="Bound">G</a>
+      <a id="7260" class="Symbol">(</a> <a id="7262" href="group-theory.commutator-subgroups.html#1519" class="Function">commutator-subgroup-Group</a> <a id="7288" href="group-theory.commutator-subgroups.html#6330" class="Bound">G</a><a id="7289" class="Symbol">)</a>
+      <a id="7297" class="Symbol">(</a> <a id="7299" href="group-theory.pullbacks-subgroups.html#4030" class="Function">pullback-Subgroup</a> <a id="7317" href="group-theory.commutator-subgroups.html#6330" class="Bound">G</a> <a id="7319" href="group-theory.commutator-subgroups.html#6345" class="Bound">H</a> <a id="7321" href="group-theory.commutator-subgroups.html#6360" class="Bound">f</a> <a id="7323" class="Symbol">(</a><a id="7324" href="group-theory.commutator-subgroups.html#1519" class="Function">commutator-subgroup-Group</a> <a id="7350" href="group-theory.commutator-subgroups.html#6345" class="Bound">H</a><a id="7351" class="Symbol">))</a>
+  <a id="7356" href="group-theory.commutator-subgroups.html#7193" class="Function">preserves-commutator-subgroup-hom-Group</a> <a id="7396" class="Symbol">=</a>
+    <a id="7402" href="group-theory.images-of-group-homomorphisms.html#7280" class="Function">forward-implication-is-image-subgroup-im-hom-Subgroup</a> <a id="7456" href="group-theory.commutator-subgroups.html#6330" class="Bound">G</a> <a id="7458" href="group-theory.commutator-subgroups.html#6345" class="Bound">H</a> <a id="7460" href="group-theory.commutator-subgroups.html#6360" class="Bound">f</a>
+      <a id="7468" class="Symbol">(</a> <a id="7470" href="group-theory.commutator-subgroups.html#1519" class="Function">commutator-subgroup-Group</a> <a id="7496" href="group-theory.commutator-subgroups.html#6330" class="Bound">G</a><a id="7497" class="Symbol">)</a>
+      <a id="7505" class="Symbol">(</a> <a id="7507" href="group-theory.commutator-subgroups.html#1519" class="Function">commutator-subgroup-Group</a> <a id="7533" href="group-theory.commutator-subgroups.html#6345" class="Bound">H</a><a id="7534" class="Symbol">)</a>
+      <a id="7542" class="Symbol">(</a> <a id="7544" href="group-theory.commutator-subgroups.html#6390" class="Function">contains-image-commutator-subgroup-hom-Group</a><a id="7588" class="Symbol">)</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li>The fact that the commutator subgroup is
+  <a href="group-theory.trivial-subgroups.html">trivial</a> if and only if the ambient group
+  is abelian is recorded in
+  <a href="group-theory.abelian-groups.html"><code>group-theory.abelian-groups</code></a>.</li>
+</ul>
+<h2 id="external-links">External links</h2>
+<ul>
+<li>
+<p><a href="https://ncatlab.org/nlab/show/commutator%20subgroup">Commutator subgroup</a> at
+  $n$Lab</p>
+</li>
+<li>
+<p><a href="https://www.wikidata.org/wiki/Q522216">Commutator subgroup</a> at Wikidata</p>
+</li>
+<li>
+<p><a href="https://en.wikipedia.org/wiki/Commutator_subgroup">Commutator subgroup</a> at
+  Wikipedia</p>
+</li>
+<li>
+<p><a href="https://mathworld.wolfram.com/CommutatorSubgroup.html">Commutator subgroup</a>
+  at Wolfram MathWorld</p>
+</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

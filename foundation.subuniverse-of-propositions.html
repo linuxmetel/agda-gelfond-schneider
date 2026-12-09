@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The subuniverse of propositions</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-subuniverse-of-propositions">The subuniverse of propositions</h1>
+<pre class="Agda"><a id="44" class="Keyword">module</a> <a id="51" href="foundation.subuniverse-of-propositions.html" class="Module">foundation.subuniverse-of-propositions</a> <a id="90" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="146" class="Keyword">open</a> <a id="151" class="Keyword">import</a> <a id="158" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="190" class="Keyword">open</a> <a id="195" class="Keyword">import</a> <a id="202" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="245" class="Keyword">open</a> <a id="250" class="Keyword">import</a> <a id="257" href="foundation.logical-equivalences.html" class="Module">foundation.logical-equivalences</a>
+<a id="289" class="Keyword">open</a> <a id="294" class="Keyword">import</a> <a id="301" href="foundation.subuniverse-of-contractible-types.html" class="Module">foundation.subuniverse-of-contractible-types</a>
+<a id="346" class="Keyword">open</a> <a id="351" class="Keyword">import</a> <a id="358" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="386" class="Keyword">open</a> <a id="391" class="Keyword">import</a> <a id="398" href="foundation-core.equivalences.html" class="Module">foundation-core.equivalences</a>
+<a id="427" class="Keyword">open</a> <a id="432" class="Keyword">import</a> <a id="439" href="foundation-core.propositions.html" class="Module">foundation-core.propositions</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>We show that being a <a href="foundation-core.propositions.html">proposition</a> is a
+property, and thus we obtain a <a href="foundation.subuniverses.html">subuniverse</a> of
+propositions.</p>
+<h2 id="definition">Definition</h2>
+<h3 id="being-a-proposition-is-a-property">Being a proposition is a property</h3>
+<pre class="Agda"><a id="720" class="Keyword">abstract</a>
+  <a id="is-property-is-prop"></a><a id="731" href="foundation.subuniverse-of-propositions.html#731" class="Function">is-property-is-prop</a> <a id="751" class="Symbol">:</a>
+    <a id="757" class="Symbol">{</a><a id="758" href="foundation.subuniverse-of-propositions.html#758" class="Bound">l</a> <a id="760" class="Symbol">:</a> <a id="762" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="767" class="Symbol">}</a> <a id="769" class="Symbol">(</a><a id="770" href="foundation.subuniverse-of-propositions.html#770" class="Bound">A</a> <a id="772" class="Symbol">:</a> <a id="774" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="777" href="foundation.subuniverse-of-propositions.html#758" class="Bound">l</a><a id="778" class="Symbol">)</a> <a id="780" class="Symbol">→</a> <a id="782" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="790" class="Symbol">(</a><a id="791" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="799" href="foundation.subuniverse-of-propositions.html#770" class="Bound">A</a><a id="800" class="Symbol">)</a>
+  <a id="804" href="foundation.subuniverse-of-propositions.html#731" class="Function">is-property-is-prop</a> <a id="824" href="foundation.subuniverse-of-propositions.html#824" class="Bound">A</a> <a id="826" class="Symbol">=</a>
+    <a id="832" href="foundation.dependent-products-propositions.html#768" class="Function">is-prop-Π</a> <a id="842" class="Symbol">(λ</a> <a id="845" href="foundation.subuniverse-of-propositions.html#845" class="Bound">x</a> <a id="847" class="Symbol">→</a> <a id="849" href="foundation.dependent-products-propositions.html#768" class="Function">is-prop-Π</a> <a id="859" class="Symbol">(λ</a> <a id="862" href="foundation.subuniverse-of-propositions.html#862" class="Bound">y</a> <a id="864" class="Symbol">→</a> <a id="866" href="foundation-core.subuniverse-of-contractible-types.html#1009" class="Function">is-property-is-contr</a><a id="886" class="Symbol">))</a>
+
+<a id="is-prop-Prop"></a><a id="890" href="foundation.subuniverse-of-propositions.html#890" class="Function">is-prop-Prop</a> <a id="903" class="Symbol">:</a> <a id="905" class="Symbol">{</a><a id="906" href="foundation.subuniverse-of-propositions.html#906" class="Bound">l</a> <a id="908" class="Symbol">:</a> <a id="910" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="915" class="Symbol">}</a> <a id="917" class="Symbol">(</a><a id="918" href="foundation.subuniverse-of-propositions.html#918" class="Bound">A</a> <a id="920" class="Symbol">:</a> <a id="922" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="925" href="foundation.subuniverse-of-propositions.html#906" class="Bound">l</a><a id="926" class="Symbol">)</a> <a id="928" class="Symbol">→</a> <a id="930" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="935" href="foundation.subuniverse-of-propositions.html#906" class="Bound">l</a>
+<a id="937" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="941" class="Symbol">(</a><a id="942" href="foundation.subuniverse-of-propositions.html#890" class="Function">is-prop-Prop</a> <a id="955" href="foundation.subuniverse-of-propositions.html#955" class="Bound">A</a><a id="956" class="Symbol">)</a> <a id="958" class="Symbol">=</a> <a id="960" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="968" href="foundation.subuniverse-of-propositions.html#955" class="Bound">A</a>
+<a id="970" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="974" class="Symbol">(</a><a id="975" href="foundation.subuniverse-of-propositions.html#890" class="Function">is-prop-Prop</a> <a id="988" href="foundation.subuniverse-of-propositions.html#988" class="Bound">A</a><a id="989" class="Symbol">)</a> <a id="991" class="Symbol">=</a> <a id="993" href="foundation.subuniverse-of-propositions.html#731" class="Function">is-property-is-prop</a> <a id="1013" href="foundation.subuniverse-of-propositions.html#988" class="Bound">A</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="two-equivalent-types-are-equivalently-propositions">Two equivalent types are equivalently propositions</h3>
+<pre class="Agda"><a id="equiv-is-prop-equiv"></a><a id="1099" href="foundation.subuniverse-of-propositions.html#1099" class="Function">equiv-is-prop-equiv</a> <a id="1119" class="Symbol">:</a> <a id="1121" class="Symbol">{</a><a id="1122" href="foundation.subuniverse-of-propositions.html#1122" class="Bound">l1</a> <a id="1125" href="foundation.subuniverse-of-propositions.html#1125" class="Bound">l2</a> <a id="1128" class="Symbol">:</a> <a id="1130" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1135" class="Symbol">}</a> <a id="1137" class="Symbol">{</a><a id="1138" href="foundation.subuniverse-of-propositions.html#1138" class="Bound">A</a> <a id="1140" class="Symbol">:</a> <a id="1142" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1145" href="foundation.subuniverse-of-propositions.html#1122" class="Bound">l1</a><a id="1147" class="Symbol">}</a> <a id="1149" class="Symbol">{</a><a id="1150" href="foundation.subuniverse-of-propositions.html#1150" class="Bound">B</a> <a id="1152" class="Symbol">:</a> <a id="1154" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1157" href="foundation.subuniverse-of-propositions.html#1125" class="Bound">l2</a><a id="1159" class="Symbol">}</a> <a id="1161" class="Symbol">→</a>
+  <a id="1165" href="foundation.subuniverse-of-propositions.html#1138" class="Bound">A</a> <a id="1167" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="1169" href="foundation.subuniverse-of-propositions.html#1150" class="Bound">B</a> <a id="1171" class="Symbol">→</a> <a id="1173" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1181" href="foundation.subuniverse-of-propositions.html#1138" class="Bound">A</a> <a id="1183" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="1185" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1193" href="foundation.subuniverse-of-propositions.html#1150" class="Bound">B</a>
+<a id="1195" href="foundation.subuniverse-of-propositions.html#1099" class="Function">equiv-is-prop-equiv</a> <a id="1215" class="Symbol">{</a><a id="1216" class="Argument">A</a> <a id="1218" class="Symbol">=</a> <a id="1220" href="foundation.subuniverse-of-propositions.html#1220" class="Bound">A</a><a id="1221" class="Symbol">}</a> <a id="1223" class="Symbol">{</a><a id="1224" class="Argument">B</a> <a id="1226" class="Symbol">=</a> <a id="1228" href="foundation.subuniverse-of-propositions.html#1228" class="Bound">B</a><a id="1229" class="Symbol">}</a> <a id="1231" href="foundation.subuniverse-of-propositions.html#1231" class="Bound">e</a> <a id="1233" class="Symbol">=</a>
+  <a id="1237" href="foundation-core.logical-equivalences.html#3040" class="Function">equiv-iff-is-prop</a>
+    <a id="1259" class="Symbol">(</a> <a id="1261" href="foundation.subuniverse-of-propositions.html#731" class="Function">is-property-is-prop</a> <a id="1281" href="foundation.subuniverse-of-propositions.html#1220" class="Bound">A</a><a id="1282" class="Symbol">)</a>
+    <a id="1288" class="Symbol">(</a> <a id="1290" href="foundation.subuniverse-of-propositions.html#731" class="Function">is-property-is-prop</a> <a id="1310" href="foundation.subuniverse-of-propositions.html#1228" class="Bound">B</a><a id="1311" class="Symbol">)</a>
+    <a id="1317" class="Symbol">(</a> <a id="1319" href="foundation-core.propositions.html#4387" class="Function">is-prop-equiv&#39;</a> <a id="1334" href="foundation.subuniverse-of-propositions.html#1231" class="Bound">e</a><a id="1335" class="Symbol">)</a>
+    <a id="1341" class="Symbol">(</a> <a id="1343" href="foundation-core.propositions.html#4032" class="Function">is-prop-equiv</a> <a id="1357" href="foundation.subuniverse-of-propositions.html#1231" class="Bound">e</a><a id="1358" class="Symbol">)</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li>The characterization of the identity type of the subuniverse of propositions
+  is <a href="foundation.propositional-extensionality.html">propositional extensionality</a>.</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

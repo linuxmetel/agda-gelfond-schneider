@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raising universe levels of lower Dedekind real numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="raising-universe-levels-of-lower-dedekind-real-numbers">Raising universe levels of lower Dedekind real numbers</h1>
+<pre class="Agda"><a id="67" class="Symbol">{-#</a> <a id="71" class="Keyword">OPTIONS</a> <a id="79" class="Pragma">--lossy-unification</a> <a id="99" class="Symbol">#-}</a>
+
+<a id="104" class="Keyword">module</a> <a id="111" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html" class="Module">real-numbers.raising-universe-levels-lower-dedekind-real-numbers</a> <a id="176" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="232" class="Keyword">open</a> <a id="237" class="Keyword">import</a> <a id="244" href="elementary-number-theory.rational-numbers.html" class="Module">elementary-number-theory.rational-numbers</a>
+<a id="286" class="Keyword">open</a> <a id="291" class="Keyword">import</a> <a id="298" href="elementary-number-theory.strict-inequality-rational-numbers.html" class="Module">elementary-number-theory.strict-inequality-rational-numbers</a>
+
+<a id="359" class="Keyword">open</a> <a id="364" class="Keyword">import</a> <a id="371" href="foundation.conjunction.html" class="Module">foundation.conjunction</a>
+<a id="394" class="Keyword">open</a> <a id="399" class="Keyword">import</a> <a id="406" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="438" class="Keyword">open</a> <a id="443" class="Keyword">import</a> <a id="450" href="foundation.existential-quantification.html" class="Module">foundation.existential-quantification</a>
+<a id="488" class="Keyword">open</a> <a id="493" class="Keyword">import</a> <a id="500" href="foundation.functoriality-cartesian-product-types.html" class="Module">foundation.functoriality-cartesian-product-types</a>
+<a id="549" class="Keyword">open</a> <a id="554" class="Keyword">import</a> <a id="561" href="foundation.inhabited-subtypes.html" class="Module">foundation.inhabited-subtypes</a>
+<a id="591" class="Keyword">open</a> <a id="596" class="Keyword">import</a> <a id="603" href="foundation.logical-equivalences.html" class="Module">foundation.logical-equivalences</a>
+<a id="635" class="Keyword">open</a> <a id="640" class="Keyword">import</a> <a id="647" href="foundation.raising-universe-levels.html" class="Module">foundation.raising-universe-levels</a>
+<a id="682" class="Keyword">open</a> <a id="687" class="Keyword">import</a> <a id="694" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="714" class="Keyword">open</a> <a id="719" class="Keyword">import</a> <a id="726" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="754" class="Keyword">open</a> <a id="759" class="Keyword">import</a> <a id="766" href="logic.functoriality-existential-quantification.html" class="Module">logic.functoriality-existential-quantification</a>
+
+<a id="814" class="Keyword">open</a> <a id="819" class="Keyword">import</a> <a id="826" href="real-numbers.lower-dedekind-real-numbers.html" class="Module">real-numbers.lower-dedekind-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>For every <a href="foundation.universe-levels.html">universe</a> <code>𝒰</code> there is a type of
+<a href="real-numbers.lower-dedekind-real-numbers.html">lower Dedekind real numbers</a>
+<a href="real-numbers.lower-dedekind-real-numbers.html#lower-ℝ"><code>lower-ℝ</code></a> relative to <code>𝒰</code>, <code>lower-ℝ 𝒰</code>. Given a larger universe <code>𝒱</code>, then we may
+<strong>raise</strong>
+a lower Dedekind real number <code>x</code> from the universe <code>𝒰</code> to a lower Dedekind real
+number in the universe <code>𝒱</code>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="1342" class="Keyword">module</a> <a id="1349" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1349" class="Module">_</a>
+  <a id="1353" class="Symbol">{</a><a id="1354" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1354" class="Bound">l0</a> <a id="1357" class="Symbol">:</a> <a id="1359" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1364" class="Symbol">}</a> <a id="1366" class="Symbol">(</a><a id="1367" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1367" class="Bound">l</a> <a id="1369" class="Symbol">:</a> <a id="1371" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1376" class="Symbol">)</a> <a id="1378" class="Symbol">(</a><a id="1379" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1379" class="Bound">x</a> <a id="1381" class="Symbol">:</a> <a id="1383" href="real-numbers.lower-dedekind-real-numbers.html#2448" class="Function">lower-ℝ</a> <a id="1391" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1354" class="Bound">l0</a><a id="1393" class="Symbol">)</a>
+  <a id="1397" class="Keyword">where</a>
+
+  <a id="1406" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1406" class="Function">cut-raise-lower-ℝ</a> <a id="1424" class="Symbol">:</a> <a id="1426" href="foundation-core.subtypes.html#1490" class="Function">subtype</a> <a id="1434" class="Symbol">(</a><a id="1435" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1354" class="Bound">l0</a> <a id="1438" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1440" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1367" class="Bound">l</a><a id="1441" class="Symbol">)</a> <a id="1443" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a>
+  <a id="1447" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1406" class="Function">cut-raise-lower-ℝ</a> <a id="1465" class="Symbol">=</a> <a id="1467" href="foundation.raising-universe-levels.html#1228" class="Function">raise-subtype</a> <a id="1481" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1367" class="Bound">l</a> <a id="1483" class="Symbol">(</a><a id="1484" href="real-numbers.lower-dedekind-real-numbers.html#2587" class="Function">cut-lower-ℝ</a> <a id="1496" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1379" class="Bound">x</a><a id="1497" class="Symbol">)</a>
+
+  <a id="1502" class="Keyword">abstract</a>
+    <a id="1515" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1515" class="Function">is-inhabited-cut-raise-lower-ℝ</a> <a id="1546" class="Symbol">:</a> <a id="1548" href="foundation.inhabited-subtypes.html#856" class="Function">is-inhabited-subtype</a> <a id="1569" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1406" class="Function">cut-raise-lower-ℝ</a>
+    <a id="1591" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1515" class="Function">is-inhabited-cut-raise-lower-ℝ</a> <a id="1622" class="Symbol">=</a>
+      <a id="1630" href="logic.functoriality-existential-quantification.html#2555" class="Function">map-tot-exists</a> <a id="1645" class="Symbol">(λ</a> <a id="1648" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1648" class="Bound">_</a> <a id="1650" class="Symbol">→</a> <a id="1652" href="foundation-core.raising-universe-levels.html#847" class="InductiveConstructor">map-raise</a><a id="1661" class="Symbol">)</a> <a id="1663" class="Symbol">(</a><a id="1664" href="real-numbers.lower-dedekind-real-numbers.html#2827" class="Function">is-inhabited-cut-lower-ℝ</a> <a id="1689" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1379" class="Bound">x</a><a id="1690" class="Symbol">)</a>
+
+    <a id="1697" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1697" class="Function">is-rounded-cut-raise-lower-ℝ</a> <a id="1726" class="Symbol">:</a>
+      <a id="1734" class="Symbol">(</a><a id="1735" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1735" class="Bound">q</a> <a id="1737" class="Symbol">:</a> <a id="1739" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a><a id="1740" class="Symbol">)</a> <a id="1742" class="Symbol">→</a>
+      <a id="1750" href="foundation-core.subtypes.html#1651" class="Function">is-in-subtype</a> <a id="1764" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1406" class="Function">cut-raise-lower-ℝ</a> <a id="1782" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1735" class="Bound">q</a> <a id="1784" href="foundation-core.logical-equivalences.html#1498" class="Function Operator">↔</a>
+      <a id="1792" href="foundation.existential-quantification.html#4081" class="Function">exists</a> <a id="1799" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a> <a id="1801" class="Symbol">(λ</a> <a id="1804" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1804" class="Bound">r</a> <a id="1806" class="Symbol">→</a> <a id="1808" href="elementary-number-theory.strict-inequality-rational-numbers.html#3054" class="Function">le-ℚ-Prop</a> <a id="1818" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1735" class="Bound">q</a> <a id="1820" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1804" class="Bound">r</a> <a id="1822" href="foundation.conjunction.html#2432" class="Function Operator">∧</a> <a id="1824" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1406" class="Function">cut-raise-lower-ℝ</a> <a id="1842" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1804" class="Bound">r</a><a id="1843" class="Symbol">)</a>
+    <a id="1849" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1697" class="Function">is-rounded-cut-raise-lower-ℝ</a> <a id="1878" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1878" class="Bound">q</a> <a id="1880" class="Symbol">=</a>
+      <a id="1888" class="Symbol">(</a> <a id="1890" href="logic.functoriality-existential-quantification.html#2878" class="Function">iff-tot-exists</a>
+        <a id="1913" class="Symbol">(</a> <a id="1915" class="Symbol">λ</a> <a id="1917" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1917" class="Bound">r</a> <a id="1919" class="Symbol">→</a>
+          <a id="1931" href="foundation-core.logical-equivalences.html#4057" class="Function">iff-equiv</a>
+            <a id="1953" class="Symbol">(</a> <a id="1955" href="foundation.functoriality-cartesian-product-types.html#6108" class="Function">equiv-product-right</a>
+              <a id="1989" class="Symbol">(</a> <a id="1991" href="foundation-core.raising-universe-levels.html#1556" class="Function">compute-raise</a> <a id="2005" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1367" class="Bound">l</a> <a id="2007" class="Symbol">(</a><a id="2008" href="real-numbers.lower-dedekind-real-numbers.html#2638" class="Function">is-in-cut-lower-ℝ</a> <a id="2026" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1379" class="Bound">x</a> <a id="2028" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1917" class="Bound">r</a><a id="2029" class="Symbol">)))))</a> <a id="2035" href="foundation-core.logical-equivalences.html#1941" class="Function Operator">∘iff</a>
+      <a id="2046" class="Symbol">(</a> <a id="2048" href="real-numbers.lower-dedekind-real-numbers.html#2919" class="Function">is-rounded-cut-lower-ℝ</a> <a id="2071" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1379" class="Bound">x</a> <a id="2073" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1878" class="Bound">q</a><a id="2074" class="Symbol">)</a> <a id="2076" href="foundation-core.logical-equivalences.html#1941" class="Function Operator">∘iff</a>
+      <a id="2087" class="Symbol">(</a> <a id="2089" href="foundation-core.logical-equivalences.html#4057" class="Function">iff-equiv</a> <a id="2099" class="Symbol">(</a><a id="2100" href="foundation-core.raising-universe-levels.html#1707" class="Function">inv-compute-raise</a> <a id="2118" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1367" class="Bound">l</a> <a id="2120" class="Symbol">(</a><a id="2121" href="real-numbers.lower-dedekind-real-numbers.html#2638" class="Function">is-in-cut-lower-ℝ</a> <a id="2139" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1379" class="Bound">x</a> <a id="2141" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1878" class="Bound">q</a><a id="2142" class="Symbol">)))</a>
+
+  <a id="2149" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#2149" class="Function">raise-lower-ℝ</a> <a id="2163" class="Symbol">:</a> <a id="2165" href="real-numbers.lower-dedekind-real-numbers.html#2448" class="Function">lower-ℝ</a> <a id="2173" class="Symbol">(</a><a id="2174" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1354" class="Bound">l0</a> <a id="2177" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2179" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1367" class="Bound">l</a><a id="2180" class="Symbol">)</a>
+  <a id="2184" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#2149" class="Function">raise-lower-ℝ</a> <a id="2198" class="Symbol">=</a>
+    <a id="2204" class="Symbol">(</a> <a id="2206" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1406" class="Function">cut-raise-lower-ℝ</a> <a id="2224" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="2232" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1515" class="Function">is-inhabited-cut-raise-lower-ℝ</a> <a id="2263" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="2271" href="real-numbers.raising-universe-levels-lower-dedekind-real-numbers.html#1697" class="Function">is-rounded-cut-raise-lower-ℝ</a><a id="2299" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

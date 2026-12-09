@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images of metric spaces under short maps</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="images-of-metric-spaces-under-short-maps">Images of metric spaces under short maps</h1>
+<pre class="Agda"><a id="53" class="Keyword">module</a> <a id="60" href="metric-spaces.images-short-maps-metric-spaces.html" class="Module">metric-spaces.images-short-maps-metric-spaces</a> <a id="106" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="162" class="Keyword">open</a> <a id="167" class="Keyword">import</a> <a id="174" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="206" class="Keyword">open</a> <a id="211" class="Keyword">import</a> <a id="218" href="foundation.images.html" class="Module">foundation.images</a>
+<a id="236" class="Keyword">open</a> <a id="241" class="Keyword">import</a> <a id="248" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="276" class="Keyword">open</a> <a id="281" class="Keyword">import</a> <a id="288" href="metric-spaces.images-metric-spaces.html" class="Module">metric-spaces.images-metric-spaces</a>
+<a id="323" class="Keyword">open</a> <a id="328" class="Keyword">import</a> <a id="335" href="metric-spaces.maps-metric-spaces.html" class="Module">metric-spaces.maps-metric-spaces</a>
+<a id="368" class="Keyword">open</a> <a id="373" class="Keyword">import</a> <a id="380" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+<a id="408" class="Keyword">open</a> <a id="413" class="Keyword">import</a> <a id="420" href="metric-spaces.short-maps-metric-spaces.html" class="Module">metric-spaces.short-maps-metric-spaces</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>Given a <a href="metric-spaces.short-maps-metric-spaces.html">short map</a> between
+<a href="metric-spaces.metric-spaces.html">metric spaces</a> <code>f : X → Y</code>, the unit map of the
+<a href="metric-spaces.images-metric-spaces.html">image</a> of <code>f</code> is short.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="725" class="Keyword">module</a> <a id="732" href="metric-spaces.images-short-maps-metric-spaces.html#732" class="Module">_</a>
+  <a id="736" class="Symbol">{</a><a id="737" href="metric-spaces.images-short-maps-metric-spaces.html#737" class="Bound">l1</a> <a id="740" href="metric-spaces.images-short-maps-metric-spaces.html#740" class="Bound">l2</a> <a id="743" href="metric-spaces.images-short-maps-metric-spaces.html#743" class="Bound">l3</a> <a id="746" href="metric-spaces.images-short-maps-metric-spaces.html#746" class="Bound">l4</a> <a id="749" class="Symbol">:</a> <a id="751" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="756" class="Symbol">}</a> <a id="758" class="Symbol">(</a><a id="759" href="metric-spaces.images-short-maps-metric-spaces.html#759" class="Bound">X</a> <a id="761" class="Symbol">:</a> <a id="763" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="776" href="metric-spaces.images-short-maps-metric-spaces.html#737" class="Bound">l1</a> <a id="779" href="metric-spaces.images-short-maps-metric-spaces.html#740" class="Bound">l2</a><a id="781" class="Symbol">)</a> <a id="783" class="Symbol">(</a><a id="784" href="metric-spaces.images-short-maps-metric-spaces.html#784" class="Bound">Y</a> <a id="786" class="Symbol">:</a> <a id="788" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="801" href="metric-spaces.images-short-maps-metric-spaces.html#743" class="Bound">l3</a> <a id="804" href="metric-spaces.images-short-maps-metric-spaces.html#746" class="Bound">l4</a><a id="806" class="Symbol">)</a>
+  <a id="810" class="Symbol">(</a><a id="811" href="metric-spaces.images-short-maps-metric-spaces.html#811" class="Bound">f</a> <a id="813" class="Symbol">:</a> <a id="815" href="metric-spaces.short-maps-metric-spaces.html#2425" class="Function">short-map-Metric-Space</a> <a id="838" href="metric-spaces.images-short-maps-metric-spaces.html#759" class="Bound">X</a> <a id="840" href="metric-spaces.images-short-maps-metric-spaces.html#784" class="Bound">Y</a><a id="841" class="Symbol">)</a>
+  <a id="845" class="Keyword">where</a>
+
+  <a id="854" href="metric-spaces.images-short-maps-metric-spaces.html#854" class="Function">im-short-map-Metric-Space</a> <a id="880" class="Symbol">:</a> <a id="882" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="895" class="Symbol">(</a><a id="896" href="metric-spaces.images-short-maps-metric-spaces.html#737" class="Bound">l1</a> <a id="899" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="901" href="metric-spaces.images-short-maps-metric-spaces.html#743" class="Bound">l3</a><a id="903" class="Symbol">)</a> <a id="905" href="metric-spaces.images-short-maps-metric-spaces.html#746" class="Bound">l4</a>
+  <a id="910" href="metric-spaces.images-short-maps-metric-spaces.html#854" class="Function">im-short-map-Metric-Space</a> <a id="936" class="Symbol">=</a>
+    <a id="942" href="metric-spaces.images-metric-spaces.html#749" class="Function">im-Metric-Space</a> <a id="958" href="metric-spaces.images-short-maps-metric-spaces.html#759" class="Bound">X</a> <a id="960" href="metric-spaces.images-short-maps-metric-spaces.html#784" class="Bound">Y</a> <a id="962" class="Symbol">(</a><a id="963" href="metric-spaces.short-maps-metric-spaces.html#3096" class="Function">map-short-map-Metric-Space</a> <a id="990" href="metric-spaces.images-short-maps-metric-spaces.html#759" class="Bound">X</a> <a id="992" href="metric-spaces.images-short-maps-metric-spaces.html#784" class="Bound">Y</a> <a id="994" href="metric-spaces.images-short-maps-metric-spaces.html#811" class="Bound">f</a><a id="995" class="Symbol">)</a>
+
+  <a id="1000" href="metric-spaces.images-short-maps-metric-spaces.html#1000" class="Function">map-unit-im-short-map-Metric-Space</a> <a id="1035" class="Symbol">:</a>
+    <a id="1041" href="metric-spaces.maps-metric-spaces.html#859" class="Function">map-Metric-Space</a> <a id="1058" href="metric-spaces.images-short-maps-metric-spaces.html#759" class="Bound">X</a> <a id="1060" href="metric-spaces.images-short-maps-metric-spaces.html#854" class="Function">im-short-map-Metric-Space</a>
+  <a id="1088" href="metric-spaces.images-short-maps-metric-spaces.html#1000" class="Function">map-unit-im-short-map-Metric-Space</a> <a id="1123" class="Symbol">=</a>
+    <a id="1129" href="foundation.images.html#1894" class="Function">map-unit-im</a> <a id="1141" class="Symbol">(</a><a id="1142" href="metric-spaces.short-maps-metric-spaces.html#3096" class="Function">map-short-map-Metric-Space</a> <a id="1169" href="metric-spaces.images-short-maps-metric-spaces.html#759" class="Bound">X</a> <a id="1171" href="metric-spaces.images-short-maps-metric-spaces.html#784" class="Bound">Y</a> <a id="1173" href="metric-spaces.images-short-maps-metric-spaces.html#811" class="Bound">f</a><a id="1174" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-unit-map-of-the-image-of-a-short-map-is-short">The unit map of the image of a short map is short</h3>
+<pre class="Agda"><a id="1259" class="Keyword">module</a> <a id="1266" href="metric-spaces.images-short-maps-metric-spaces.html#1266" class="Module">_</a>
+  <a id="1270" class="Symbol">{</a><a id="1271" href="metric-spaces.images-short-maps-metric-spaces.html#1271" class="Bound">l1</a> <a id="1274" href="metric-spaces.images-short-maps-metric-spaces.html#1274" class="Bound">l2</a> <a id="1277" href="metric-spaces.images-short-maps-metric-spaces.html#1277" class="Bound">l3</a> <a id="1280" href="metric-spaces.images-short-maps-metric-spaces.html#1280" class="Bound">l4</a> <a id="1283" class="Symbol">:</a> <a id="1285" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1290" class="Symbol">}</a> <a id="1292" class="Symbol">(</a><a id="1293" href="metric-spaces.images-short-maps-metric-spaces.html#1293" class="Bound">X</a> <a id="1295" class="Symbol">:</a> <a id="1297" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1310" href="metric-spaces.images-short-maps-metric-spaces.html#1271" class="Bound">l1</a> <a id="1313" href="metric-spaces.images-short-maps-metric-spaces.html#1274" class="Bound">l2</a><a id="1315" class="Symbol">)</a> <a id="1317" class="Symbol">(</a><a id="1318" href="metric-spaces.images-short-maps-metric-spaces.html#1318" class="Bound">Y</a> <a id="1320" class="Symbol">:</a> <a id="1322" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1335" href="metric-spaces.images-short-maps-metric-spaces.html#1277" class="Bound">l3</a> <a id="1338" href="metric-spaces.images-short-maps-metric-spaces.html#1280" class="Bound">l4</a><a id="1340" class="Symbol">)</a>
+  <a id="1344" class="Symbol">(</a><a id="1345" href="metric-spaces.images-short-maps-metric-spaces.html#1345" class="Bound">f</a> <a id="1347" class="Symbol">:</a> <a id="1349" href="metric-spaces.short-maps-metric-spaces.html#2425" class="Function">short-map-Metric-Space</a> <a id="1372" href="metric-spaces.images-short-maps-metric-spaces.html#1293" class="Bound">X</a> <a id="1374" href="metric-spaces.images-short-maps-metric-spaces.html#1318" class="Bound">Y</a><a id="1375" class="Symbol">)</a>
+  <a id="1379" class="Keyword">where</a>
+
+  <a id="1388" href="metric-spaces.images-short-maps-metric-spaces.html#1388" class="Function">is-short-map-unit-im-short-map-Metric-Space</a> <a id="1432" class="Symbol">:</a>
+    <a id="1438" href="metric-spaces.short-maps-metric-spaces.html#1973" class="Function">is-short-map-Metric-Space</a>
+      <a id="1470" class="Symbol">(</a> <a id="1472" href="metric-spaces.images-short-maps-metric-spaces.html#1293" class="Bound">X</a><a id="1473" class="Symbol">)</a>
+      <a id="1481" class="Symbol">(</a> <a id="1483" href="metric-spaces.images-short-maps-metric-spaces.html#854" class="Function">im-short-map-Metric-Space</a> <a id="1509" href="metric-spaces.images-short-maps-metric-spaces.html#1293" class="Bound">X</a> <a id="1511" href="metric-spaces.images-short-maps-metric-spaces.html#1318" class="Bound">Y</a> <a id="1513" href="metric-spaces.images-short-maps-metric-spaces.html#1345" class="Bound">f</a><a id="1514" class="Symbol">)</a>
+      <a id="1522" class="Symbol">(</a> <a id="1524" href="metric-spaces.images-short-maps-metric-spaces.html#1000" class="Function">map-unit-im-short-map-Metric-Space</a> <a id="1559" href="metric-spaces.images-short-maps-metric-spaces.html#1293" class="Bound">X</a> <a id="1561" href="metric-spaces.images-short-maps-metric-spaces.html#1318" class="Bound">Y</a> <a id="1563" href="metric-spaces.images-short-maps-metric-spaces.html#1345" class="Bound">f</a><a id="1564" class="Symbol">)</a>
+  <a id="1568" href="metric-spaces.images-short-maps-metric-spaces.html#1388" class="Function">is-short-map-unit-im-short-map-Metric-Space</a> <a id="1612" class="Symbol">=</a>
+    <a id="1618" href="metric-spaces.short-maps-metric-spaces.html#3302" class="Function">is-short-map-short-map-Metric-Space</a> <a id="1654" href="metric-spaces.images-short-maps-metric-spaces.html#1293" class="Bound">X</a> <a id="1656" href="metric-spaces.images-short-maps-metric-spaces.html#1318" class="Bound">Y</a> <a id="1658" href="metric-spaces.images-short-maps-metric-spaces.html#1345" class="Bound">f</a>
+
+  <a id="1663" href="metric-spaces.images-short-maps-metric-spaces.html#1663" class="Function">short-map-unit-im-short-map-Metric-Space</a> <a id="1704" class="Symbol">:</a>
+    <a id="1710" href="metric-spaces.short-maps-metric-spaces.html#2425" class="Function">short-map-Metric-Space</a> <a id="1733" href="metric-spaces.images-short-maps-metric-spaces.html#1293" class="Bound">X</a> <a id="1735" class="Symbol">(</a><a id="1736" href="metric-spaces.images-short-maps-metric-spaces.html#854" class="Function">im-short-map-Metric-Space</a> <a id="1762" href="metric-spaces.images-short-maps-metric-spaces.html#1293" class="Bound">X</a> <a id="1764" href="metric-spaces.images-short-maps-metric-spaces.html#1318" class="Bound">Y</a> <a id="1766" href="metric-spaces.images-short-maps-metric-spaces.html#1345" class="Bound">f</a><a id="1767" class="Symbol">)</a>
+  <a id="1771" href="metric-spaces.images-short-maps-metric-spaces.html#1663" class="Function">short-map-unit-im-short-map-Metric-Space</a> <a id="1812" class="Symbol">=</a>
+    <a id="1818" class="Symbol">(</a> <a id="1820" href="metric-spaces.images-short-maps-metric-spaces.html#1000" class="Function">map-unit-im-short-map-Metric-Space</a> <a id="1855" href="metric-spaces.images-short-maps-metric-spaces.html#1293" class="Bound">X</a> <a id="1857" href="metric-spaces.images-short-maps-metric-spaces.html#1318" class="Bound">Y</a> <a id="1859" href="metric-spaces.images-short-maps-metric-spaces.html#1345" class="Bound">f</a> <a id="1861" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="1869" href="metric-spaces.images-short-maps-metric-spaces.html#1388" class="Function">is-short-map-unit-im-short-map-Metric-Space</a><a id="1912" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metric abelian groups of normed real vector spaces</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="metric-abelian-groups-of-normed-real-vector-spaces">Metric abelian groups of normed real vector spaces</h1>
+<pre class="Agda"><a id="63" class="Keyword">module</a> <a id="70" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html" class="Module">functional-analysis.metric-abelian-groups-normed-real-vector-spaces</a> <a id="138" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="194" class="Keyword">open</a> <a id="199" class="Keyword">import</a> <a id="206" href="analysis.metric-abelian-groups.html" class="Module">analysis.metric-abelian-groups</a>
+
+<a id="238" class="Keyword">open</a> <a id="243" class="Keyword">import</a> <a id="250" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="282" class="Keyword">open</a> <a id="287" class="Keyword">import</a> <a id="294" href="foundation.equality-dependent-pair-types.html" class="Module">foundation.equality-dependent-pair-types</a>
+<a id="335" class="Keyword">open</a> <a id="340" class="Keyword">import</a> <a id="347" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="373" class="Keyword">open</a> <a id="378" class="Keyword">import</a> <a id="385" href="foundation.logical-equivalences.html" class="Module">foundation.logical-equivalences</a>
+<a id="417" class="Keyword">open</a> <a id="422" class="Keyword">import</a> <a id="429" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="449" class="Keyword">open</a> <a id="454" class="Keyword">import</a> <a id="461" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="489" class="Keyword">open</a> <a id="494" class="Keyword">import</a> <a id="501" href="group-theory.abelian-groups.html" class="Module">group-theory.abelian-groups</a>
+
+<a id="530" class="Keyword">open</a> <a id="535" class="Keyword">import</a> <a id="542" href="linear-algebra.normed-real-vector-spaces.html" class="Module">linear-algebra.normed-real-vector-spaces</a>
+
+<a id="584" class="Keyword">open</a> <a id="589" class="Keyword">import</a> <a id="596" href="metric-spaces.extensionality-pseudometric-spaces.html" class="Module">metric-spaces.extensionality-pseudometric-spaces</a>
+<a id="645" class="Keyword">open</a> <a id="650" class="Keyword">import</a> <a id="657" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+<a id="685" class="Keyword">open</a> <a id="690" class="Keyword">import</a> <a id="697" href="metric-spaces.pseudometric-spaces.html" class="Module">metric-spaces.pseudometric-spaces</a>
+<a id="731" class="Keyword">open</a> <a id="736" class="Keyword">import</a> <a id="743" href="metric-spaces.rational-neighborhood-relations.html" class="Module">metric-spaces.rational-neighborhood-relations</a>
+
+<a id="790" class="Keyword">open</a> <a id="795" class="Keyword">import</a> <a id="802" href="real-numbers.dedekind-real-numbers.html" class="Module">real-numbers.dedekind-real-numbers</a>
+<a id="837" class="Keyword">open</a> <a id="842" class="Keyword">import</a> <a id="849" href="real-numbers.distance-real-numbers.html" class="Module">real-numbers.distance-real-numbers</a>
+<a id="884" class="Keyword">open</a> <a id="889" class="Keyword">import</a> <a id="896" href="real-numbers.large-additive-group-of-real-numbers.html" class="Module">real-numbers.large-additive-group-of-real-numbers</a>
+<a id="946" class="Keyword">open</a> <a id="951" class="Keyword">import</a> <a id="958" href="real-numbers.metric-additive-group-of-real-numbers.html" class="Module">real-numbers.metric-additive-group-of-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <a href="linear-algebra.normed-real-vector-spaces.html">normed</a>
+<a href="linear-algebra.real-vector-spaces.html">real vector space</a> forms a
+<a href="analysis.metric-abelian-groups.html">metric abelian group</a> under addition.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="1255" class="Keyword">module</a> <a id="1262" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1262" class="Module">_</a>
+  <a id="1266" class="Symbol">{</a><a id="1267" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1267" class="Bound">l1</a> <a id="1270" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1270" class="Bound">l2</a> <a id="1273" class="Symbol">:</a> <a id="1275" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1280" class="Symbol">}</a>
+  <a id="1284" class="Symbol">(</a><a id="1285" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1285" class="Bound">V</a> <a id="1287" class="Symbol">:</a> <a id="1289" href="linear-algebra.normed-real-vector-spaces.html#3146" class="Function">Normed-ℝ-Vector-Space</a> <a id="1311" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1267" class="Bound">l1</a> <a id="1314" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1270" class="Bound">l2</a><a id="1316" class="Symbol">)</a>
+  <a id="1320" class="Keyword">where</a>
+
+  <a id="1329" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1329" class="Function">ab-metric-ab-Normed-ℝ-Vector-Space</a> <a id="1364" class="Symbol">:</a> <a id="1366" href="group-theory.abelian-groups.html#2585" class="Function">Ab</a> <a id="1369" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1270" class="Bound">l2</a>
+  <a id="1374" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1329" class="Function">ab-metric-ab-Normed-ℝ-Vector-Space</a> <a id="1409" class="Symbol">=</a> <a id="1411" href="linear-algebra.normed-real-vector-spaces.html#3492" class="Function">ab-Normed-ℝ-Vector-Space</a> <a id="1436" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1285" class="Bound">V</a>
+
+  <a id="1441" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1441" class="Function">type-metric-ab-Normed-ℝ-Vector-Space</a> <a id="1478" class="Symbol">:</a> <a id="1480" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1483" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1270" class="Bound">l2</a>
+  <a id="1488" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1441" class="Function">type-metric-ab-Normed-ℝ-Vector-Space</a> <a id="1525" class="Symbol">=</a> <a id="1527" href="linear-algebra.normed-real-vector-spaces.html#4245" class="Function">type-Normed-ℝ-Vector-Space</a> <a id="1554" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1285" class="Bound">V</a>
+
+  <a id="1559" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1559" class="Function">pseudometric-structure-metric-ab-Normed-ℝ-Vector-Space</a> <a id="1614" class="Symbol">:</a>
+    <a id="1620" href="metric-spaces.pseudometric-spaces.html#5473" class="Function">Pseudometric-Structure</a> <a id="1643" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1267" class="Bound">l1</a> <a id="1646" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1441" class="Function">type-metric-ab-Normed-ℝ-Vector-Space</a>
+  <a id="1685" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1559" class="Function">pseudometric-structure-metric-ab-Normed-ℝ-Vector-Space</a> <a id="1740" class="Symbol">=</a>
+    <a id="1746" href="metric-spaces.metric-spaces.html#5684" class="Function">pseudometric-structure-Metric-Space</a> <a id="1782" class="Symbol">(</a><a id="1783" href="linear-algebra.normed-real-vector-spaces.html#10541" class="Function">metric-space-Normed-ℝ-Vector-Space</a> <a id="1818" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1285" class="Bound">V</a><a id="1819" class="Symbol">)</a>
+
+  <a id="1824" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1824" class="Function">pseudometric-space-metric-ab-Normed-ℝ-Vector-Space</a> <a id="1875" class="Symbol">:</a>
+    <a id="1881" href="metric-spaces.pseudometric-spaces.html#5714" class="Function">Pseudometric-Space</a> <a id="1900" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1270" class="Bound">l2</a> <a id="1903" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1267" class="Bound">l1</a>
+  <a id="1908" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1824" class="Function">pseudometric-space-metric-ab-Normed-ℝ-Vector-Space</a> <a id="1959" class="Symbol">=</a>
+    <a id="1965" href="metric-spaces.metric-spaces.html#5326" class="Function">pseudometric-Metric-Space</a> <a id="1991" class="Symbol">(</a><a id="1992" href="linear-algebra.normed-real-vector-spaces.html#10541" class="Function">metric-space-Normed-ℝ-Vector-Space</a> <a id="2027" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1285" class="Bound">V</a><a id="2028" class="Symbol">)</a>
+
+  <a id="2033" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#2033" class="Function">metric-ab-Normed-ℝ-Vector-Space</a> <a id="2065" class="Symbol">:</a> <a id="2067" href="analysis.metric-abelian-groups.html#2276" class="Function">Metric-Ab</a> <a id="2077" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1270" class="Bound">l2</a> <a id="2080" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1267" class="Bound">l1</a>
+  <a id="2085" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#2033" class="Function">metric-ab-Normed-ℝ-Vector-Space</a> <a id="2117" class="Symbol">=</a>
+    <a id="2123" class="Symbol">(</a> <a id="2125" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1329" class="Function">ab-metric-ab-Normed-ℝ-Vector-Space</a> <a id="2160" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="2168" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1559" class="Function">pseudometric-structure-metric-ab-Normed-ℝ-Vector-Space</a> <a id="2223" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="2231" href="metric-spaces.metric-spaces.html#5523" class="Function">is-extensional-pseudometric-Metric-Space</a>
+        <a id="2280" class="Symbol">(</a> <a id="2282" href="linear-algebra.normed-real-vector-spaces.html#10541" class="Function">metric-space-Normed-ℝ-Vector-Space</a> <a id="2317" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1285" class="Bound">V</a><a id="2318" class="Symbol">)</a> <a id="2320" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="2328" href="linear-algebra.normed-real-vector-spaces.html#11863" class="Function">is-isometry-neg-Normed-ℝ-Vector-Space</a> <a id="2366" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1285" class="Bound">V</a> <a id="2368" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="2376" href="linear-algebra.normed-real-vector-spaces.html#13534" class="Function">is-isometry-left-add-Normed-ℝ-Vector-Space</a> <a id="2419" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#1285" class="Bound">V</a><a id="2420" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-metric-abelian-group-associated-with-ℝ-as-a-normed-vector-space-over-ℝ-is-equal-to-the-metric-additive-group-of-ℝ">The metric abelian group associated with <a href="real-numbers.dedekind-real-numbers.html#ℝ"><code>ℝ</code></a> as a normed vector space over <a href="real-numbers.dedekind-real-numbers.html#ℝ"><code>ℝ</code></a> is equal to the metric additive group of <a href="real-numbers.dedekind-real-numbers.html#ℝ"><code>ℝ</code></a></h3>
+<pre class="Agda"><a id="2579" class="Keyword">abstract</a>
+  <a id="eq-metric-ab-normed-real-vector-space-metric-ab-ℝ"></a><a id="2590" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#2590" class="Function">eq-metric-ab-normed-real-vector-space-metric-ab-ℝ</a> <a id="2640" class="Symbol">:</a>
+    <a id="2646" class="Symbol">(</a><a id="2647" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#2647" class="Bound">l</a> <a id="2649" class="Symbol">:</a> <a id="2651" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2656" class="Symbol">)</a> <a id="2658" class="Symbol">→</a>
+    <a id="2664" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#2033" class="Function">metric-ab-Normed-ℝ-Vector-Space</a> <a id="2696" class="Symbol">(</a><a id="2697" href="linear-algebra.normed-real-vector-spaces.html#11076" class="Function">normed-real-vector-space-ℝ</a> <a id="2724" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#2647" class="Bound">l</a><a id="2725" class="Symbol">)</a> <a id="2727" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+    <a id="2733" href="real-numbers.metric-additive-group-of-real-numbers.html#1057" class="Function">metric-ab-add-ℝ</a> <a id="2749" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#2647" class="Bound">l</a>
+  <a id="2753" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#2590" class="Function">eq-metric-ab-normed-real-vector-space-metric-ab-ℝ</a> <a id="2803" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#2803" class="Bound">l</a> <a id="2805" class="Symbol">=</a>
+    <a id="2811" href="foundation-core.equality-dependent-pair-types.html#1905" class="Function">eq-pair-eq-fiber</a>
+      <a id="2834" class="Symbol">(</a> <a id="2836" href="foundation-core.subtypes.html#4031" class="Function">eq-type-subtype</a>
+        <a id="2860" class="Symbol">(</a> <a id="2862" class="Symbol">λ</a> <a id="2864" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#2864" class="Bound">M</a> <a id="2866" class="Symbol">→</a> <a id="2868" href="analysis.metric-abelian-groups.html#1603" class="Function">is-metric-ab-prop-Ab-Pseudometric-Structure</a> <a id="2912" class="Symbol">(</a><a id="2913" href="real-numbers.large-additive-group-of-real-numbers.html#2264" class="Function">ab-add-ℝ</a> <a id="2922" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#2803" class="Bound">l</a><a id="2923" class="Symbol">)</a> <a id="2925" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#2864" class="Bound">M</a><a id="2926" class="Symbol">)</a>
+        <a id="2936" class="Symbol">(</a> <a id="2938" href="foundation-core.subtypes.html#4031" class="Function">eq-type-subtype</a>
+          <a id="2964" class="Symbol">(</a> <a id="2966" href="metric-spaces.pseudometric-spaces.html#4597" class="Function">is-pseudometric-prop-Rational-Neighborhood-Relation</a> <a id="3018" class="Symbol">(</a><a id="3019" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="3021" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#2803" class="Bound">l</a><a id="3022" class="Symbol">))</a>
+          <a id="3035" class="Symbol">(</a> <a id="3037" href="metric-spaces.rational-neighborhood-relations.html#4594" class="Function">eq-Eq-Rational-Neighborhood-Relation</a> <a id="3074" class="Symbol">_</a> <a id="3076" class="Symbol">_</a>
+            <a id="3090" class="Symbol">(</a> <a id="3092" class="Symbol">λ</a> <a id="3094" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#3094" class="Bound">d</a> <a id="3096" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#3096" class="Bound">x</a> <a id="3098" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#3098" class="Bound">y</a> <a id="3100" class="Symbol">→</a> <a id="3102" href="foundation-core.logical-equivalences.html#2171" class="Function">inv-iff</a> <a id="3110" class="Symbol">(</a><a id="3111" href="real-numbers.distance-real-numbers.html#5675" class="Function">neighborhood-iff-leq-dist-ℝ</a> <a id="3139" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#3094" class="Bound">d</a> <a id="3141" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#3096" class="Bound">x</a> <a id="3143" href="functional-analysis.metric-abelian-groups-normed-real-vector-spaces.html#3098" class="Bound">y</a><a id="3144" class="Symbol">)))))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

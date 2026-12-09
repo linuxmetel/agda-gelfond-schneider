@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convergent sequences in metric spaces</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="convergent-sequences-in-metric-spaces">Convergent sequences in metric spaces</h1>
+<pre class="Agda"><a id="50" class="Keyword">module</a> <a id="57" href="metric-spaces.convergent-sequences-metric-spaces.html" class="Module">metric-spaces.convergent-sequences-metric-spaces</a> <a id="106" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="162" class="Keyword">open</a> <a id="167" class="Keyword">import</a> <a id="174" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="206" class="Keyword">open</a> <a id="211" class="Keyword">import</a> <a id="218" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="244" class="Keyword">open</a> <a id="249" class="Keyword">import</a> <a id="256" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="276" class="Keyword">open</a> <a id="281" class="Keyword">import</a> <a id="288" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="316" class="Keyword">open</a> <a id="321" class="Keyword">import</a> <a id="328" href="lists.sequences.html" class="Module">lists.sequences</a>
+
+<a id="345" class="Keyword">open</a> <a id="350" class="Keyword">import</a> <a id="357" href="metric-spaces.limits-of-sequences-metric-spaces.html" class="Module">metric-spaces.limits-of-sequences-metric-spaces</a>
+<a id="405" class="Keyword">open</a> <a id="410" class="Keyword">import</a> <a id="417" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+<a id="445" class="Keyword">open</a> <a id="450" class="Keyword">import</a> <a id="457" href="metric-spaces.modulated-uniformly-continuous-maps-metric-spaces.html" class="Module">metric-spaces.modulated-uniformly-continuous-maps-metric-spaces</a>
+<a id="521" class="Keyword">open</a> <a id="526" class="Keyword">import</a> <a id="533" href="metric-spaces.sequences-metric-spaces.html" class="Module">metric-spaces.sequences-metric-spaces</a>
+<a id="571" class="Keyword">open</a> <a id="576" class="Keyword">import</a> <a id="583" href="metric-spaces.short-maps-metric-spaces.html" class="Module">metric-spaces.short-maps-metric-spaces</a>
+<a id="622" class="Keyword">open</a> <a id="627" class="Keyword">import</a> <a id="634" href="metric-spaces.uniformly-continuous-maps-metric-spaces.html" class="Module">metric-spaces.uniformly-continuous-maps-metric-spaces</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <a href="metric-spaces.sequences-metric-spaces.html">sequence</a> in a
+<a href="metric-spaces.metric-spaces.html">metric space</a> is
+<strong>convergent</strong>
+if it has a <a href="metric-spaces.limits-of-sequences-metric-spaces.html">limit</a>.
+<a href="metric-spaces.short-maps-metric-spaces.html">Short maps</a> and modulated
+<a href="metric-spaces.uniformly-continuous-maps-metric-spaces.html">uniformly continuous maps</a>
+between metric spaces preserve convergent sequences.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="convergent-sequences-in-metric-spaces_1">Convergent sequences in metric spaces</h3>
+<pre class="Agda"><a id="1282" class="Keyword">module</a> <a id="1289" href="metric-spaces.convergent-sequences-metric-spaces.html#1289" class="Module">_</a>
+  <a id="1293" class="Symbol">{</a><a id="1294" href="metric-spaces.convergent-sequences-metric-spaces.html#1294" class="Bound">l1</a> <a id="1297" href="metric-spaces.convergent-sequences-metric-spaces.html#1297" class="Bound">l2</a> <a id="1300" class="Symbol">:</a> <a id="1302" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1307" class="Symbol">}</a> <a id="1309" class="Symbol">(</a><a id="1310" href="metric-spaces.convergent-sequences-metric-spaces.html#1310" class="Bound">M</a> <a id="1312" class="Symbol">:</a> <a id="1314" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1327" href="metric-spaces.convergent-sequences-metric-spaces.html#1294" class="Bound">l1</a> <a id="1330" href="metric-spaces.convergent-sequences-metric-spaces.html#1297" class="Bound">l2</a><a id="1332" class="Symbol">)</a>
+  <a id="1336" class="Keyword">where</a>
+
+  <a id="1345" href="metric-spaces.convergent-sequences-metric-spaces.html#1345" class="Function">subtype-convergent-sequence-Metric-Space</a> <a id="1386" class="Symbol">:</a>
+    <a id="1392" href="foundation-core.subtypes.html#1490" class="Function">subtype</a> <a id="1400" class="Symbol">(</a><a id="1401" href="metric-spaces.convergent-sequences-metric-spaces.html#1294" class="Bound">l1</a> <a id="1404" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1406" href="metric-spaces.convergent-sequences-metric-spaces.html#1297" class="Bound">l2</a><a id="1408" class="Symbol">)</a> <a id="1410" class="Symbol">(</a><a id="1411" href="metric-spaces.sequences-metric-spaces.html#567" class="Function">sequence-type-Metric-Space</a> <a id="1438" href="metric-spaces.convergent-sequences-metric-spaces.html#1310" class="Bound">M</a><a id="1439" class="Symbol">)</a>
+  <a id="1443" href="metric-spaces.convergent-sequences-metric-spaces.html#1345" class="Function">subtype-convergent-sequence-Metric-Space</a> <a id="1484" class="Symbol">=</a>
+    <a id="1490" href="metric-spaces.limits-of-sequences-metric-spaces.html#8609" class="Function">has-limit-prop-sequence-Metric-Space</a> <a id="1527" href="metric-spaces.convergent-sequences-metric-spaces.html#1310" class="Bound">M</a>
+
+  <a id="1532" href="metric-spaces.convergent-sequences-metric-spaces.html#1532" class="Function">convergent-sequence-Metric-Space</a> <a id="1565" class="Symbol">:</a> <a id="1567" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1570" class="Symbol">(</a><a id="1571" href="metric-spaces.convergent-sequences-metric-spaces.html#1294" class="Bound">l1</a> <a id="1574" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1576" href="metric-spaces.convergent-sequences-metric-spaces.html#1297" class="Bound">l2</a><a id="1578" class="Symbol">)</a>
+  <a id="1582" href="metric-spaces.convergent-sequences-metric-spaces.html#1532" class="Function">convergent-sequence-Metric-Space</a> <a id="1615" class="Symbol">=</a>
+    <a id="1621" href="foundation-core.subtypes.html#1831" class="Function">type-subtype</a> <a id="1634" href="metric-spaces.convergent-sequences-metric-spaces.html#1345" class="Function">subtype-convergent-sequence-Metric-Space</a>
+
+<a id="1676" class="Keyword">module</a> <a id="1683" href="metric-spaces.convergent-sequences-metric-spaces.html#1683" class="Module">_</a>
+  <a id="1687" class="Symbol">{</a><a id="1688" href="metric-spaces.convergent-sequences-metric-spaces.html#1688" class="Bound">l1</a> <a id="1691" href="metric-spaces.convergent-sequences-metric-spaces.html#1691" class="Bound">l2</a> <a id="1694" class="Symbol">:</a> <a id="1696" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1701" class="Symbol">}</a> <a id="1703" class="Symbol">(</a><a id="1704" href="metric-spaces.convergent-sequences-metric-spaces.html#1704" class="Bound">M</a> <a id="1706" class="Symbol">:</a> <a id="1708" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1721" href="metric-spaces.convergent-sequences-metric-spaces.html#1688" class="Bound">l1</a> <a id="1724" href="metric-spaces.convergent-sequences-metric-spaces.html#1691" class="Bound">l2</a><a id="1726" class="Symbol">)</a>
+  <a id="1730" class="Symbol">(</a><a id="1731" href="metric-spaces.convergent-sequences-metric-spaces.html#1731" class="Bound">u</a> <a id="1733" class="Symbol">:</a> <a id="1735" href="metric-spaces.convergent-sequences-metric-spaces.html#1532" class="Function">convergent-sequence-Metric-Space</a> <a id="1768" href="metric-spaces.convergent-sequences-metric-spaces.html#1704" class="Bound">M</a><a id="1769" class="Symbol">)</a>
+  <a id="1773" class="Keyword">where</a>
+
+  <a id="1782" href="metric-spaces.convergent-sequences-metric-spaces.html#1782" class="Function">seq-convergent-sequence-Metric-Space</a> <a id="1819" class="Symbol">:</a> <a id="1821" href="metric-spaces.sequences-metric-spaces.html#567" class="Function">sequence-type-Metric-Space</a> <a id="1848" href="metric-spaces.convergent-sequences-metric-spaces.html#1704" class="Bound">M</a>
+  <a id="1852" href="metric-spaces.convergent-sequences-metric-spaces.html#1782" class="Function">seq-convergent-sequence-Metric-Space</a> <a id="1889" class="Symbol">=</a> <a id="1891" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1895" href="metric-spaces.convergent-sequences-metric-spaces.html#1731" class="Bound">u</a>
+
+  <a id="1900" href="metric-spaces.convergent-sequences-metric-spaces.html#1900" class="Function">has-limit-convergent-sequence-Metric-Space</a> <a id="1943" class="Symbol">:</a>
+    <a id="1949" href="metric-spaces.limits-of-sequences-metric-spaces.html#7486" class="Function">has-limit-sequence-Metric-Space</a> <a id="1981" href="metric-spaces.convergent-sequences-metric-spaces.html#1704" class="Bound">M</a> <a id="1983" href="metric-spaces.convergent-sequences-metric-spaces.html#1782" class="Function">seq-convergent-sequence-Metric-Space</a>
+  <a id="2022" href="metric-spaces.convergent-sequences-metric-spaces.html#1900" class="Function">has-limit-convergent-sequence-Metric-Space</a> <a id="2065" class="Symbol">=</a> <a id="2067" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2071" href="metric-spaces.convergent-sequences-metric-spaces.html#1731" class="Bound">u</a>
+
+  <a id="2076" href="metric-spaces.convergent-sequences-metric-spaces.html#2076" class="Function">limit-convergent-sequence-Metric-Space</a> <a id="2115" class="Symbol">:</a> <a id="2117" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="2135" href="metric-spaces.convergent-sequences-metric-spaces.html#1704" class="Bound">M</a>
+  <a id="2139" href="metric-spaces.convergent-sequences-metric-spaces.html#2076" class="Function">limit-convergent-sequence-Metric-Space</a> <a id="2178" class="Symbol">=</a>
+    <a id="2184" href="metric-spaces.limits-of-sequences-metric-spaces.html#7637" class="Function">limit-has-limit-sequence-Metric-Space</a> <a id="2222" href="metric-spaces.convergent-sequences-metric-spaces.html#1704" class="Bound">M</a>
+      <a id="2230" href="metric-spaces.convergent-sequences-metric-spaces.html#1782" class="Function">seq-convergent-sequence-Metric-Space</a>
+      <a id="2273" href="metric-spaces.convergent-sequences-metric-spaces.html#1900" class="Function">has-limit-convergent-sequence-Metric-Space</a>
+
+  <a id="2319" href="metric-spaces.convergent-sequences-metric-spaces.html#2319" class="Function">is-limit-limit-convergent-sequence-Metric-Space</a> <a id="2367" class="Symbol">:</a>
+    <a id="2373" href="metric-spaces.limits-of-sequences-metric-spaces.html#3628" class="Function">is-limit-sequence-Metric-Space</a> <a id="2404" href="metric-spaces.convergent-sequences-metric-spaces.html#1704" class="Bound">M</a>
+      <a id="2412" href="metric-spaces.convergent-sequences-metric-spaces.html#1782" class="Function">seq-convergent-sequence-Metric-Space</a>
+      <a id="2455" href="metric-spaces.convergent-sequences-metric-spaces.html#2076" class="Function">limit-convergent-sequence-Metric-Space</a>
+  <a id="2496" href="metric-spaces.convergent-sequences-metric-spaces.html#2319" class="Function">is-limit-limit-convergent-sequence-Metric-Space</a> <a id="2544" class="Symbol">=</a>
+    <a id="2550" href="metric-spaces.limits-of-sequences-metric-spaces.html#7788" class="Function">is-limit-limit-has-limit-sequence-Metric-Space</a> <a id="2597" href="metric-spaces.convergent-sequences-metric-spaces.html#1704" class="Bound">M</a>
+      <a id="2605" href="metric-spaces.convergent-sequences-metric-spaces.html#1782" class="Function">seq-convergent-sequence-Metric-Space</a>
+      <a id="2648" href="metric-spaces.convergent-sequences-metric-spaces.html#1900" class="Function">has-limit-convergent-sequence-Metric-Space</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li>The
+  <a href="https://unimath.github.io/agda-unimath/metric-spaces.metric-space-of-convergent-sequences-metric-spaces.html">metric space of convergent sequences</a>
+  in a metric space</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

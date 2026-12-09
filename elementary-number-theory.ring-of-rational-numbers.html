@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ring of rational numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-ring-of-rational-numbers">The ring of rational numbers</h1>
+<pre class="Agda"><a id="41" class="Symbol">{-#</a> <a id="45" class="Keyword">OPTIONS</a> <a id="53" class="Pragma">--lossy-unification</a> <a id="73" class="Symbol">#-}</a>
+
+<a id="78" class="Keyword">module</a> <a id="85" href="elementary-number-theory.ring-of-rational-numbers.html" class="Module">elementary-number-theory.ring-of-rational-numbers</a> <a id="135" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="191" class="Keyword">open</a> <a id="196" class="Keyword">import</a> <a id="203" href="commutative-algebra.commutative-rings.html" class="Module">commutative-algebra.commutative-rings</a>
+
+<a id="242" class="Keyword">open</a> <a id="247" class="Keyword">import</a> <a id="254" href="elementary-number-theory.additive-group-of-rational-numbers.html" class="Module">elementary-number-theory.additive-group-of-rational-numbers</a>
+<a id="314" class="Keyword">open</a> <a id="319" class="Keyword">import</a> <a id="326" href="elementary-number-theory.multiplication-rational-numbers.html" class="Module">elementary-number-theory.multiplication-rational-numbers</a>
+<a id="383" class="Keyword">open</a> <a id="388" class="Keyword">import</a> <a id="395" href="elementary-number-theory.multiplicative-monoid-of-rational-numbers.html" class="Module">elementary-number-theory.multiplicative-monoid-of-rational-numbers</a>
+<a id="462" class="Keyword">open</a> <a id="467" class="Keyword">import</a> <a id="474" href="elementary-number-theory.positive-integers.html" class="Module">elementary-number-theory.positive-integers</a>
+<a id="517" class="Keyword">open</a> <a id="522" class="Keyword">import</a> <a id="529" href="elementary-number-theory.rational-numbers.html" class="Module">elementary-number-theory.rational-numbers</a>
+<a id="571" class="Keyword">open</a> <a id="576" class="Keyword">import</a> <a id="583" href="elementary-number-theory.ring-of-integers.html" class="Module">elementary-number-theory.ring-of-integers</a>
+<a id="625" class="Keyword">open</a> <a id="630" class="Keyword">import</a> <a id="637" href="elementary-number-theory.unit-fractions-rational-numbers.html" class="Module">elementary-number-theory.unit-fractions-rational-numbers</a>
+
+<a id="695" class="Keyword">open</a> <a id="700" class="Keyword">import</a> <a id="707" href="foundation.coproduct-types.html" class="Module">foundation.coproduct-types</a>
+<a id="734" class="Keyword">open</a> <a id="739" class="Keyword">import</a> <a id="746" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="778" class="Keyword">open</a> <a id="783" class="Keyword">import</a> <a id="790" href="foundation.homotopies.html" class="Module">foundation.homotopies</a>
+<a id="812" class="Keyword">open</a> <a id="817" class="Keyword">import</a> <a id="824" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="850" class="Keyword">open</a> <a id="855" class="Keyword">import</a> <a id="862" href="foundation.unital-binary-operations.html" class="Module">foundation.unital-binary-operations</a>
+<a id="898" class="Keyword">open</a> <a id="903" class="Keyword">import</a> <a id="910" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="938" class="Keyword">open</a> <a id="943" class="Keyword">import</a> <a id="950" href="group-theory.semigroups.html" class="Module">group-theory.semigroups</a>
+
+<a id="975" class="Keyword">open</a> <a id="980" class="Keyword">import</a> <a id="987" href="ring-theory.homomorphisms-rings.html" class="Module">ring-theory.homomorphisms-rings</a>
+<a id="1019" class="Keyword">open</a> <a id="1024" class="Keyword">import</a> <a id="1031" href="ring-theory.localizations-rings.html" class="Module">ring-theory.localizations-rings</a>
+<a id="1063" class="Keyword">open</a> <a id="1068" class="Keyword">import</a> <a id="1075" href="ring-theory.rings.html" class="Module">ring-theory.rings</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The
+<a href="elementary-number-theory.additive-group-of-rational-numbers.html">additive group of rational numbers</a>
+equipped with
+<a href="elementary-number-theory.multiplication-rational-numbers.html">multiplication</a> is
+a commutative <a href="https://unimath.github.io/agda-unimath/ring-theory.division-rings.html">division ring</a>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-compatible-multiplicative-structure-on-the-abelian-group-of-rational-numbers">The compatible multiplicative structure on the abelian group of rational numbers</h3>
+<pre class="Agda"><a id="has-mul-abelian-group-add-ℚ"></a><a id="1492" href="elementary-number-theory.ring-of-rational-numbers.html#1492" class="Function">has-mul-abelian-group-add-ℚ</a> <a id="1520" class="Symbol">:</a> <a id="1522" href="ring-theory.rings.html#1952" class="Function">has-mul-Ab</a> <a id="1533" href="elementary-number-theory.additive-group-of-rational-numbers.html#2116" class="Function">abelian-group-add-ℚ</a>
+<a id="1553" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1557" href="elementary-number-theory.ring-of-rational-numbers.html#1492" class="Function">has-mul-abelian-group-add-ℚ</a> <a id="1585" class="Symbol">=</a> <a id="1587" href="group-theory.semigroups.html#1240" class="Function">has-associative-mul-Semigroup</a> <a id="1617" href="elementary-number-theory.multiplicative-monoid-of-rational-numbers.html#948" class="Function">semigroup-mul-ℚ</a>
+<a id="1633" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1637" class="Symbol">(</a><a id="1638" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1642" href="elementary-number-theory.ring-of-rational-numbers.html#1492" class="Function">has-mul-abelian-group-add-ℚ</a><a id="1669" class="Symbol">)</a> <a id="1671" class="Symbol">=</a> <a id="1673" href="elementary-number-theory.multiplicative-monoid-of-rational-numbers.html#1091" class="Function">is-unital-mul-ℚ</a>
+<a id="1689" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1693" class="Symbol">(</a><a id="1694" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1698" class="Symbol">(</a><a id="1699" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1703" href="elementary-number-theory.ring-of-rational-numbers.html#1492" class="Function">has-mul-abelian-group-add-ℚ</a><a id="1730" class="Symbol">))</a> <a id="1733" class="Symbol">=</a> <a id="1735" href="elementary-number-theory.multiplication-rational-numbers.html#9336" class="Function">left-distributive-mul-add-ℚ</a>
+<a id="1763" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1767" class="Symbol">(</a><a id="1768" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1772" class="Symbol">(</a><a id="1773" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1777" href="elementary-number-theory.ring-of-rational-numbers.html#1492" class="Function">has-mul-abelian-group-add-ℚ</a><a id="1804" class="Symbol">))</a> <a id="1807" class="Symbol">=</a> <a id="1809" href="elementary-number-theory.multiplication-rational-numbers.html#11303" class="Function">right-distributive-mul-add-ℚ</a>
+</pre>
+<h3 id="the-ring-of-rational-numbers_1">The ring of rational numbers</h3>
+<pre class="Agda"><a id="ring-ℚ"></a><a id="1885" href="elementary-number-theory.ring-of-rational-numbers.html#1885" class="Function">ring-ℚ</a> <a id="1892" class="Symbol">:</a> <a id="1894" href="ring-theory.rings.html#2303" class="Function">Ring</a> <a id="1899" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="1905" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1909" href="elementary-number-theory.ring-of-rational-numbers.html#1885" class="Function">ring-ℚ</a> <a id="1916" class="Symbol">=</a> <a id="1918" href="elementary-number-theory.additive-group-of-rational-numbers.html#2116" class="Function">abelian-group-add-ℚ</a>
+<a id="1938" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1942" href="elementary-number-theory.ring-of-rational-numbers.html#1885" class="Function">ring-ℚ</a> <a id="1949" class="Symbol">=</a> <a id="1951" href="elementary-number-theory.ring-of-rational-numbers.html#1492" class="Function">has-mul-abelian-group-add-ℚ</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-ring-of-rational-numbers-is-commutative">The ring of rational numbers is commutative</h3>
+<pre class="Agda"><a id="commutative-ring-ℚ"></a><a id="2056" href="elementary-number-theory.ring-of-rational-numbers.html#2056" class="Function">commutative-ring-ℚ</a> <a id="2075" class="Symbol">:</a> <a id="2077" href="commutative-algebra.commutative-rings.html#2155" class="Function">Commutative-Ring</a> <a id="2094" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="2100" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2104" href="elementary-number-theory.ring-of-rational-numbers.html#2056" class="Function">commutative-ring-ℚ</a> <a id="2123" class="Symbol">=</a> <a id="2125" href="elementary-number-theory.ring-of-rational-numbers.html#1885" class="Function">ring-ℚ</a>
+<a id="2132" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2136" href="elementary-number-theory.ring-of-rational-numbers.html#2056" class="Function">commutative-ring-ℚ</a> <a id="2155" class="Symbol">=</a> <a id="2157" href="elementary-number-theory.multiplication-rational-numbers.html#7238" class="Function">commutative-mul-ℚ</a>
+</pre>
+<h3 id="the-inclusion-of-integers-in-the-rationals-is-the-initial-ring-homomorphism">The inclusion of integers in the rationals is the initial ring homomorphism</h3>
+<pre class="Agda"><a id="hom-ring-rational-ℤ"></a><a id="2269" href="elementary-number-theory.ring-of-rational-numbers.html#2269" class="Function">hom-ring-rational-ℤ</a> <a id="2289" class="Symbol">:</a> <a id="2291" href="ring-theory.homomorphisms-rings.html#3789" class="Function">hom-Ring</a> <a id="2300" href="elementary-number-theory.ring-of-integers.html#1841" class="Function">ℤ-Ring</a> <a id="2307" href="elementary-number-theory.ring-of-rational-numbers.html#1885" class="Function">ring-ℚ</a>
+<a id="2314" href="elementary-number-theory.ring-of-rational-numbers.html#2269" class="Function">hom-ring-rational-ℤ</a> <a id="2334" class="Symbol">=</a>
+  <a id="2338" class="Symbol">(</a> <a id="2340" href="elementary-number-theory.additive-group-of-rational-numbers.html#3231" class="Function">hom-add-rational-ℤ</a><a id="2358" class="Symbol">)</a> <a id="2360" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+  <a id="2364" class="Symbol">(</a> <a id="2366" class="Symbol">λ</a> <a id="2368" class="Symbol">{</a><a id="2369" href="elementary-number-theory.ring-of-rational-numbers.html#2369" class="Bound">x</a> <a id="2371" href="elementary-number-theory.ring-of-rational-numbers.html#2371" class="Bound">y</a><a id="2372" class="Symbol">}</a> <a id="2374" class="Symbol">→</a> <a id="2376" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="2380" class="Symbol">(</a><a id="2381" href="elementary-number-theory.multiplication-rational-numbers.html#12932" class="Function">mul-rational-ℤ</a> <a id="2396" href="elementary-number-theory.ring-of-rational-numbers.html#2369" class="Bound">x</a> <a id="2398" href="elementary-number-theory.ring-of-rational-numbers.html#2371" class="Bound">y</a><a id="2399" class="Symbol">))</a> <a id="2402" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+  <a id="2406" class="Symbol">(</a> <a id="2408" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a><a id="2412" class="Symbol">)</a>
+
+<a id="2415" class="Keyword">abstract</a>
+  <a id="htpy-map-initial-hom-ring-rational-ℤ"></a><a id="2426" href="elementary-number-theory.ring-of-rational-numbers.html#2426" class="Function">htpy-map-initial-hom-ring-rational-ℤ</a> <a id="2463" class="Symbol">:</a>
+    <a id="2469" href="elementary-number-theory.ring-of-integers.html#4663" class="Function">map-initial-hom-Ring</a> <a id="2490" href="elementary-number-theory.ring-of-rational-numbers.html#1885" class="Function">ring-ℚ</a> <a id="2497" href="foundation-core.homotopies.html#2535" class="Function Operator">~</a> <a id="2499" href="elementary-number-theory.rational-numbers.html#3322" class="Function">rational-ℤ</a>
+  <a id="2512" href="elementary-number-theory.ring-of-rational-numbers.html#2426" class="Function">htpy-map-initial-hom-ring-rational-ℤ</a> <a id="2549" class="Symbol">=</a>
+    <a id="2555" href="elementary-number-theory.ring-of-integers.html#6154" class="Function">htpy-initial-hom-Ring</a> <a id="2577" href="elementary-number-theory.ring-of-rational-numbers.html#1885" class="Function">ring-ℚ</a> <a id="2584" href="elementary-number-theory.ring-of-rational-numbers.html#2269" class="Function">hom-ring-rational-ℤ</a>
+
+  <a id="eq-initial-hom-ring-rational-ℤ"></a><a id="2607" href="elementary-number-theory.ring-of-rational-numbers.html#2607" class="Function">eq-initial-hom-ring-rational-ℤ</a> <a id="2638" class="Symbol">:</a> <a id="2640" href="elementary-number-theory.ring-of-integers.html#5764" class="Function">initial-hom-Ring</a> <a id="2657" href="elementary-number-theory.ring-of-rational-numbers.html#1885" class="Function">ring-ℚ</a> <a id="2664" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2666" href="elementary-number-theory.ring-of-rational-numbers.html#2269" class="Function">hom-ring-rational-ℤ</a>
+  <a id="2688" href="elementary-number-theory.ring-of-rational-numbers.html#2607" class="Function">eq-initial-hom-ring-rational-ℤ</a> <a id="2719" class="Symbol">=</a>
+    <a id="2725" href="elementary-number-theory.ring-of-integers.html#6550" class="Function">contraction-initial-hom-Ring</a> <a id="2754" href="elementary-number-theory.ring-of-rational-numbers.html#1885" class="Function">ring-ℚ</a> <a id="2761" href="elementary-number-theory.ring-of-rational-numbers.html#2269" class="Function">hom-ring-rational-ℤ</a>
+</pre>
+<h3 id="the-positive-integers-are-invertible-in-ℚ">The positive integers are invertible in ℚ</h3>
+<pre class="Agda"><a id="2841" class="Keyword">abstract</a>
+  <a id="inverts-positive-integers-rational-ℤ"></a><a id="2852" href="elementary-number-theory.ring-of-rational-numbers.html#2852" class="Function">inverts-positive-integers-rational-ℤ</a> <a id="2889" class="Symbol">:</a>
+    <a id="2895" href="ring-theory.localizations-rings.html#7699" class="Function">inverts-subset-hom-Ring</a>
+      <a id="2925" class="Symbol">(</a> <a id="2927" href="elementary-number-theory.ring-of-integers.html#1841" class="Function">ℤ-Ring</a><a id="2933" class="Symbol">)</a>
+      <a id="2941" class="Symbol">(</a> <a id="2943" href="elementary-number-theory.ring-of-rational-numbers.html#1885" class="Function">ring-ℚ</a><a id="2949" class="Symbol">)</a>
+      <a id="2957" class="Symbol">(</a> <a id="2959" href="elementary-number-theory.positive-integers.html#2398" class="Function">subtype-positive-ℤ</a><a id="2977" class="Symbol">)</a>
+      <a id="2985" class="Symbol">(</a> <a id="2987" href="elementary-number-theory.ring-of-rational-numbers.html#2269" class="Function">hom-ring-rational-ℤ</a><a id="3006" class="Symbol">)</a>
+  <a id="3010" href="elementary-number-theory.ring-of-rational-numbers.html#2852" class="Function">inverts-positive-integers-rational-ℤ</a> <a id="3047" href="elementary-number-theory.ring-of-rational-numbers.html#3047" class="Bound">k</a> <a id="3049" href="elementary-number-theory.ring-of-rational-numbers.html#3049" class="Bound">k&gt;0</a> <a id="3053" class="Symbol">=</a>
+    <a id="3059" class="Symbol">(</a> <a id="3061" href="elementary-number-theory.unit-fractions-rational-numbers.html#2959" class="Function">reciprocal-rational-ℤ⁺</a> <a id="3084" class="Symbol">(</a><a id="3085" href="elementary-number-theory.ring-of-rational-numbers.html#3047" class="Bound">k</a> <a id="3087" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="3089" href="elementary-number-theory.ring-of-rational-numbers.html#3049" class="Bound">k&gt;0</a><a id="3092" class="Symbol">))</a> <a id="3095" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="3101" class="Symbol">(</a> <a id="3103" href="elementary-number-theory.unit-fractions-rational-numbers.html#9245" class="Function">right-inverse-law-reciprocal-rational-ℤ⁺</a> <a id="3144" class="Symbol">(</a><a id="3145" href="elementary-number-theory.ring-of-rational-numbers.html#3047" class="Bound">k</a> <a id="3147" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="3149" href="elementary-number-theory.ring-of-rational-numbers.html#3049" class="Bound">k&gt;0</a><a id="3152" class="Symbol">)</a> <a id="3154" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="3162" href="elementary-number-theory.unit-fractions-rational-numbers.html#8696" class="Function">left-inverse-law-reciprocal-rational-ℤ⁺</a> <a id="3202" class="Symbol">(</a><a id="3203" href="elementary-number-theory.ring-of-rational-numbers.html#3047" class="Bound">k</a> <a id="3205" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="3207" href="elementary-number-theory.ring-of-rational-numbers.html#3049" class="Bound">k&gt;0</a><a id="3210" class="Symbol">))</a>
+</pre>
+<h3 id="any-ring-homomorphism-from-ℚ-inverts-the-positive-integers">Any ring homomorphism from ℚ inverts the positive integers</h3>
+<pre class="Agda"><a id="3290" class="Keyword">module</a> <a id="3297" href="elementary-number-theory.ring-of-rational-numbers.html#3297" class="Module">_</a>
+  <a id="3301" class="Symbol">{</a><a id="3302" href="elementary-number-theory.ring-of-rational-numbers.html#3302" class="Bound">l</a> <a id="3304" class="Symbol">:</a> <a id="3306" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3311" class="Symbol">}</a> <a id="3313" class="Symbol">(</a><a id="3314" href="elementary-number-theory.ring-of-rational-numbers.html#3314" class="Bound">R</a> <a id="3316" class="Symbol">:</a> <a id="3318" href="ring-theory.rings.html#2303" class="Function">Ring</a> <a id="3323" href="elementary-number-theory.ring-of-rational-numbers.html#3302" class="Bound">l</a><a id="3324" class="Symbol">)</a> <a id="3326" class="Symbol">(</a><a id="3327" href="elementary-number-theory.ring-of-rational-numbers.html#3327" class="Bound">f</a> <a id="3329" class="Symbol">:</a> <a id="3331" href="ring-theory.homomorphisms-rings.html#3789" class="Function">hom-Ring</a> <a id="3340" href="elementary-number-theory.ring-of-rational-numbers.html#1885" class="Function">ring-ℚ</a> <a id="3347" href="elementary-number-theory.ring-of-rational-numbers.html#3314" class="Bound">R</a><a id="3348" class="Symbol">)</a>
+  <a id="3352" class="Keyword">where</a>
+
+  <a id="3361" class="Keyword">abstract</a>
+    <a id="3374" href="elementary-number-theory.ring-of-rational-numbers.html#3374" class="Function">inverts-positive-integers-rational-hom-Ring</a> <a id="3418" class="Symbol">:</a>
+      <a id="3426" href="ring-theory.localizations-rings.html#7699" class="Function">inverts-subset-hom-Ring</a>
+        <a id="3458" class="Symbol">(</a> <a id="3460" href="elementary-number-theory.ring-of-integers.html#1841" class="Function">ℤ-Ring</a><a id="3466" class="Symbol">)</a>
+        <a id="3476" class="Symbol">(</a> <a id="3478" href="elementary-number-theory.ring-of-rational-numbers.html#3314" class="Bound">R</a><a id="3479" class="Symbol">)</a>
+        <a id="3489" class="Symbol">(</a> <a id="3491" href="elementary-number-theory.positive-integers.html#2398" class="Function">subtype-positive-ℤ</a><a id="3509" class="Symbol">)</a>
+        <a id="3519" class="Symbol">(</a> <a id="3521" href="ring-theory.homomorphisms-rings.html#8393" class="Function">comp-hom-Ring</a> <a id="3535" href="elementary-number-theory.ring-of-integers.html#1841" class="Function">ℤ-Ring</a> <a id="3542" href="elementary-number-theory.ring-of-rational-numbers.html#1885" class="Function">ring-ℚ</a> <a id="3549" href="elementary-number-theory.ring-of-rational-numbers.html#3314" class="Bound">R</a> <a id="3551" href="elementary-number-theory.ring-of-rational-numbers.html#3327" class="Bound">f</a> <a id="3553" href="elementary-number-theory.ring-of-rational-numbers.html#2269" class="Function">hom-ring-rational-ℤ</a><a id="3572" class="Symbol">)</a>
+    <a id="3578" href="elementary-number-theory.ring-of-rational-numbers.html#3374" class="Function">inverts-positive-integers-rational-hom-Ring</a> <a id="3622" href="elementary-number-theory.ring-of-rational-numbers.html#3622" class="Bound">k</a> <a id="3624" href="elementary-number-theory.ring-of-rational-numbers.html#3624" class="Bound">k&gt;0</a> <a id="3628" class="Symbol">=</a>
+      <a id="3636" href="ring-theory.homomorphisms-rings.html#12531" class="Function">preserves-invertible-elements-hom-Ring</a>
+        <a id="3683" class="Symbol">(</a> <a id="3685" href="elementary-number-theory.ring-of-rational-numbers.html#1885" class="Function">ring-ℚ</a><a id="3691" class="Symbol">)</a>
+        <a id="3701" class="Symbol">(</a> <a id="3703" href="elementary-number-theory.ring-of-rational-numbers.html#3314" class="Bound">R</a><a id="3704" class="Symbol">)</a>
+        <a id="3714" class="Symbol">(</a> <a id="3716" href="elementary-number-theory.ring-of-rational-numbers.html#3327" class="Bound">f</a><a id="3717" class="Symbol">)</a>
+        <a id="3727" class="Symbol">(</a> <a id="3729" href="elementary-number-theory.ring-of-rational-numbers.html#2852" class="Function">inverts-positive-integers-rational-ℤ</a> <a id="3766" href="elementary-number-theory.ring-of-rational-numbers.html#3622" class="Bound">k</a> <a id="3768" href="elementary-number-theory.ring-of-rational-numbers.html#3624" class="Bound">k&gt;0</a><a id="3771" class="Symbol">)</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="https://unimath.github.io/agda-unimath/elementary-number-theory.ring-extension-rational-numbers-of-rational-numbers.html"><code>ring-extension-rational-numbers-of-rational-numbers</code></a>:
+  the trivial
+  <a href="https://unimath.github.io/agda-unimath/ring-theory.ring-extensions-rational-numbers.html">ring extension of <a href="elementary-number-theory.rational-numbers.html#ℚ"><code>ℚ</code></a></a> where
+  it is proven that <a href="elementary-number-theory.rational-numbers.html#ℚ"><code>ℚ</code></a> is the
+  <a href="ring-theory.localizations-rings.html">localization</a> of <a href="elementary-number-theory.integers.html#ℤ"><code>ℤ</code></a> at <a href="elementary-number-theory.positive-integers.html#ℤ⁺"><code>ℤ⁺</code></a>.</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convolution of sequences in commutative rings</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="convolution-of-sequences-in-commutative-rings">Convolution of sequences in commutative rings</h1>
+<pre class="Agda"><a id="58" class="Keyword">module</a> <a id="65" href="commutative-algebra.convolution-sequences-commutative-rings.html" class="Module">commutative-algebra.convolution-sequences-commutative-rings</a> <a id="125" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="181" class="Keyword">open</a> <a id="186" class="Keyword">import</a> <a id="193" href="commutative-algebra.commutative-rings.html" class="Module">commutative-algebra.commutative-rings</a>
+<a id="231" class="Keyword">open</a> <a id="236" class="Keyword">import</a> <a id="243" href="commutative-algebra.convolution-sequences-commutative-semirings.html" class="Module">commutative-algebra.convolution-sequences-commutative-semirings</a>
+<a id="307" class="Keyword">open</a> <a id="312" class="Keyword">import</a> <a id="319" href="commutative-algebra.function-commutative-rings.html" class="Module">commutative-algebra.function-commutative-rings</a>
+
+<a id="367" class="Keyword">open</a> <a id="372" class="Keyword">import</a> <a id="379" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="421" class="Keyword">open</a> <a id="426" class="Keyword">import</a> <a id="433" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="465" class="Keyword">open</a> <a id="470" class="Keyword">import</a> <a id="477" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="503" class="Keyword">open</a> <a id="508" class="Keyword">import</a> <a id="515" href="foundation.unital-binary-operations.html" class="Module">foundation.unital-binary-operations</a>
+<a id="551" class="Keyword">open</a> <a id="556" class="Keyword">import</a> <a id="563" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="591" class="Keyword">open</a> <a id="596" class="Keyword">import</a> <a id="603" href="group-theory.abelian-groups.html" class="Module">group-theory.abelian-groups</a>
+<a id="631" class="Keyword">open</a> <a id="636" class="Keyword">import</a> <a id="643" href="group-theory.semigroups.html" class="Module">group-theory.semigroups</a>
+
+<a id="668" class="Keyword">open</a> <a id="673" class="Keyword">import</a> <a id="680" href="lists.sequences.html" class="Module">lists.sequences</a>
+
+<a id="697" class="Keyword">open</a> <a id="702" class="Keyword">import</a> <a id="709" href="ring-theory.convolution-sequences-rings.html" class="Module">ring-theory.convolution-sequences-rings</a>
+<a id="749" class="Keyword">open</a> <a id="754" class="Keyword">import</a> <a id="761" href="ring-theory.rings.html" class="Module">ring-theory.rings</a>
+<a id="779" class="Keyword">open</a> <a id="784" class="Keyword">import</a> <a id="791" href="ring-theory.sequences-rings.html" class="Module">ring-theory.sequences-rings</a>
+
+<a id="820" class="Keyword">open</a> <a id="825" class="Keyword">import</a> <a id="832" href="univalent-combinatorics.dependent-pair-types.html" class="Module">univalent-combinatorics.dependent-pair-types</a>
+<a id="877" class="Keyword">open</a> <a id="882" class="Keyword">import</a> <a id="889" href="univalent-combinatorics.standard-finite-types.html" class="Module">univalent-combinatorics.standard-finite-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The
+<strong>convolution</strong>
+<a href="commutative-algebra.commutative-rings.html">commutative ring</a>
+<a href="ring-theory.sequences-rings.html">sequences</a> in a commutative ring is the
+<a href="ring-theory.rings.html">ring</a> of sequences with pointwise addition and
+<a href="ring-theory.convolution-sequences-rings.html">convolution product</a>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-commutative-ring-of-sequences-in-a-commutative-ring-under-convolution">The commutative ring of sequences in a commutative ring under convolution</h3>
+<pre class="Agda"><a id="1496" class="Keyword">module</a> <a id="1503" href="commutative-algebra.convolution-sequences-commutative-rings.html#1503" class="Module">_</a>
+  <a id="1507" class="Symbol">{</a><a id="1508" href="commutative-algebra.convolution-sequences-commutative-rings.html#1508" class="Bound">l</a> <a id="1510" class="Symbol">:</a> <a id="1512" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1517" class="Symbol">}</a> <a id="1519" class="Symbol">(</a><a id="1520" href="commutative-algebra.convolution-sequences-commutative-rings.html#1520" class="Bound">R</a> <a id="1522" class="Symbol">:</a> <a id="1524" href="commutative-algebra.commutative-rings.html#2155" class="Function">Commutative-Ring</a> <a id="1541" href="commutative-algebra.convolution-sequences-commutative-rings.html#1508" class="Bound">l</a><a id="1542" class="Symbol">)</a>
+  <a id="1546" class="Keyword">where</a>
+
+  <a id="1555" href="commutative-algebra.convolution-sequences-commutative-rings.html#1555" class="Function">ring-convolution-sequence-Commutative-Ring</a> <a id="1598" class="Symbol">:</a> <a id="1600" href="ring-theory.rings.html#2303" class="Function">Ring</a> <a id="1605" href="commutative-algebra.convolution-sequences-commutative-rings.html#1508" class="Bound">l</a>
+  <a id="1609" href="commutative-algebra.convolution-sequences-commutative-rings.html#1555" class="Function">ring-convolution-sequence-Commutative-Ring</a> <a id="1652" class="Symbol">=</a>
+    <a id="1658" href="ring-theory.convolution-sequences-rings.html#1784" class="Function">convolution-sequence-Ring</a> <a id="1684" class="Symbol">(</a><a id="1685" href="commutative-algebra.commutative-rings.html#2315" class="Function">ring-Commutative-Ring</a> <a id="1707" href="commutative-algebra.convolution-sequences-commutative-rings.html#1520" class="Bound">R</a><a id="1708" class="Symbol">)</a>
+
+  <a id="1713" href="commutative-algebra.convolution-sequences-commutative-rings.html#1713" class="Function">is-commutative-ring-convolution-sequence-Commutative-Ring</a> <a id="1771" class="Symbol">:</a>
+    <a id="1777" href="commutative-algebra.commutative-rings.html#1674" class="Function">is-commutative-Ring</a> <a id="1797" href="commutative-algebra.convolution-sequences-commutative-rings.html#1555" class="Function">ring-convolution-sequence-Commutative-Ring</a>
+  <a id="1842" href="commutative-algebra.convolution-sequences-commutative-rings.html#1713" class="Function">is-commutative-ring-convolution-sequence-Commutative-Ring</a> <a id="1900" class="Symbol">=</a>
+    <a id="1906" href="commutative-algebra.convolution-sequences-commutative-semirings.html#1292" class="Function">is-commutative-semiring-convolution-sequence-Commutative-Semiring</a>
+      <a id="1978" class="Symbol">(</a> <a id="1980" href="commutative-algebra.commutative-rings.html#17304" class="Function">commutative-semiring-Commutative-Ring</a> <a id="2018" href="commutative-algebra.convolution-sequences-commutative-rings.html#1520" class="Bound">R</a><a id="2019" class="Symbol">)</a>
+
+  <a id="2024" href="commutative-algebra.convolution-sequences-commutative-rings.html#2024" class="Function">convolution-sequence-Commutative-Ring</a> <a id="2062" class="Symbol">:</a> <a id="2064" href="commutative-algebra.commutative-rings.html#2155" class="Function">Commutative-Ring</a> <a id="2081" href="commutative-algebra.convolution-sequences-commutative-rings.html#1508" class="Bound">l</a>
+  <a id="2085" href="commutative-algebra.convolution-sequences-commutative-rings.html#2024" class="Function">convolution-sequence-Commutative-Ring</a> <a id="2123" class="Symbol">=</a>
+    <a id="2129" class="Symbol">(</a> <a id="2131" href="commutative-algebra.convolution-sequences-commutative-rings.html#1555" class="Function">ring-convolution-sequence-Commutative-Ring</a> <a id="2174" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="2182" href="commutative-algebra.convolution-sequences-commutative-rings.html#1713" class="Function">is-commutative-ring-convolution-sequence-Commutative-Ring</a><a id="2239" class="Symbol">)</a>
+
+  <a id="2244" href="commutative-algebra.convolution-sequences-commutative-rings.html#2244" class="Function">zero-convolution-sequence-Commutative-Ring</a> <a id="2287" class="Symbol">:</a>
+    <a id="2293" href="ring-theory.sequences-rings.html#1058" class="Function">type-sequence-Ring</a> <a id="2312" class="Symbol">(</a><a id="2313" href="commutative-algebra.commutative-rings.html#2315" class="Function">ring-Commutative-Ring</a> <a id="2335" href="commutative-algebra.convolution-sequences-commutative-rings.html#1520" class="Bound">R</a><a id="2336" class="Symbol">)</a>
+  <a id="2340" href="commutative-algebra.convolution-sequences-commutative-rings.html#2244" class="Function">zero-convolution-sequence-Commutative-Ring</a> <a id="2383" class="Symbol">=</a>
+    <a id="2389" href="commutative-algebra.commutative-rings.html#9061" class="Function">zero-Commutative-Ring</a> <a id="2411" href="commutative-algebra.convolution-sequences-commutative-rings.html#2024" class="Function">convolution-sequence-Commutative-Ring</a>
+
+  <a id="2452" href="commutative-algebra.convolution-sequences-commutative-rings.html#2452" class="Function">one-convolution-sequence-Commutative-Ring</a> <a id="2494" class="Symbol">:</a>
+    <a id="2500" href="ring-theory.sequences-rings.html#1058" class="Function">type-sequence-Ring</a> <a id="2519" class="Symbol">(</a><a id="2520" href="commutative-algebra.commutative-rings.html#2315" class="Function">ring-Commutative-Ring</a> <a id="2542" href="commutative-algebra.convolution-sequences-commutative-rings.html#1520" class="Bound">R</a><a id="2543" class="Symbol">)</a>
+  <a id="2547" href="commutative-algebra.convolution-sequences-commutative-rings.html#2452" class="Function">one-convolution-sequence-Commutative-Ring</a> <a id="2589" class="Symbol">=</a>
+    <a id="2595" href="commutative-algebra.commutative-rings.html#14447" class="Function">one-Commutative-Ring</a> <a id="2616" href="commutative-algebra.convolution-sequences-commutative-rings.html#2024" class="Function">convolution-sequence-Commutative-Ring</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

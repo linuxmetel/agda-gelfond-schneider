@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commutative semigroups</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="commutative-semigroups">Commutative semigroups</h1>
+<pre class="Agda"><a id="35" class="Keyword">module</a> <a id="42" href="group-theory.commutative-semigroups.html" class="Module">group-theory.commutative-semigroups</a> <a id="78" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="134" class="Keyword">open</a> <a id="139" class="Keyword">import</a> <a id="146" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="193" class="Keyword">open</a> <a id="198" class="Keyword">import</a> <a id="205" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="237" class="Keyword">open</a> <a id="242" class="Keyword">import</a> <a id="249" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="292" class="Keyword">open</a> <a id="297" class="Keyword">import</a> <a id="304" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="330" class="Keyword">open</a> <a id="335" class="Keyword">import</a> <a id="342" href="foundation.interchange-law.html" class="Module">foundation.interchange-law</a>
+<a id="369" class="Keyword">open</a> <a id="374" class="Keyword">import</a> <a id="381" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="405" class="Keyword">open</a> <a id="410" class="Keyword">import</a> <a id="417" href="foundation.sets.html" class="Module">foundation.sets</a>
+<a id="433" class="Keyword">open</a> <a id="438" class="Keyword">import</a> <a id="445" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="465" class="Keyword">open</a> <a id="470" class="Keyword">import</a> <a id="477" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="505" class="Keyword">open</a> <a id="510" class="Keyword">import</a> <a id="517" href="group-theory.semigroups.html" class="Module">group-theory.semigroups</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A
+<strong>commutative semigroup</strong>
+is a <a href="group-theory.semigroups.html">semigroup</a> <code>G</code> in which <code>xy = yx</code> for all
+<code>x y : G</code>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="786" class="Keyword">module</a> <a id="793" href="group-theory.commutative-semigroups.html#793" class="Module">_</a>
+  <a id="797" class="Symbol">{</a><a id="798" href="group-theory.commutative-semigroups.html#798" class="Bound">l</a> <a id="800" class="Symbol">:</a> <a id="802" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="807" class="Symbol">}</a> <a id="809" class="Symbol">(</a><a id="810" href="group-theory.commutative-semigroups.html#810" class="Bound">G</a> <a id="812" class="Symbol">:</a> <a id="814" href="group-theory.semigroups.html#878" class="Function">Semigroup</a> <a id="824" href="group-theory.commutative-semigroups.html#798" class="Bound">l</a><a id="825" class="Symbol">)</a>
+  <a id="829" class="Keyword">where</a>
+
+  <a id="838" href="group-theory.commutative-semigroups.html#838" class="Function">is-commutative-prop-Semigroup</a> <a id="868" class="Symbol">:</a> <a id="870" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="875" href="group-theory.commutative-semigroups.html#798" class="Bound">l</a>
+  <a id="879" href="group-theory.commutative-semigroups.html#838" class="Function">is-commutative-prop-Semigroup</a> <a id="909" class="Symbol">=</a>
+    <a id="915" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a>
+      <a id="928" class="Symbol">(</a> <a id="930" href="group-theory.semigroups.html#1068" class="Function">type-Semigroup</a> <a id="945" href="group-theory.commutative-semigroups.html#810" class="Bound">G</a><a id="946" class="Symbol">)</a>
+      <a id="954" class="Symbol">(</a> <a id="956" class="Symbol">λ</a> <a id="958" href="group-theory.commutative-semigroups.html#958" class="Bound">x</a> <a id="960" class="Symbol">→</a>
+        <a id="970" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a>
+          <a id="987" class="Symbol">(</a> <a id="989" href="group-theory.semigroups.html#1068" class="Function">type-Semigroup</a> <a id="1004" href="group-theory.commutative-semigroups.html#810" class="Bound">G</a><a id="1005" class="Symbol">)</a>
+          <a id="1017" class="Symbol">(</a> <a id="1019" class="Symbol">λ</a> <a id="1021" href="group-theory.commutative-semigroups.html#1021" class="Bound">y</a> <a id="1023" class="Symbol">→</a>
+            <a id="1037" href="foundation-core.sets.html#1102" class="Function">Id-Prop</a>
+              <a id="1059" class="Symbol">(</a> <a id="1061" href="group-theory.semigroups.html#1019" class="Function">set-Semigroup</a> <a id="1075" href="group-theory.commutative-semigroups.html#810" class="Bound">G</a><a id="1076" class="Symbol">)</a>
+              <a id="1092" class="Symbol">(</a> <a id="1094" href="group-theory.semigroups.html#1350" class="Function">mul-Semigroup</a> <a id="1108" href="group-theory.commutative-semigroups.html#810" class="Bound">G</a> <a id="1110" href="group-theory.commutative-semigroups.html#958" class="Bound">x</a> <a id="1112" href="group-theory.commutative-semigroups.html#1021" class="Bound">y</a><a id="1113" class="Symbol">)</a>
+              <a id="1129" class="Symbol">(</a> <a id="1131" href="group-theory.semigroups.html#1350" class="Function">mul-Semigroup</a> <a id="1145" href="group-theory.commutative-semigroups.html#810" class="Bound">G</a> <a id="1147" href="group-theory.commutative-semigroups.html#1021" class="Bound">y</a> <a id="1149" href="group-theory.commutative-semigroups.html#958" class="Bound">x</a><a id="1150" class="Symbol">)))</a>
+
+  <a id="1157" href="group-theory.commutative-semigroups.html#1157" class="Function">is-commutative-Semigroup</a> <a id="1182" class="Symbol">:</a> <a id="1184" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1187" href="group-theory.commutative-semigroups.html#798" class="Bound">l</a>
+  <a id="1191" href="group-theory.commutative-semigroups.html#1157" class="Function">is-commutative-Semigroup</a> <a id="1216" class="Symbol">=</a> <a id="1218" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1228" href="group-theory.commutative-semigroups.html#838" class="Function">is-commutative-prop-Semigroup</a>
+
+<a id="Commutative-Semigroup"></a><a id="1259" href="group-theory.commutative-semigroups.html#1259" class="Function">Commutative-Semigroup</a> <a id="1281" class="Symbol">:</a> <a id="1283" class="Symbol">(</a><a id="1284" href="group-theory.commutative-semigroups.html#1284" class="Bound">l</a> <a id="1286" class="Symbol">:</a> <a id="1288" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1293" class="Symbol">)</a> <a id="1295" class="Symbol">→</a> <a id="1297" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1300" class="Symbol">(</a><a id="1301" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1306" href="group-theory.commutative-semigroups.html#1284" class="Bound">l</a><a id="1307" class="Symbol">)</a>
+<a id="1309" href="group-theory.commutative-semigroups.html#1259" class="Function">Commutative-Semigroup</a> <a id="1331" href="group-theory.commutative-semigroups.html#1331" class="Bound">l</a> <a id="1333" class="Symbol">=</a> <a id="1335" href="foundation-core.subtypes.html#1831" class="Function">type-subtype</a> <a id="1348" class="Symbol">(</a><a id="1349" href="group-theory.commutative-semigroups.html#838" class="Function">is-commutative-prop-Semigroup</a> <a id="1379" class="Symbol">{</a><a id="1380" href="group-theory.commutative-semigroups.html#1331" class="Bound">l</a><a id="1381" class="Symbol">})</a>
+
+<a id="1385" class="Keyword">module</a> <a id="1392" href="group-theory.commutative-semigroups.html#1392" class="Module">_</a>
+  <a id="1396" class="Symbol">{</a><a id="1397" href="group-theory.commutative-semigroups.html#1397" class="Bound">l</a> <a id="1399" class="Symbol">:</a> <a id="1401" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1406" class="Symbol">}</a> <a id="1408" class="Symbol">(</a><a id="1409" href="group-theory.commutative-semigroups.html#1409" class="Bound">G</a> <a id="1411" class="Symbol">:</a> <a id="1413" href="group-theory.commutative-semigroups.html#1259" class="Function">Commutative-Semigroup</a> <a id="1435" href="group-theory.commutative-semigroups.html#1397" class="Bound">l</a><a id="1436" class="Symbol">)</a>
+  <a id="1440" class="Keyword">where</a>
+
+  <a id="1449" href="group-theory.commutative-semigroups.html#1449" class="Function">semigroup-Commutative-Semigroup</a> <a id="1481" class="Symbol">:</a> <a id="1483" href="group-theory.semigroups.html#878" class="Function">Semigroup</a> <a id="1493" href="group-theory.commutative-semigroups.html#1397" class="Bound">l</a>
+  <a id="1497" href="group-theory.commutative-semigroups.html#1449" class="Function">semigroup-Commutative-Semigroup</a> <a id="1529" class="Symbol">=</a> <a id="1531" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1535" href="group-theory.commutative-semigroups.html#1409" class="Bound">G</a>
+
+  <a id="1540" href="group-theory.commutative-semigroups.html#1540" class="Function">commutative-mul-Commutative-Semigroup</a> <a id="1578" class="Symbol">:</a>
+    <a id="1584" href="group-theory.commutative-semigroups.html#1157" class="Function">is-commutative-Semigroup</a> <a id="1609" href="group-theory.commutative-semigroups.html#1449" class="Function">semigroup-Commutative-Semigroup</a>
+  <a id="1643" href="group-theory.commutative-semigroups.html#1540" class="Function">commutative-mul-Commutative-Semigroup</a> <a id="1681" class="Symbol">=</a> <a id="1683" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1687" href="group-theory.commutative-semigroups.html#1409" class="Bound">G</a>
+
+  <a id="1692" href="group-theory.commutative-semigroups.html#1692" class="Function">type-Commutative-Semigroup</a> <a id="1719" class="Symbol">:</a> <a id="1721" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1724" href="group-theory.commutative-semigroups.html#1397" class="Bound">l</a>
+  <a id="1728" href="group-theory.commutative-semigroups.html#1692" class="Function">type-Commutative-Semigroup</a> <a id="1755" class="Symbol">=</a> <a id="1757" href="group-theory.semigroups.html#1068" class="Function">type-Semigroup</a> <a id="1772" href="group-theory.commutative-semigroups.html#1449" class="Function">semigroup-Commutative-Semigroup</a>
+
+  <a id="1807" href="group-theory.commutative-semigroups.html#1807" class="Function">set-Commutative-Semigroup</a> <a id="1833" class="Symbol">:</a> <a id="1835" href="foundation-core.sets.html#883" class="Function">Set</a> <a id="1839" href="group-theory.commutative-semigroups.html#1397" class="Bound">l</a>
+  <a id="1843" href="group-theory.commutative-semigroups.html#1807" class="Function">set-Commutative-Semigroup</a> <a id="1869" class="Symbol">=</a> <a id="1871" href="group-theory.semigroups.html#1019" class="Function">set-Semigroup</a> <a id="1885" href="group-theory.commutative-semigroups.html#1449" class="Function">semigroup-Commutative-Semigroup</a>
+
+  <a id="1920" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="1946" class="Symbol">:</a>
+    <a id="1952" href="group-theory.commutative-semigroups.html#1692" class="Function">type-Commutative-Semigroup</a> <a id="1979" class="Symbol">→</a> <a id="1981" href="group-theory.commutative-semigroups.html#1692" class="Function">type-Commutative-Semigroup</a> <a id="2008" class="Symbol">→</a>
+    <a id="2014" href="group-theory.commutative-semigroups.html#1692" class="Function">type-Commutative-Semigroup</a>
+  <a id="2043" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="2069" class="Symbol">=</a> <a id="2071" href="group-theory.semigroups.html#1350" class="Function">mul-Semigroup</a> <a id="2085" href="group-theory.commutative-semigroups.html#1449" class="Function">semigroup-Commutative-Semigroup</a>
+
+  <a id="2120" href="group-theory.commutative-semigroups.html#2120" class="Function">mul-Commutative-Semigroup&#39;</a> <a id="2147" class="Symbol">:</a>
+    <a id="2153" href="group-theory.commutative-semigroups.html#1692" class="Function">type-Commutative-Semigroup</a> <a id="2180" class="Symbol">→</a> <a id="2182" href="group-theory.commutative-semigroups.html#1692" class="Function">type-Commutative-Semigroup</a> <a id="2209" class="Symbol">→</a>
+    <a id="2215" href="group-theory.commutative-semigroups.html#1692" class="Function">type-Commutative-Semigroup</a>
+  <a id="2244" href="group-theory.commutative-semigroups.html#2120" class="Function">mul-Commutative-Semigroup&#39;</a> <a id="2271" href="group-theory.commutative-semigroups.html#2271" class="Bound">y</a> <a id="2273" href="group-theory.commutative-semigroups.html#2273" class="Bound">x</a> <a id="2275" class="Symbol">=</a> <a id="2277" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="2303" href="group-theory.commutative-semigroups.html#2273" class="Bound">x</a> <a id="2305" href="group-theory.commutative-semigroups.html#2271" class="Bound">y</a>
+
+  <a id="2310" href="group-theory.commutative-semigroups.html#2310" class="Function">ap-mul-Commutative-Semigroup</a> <a id="2339" class="Symbol">:</a>
+    <a id="2345" class="Symbol">{</a><a id="2346" href="group-theory.commutative-semigroups.html#2346" class="Bound">x</a> <a id="2348" href="group-theory.commutative-semigroups.html#2348" class="Bound">x&#39;</a> <a id="2351" href="group-theory.commutative-semigroups.html#2351" class="Bound">y</a> <a id="2353" href="group-theory.commutative-semigroups.html#2353" class="Bound">y&#39;</a> <a id="2356" class="Symbol">:</a> <a id="2358" href="group-theory.commutative-semigroups.html#1692" class="Function">type-Commutative-Semigroup</a><a id="2384" class="Symbol">}</a> <a id="2386" class="Symbol">→</a>
+    <a id="2392" href="group-theory.commutative-semigroups.html#2346" class="Bound">x</a> <a id="2394" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2396" href="group-theory.commutative-semigroups.html#2348" class="Bound">x&#39;</a> <a id="2399" class="Symbol">→</a> <a id="2401" href="group-theory.commutative-semigroups.html#2351" class="Bound">y</a> <a id="2403" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2405" href="group-theory.commutative-semigroups.html#2353" class="Bound">y&#39;</a> <a id="2408" class="Symbol">→</a>
+    <a id="2414" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="2440" href="group-theory.commutative-semigroups.html#2346" class="Bound">x</a> <a id="2442" href="group-theory.commutative-semigroups.html#2351" class="Bound">y</a> <a id="2444" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2446" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="2472" href="group-theory.commutative-semigroups.html#2348" class="Bound">x&#39;</a> <a id="2475" href="group-theory.commutative-semigroups.html#2353" class="Bound">y&#39;</a>
+  <a id="2480" href="group-theory.commutative-semigroups.html#2310" class="Function">ap-mul-Commutative-Semigroup</a> <a id="2509" class="Symbol">=</a>
+    <a id="2515" href="group-theory.semigroups.html#1580" class="Function">ap-mul-Semigroup</a> <a id="2532" href="group-theory.commutative-semigroups.html#1449" class="Function">semigroup-Commutative-Semigroup</a>
+
+  <a id="2567" href="group-theory.commutative-semigroups.html#2567" class="Function">associative-mul-Commutative-Semigroup</a> <a id="2605" class="Symbol">:</a>
+    <a id="2611" class="Symbol">(</a><a id="2612" href="group-theory.commutative-semigroups.html#2612" class="Bound">x</a> <a id="2614" href="group-theory.commutative-semigroups.html#2614" class="Bound">y</a> <a id="2616" href="group-theory.commutative-semigroups.html#2616" class="Bound">z</a> <a id="2618" class="Symbol">:</a> <a id="2620" href="group-theory.commutative-semigroups.html#1692" class="Function">type-Commutative-Semigroup</a><a id="2646" class="Symbol">)</a> <a id="2648" class="Symbol">→</a>
+    <a id="2654" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="2680" class="Symbol">(</a><a id="2681" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="2707" href="group-theory.commutative-semigroups.html#2612" class="Bound">x</a> <a id="2709" href="group-theory.commutative-semigroups.html#2614" class="Bound">y</a><a id="2710" class="Symbol">)</a> <a id="2712" href="group-theory.commutative-semigroups.html#2616" class="Bound">z</a> <a id="2714" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+    <a id="2720" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="2746" href="group-theory.commutative-semigroups.html#2612" class="Bound">x</a> <a id="2748" class="Symbol">(</a><a id="2749" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="2775" href="group-theory.commutative-semigroups.html#2614" class="Bound">y</a> <a id="2777" href="group-theory.commutative-semigroups.html#2616" class="Bound">z</a><a id="2778" class="Symbol">)</a>
+  <a id="2782" href="group-theory.commutative-semigroups.html#2567" class="Function">associative-mul-Commutative-Semigroup</a> <a id="2820" class="Symbol">=</a>
+    <a id="2826" href="group-theory.semigroups.html#1752" class="Function">associative-mul-Semigroup</a> <a id="2852" href="group-theory.commutative-semigroups.html#1449" class="Function">semigroup-Commutative-Semigroup</a>
+
+  <a id="2887" href="group-theory.commutative-semigroups.html#2887" class="Function">interchange-mul-mul-Commutative-Semigroup</a> <a id="2929" class="Symbol">:</a>
+    <a id="2935" class="Symbol">(</a><a id="2936" href="group-theory.commutative-semigroups.html#2936" class="Bound">a</a> <a id="2938" href="group-theory.commutative-semigroups.html#2938" class="Bound">b</a> <a id="2940" href="group-theory.commutative-semigroups.html#2940" class="Bound">c</a> <a id="2942" href="group-theory.commutative-semigroups.html#2942" class="Bound">d</a> <a id="2944" class="Symbol">:</a> <a id="2946" href="group-theory.commutative-semigroups.html#1692" class="Function">type-Commutative-Semigroup</a><a id="2972" class="Symbol">)</a> <a id="2974" class="Symbol">→</a>
+    <a id="2980" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a>
+      <a id="3012" class="Symbol">(</a> <a id="3014" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="3040" href="group-theory.commutative-semigroups.html#2936" class="Bound">a</a> <a id="3042" href="group-theory.commutative-semigroups.html#2938" class="Bound">b</a><a id="3043" class="Symbol">)</a>
+      <a id="3051" class="Symbol">(</a> <a id="3053" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="3079" href="group-theory.commutative-semigroups.html#2940" class="Bound">c</a> <a id="3081" href="group-theory.commutative-semigroups.html#2942" class="Bound">d</a><a id="3082" class="Symbol">)</a> <a id="3084" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+    <a id="3090" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a>
+      <a id="3122" class="Symbol">(</a> <a id="3124" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="3150" href="group-theory.commutative-semigroups.html#2936" class="Bound">a</a> <a id="3152" href="group-theory.commutative-semigroups.html#2940" class="Bound">c</a><a id="3153" class="Symbol">)</a>
+      <a id="3161" class="Symbol">(</a> <a id="3163" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="3189" href="group-theory.commutative-semigroups.html#2938" class="Bound">b</a> <a id="3191" href="group-theory.commutative-semigroups.html#2942" class="Bound">d</a><a id="3192" class="Symbol">)</a>
+  <a id="3196" href="group-theory.commutative-semigroups.html#2887" class="Function">interchange-mul-mul-Commutative-Semigroup</a> <a id="3238" class="Symbol">=</a>
+    <a id="3244" href="foundation.interchange-law.html#1790" class="Function">interchange-law-commutative-and-associative</a>
+      <a id="3294" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a>
+      <a id="3326" href="group-theory.commutative-semigroups.html#1540" class="Function">commutative-mul-Commutative-Semigroup</a>
+      <a id="3370" href="group-theory.commutative-semigroups.html#2567" class="Function">associative-mul-Commutative-Semigroup</a>
+
+  <a id="3411" href="group-theory.commutative-semigroups.html#3411" class="Function">right-swap-mul-Commutative-Semigroup</a> <a id="3448" class="Symbol">:</a>
+    <a id="3454" class="Symbol">(</a><a id="3455" href="group-theory.commutative-semigroups.html#3455" class="Bound">x</a> <a id="3457" href="group-theory.commutative-semigroups.html#3457" class="Bound">y</a> <a id="3459" href="group-theory.commutative-semigroups.html#3459" class="Bound">z</a> <a id="3461" class="Symbol">:</a> <a id="3463" href="group-theory.commutative-semigroups.html#1692" class="Function">type-Commutative-Semigroup</a><a id="3489" class="Symbol">)</a> <a id="3491" class="Symbol">→</a>
+    <a id="3497" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a>
+      <a id="3529" class="Symbol">(</a> <a id="3531" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="3557" href="group-theory.commutative-semigroups.html#3455" class="Bound">x</a> <a id="3559" href="group-theory.commutative-semigroups.html#3457" class="Bound">y</a><a id="3560" class="Symbol">)</a>
+      <a id="3568" class="Symbol">(</a> <a id="3570" href="group-theory.commutative-semigroups.html#3459" class="Bound">z</a><a id="3571" class="Symbol">)</a> <a id="3573" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+    <a id="3579" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a>
+      <a id="3611" class="Symbol">(</a> <a id="3613" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="3639" href="group-theory.commutative-semigroups.html#3455" class="Bound">x</a> <a id="3641" href="group-theory.commutative-semigroups.html#3459" class="Bound">z</a><a id="3642" class="Symbol">)</a>
+      <a id="3650" class="Symbol">(</a> <a id="3652" href="group-theory.commutative-semigroups.html#3457" class="Bound">y</a><a id="3653" class="Symbol">)</a>
+  <a id="3657" href="group-theory.commutative-semigroups.html#3411" class="Function">right-swap-mul-Commutative-Semigroup</a> <a id="3694" href="group-theory.commutative-semigroups.html#3694" class="Bound">x</a> <a id="3696" href="group-theory.commutative-semigroups.html#3696" class="Bound">y</a> <a id="3698" href="group-theory.commutative-semigroups.html#3698" class="Bound">z</a> <a id="3700" class="Symbol">=</a>
+    <a id="3706" class="Symbol">(</a> <a id="3708" href="group-theory.commutative-semigroups.html#2567" class="Function">associative-mul-Commutative-Semigroup</a> <a id="3746" href="group-theory.commutative-semigroups.html#3694" class="Bound">x</a> <a id="3748" href="group-theory.commutative-semigroups.html#3696" class="Bound">y</a> <a id="3750" href="group-theory.commutative-semigroups.html#3698" class="Bound">z</a><a id="3751" class="Symbol">)</a> <a id="3753" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+    <a id="3759" class="Symbol">(</a> <a id="3761" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a>
+      <a id="3770" class="Symbol">(</a> <a id="3772" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="3798" href="group-theory.commutative-semigroups.html#3694" class="Bound">x</a><a id="3799" class="Symbol">)</a>
+      <a id="3807" class="Symbol">(</a> <a id="3809" href="group-theory.commutative-semigroups.html#1540" class="Function">commutative-mul-Commutative-Semigroup</a> <a id="3847" href="group-theory.commutative-semigroups.html#3696" class="Bound">y</a> <a id="3849" href="group-theory.commutative-semigroups.html#3698" class="Bound">z</a><a id="3850" class="Symbol">))</a> <a id="3853" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+    <a id="3859" class="Symbol">(</a> <a id="3861" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="3865" class="Symbol">(</a><a id="3866" href="group-theory.commutative-semigroups.html#2567" class="Function">associative-mul-Commutative-Semigroup</a> <a id="3904" href="group-theory.commutative-semigroups.html#3694" class="Bound">x</a> <a id="3906" href="group-theory.commutative-semigroups.html#3698" class="Bound">z</a> <a id="3908" href="group-theory.commutative-semigroups.html#3696" class="Bound">y</a><a id="3909" class="Symbol">))</a>
+
+  <a id="3915" href="group-theory.commutative-semigroups.html#3915" class="Function">left-swap-mul-Commutative-Semigroup</a> <a id="3951" class="Symbol">:</a>
+    <a id="3957" class="Symbol">(</a><a id="3958" href="group-theory.commutative-semigroups.html#3958" class="Bound">x</a> <a id="3960" href="group-theory.commutative-semigroups.html#3960" class="Bound">y</a> <a id="3962" href="group-theory.commutative-semigroups.html#3962" class="Bound">z</a> <a id="3964" class="Symbol">:</a> <a id="3966" href="group-theory.commutative-semigroups.html#1692" class="Function">type-Commutative-Semigroup</a><a id="3992" class="Symbol">)</a> <a id="3994" class="Symbol">→</a>
+    <a id="4000" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a>
+      <a id="4032" class="Symbol">(</a> <a id="4034" href="group-theory.commutative-semigroups.html#3958" class="Bound">x</a><a id="4035" class="Symbol">)</a>
+      <a id="4043" class="Symbol">(</a> <a id="4045" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="4071" href="group-theory.commutative-semigroups.html#3960" class="Bound">y</a> <a id="4073" href="group-theory.commutative-semigroups.html#3962" class="Bound">z</a><a id="4074" class="Symbol">)</a> <a id="4076" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+    <a id="4082" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a>
+      <a id="4114" class="Symbol">(</a> <a id="4116" href="group-theory.commutative-semigroups.html#3960" class="Bound">y</a><a id="4117" class="Symbol">)</a>
+      <a id="4125" class="Symbol">(</a> <a id="4127" href="group-theory.commutative-semigroups.html#1920" class="Function">mul-Commutative-Semigroup</a> <a id="4153" href="group-theory.commutative-semigroups.html#3958" class="Bound">x</a> <a id="4155" href="group-theory.commutative-semigroups.html#3962" class="Bound">z</a><a id="4156" class="Symbol">)</a>
+  <a id="4160" href="group-theory.commutative-semigroups.html#3915" class="Function">left-swap-mul-Commutative-Semigroup</a> <a id="4196" href="group-theory.commutative-semigroups.html#4196" class="Bound">x</a> <a id="4198" href="group-theory.commutative-semigroups.html#4198" class="Bound">y</a> <a id="4200" href="group-theory.commutative-semigroups.html#4200" class="Bound">z</a> <a id="4202" class="Symbol">=</a>
+    <a id="4208" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="4212" class="Symbol">(</a><a id="4213" href="group-theory.commutative-semigroups.html#2567" class="Function">associative-mul-Commutative-Semigroup</a> <a id="4251" href="group-theory.commutative-semigroups.html#4196" class="Bound">x</a> <a id="4253" href="group-theory.commutative-semigroups.html#4198" class="Bound">y</a> <a id="4255" href="group-theory.commutative-semigroups.html#4200" class="Bound">z</a><a id="4256" class="Symbol">)</a> <a id="4258" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+    <a id="4264" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a>
+      <a id="4273" class="Symbol">(</a> <a id="4275" href="group-theory.commutative-semigroups.html#2120" class="Function">mul-Commutative-Semigroup&#39;</a> <a id="4302" href="group-theory.commutative-semigroups.html#4200" class="Bound">z</a><a id="4303" class="Symbol">)</a>
+      <a id="4311" class="Symbol">(</a> <a id="4313" href="group-theory.commutative-semigroups.html#1540" class="Function">commutative-mul-Commutative-Semigroup</a> <a id="4351" href="group-theory.commutative-semigroups.html#4196" class="Bound">x</a> <a id="4353" href="group-theory.commutative-semigroups.html#4198" class="Bound">y</a><a id="4354" class="Symbol">)</a> <a id="4356" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+    <a id="4362" href="group-theory.commutative-semigroups.html#2567" class="Function">associative-mul-Commutative-Semigroup</a> <a id="4400" href="group-theory.commutative-semigroups.html#4198" class="Bound">y</a> <a id="4402" href="group-theory.commutative-semigroups.html#4196" class="Bound">x</a> <a id="4404" href="group-theory.commutative-semigroups.html#4200" class="Bound">z</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

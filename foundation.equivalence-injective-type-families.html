@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equivalence injective type families</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="equivalence-injective-type-families">Equivalence injective type families</h1>
+<pre class="Agda"><a id="48" class="Keyword">module</a> <a id="55" href="foundation.equivalence-injective-type-families.html" class="Module">foundation.equivalence-injective-type-families</a> <a id="102" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="158" class="Keyword">open</a> <a id="163" class="Keyword">import</a> <a id="170" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="202" class="Keyword">open</a> <a id="207" class="Keyword">import</a> <a id="214" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="257" class="Keyword">open</a> <a id="262" class="Keyword">import</a> <a id="269" href="foundation.functoriality-dependent-function-types.html" class="Module">foundation.functoriality-dependent-function-types</a>
+<a id="319" class="Keyword">open</a> <a id="324" class="Keyword">import</a> <a id="331" href="foundation.iterated-dependent-product-types.html" class="Module">foundation.iterated-dependent-product-types</a>
+<a id="375" class="Keyword">open</a> <a id="380" class="Keyword">import</a> <a id="387" href="foundation.telescopes.html" class="Module">foundation.telescopes</a>
+<a id="409" class="Keyword">open</a> <a id="414" class="Keyword">import</a> <a id="421" href="foundation.univalence.html" class="Module">foundation.univalence</a>
+<a id="443" class="Keyword">open</a> <a id="448" class="Keyword">import</a> <a id="455" href="foundation.universal-property-equivalences.html" class="Module">foundation.universal-property-equivalences</a>
+<a id="498" class="Keyword">open</a> <a id="503" class="Keyword">import</a> <a id="510" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="538" class="Keyword">open</a> <a id="543" class="Keyword">import</a> <a id="550" href="foundation-core.equivalences.html" class="Module">foundation-core.equivalences</a>
+<a id="579" class="Keyword">open</a> <a id="584" class="Keyword">import</a> <a id="591" href="foundation-core.function-types.html" class="Module">foundation-core.function-types</a>
+<a id="622" class="Keyword">open</a> <a id="627" class="Keyword">import</a> <a id="634" href="foundation-core.identity-types.html" class="Module">foundation-core.identity-types</a>
+<a id="665" class="Keyword">open</a> <a id="670" class="Keyword">import</a> <a id="677" href="foundation-core.injective-maps.html" class="Module">foundation-core.injective-maps</a>
+<a id="708" class="Keyword">open</a> <a id="713" class="Keyword">import</a> <a id="720" href="foundation-core.propositions.html" class="Module">foundation-core.propositions</a>
+<a id="749" class="Keyword">open</a> <a id="754" class="Keyword">import</a> <a id="761" href="foundation-core.sets.html" class="Module">foundation-core.sets</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>We say a type family <code>P</code> is
+<strong>equivalence injective</strong>
+if for every <a href="foundation-core.equivalences.html">equivalence of types</a> <code>P x ≃ P y</code>
+we have <code>x ＝ y</code>. By <a href="foundation-core.univalence.html">univalence</a>, the
+<a href="foundation.structure.html">structure</a> of being equivalence injective is
+equivalent to being <a href="foundation-core.injective-maps.html">injective as a map</a>, but
+more generally every equivalence injective type family must always be injective
+as a map.</p>
+<p><strong>Note.</strong> The concept of equivalence injective type family as considered here is
+unrelated to the concept of "injective type" as studied by Martín Escardó in
+<em>Injective types in univalent mathematics</em> [Esc21b].</p>
+<h2 id="definition">Definition</h2>
+<h3 id="equivalence-injective-type-families_1">Equivalence injective type families</h3>
+<pre class="Agda"><a id="is-equivalence-injective"></a><a id="1610" href="foundation.equivalence-injective-type-families.html#1610" class="Function">is-equivalence-injective</a> <a id="1635" class="Symbol">:</a>
+  <a id="1639" class="Symbol">{</a><a id="1640" href="foundation.equivalence-injective-type-families.html#1640" class="Bound">l1</a> <a id="1643" href="foundation.equivalence-injective-type-families.html#1643" class="Bound">l2</a> <a id="1646" class="Symbol">:</a> <a id="1648" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1653" class="Symbol">}</a> <a id="1655" class="Symbol">{</a><a id="1656" href="foundation.equivalence-injective-type-families.html#1656" class="Bound">A</a> <a id="1658" class="Symbol">:</a> <a id="1660" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1663" href="foundation.equivalence-injective-type-families.html#1640" class="Bound">l1</a><a id="1665" class="Symbol">}</a> <a id="1667" class="Symbol">→</a> <a id="1669" class="Symbol">(</a><a id="1670" href="foundation.equivalence-injective-type-families.html#1656" class="Bound">A</a> <a id="1672" class="Symbol">→</a> <a id="1674" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1677" href="foundation.equivalence-injective-type-families.html#1643" class="Bound">l2</a><a id="1679" class="Symbol">)</a> <a id="1681" class="Symbol">→</a> <a id="1683" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1686" class="Symbol">(</a><a id="1687" href="foundation.equivalence-injective-type-families.html#1640" class="Bound">l1</a> <a id="1690" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1692" href="foundation.equivalence-injective-type-families.html#1643" class="Bound">l2</a><a id="1694" class="Symbol">)</a>
+<a id="1696" href="foundation.equivalence-injective-type-families.html#1610" class="Function">is-equivalence-injective</a> <a id="1721" class="Symbol">{</a><a id="1722" class="Argument">A</a> <a id="1724" class="Symbol">=</a> <a id="1726" href="foundation.equivalence-injective-type-families.html#1726" class="Bound">A</a><a id="1727" class="Symbol">}</a> <a id="1729" href="foundation.equivalence-injective-type-families.html#1729" class="Bound">P</a> <a id="1731" class="Symbol">=</a> <a id="1733" class="Symbol">{</a><a id="1734" href="foundation.equivalence-injective-type-families.html#1734" class="Bound">x</a> <a id="1736" href="foundation.equivalence-injective-type-families.html#1736" class="Bound">y</a> <a id="1738" class="Symbol">:</a> <a id="1740" href="foundation.equivalence-injective-type-families.html#1726" class="Bound">A</a><a id="1741" class="Symbol">}</a> <a id="1743" class="Symbol">→</a> <a id="1745" href="foundation.equivalence-injective-type-families.html#1729" class="Bound">P</a> <a id="1747" href="foundation.equivalence-injective-type-families.html#1734" class="Bound">x</a> <a id="1749" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="1751" href="foundation.equivalence-injective-type-families.html#1729" class="Bound">P</a> <a id="1753" href="foundation.equivalence-injective-type-families.html#1736" class="Bound">y</a> <a id="1755" class="Symbol">→</a> <a id="1757" href="foundation.equivalence-injective-type-families.html#1734" class="Bound">x</a> <a id="1759" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1761" href="foundation.equivalence-injective-type-families.html#1736" class="Bound">y</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="equivalence-injective-type-families-are-injective-as-maps">Equivalence injective type families are injective as maps</h3>
+<pre class="Agda"><a id="1854" class="Keyword">module</a> <a id="1861" href="foundation.equivalence-injective-type-families.html#1861" class="Module">_</a>
+  <a id="1865" class="Symbol">{</a><a id="1866" href="foundation.equivalence-injective-type-families.html#1866" class="Bound">l1</a> <a id="1869" href="foundation.equivalence-injective-type-families.html#1869" class="Bound">l2</a> <a id="1872" class="Symbol">:</a> <a id="1874" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1879" class="Symbol">}</a> <a id="1881" class="Symbol">{</a><a id="1882" href="foundation.equivalence-injective-type-families.html#1882" class="Bound">A</a> <a id="1884" class="Symbol">:</a> <a id="1886" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1889" href="foundation.equivalence-injective-type-families.html#1866" class="Bound">l1</a><a id="1891" class="Symbol">}</a> <a id="1893" class="Symbol">{</a><a id="1894" href="foundation.equivalence-injective-type-families.html#1894" class="Bound">P</a> <a id="1896" class="Symbol">:</a> <a id="1898" href="foundation.equivalence-injective-type-families.html#1882" class="Bound">A</a> <a id="1900" class="Symbol">→</a> <a id="1902" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1905" href="foundation.equivalence-injective-type-families.html#1869" class="Bound">l2</a><a id="1907" class="Symbol">}</a>
+  <a id="1911" class="Keyword">where</a>
+
+  <a id="1920" href="foundation.equivalence-injective-type-families.html#1920" class="Function">is-injective-is-equivalence-injective</a> <a id="1958" class="Symbol">:</a>
+    <a id="1964" href="foundation.equivalence-injective-type-families.html#1610" class="Function">is-equivalence-injective</a> <a id="1989" href="foundation.equivalence-injective-type-families.html#1894" class="Bound">P</a> <a id="1991" class="Symbol">→</a> <a id="1993" href="foundation-core.injective-maps.html#1182" class="Function">is-injective</a> <a id="2006" href="foundation.equivalence-injective-type-families.html#1894" class="Bound">P</a>
+  <a id="2010" href="foundation.equivalence-injective-type-families.html#1920" class="Function">is-injective-is-equivalence-injective</a> <a id="2048" href="foundation.equivalence-injective-type-families.html#2048" class="Bound">H</a> <a id="2050" class="Symbol">=</a> <a id="2052" href="foundation.equivalence-injective-type-families.html#2048" class="Bound">H</a> <a id="2054" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="2056" href="foundation-core.univalence.html#1454" class="Function">equiv-eq</a>
+
+  <a id="2068" href="foundation.equivalence-injective-type-families.html#2068" class="Function">is-equivalence-injective-is-injective</a> <a id="2106" class="Symbol">:</a>
+    <a id="2112" href="foundation-core.injective-maps.html#1182" class="Function">is-injective</a> <a id="2125" href="foundation.equivalence-injective-type-families.html#1894" class="Bound">P</a> <a id="2127" class="Symbol">→</a> <a id="2129" href="foundation.equivalence-injective-type-families.html#1610" class="Function">is-equivalence-injective</a> <a id="2154" href="foundation.equivalence-injective-type-families.html#1894" class="Bound">P</a>
+  <a id="2158" href="foundation.equivalence-injective-type-families.html#2068" class="Function">is-equivalence-injective-is-injective</a> <a id="2196" href="foundation.equivalence-injective-type-families.html#2196" class="Bound">H</a> <a id="2198" class="Symbol">=</a> <a id="2200" href="foundation.equivalence-injective-type-families.html#2196" class="Bound">H</a> <a id="2202" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="2204" href="foundation.univalence.html#1853" class="Postulate">eq-equiv</a>
+
+  <a id="2216" href="foundation.equivalence-injective-type-families.html#2216" class="Function">is-equiv-is-injective-is-equivalence-injective</a> <a id="2263" class="Symbol">:</a>
+    <a id="2269" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="2278" href="foundation.equivalence-injective-type-families.html#1920" class="Function">is-injective-is-equivalence-injective</a>
+  <a id="2318" href="foundation.equivalence-injective-type-families.html#2216" class="Function">is-equiv-is-injective-is-equivalence-injective</a> <a id="2365" class="Symbol">=</a>
+    <a id="2371" href="foundation-core.functoriality-dependent-function-types.html#3893" class="Function">is-equiv-map-implicit-Π-is-fiberwise-equiv</a>
+      <a id="2420" class="Symbol">(</a> <a id="2422" class="Symbol">λ</a> <a id="2424" href="foundation.equivalence-injective-type-families.html#2424" class="Bound">x</a> <a id="2426" class="Symbol">→</a>
+        <a id="2436" href="foundation-core.functoriality-dependent-function-types.html#3893" class="Function">is-equiv-map-implicit-Π-is-fiberwise-equiv</a>
+          <a id="2489" class="Symbol">(</a> <a id="2491" class="Symbol">λ</a> <a id="2493" href="foundation.equivalence-injective-type-families.html#2493" class="Bound">y</a> <a id="2495" class="Symbol">→</a>
+            <a id="2509" href="foundation.universal-property-equivalences.html#1568" class="Function">is-equiv-precomp-is-equiv</a>
+              <a id="2549" class="Symbol">(</a> <a id="2551" href="foundation-core.univalence.html#1454" class="Function">equiv-eq</a><a id="2559" class="Symbol">)</a>
+              <a id="2575" class="Symbol">(</a> <a id="2577" href="foundation.univalence.html#2166" class="Function">univalence</a> <a id="2588" class="Symbol">(</a><a id="2589" href="foundation.equivalence-injective-type-families.html#1894" class="Bound">P</a> <a id="2591" href="foundation.equivalence-injective-type-families.html#2424" class="Bound">x</a><a id="2592" class="Symbol">)</a> <a id="2594" class="Symbol">(</a><a id="2595" href="foundation.equivalence-injective-type-families.html#1894" class="Bound">P</a> <a id="2597" href="foundation.equivalence-injective-type-families.html#2493" class="Bound">y</a><a id="2598" class="Symbol">))</a>
+              <a id="2615" class="Symbol">(</a> <a id="2617" href="foundation.equivalence-injective-type-families.html#2424" class="Bound">x</a> <a id="2619" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2621" href="foundation.equivalence-injective-type-families.html#2493" class="Bound">y</a><a id="2622" class="Symbol">)))</a>
+
+  <a id="2629" href="foundation.equivalence-injective-type-families.html#2629" class="Function">equiv-is-injective-is-equivalence-injective</a> <a id="2673" class="Symbol">:</a>
+    <a id="2679" href="foundation.equivalence-injective-type-families.html#1610" class="Function">is-equivalence-injective</a> <a id="2704" href="foundation.equivalence-injective-type-families.html#1894" class="Bound">P</a> <a id="2706" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="2708" href="foundation-core.injective-maps.html#1182" class="Function">is-injective</a> <a id="2721" href="foundation.equivalence-injective-type-families.html#1894" class="Bound">P</a>
+  <a id="2725" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2729" href="foundation.equivalence-injective-type-families.html#2629" class="Function">equiv-is-injective-is-equivalence-injective</a> <a id="2773" class="Symbol">=</a>
+    <a id="2779" href="foundation.equivalence-injective-type-families.html#1920" class="Function">is-injective-is-equivalence-injective</a>
+  <a id="2819" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2823" href="foundation.equivalence-injective-type-families.html#2629" class="Function">equiv-is-injective-is-equivalence-injective</a> <a id="2867" class="Symbol">=</a>
+    <a id="2873" href="foundation.equivalence-injective-type-families.html#2216" class="Function">is-equiv-is-injective-is-equivalence-injective</a>
+
+  <a id="2923" href="foundation.equivalence-injective-type-families.html#2923" class="Function">equiv-is-equivalence-injective-is-injective</a> <a id="2967" class="Symbol">:</a>
+    <a id="2973" href="foundation-core.injective-maps.html#1182" class="Function">is-injective</a> <a id="2986" href="foundation.equivalence-injective-type-families.html#1894" class="Bound">P</a> <a id="2988" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="2990" href="foundation.equivalence-injective-type-families.html#1610" class="Function">is-equivalence-injective</a> <a id="3015" href="foundation.equivalence-injective-type-families.html#1894" class="Bound">P</a>
+  <a id="3019" href="foundation.equivalence-injective-type-families.html#2923" class="Function">equiv-is-equivalence-injective-is-injective</a> <a id="3063" class="Symbol">=</a>
+    <a id="3069" href="foundation-core.equivalences.html#8859" class="Function">inv-equiv</a> <a id="3079" href="foundation.equivalence-injective-type-families.html#2629" class="Function">equiv-is-injective-is-equivalence-injective</a>
+</pre>
+<h3 id="for-a-type-family-over-a-set-being-equivalence-injective-is-a-property">For a type family over a set, being equivalence injective is a property</h3>
+<pre class="Agda"><a id="3213" class="Keyword">module</a> <a id="3220" href="foundation.equivalence-injective-type-families.html#3220" class="Module">_</a>
+  <a id="3224" class="Symbol">{</a><a id="3225" href="foundation.equivalence-injective-type-families.html#3225" class="Bound">l1</a> <a id="3228" href="foundation.equivalence-injective-type-families.html#3228" class="Bound">l2</a> <a id="3231" class="Symbol">:</a> <a id="3233" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3238" class="Symbol">}</a> <a id="3240" class="Symbol">{</a><a id="3241" href="foundation.equivalence-injective-type-families.html#3241" class="Bound">A</a> <a id="3243" class="Symbol">:</a> <a id="3245" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3248" href="foundation.equivalence-injective-type-families.html#3225" class="Bound">l1</a><a id="3250" class="Symbol">}</a> <a id="3252" class="Symbol">(</a><a id="3253" href="foundation.equivalence-injective-type-families.html#3253" class="Bound">is-set-A</a> <a id="3262" class="Symbol">:</a> <a id="3264" href="foundation-core.sets.html#808" class="Function">is-set</a> <a id="3271" href="foundation.equivalence-injective-type-families.html#3241" class="Bound">A</a><a id="3272" class="Symbol">)</a> <a id="3274" class="Symbol">(</a><a id="3275" href="foundation.equivalence-injective-type-families.html#3275" class="Bound">P</a> <a id="3277" class="Symbol">:</a> <a id="3279" href="foundation.equivalence-injective-type-families.html#3241" class="Bound">A</a> <a id="3281" class="Symbol">→</a> <a id="3283" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3286" href="foundation.equivalence-injective-type-families.html#3228" class="Bound">l2</a><a id="3288" class="Symbol">)</a>
+  <a id="3292" class="Keyword">where</a>
+
+  <a id="3301" href="foundation.equivalence-injective-type-families.html#3301" class="Function">is-prop-is-equivalence-injective</a> <a id="3334" class="Symbol">:</a> <a id="3336" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="3344" class="Symbol">(</a><a id="3345" href="foundation.equivalence-injective-type-families.html#1610" class="Function">is-equivalence-injective</a> <a id="3370" href="foundation.equivalence-injective-type-families.html#3275" class="Bound">P</a><a id="3371" class="Symbol">)</a>
+  <a id="3375" href="foundation.equivalence-injective-type-families.html#3301" class="Function">is-prop-is-equivalence-injective</a> <a id="3408" class="Symbol">=</a>
+    <a id="3414" href="foundation.iterated-dependent-product-types.html#5860" class="Function">is-prop-iterated-implicit-Π</a> <a id="3442" class="Number">2</a> <a id="3444" class="Symbol">(λ</a> <a id="3447" href="foundation.equivalence-injective-type-families.html#3447" class="Bound">x</a> <a id="3449" href="foundation.equivalence-injective-type-families.html#3449" class="Bound">y</a> <a id="3451" class="Symbol">→</a> <a id="3453" href="foundation.dependent-products-propositions.html#2208" class="Function">is-prop-function-type</a> <a id="3475" class="Symbol">(</a><a id="3476" href="foundation.equivalence-injective-type-families.html#3253" class="Bound">is-set-A</a> <a id="3485" href="foundation.equivalence-injective-type-families.html#3447" class="Bound">x</a> <a id="3487" href="foundation.equivalence-injective-type-families.html#3449" class="Bound">y</a><a id="3488" class="Symbol">))</a>
+
+  <a id="3494" href="foundation.equivalence-injective-type-families.html#3494" class="Function">is-equivalence-injective-Prop</a> <a id="3524" class="Symbol">:</a> <a id="3526" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="3531" class="Symbol">(</a><a id="3532" href="foundation.equivalence-injective-type-families.html#3225" class="Bound">l1</a> <a id="3535" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="3537" href="foundation.equivalence-injective-type-families.html#3228" class="Bound">l2</a><a id="3539" class="Symbol">)</a>
+  <a id="3543" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="3547" href="foundation.equivalence-injective-type-families.html#3494" class="Function">is-equivalence-injective-Prop</a> <a id="3577" class="Symbol">=</a> <a id="3579" href="foundation.equivalence-injective-type-families.html#1610" class="Function">is-equivalence-injective</a> <a id="3604" href="foundation.equivalence-injective-type-families.html#3275" class="Bound">P</a>
+  <a id="3608" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="3612" href="foundation.equivalence-injective-type-families.html#3494" class="Function">is-equivalence-injective-Prop</a> <a id="3642" class="Symbol">=</a> <a id="3644" href="foundation.equivalence-injective-type-families.html#3301" class="Function">is-prop-is-equivalence-injective</a>
+</pre>
+<h2 id="references">References</h2>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

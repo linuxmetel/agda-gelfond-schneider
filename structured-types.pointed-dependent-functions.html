@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pointed dependent functions</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="pointed-dependent-functions">Pointed dependent functions</h1>
+<pre class="Agda"><a id="40" class="Keyword">module</a> <a id="47" href="structured-types.pointed-dependent-functions.html" class="Module">structured-types.pointed-dependent-functions</a> <a id="92" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="148" class="Keyword">open</a> <a id="153" class="Keyword">import</a> <a id="160" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="192" class="Keyword">open</a> <a id="197" class="Keyword">import</a> <a id="204" href="foundation.fibers-of-maps.html" class="Module">foundation.fibers-of-maps</a>
+<a id="230" class="Keyword">open</a> <a id="235" class="Keyword">import</a> <a id="242" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="268" class="Keyword">open</a> <a id="273" class="Keyword">import</a> <a id="280" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="306" class="Keyword">open</a> <a id="311" class="Keyword">import</a> <a id="318" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="346" class="Keyword">open</a> <a id="351" class="Keyword">import</a> <a id="358" href="structured-types.pointed-families-of-types.html" class="Module">structured-types.pointed-families-of-types</a>
+<a id="401" class="Keyword">open</a> <a id="406" class="Keyword">import</a> <a id="413" href="structured-types.pointed-types.html" class="Module">structured-types.pointed-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A
+<strong>pointed dependent function</strong>
+into a <a href="structured-types.pointed-families-of-types.html">pointed family</a> <code>B</code> over
+<code>A</code> is a dependent function of the underlying family taking the base point of
+<code>A</code> to the base point of <code>B</code>.</p>
+<pre class="Agda"><a id="765" class="Keyword">module</a> <a id="772" href="structured-types.pointed-dependent-functions.html#772" class="Module">_</a>
+  <a id="776" class="Symbol">{</a><a id="777" href="structured-types.pointed-dependent-functions.html#777" class="Bound">l1</a> <a id="780" href="structured-types.pointed-dependent-functions.html#780" class="Bound">l2</a> <a id="783" class="Symbol">:</a> <a id="785" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="790" class="Symbol">}</a> <a id="792" class="Symbol">(</a><a id="793" href="structured-types.pointed-dependent-functions.html#793" class="Bound">A</a> <a id="795" class="Symbol">:</a> <a id="797" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="810" href="structured-types.pointed-dependent-functions.html#777" class="Bound">l1</a><a id="812" class="Symbol">)</a> <a id="814" class="Symbol">(</a><a id="815" href="structured-types.pointed-dependent-functions.html#815" class="Bound">B</a> <a id="817" class="Symbol">:</a> <a id="819" href="structured-types.pointed-families-of-types.html#717" class="Function">Pointed-Fam</a> <a id="831" href="structured-types.pointed-dependent-functions.html#780" class="Bound">l2</a> <a id="834" href="structured-types.pointed-dependent-functions.html#793" class="Bound">A</a><a id="835" class="Symbol">)</a>
+  <a id="839" class="Keyword">where</a>
+
+  <a id="848" href="structured-types.pointed-dependent-functions.html#848" class="Function">pointed-Π</a> <a id="858" class="Symbol">:</a> <a id="860" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="863" class="Symbol">(</a><a id="864" href="structured-types.pointed-dependent-functions.html#777" class="Bound">l1</a> <a id="867" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="869" href="structured-types.pointed-dependent-functions.html#780" class="Bound">l2</a><a id="871" class="Symbol">)</a>
+  <a id="875" href="structured-types.pointed-dependent-functions.html#848" class="Function">pointed-Π</a> <a id="885" class="Symbol">=</a>
+    <a id="891" href="foundation-core.fibers-of-maps.html#1013" class="Function">fiber</a>
+      <a id="903" class="Symbol">(</a> <a id="905" href="foundation-core.function-types.html#725" class="Function">ev-point</a> <a id="914" class="Symbol">(</a><a id="915" href="structured-types.pointed-types.html#633" class="Function">point-Pointed-Type</a> <a id="934" href="structured-types.pointed-dependent-functions.html#793" class="Bound">A</a><a id="935" class="Symbol">)</a> <a id="937" class="Symbol">{</a><a id="938" href="structured-types.pointed-families-of-types.html#967" class="Function">fam-Pointed-Fam</a> <a id="954" href="structured-types.pointed-dependent-functions.html#793" class="Bound">A</a> <a id="956" href="structured-types.pointed-dependent-functions.html#815" class="Bound">B</a><a id="957" class="Symbol">})</a>
+      <a id="966" class="Symbol">(</a> <a id="968" href="structured-types.pointed-families-of-types.html#1042" class="Function">point-Pointed-Fam</a> <a id="986" href="structured-types.pointed-dependent-functions.html#793" class="Bound">A</a> <a id="988" href="structured-types.pointed-dependent-functions.html#815" class="Bound">B</a><a id="989" class="Symbol">)</a>
+
+  <a id="994" href="structured-types.pointed-dependent-functions.html#994" class="Function">Π∗</a> <a id="997" class="Symbol">:</a> <a id="999" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1002" class="Symbol">(</a><a id="1003" href="structured-types.pointed-dependent-functions.html#777" class="Bound">l1</a> <a id="1006" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1008" href="structured-types.pointed-dependent-functions.html#780" class="Bound">l2</a><a id="1010" class="Symbol">)</a>
+  <a id="1014" href="structured-types.pointed-dependent-functions.html#994" class="Function">Π∗</a> <a id="1017" class="Symbol">=</a> <a id="1019" href="structured-types.pointed-dependent-functions.html#848" class="Function">pointed-Π</a>
+</pre>
+<p><strong>Note</strong>: the subscript asterisk symbol used for the pointed dependent function
+type <code>Π∗</code>, and pointed type constructions in general, is the
+<a href="https://codepoints.net/U+2217">asterisk operator</a> <code>∗</code> (agda-input: <code>\ast</code>), not
+the <a href="https://codepoints.net/U+002A">asterisk</a> <code>*</code>.</p>
+<pre class="Agda"><a id="1316" class="Keyword">module</a> <a id="1323" href="structured-types.pointed-dependent-functions.html#1323" class="Module">_</a>
+  <a id="1327" class="Symbol">{</a><a id="1328" href="structured-types.pointed-dependent-functions.html#1328" class="Bound">l1</a> <a id="1331" href="structured-types.pointed-dependent-functions.html#1331" class="Bound">l2</a> <a id="1334" class="Symbol">:</a> <a id="1336" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1341" class="Symbol">}</a> <a id="1343" class="Symbol">{</a><a id="1344" href="structured-types.pointed-dependent-functions.html#1344" class="Bound">A</a> <a id="1346" class="Symbol">:</a> <a id="1348" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="1361" href="structured-types.pointed-dependent-functions.html#1328" class="Bound">l1</a><a id="1363" class="Symbol">}</a> <a id="1365" class="Symbol">{</a><a id="1366" href="structured-types.pointed-dependent-functions.html#1366" class="Bound">B</a> <a id="1368" class="Symbol">:</a> <a id="1370" href="structured-types.pointed-families-of-types.html#717" class="Function">Pointed-Fam</a> <a id="1382" href="structured-types.pointed-dependent-functions.html#1331" class="Bound">l2</a> <a id="1385" href="structured-types.pointed-dependent-functions.html#1344" class="Bound">A</a><a id="1386" class="Symbol">}</a>
+  <a id="1390" class="Keyword">where</a>
+
+  <a id="1399" href="structured-types.pointed-dependent-functions.html#1399" class="Function">function-pointed-Π</a> <a id="1418" class="Symbol">:</a>
+    <a id="1424" href="structured-types.pointed-dependent-functions.html#848" class="Function">pointed-Π</a> <a id="1434" href="structured-types.pointed-dependent-functions.html#1344" class="Bound">A</a> <a id="1436" href="structured-types.pointed-dependent-functions.html#1366" class="Bound">B</a> <a id="1438" class="Symbol">→</a> <a id="1440" class="Symbol">(</a><a id="1441" href="structured-types.pointed-dependent-functions.html#1441" class="Bound">x</a> <a id="1443" class="Symbol">:</a> <a id="1445" href="structured-types.pointed-types.html#577" class="Function">type-Pointed-Type</a> <a id="1463" href="structured-types.pointed-dependent-functions.html#1344" class="Bound">A</a><a id="1464" class="Symbol">)</a> <a id="1466" class="Symbol">→</a> <a id="1468" href="structured-types.pointed-families-of-types.html#967" class="Function">fam-Pointed-Fam</a> <a id="1484" href="structured-types.pointed-dependent-functions.html#1344" class="Bound">A</a> <a id="1486" href="structured-types.pointed-dependent-functions.html#1366" class="Bound">B</a> <a id="1488" href="structured-types.pointed-dependent-functions.html#1441" class="Bound">x</a>
+  <a id="1492" href="structured-types.pointed-dependent-functions.html#1399" class="Function">function-pointed-Π</a> <a id="1511" class="Symbol">=</a> <a id="1513" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a>
+
+  <a id="1520" href="structured-types.pointed-dependent-functions.html#1520" class="Function">preserves-point-function-pointed-Π</a> <a id="1555" class="Symbol">:</a>
+    <a id="1561" class="Symbol">(</a><a id="1562" href="structured-types.pointed-dependent-functions.html#1562" class="Bound">f</a> <a id="1564" class="Symbol">:</a> <a id="1566" href="structured-types.pointed-dependent-functions.html#848" class="Function">pointed-Π</a> <a id="1576" href="structured-types.pointed-dependent-functions.html#1344" class="Bound">A</a> <a id="1578" href="structured-types.pointed-dependent-functions.html#1366" class="Bound">B</a><a id="1579" class="Symbol">)</a> <a id="1581" class="Symbol">→</a>
+    <a id="1587" href="structured-types.pointed-dependent-functions.html#1399" class="Function">function-pointed-Π</a> <a id="1606" href="structured-types.pointed-dependent-functions.html#1562" class="Bound">f</a> <a id="1608" class="Symbol">(</a><a id="1609" href="structured-types.pointed-types.html#633" class="Function">point-Pointed-Type</a> <a id="1628" href="structured-types.pointed-dependent-functions.html#1344" class="Bound">A</a><a id="1629" class="Symbol">)</a> <a id="1631" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1633" href="structured-types.pointed-families-of-types.html#1042" class="Function">point-Pointed-Fam</a> <a id="1651" href="structured-types.pointed-dependent-functions.html#1344" class="Bound">A</a> <a id="1653" href="structured-types.pointed-dependent-functions.html#1366" class="Bound">B</a>
+  <a id="1657" href="structured-types.pointed-dependent-functions.html#1520" class="Function">preserves-point-function-pointed-Π</a> <a id="1692" class="Symbol">=</a> <a id="1694" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

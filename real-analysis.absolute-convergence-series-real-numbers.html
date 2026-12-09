@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Absolute convergence of series in the real numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="absolute-convergence-of-series-in-the-real-numbers">Absolute convergence of series in the real numbers</h1>
+<pre class="Agda"><a id="63" class="Keyword">module</a> <a id="70" href="real-analysis.absolute-convergence-series-real-numbers.html" class="Module">real-analysis.absolute-convergence-series-real-numbers</a> <a id="125" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="181" class="Keyword">open</a> <a id="186" class="Keyword">import</a> <a id="193" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="219" class="Keyword">open</a> <a id="224" class="Keyword">import</a> <a id="231" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="255" class="Keyword">open</a> <a id="260" class="Keyword">import</a> <a id="267" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="295" class="Keyword">open</a> <a id="300" class="Keyword">import</a> <a id="307" href="functional-analysis.absolute-convergence-series-real-banach-spaces.html" class="Module">functional-analysis.absolute-convergence-series-real-banach-spaces</a>
+<a id="374" class="Keyword">open</a> <a id="379" class="Keyword">import</a> <a id="386" href="functional-analysis.convergent-series-real-banach-spaces.html" class="Module">functional-analysis.convergent-series-real-banach-spaces</a>
+<a id="443" class="Keyword">open</a> <a id="448" class="Keyword">import</a> <a id="455" href="functional-analysis.real-banach-spaces.html" class="Module">functional-analysis.real-banach-spaces</a>
+<a id="494" class="Keyword">open</a> <a id="499" class="Keyword">import</a> <a id="506" href="functional-analysis.series-real-banach-spaces.html" class="Module">functional-analysis.series-real-banach-spaces</a>
+
+<a id="553" class="Keyword">open</a> <a id="558" class="Keyword">import</a> <a id="565" href="real-analysis.convergent-series-real-numbers.html" class="Module">real-analysis.convergent-series-real-numbers</a>
+<a id="610" class="Keyword">open</a> <a id="615" class="Keyword">import</a> <a id="622" href="real-analysis.series-real-numbers.html" class="Module">real-analysis.series-real-numbers</a>
+
+<a id="657" class="Keyword">open</a> <a id="662" class="Keyword">import</a> <a id="669" href="real-numbers.absolute-value-real-numbers.html" class="Module">real-numbers.absolute-value-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <a href="real-analysis.series-real-numbers.html">series</a> <code>Σ aₙ</code> of
+<a href="real-numbers.dedekind-real-numbers.html">real numbers</a> is said to
+<strong>absolutely converge</strong>
+if the series of absolute values <code>Σ |aₙ|</code>
+<a href="real-analysis.convergent-series-real-numbers.html">converges</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="1107" class="Keyword">module</a> <a id="1114" href="real-analysis.absolute-convergence-series-real-numbers.html#1114" class="Module">_</a>
+  <a id="1118" class="Symbol">{</a><a id="1119" href="real-analysis.absolute-convergence-series-real-numbers.html#1119" class="Bound">l</a> <a id="1121" class="Symbol">:</a> <a id="1123" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1128" class="Symbol">}</a>
+  <a id="1132" class="Symbol">(</a><a id="1133" href="real-analysis.absolute-convergence-series-real-numbers.html#1133" class="Bound">σ</a> <a id="1135" class="Symbol">:</a> <a id="1137" href="real-analysis.series-real-numbers.html#1352" class="Function">series-ℝ</a> <a id="1146" href="real-analysis.absolute-convergence-series-real-numbers.html#1119" class="Bound">l</a><a id="1147" class="Symbol">)</a>
+  <a id="1151" class="Keyword">where</a>
+
+  <a id="1160" href="real-analysis.absolute-convergence-series-real-numbers.html#1160" class="Function">is-absolutely-convergent-prop-series-ℝ</a> <a id="1199" class="Symbol">:</a> <a id="1201" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1206" class="Symbol">(</a><a id="1207" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1212" href="real-analysis.absolute-convergence-series-real-numbers.html#1119" class="Bound">l</a><a id="1213" class="Symbol">)</a>
+  <a id="1217" href="real-analysis.absolute-convergence-series-real-numbers.html#1160" class="Function">is-absolutely-convergent-prop-series-ℝ</a> <a id="1256" class="Symbol">=</a>
+    <a id="1262" href="real-analysis.convergent-series-real-numbers.html#1299" class="Function">is-convergent-prop-series-ℝ</a> <a id="1290" class="Symbol">(</a><a id="1291" href="real-analysis.series-real-numbers.html#1874" class="Function">map-abs-series-ℝ</a> <a id="1308" href="real-analysis.absolute-convergence-series-real-numbers.html#1133" class="Bound">σ</a><a id="1309" class="Symbol">)</a>
+
+  <a id="1314" href="real-analysis.absolute-convergence-series-real-numbers.html#1314" class="Function">is-absolutely-convergent-series-ℝ</a> <a id="1348" class="Symbol">:</a> <a id="1350" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1353" class="Symbol">(</a><a id="1354" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1359" href="real-analysis.absolute-convergence-series-real-numbers.html#1119" class="Bound">l</a><a id="1360" class="Symbol">)</a>
+  <a id="1364" href="real-analysis.absolute-convergence-series-real-numbers.html#1314" class="Function">is-absolutely-convergent-series-ℝ</a> <a id="1398" class="Symbol">=</a>
+    <a id="1404" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1414" href="real-analysis.absolute-convergence-series-real-numbers.html#1160" class="Function">is-absolutely-convergent-prop-series-ℝ</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="if-a-series-of-real-numbers-is-absolutely-convergent-it-is-convergent">If a series of real numbers is absolutely convergent, it is convergent</h3>
+<pre class="Agda"><a id="1557" class="Keyword">module</a> <a id="1564" href="real-analysis.absolute-convergence-series-real-numbers.html#1564" class="Module">_</a>
+  <a id="1568" class="Symbol">{</a><a id="1569" href="real-analysis.absolute-convergence-series-real-numbers.html#1569" class="Bound">l</a> <a id="1571" class="Symbol">:</a> <a id="1573" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1578" class="Symbol">}</a>
+  <a id="1582" class="Symbol">(</a><a id="1583" href="real-analysis.absolute-convergence-series-real-numbers.html#1583" class="Bound">σ</a> <a id="1585" class="Symbol">:</a> <a id="1587" href="real-analysis.series-real-numbers.html#1352" class="Function">series-ℝ</a> <a id="1596" href="real-analysis.absolute-convergence-series-real-numbers.html#1569" class="Bound">l</a><a id="1597" class="Symbol">)</a>
+  <a id="1601" class="Keyword">where</a>
+
+  <a id="1610" href="real-analysis.absolute-convergence-series-real-numbers.html#1610" class="Function">is-convergent-is-absolutely-convergent-series-ℝ</a> <a id="1658" class="Symbol">:</a>
+    <a id="1664" href="real-analysis.absolute-convergence-series-real-numbers.html#1314" class="Function">is-absolutely-convergent-series-ℝ</a> <a id="1698" href="real-analysis.absolute-convergence-series-real-numbers.html#1583" class="Bound">σ</a> <a id="1700" class="Symbol">→</a>
+    <a id="1706" href="real-analysis.convergent-series-real-numbers.html#1420" class="Function">is-convergent-series-ℝ</a> <a id="1729" href="real-analysis.absolute-convergence-series-real-numbers.html#1583" class="Bound">σ</a>
+  <a id="1733" href="real-analysis.absolute-convergence-series-real-numbers.html#1610" class="Function">is-convergent-is-absolutely-convergent-series-ℝ</a> <a id="1781" href="real-analysis.absolute-convergence-series-real-numbers.html#1781" class="Bound">H</a> <a id="1783" class="Symbol">=</a>
+    <a id="1789" href="functional-analysis.convergent-series-real-banach-spaces.html#3538" class="Function">is-convergent-real-is-convergent-real-banach-space-ℝ</a>
+      <a id="1848" class="Symbol">(</a> <a id="1850" href="real-analysis.series-real-numbers.html#1540" class="Function">term-series-ℝ</a> <a id="1864" href="real-analysis.absolute-convergence-series-real-numbers.html#1583" class="Bound">σ</a><a id="1865" class="Symbol">)</a>
+      <a id="1873" class="Symbol">(</a> <a id="1875" href="functional-analysis.absolute-convergence-series-real-banach-spaces.html#6008" class="Function">is-convergent-is-absolutely-convergent-series-ℝ-Banach-Space</a>
+        <a id="1944" class="Symbol">(</a> <a id="1946" href="functional-analysis.real-banach-spaces.html#5222" class="Function">real-banach-space-ℝ</a> <a id="1966" href="real-analysis.absolute-convergence-series-real-numbers.html#1569" class="Bound">l</a><a id="1967" class="Symbol">)</a>
+        <a id="1977" class="Symbol">(</a> <a id="1979" href="functional-analysis.series-real-banach-spaces.html#1307" class="Function">series-terms-ℝ-Banach-Space</a>
+          <a id="2017" class="Symbol">(</a> <a id="2019" href="functional-analysis.real-banach-spaces.html#5222" class="Function">real-banach-space-ℝ</a> <a id="2039" href="real-analysis.absolute-convergence-series-real-numbers.html#1569" class="Bound">l</a><a id="2040" class="Symbol">)</a>
+          <a id="2052" class="Symbol">(</a> <a id="2054" href="real-analysis.series-real-numbers.html#1540" class="Function">term-series-ℝ</a> <a id="2068" href="real-analysis.absolute-convergence-series-real-numbers.html#1583" class="Bound">σ</a><a id="2069" class="Symbol">))</a>
+        <a id="2080" class="Symbol">(</a> <a id="2082" href="real-analysis.absolute-convergence-series-real-numbers.html#1781" class="Bound">H</a><a id="2083" class="Symbol">))</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="functional-analysis.absolute-convergence-series-real-banach-spaces.html">Absolute convergence of series in real Banach spaces</a></li>
+</ul>
+<h2 id="external-links">External links</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Absolute_convergence">Absolute convergence</a> on
+  Wikipedia</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

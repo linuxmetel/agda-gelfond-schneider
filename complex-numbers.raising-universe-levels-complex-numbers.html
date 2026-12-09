@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raising the universe level of complex numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="raising-the-universe-level-of-complex-numbers">Raising the universe level of complex numbers</h1>
+<pre class="Agda"><a id="58" class="Keyword">module</a> <a id="65" href="complex-numbers.raising-universe-levels-complex-numbers.html" class="Module">complex-numbers.raising-universe-levels-complex-numbers</a> <a id="121" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="177" class="Keyword">open</a> <a id="182" class="Keyword">import</a> <a id="189" href="complex-numbers.complex-numbers.html" class="Module">complex-numbers.complex-numbers</a>
+<a id="221" class="Keyword">open</a> <a id="226" class="Keyword">import</a> <a id="233" href="complex-numbers.similarity-complex-numbers.html" class="Module">complex-numbers.similarity-complex-numbers</a>
+
+<a id="277" class="Keyword">open</a> <a id="282" class="Keyword">import</a> <a id="289" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="336" class="Keyword">open</a> <a id="341" class="Keyword">import</a> <a id="348" href="foundation.cumulative-large-sets.html" class="Module">foundation.cumulative-large-sets</a>
+<a id="381" class="Keyword">open</a> <a id="386" class="Keyword">import</a> <a id="393" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="425" class="Keyword">open</a> <a id="430" class="Keyword">import</a> <a id="437" href="foundation.negated-equality.html" class="Module">foundation.negated-equality</a>
+<a id="465" class="Keyword">open</a> <a id="470" class="Keyword">import</a> <a id="477" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="505" class="Keyword">open</a> <a id="510" class="Keyword">import</a> <a id="517" href="real-numbers.raising-universe-levels-real-numbers.html" class="Module">real-numbers.raising-universe-levels-real-numbers</a>
+<a id="567" class="Keyword">open</a> <a id="572" class="Keyword">import</a> <a id="579" href="real-numbers.rational-real-numbers.html" class="Module">real-numbers.rational-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>For every <a href="foundation.universe-levels.html">universe</a> <code>𝒰</code> there is a type of
+<a href="complex-numbers.complex-numbers.html">complex numbers</a> <a href="complex-numbers.complex-numbers.html#ℂ"><code>ℂ</code></a> relative to <code>𝒰</code>,
+<code>ℂ 𝒰</code>. Given a larger universe <code>𝒱</code>, then we may
+<strong>raise</strong> a complex
+number <code>z</code> from the universe <code>𝒰</code> to a
+<a href="complex-numbers.similarity-complex-numbers.html">similar</a> complex number in the
+universe <code>𝒱</code>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="raise-ℂ"></a><a id="1071" href="complex-numbers.raising-universe-levels-complex-numbers.html#1071" class="Function">raise-ℂ</a> <a id="1079" class="Symbol">:</a> <a id="1081" class="Symbol">{</a><a id="1082" href="complex-numbers.raising-universe-levels-complex-numbers.html#1082" class="Bound">l1</a> <a id="1085" class="Symbol">:</a> <a id="1087" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1092" class="Symbol">}</a> <a id="1094" class="Symbol">(</a><a id="1095" href="complex-numbers.raising-universe-levels-complex-numbers.html#1095" class="Bound">l2</a> <a id="1098" class="Symbol">:</a> <a id="1100" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1105" class="Symbol">)</a> <a id="1107" class="Symbol">→</a> <a id="1109" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="1111" href="complex-numbers.raising-universe-levels-complex-numbers.html#1082" class="Bound">l1</a> <a id="1114" class="Symbol">→</a> <a id="1116" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="1118" class="Symbol">(</a><a id="1119" href="complex-numbers.raising-universe-levels-complex-numbers.html#1082" class="Bound">l1</a> <a id="1122" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1124" href="complex-numbers.raising-universe-levels-complex-numbers.html#1095" class="Bound">l2</a><a id="1126" class="Symbol">)</a>
+<a id="1128" href="complex-numbers.raising-universe-levels-complex-numbers.html#1071" class="Function">raise-ℂ</a> <a id="1136" href="complex-numbers.raising-universe-levels-complex-numbers.html#1136" class="Bound">l</a> <a id="1138" class="Symbol">(</a><a id="1139" href="complex-numbers.raising-universe-levels-complex-numbers.html#1139" class="Bound">a</a> <a id="1141" class="InductiveConstructor Operator">+iℂ</a> <a id="1145" href="complex-numbers.raising-universe-levels-complex-numbers.html#1145" class="Bound">b</a><a id="1146" class="Symbol">)</a> <a id="1148" class="Symbol">=</a> <a id="1150" href="real-numbers.raising-universe-levels-real-numbers.html#2789" class="Function">raise-ℝ</a> <a id="1158" href="complex-numbers.raising-universe-levels-complex-numbers.html#1136" class="Bound">l</a> <a id="1160" href="complex-numbers.raising-universe-levels-complex-numbers.html#1139" class="Bound">a</a> <a id="1162" class="InductiveConstructor Operator">+iℂ</a> <a id="1166" href="real-numbers.raising-universe-levels-real-numbers.html#2789" class="Function">raise-ℝ</a> <a id="1174" href="complex-numbers.raising-universe-levels-complex-numbers.html#1136" class="Bound">l</a> <a id="1176" href="complex-numbers.raising-universe-levels-complex-numbers.html#1145" class="Bound">b</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="complex-numbers-are-similar-to-their-raised-universe-equivalents">Complex numbers are similar to their raised-universe equivalents</h3>
+<pre class="Agda"><a id="1276" class="Keyword">abstract</a>
+  <a id="sim-raise-ℂ"></a><a id="1287" href="complex-numbers.raising-universe-levels-complex-numbers.html#1287" class="Function">sim-raise-ℂ</a> <a id="1299" class="Symbol">:</a> <a id="1301" class="Symbol">{</a><a id="1302" href="complex-numbers.raising-universe-levels-complex-numbers.html#1302" class="Bound">l1</a> <a id="1305" class="Symbol">:</a> <a id="1307" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1312" class="Symbol">}</a> <a id="1314" class="Symbol">(</a><a id="1315" href="complex-numbers.raising-universe-levels-complex-numbers.html#1315" class="Bound">l2</a> <a id="1318" class="Symbol">:</a> <a id="1320" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1325" class="Symbol">)</a> <a id="1327" class="Symbol">(</a><a id="1328" href="complex-numbers.raising-universe-levels-complex-numbers.html#1328" class="Bound">z</a> <a id="1330" class="Symbol">:</a> <a id="1332" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="1334" href="complex-numbers.raising-universe-levels-complex-numbers.html#1302" class="Bound">l1</a><a id="1336" class="Symbol">)</a> <a id="1338" class="Symbol">→</a> <a id="1340" href="complex-numbers.similarity-complex-numbers.html#1329" class="Function">sim-ℂ</a> <a id="1346" href="complex-numbers.raising-universe-levels-complex-numbers.html#1328" class="Bound">z</a> <a id="1348" class="Symbol">(</a><a id="1349" href="complex-numbers.raising-universe-levels-complex-numbers.html#1071" class="Function">raise-ℂ</a> <a id="1357" href="complex-numbers.raising-universe-levels-complex-numbers.html#1315" class="Bound">l2</a> <a id="1360" href="complex-numbers.raising-universe-levels-complex-numbers.html#1328" class="Bound">z</a><a id="1361" class="Symbol">)</a>
+  <a id="1365" href="complex-numbers.raising-universe-levels-complex-numbers.html#1287" class="Function">sim-raise-ℂ</a> <a id="1377" href="complex-numbers.raising-universe-levels-complex-numbers.html#1377" class="Bound">l</a> <a id="1379" class="Symbol">(</a><a id="1380" href="complex-numbers.raising-universe-levels-complex-numbers.html#1380" class="Bound">a</a> <a id="1382" class="InductiveConstructor Operator">+iℂ</a> <a id="1386" href="complex-numbers.raising-universe-levels-complex-numbers.html#1386" class="Bound">b</a><a id="1387" class="Symbol">)</a> <a id="1389" class="Symbol">=</a> <a id="1391" class="Symbol">(</a> <a id="1393" href="real-numbers.raising-universe-levels-real-numbers.html#3103" class="Function">sim-raise-ℝ</a> <a id="1405" href="complex-numbers.raising-universe-levels-complex-numbers.html#1377" class="Bound">l</a> <a id="1407" href="complex-numbers.raising-universe-levels-complex-numbers.html#1380" class="Bound">a</a> <a id="1409" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1411" href="real-numbers.raising-universe-levels-real-numbers.html#3103" class="Function">sim-raise-ℝ</a> <a id="1423" href="complex-numbers.raising-universe-levels-complex-numbers.html#1377" class="Bound">l</a> <a id="1425" href="complex-numbers.raising-universe-levels-complex-numbers.html#1386" class="Bound">b</a><a id="1426" class="Symbol">)</a>
+
+<a id="1429" class="Keyword">abstract</a>
+  <a id="sim-raise-ℂ&#39;"></a><a id="1440" href="complex-numbers.raising-universe-levels-complex-numbers.html#1440" class="Function">sim-raise-ℂ&#39;</a> <a id="1453" class="Symbol">:</a> <a id="1455" class="Symbol">{</a><a id="1456" href="complex-numbers.raising-universe-levels-complex-numbers.html#1456" class="Bound">l1</a> <a id="1459" class="Symbol">:</a> <a id="1461" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1466" class="Symbol">}</a> <a id="1468" class="Symbol">(</a><a id="1469" href="complex-numbers.raising-universe-levels-complex-numbers.html#1469" class="Bound">l2</a> <a id="1472" class="Symbol">:</a> <a id="1474" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1479" class="Symbol">)</a> <a id="1481" class="Symbol">(</a><a id="1482" href="complex-numbers.raising-universe-levels-complex-numbers.html#1482" class="Bound">z</a> <a id="1484" class="Symbol">:</a> <a id="1486" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="1488" href="complex-numbers.raising-universe-levels-complex-numbers.html#1456" class="Bound">l1</a><a id="1490" class="Symbol">)</a> <a id="1492" class="Symbol">→</a> <a id="1494" href="complex-numbers.similarity-complex-numbers.html#1329" class="Function">sim-ℂ</a> <a id="1500" class="Symbol">(</a><a id="1501" href="complex-numbers.raising-universe-levels-complex-numbers.html#1071" class="Function">raise-ℂ</a> <a id="1509" href="complex-numbers.raising-universe-levels-complex-numbers.html#1469" class="Bound">l2</a> <a id="1512" href="complex-numbers.raising-universe-levels-complex-numbers.html#1482" class="Bound">z</a><a id="1513" class="Symbol">)</a> <a id="1515" href="complex-numbers.raising-universe-levels-complex-numbers.html#1482" class="Bound">z</a>
+  <a id="1519" href="complex-numbers.raising-universe-levels-complex-numbers.html#1440" class="Function">sim-raise-ℂ&#39;</a> <a id="1532" href="complex-numbers.raising-universe-levels-complex-numbers.html#1532" class="Bound">l2</a> <a id="1535" href="complex-numbers.raising-universe-levels-complex-numbers.html#1535" class="Bound">z</a> <a id="1537" class="Symbol">=</a> <a id="1539" href="complex-numbers.similarity-complex-numbers.html#1751" class="Function">symmetric-sim-ℂ</a> <a id="1555" class="Symbol">(</a><a id="1556" href="complex-numbers.raising-universe-levels-complex-numbers.html#1287" class="Function">sim-raise-ℂ</a> <a id="1568" href="complex-numbers.raising-universe-levels-complex-numbers.html#1532" class="Bound">l2</a> <a id="1571" href="complex-numbers.raising-universe-levels-complex-numbers.html#1535" class="Bound">z</a><a id="1572" class="Symbol">)</a>
+</pre>
+<h3 id="raise-ℂ-l-zero-ℂ-raise-ℂ-l-one-ℂ"><code>raise-ℂ l zero-ℂ ≠ raise-ℂ l one-ℂ</code></h3>
+<pre class="Agda"><a id="1629" class="Keyword">abstract</a>
+  <a id="neq-raise-zero-one-ℂ"></a><a id="1640" href="complex-numbers.raising-universe-levels-complex-numbers.html#1640" class="Function">neq-raise-zero-one-ℂ</a> <a id="1661" class="Symbol">:</a> <a id="1663" class="Symbol">(</a><a id="1664" href="complex-numbers.raising-universe-levels-complex-numbers.html#1664" class="Bound">l</a> <a id="1666" class="Symbol">:</a> <a id="1668" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1673" class="Symbol">)</a> <a id="1675" class="Symbol">→</a> <a id="1677" href="complex-numbers.raising-universe-levels-complex-numbers.html#1071" class="Function">raise-ℂ</a> <a id="1685" href="complex-numbers.raising-universe-levels-complex-numbers.html#1664" class="Bound">l</a> <a id="1687" href="complex-numbers.complex-numbers.html#2234" class="Function">zero-ℂ</a> <a id="1694" href="foundation.negated-equality.html#739" class="Function Operator">≠</a> <a id="1696" href="complex-numbers.raising-universe-levels-complex-numbers.html#1071" class="Function">raise-ℂ</a> <a id="1704" href="complex-numbers.raising-universe-levels-complex-numbers.html#1664" class="Bound">l</a> <a id="1706" href="complex-numbers.complex-numbers.html#2279" class="Function">one-ℂ</a>
+  <a id="1714" href="complex-numbers.raising-universe-levels-complex-numbers.html#1640" class="Function">neq-raise-zero-one-ℂ</a> <a id="1735" href="complex-numbers.raising-universe-levels-complex-numbers.html#1735" class="Bound">l</a> <a id="1737" href="complex-numbers.raising-universe-levels-complex-numbers.html#1737" class="Bound">0=1ℂ</a> <a id="1742" class="Symbol">=</a> <a id="1744" href="real-numbers.rational-real-numbers.html#10160" class="Function">neq-raise-zero-one-ℝ</a> <a id="1765" href="complex-numbers.raising-universe-levels-complex-numbers.html#1735" class="Bound">l</a> <a id="1767" class="Symbol">(</a><a id="1768" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="1771" href="complex-numbers.complex-numbers.html#1148" class="Function">re-ℂ</a> <a id="1776" href="complex-numbers.raising-universe-levels-complex-numbers.html#1737" class="Bound">0=1ℂ</a><a id="1780" class="Symbol">)</a>
+</pre>
+<h3 id="the-cumulative-large-set-of-complex-numbers">The cumulative large set of complex numbers</h3>
+<pre class="Agda"><a id="cumulative-large-set-ℂ"></a><a id="1844" href="complex-numbers.raising-universe-levels-complex-numbers.html#1844" class="Function">cumulative-large-set-ℂ</a> <a id="1867" class="Symbol">:</a> <a id="1869" href="foundation.cumulative-large-sets.html#1527" class="Record">Cumulative-Large-Set</a> <a id="1890" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1895" class="Symbol">(</a><a id="1896" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="1899" class="Symbol">)</a>
+<a id="1901" href="complex-numbers.raising-universe-levels-complex-numbers.html#1844" class="Function">cumulative-large-set-ℂ</a> <a id="1924" class="Symbol">=</a>
+  <a id="1928" href="foundation.cumulative-large-sets.html#1641" class="InductiveConstructor">make-Cumulative-Large-Set</a>
+    <a id="1958" class="Symbol">(</a> <a id="1960" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a><a id="1961" class="Symbol">)</a>
+    <a id="1967" class="Symbol">(</a> <a id="1969" href="complex-numbers.similarity-complex-numbers.html#2769" class="Function">large-similarity-relation-ℂ</a><a id="1996" class="Symbol">)</a>
+    <a id="2002" class="Symbol">(</a> <a id="2004" href="complex-numbers.raising-universe-levels-complex-numbers.html#1071" class="Function">raise-ℂ</a><a id="2011" class="Symbol">)</a>
+    <a id="2017" class="Symbol">(</a> <a id="2019" href="complex-numbers.raising-universe-levels-complex-numbers.html#1287" class="Function">sim-raise-ℂ</a><a id="2030" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

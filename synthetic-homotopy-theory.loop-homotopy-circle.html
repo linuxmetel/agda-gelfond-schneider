@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The loop homotopy on the circle</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-loop-homotopy-on-the-circle">The loop homotopy on the circle</h1>
+<pre class="Agda"><a id="44" class="Keyword">module</a> <a id="51" href="synthetic-homotopy-theory.loop-homotopy-circle.html" class="Module">synthetic-homotopy-theory.loop-homotopy-circle</a> <a id="98" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="154" class="Keyword">open</a> <a id="159" class="Keyword">import</a> <a id="166" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="192" class="Keyword">open</a> <a id="197" class="Keyword">import</a> <a id="204" href="foundation.homotopies.html" class="Module">foundation.homotopies</a>
+<a id="226" class="Keyword">open</a> <a id="231" class="Keyword">import</a> <a id="238" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="264" class="Keyword">open</a> <a id="269" class="Keyword">import</a> <a id="276" href="foundation.negated-equality.html" class="Module">foundation.negated-equality</a>
+<a id="304" class="Keyword">open</a> <a id="309" class="Keyword">import</a> <a id="316" href="foundation.negation.html" class="Module">foundation.negation</a>
+
+<a id="337" class="Keyword">open</a> <a id="342" class="Keyword">import</a> <a id="349" href="synthetic-homotopy-theory.circle.html" class="Module">synthetic-homotopy-theory.circle</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The
+<strong>loop homotopy</strong>
+on the <a href="synthetic-homotopy-theory.circle.html">circle</a> is the family of
+<a href="foundation-core.identity-types.html">equalities</a></p>
+<pre><code class="language-text">  loop-htpy-𝕊¹ : (x : 𝕊¹) → x ＝ x
+</code></pre>
+<p>defined by <a href="foundation-core.transport-along-identifications.html">transporting</a>
+along the loop of the circle. This <a href="foundation-core.homotopies.html">homotopy</a> is
+distinct from the constant homotopy and has winding number 1.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-loop-homotopy-on-the-circle_1">The loop homotopy on the circle</h3>
+<pre class="Agda"><a id="loop-htpy-𝕊¹"></a><a id="943" href="synthetic-homotopy-theory.loop-homotopy-circle.html#943" class="Function">loop-htpy-𝕊¹</a> <a id="956" class="Symbol">:</a> <a id="958" class="Symbol">(</a><a id="959" href="synthetic-homotopy-theory.loop-homotopy-circle.html#959" class="Bound">x</a> <a id="961" class="Symbol">:</a> <a id="963" href="synthetic-homotopy-theory.circle.html#1943" class="Postulate">𝕊¹</a><a id="965" class="Symbol">)</a> <a id="967" class="Symbol">→</a> <a id="969" href="synthetic-homotopy-theory.loop-homotopy-circle.html#959" class="Bound">x</a> <a id="971" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="973" href="synthetic-homotopy-theory.loop-homotopy-circle.html#959" class="Bound">x</a>
+<a id="975" href="synthetic-homotopy-theory.loop-homotopy-circle.html#943" class="Function">loop-htpy-𝕊¹</a> <a id="988" class="Symbol">=</a>
+  <a id="992" href="synthetic-homotopy-theory.circle.html#3333" class="Function">function-apply-dependent-universal-property-𝕊¹</a>
+    <a id="1043" class="Symbol">(</a> <a id="1045" href="foundation-core.homotopies.html#795" class="Function">eq-value</a> <a id="1054" href="foundation-core.function-types.html#307" class="Function">id</a> <a id="1057" href="foundation-core.function-types.html#307" class="Function">id</a><a id="1059" class="Symbol">)</a>
+    <a id="1065" class="Symbol">(</a> <a id="1067" href="synthetic-homotopy-theory.circle.html#1996" class="Postulate">loop-𝕊¹</a><a id="1074" class="Symbol">)</a>
+    <a id="1080" class="Symbol">(</a> <a id="1082" href="foundation-core.homotopies.html#1759" class="Function">map-compute-dependent-identification-eq-value-id-id</a>
+      <a id="1140" class="Symbol">(</a> <a id="1142" href="synthetic-homotopy-theory.circle.html#1996" class="Postulate">loop-𝕊¹</a><a id="1149" class="Symbol">)</a>
+      <a id="1157" class="Symbol">(</a> <a id="1159" href="synthetic-homotopy-theory.circle.html#1996" class="Postulate">loop-𝕊¹</a><a id="1166" class="Symbol">)</a>
+      <a id="1174" class="Symbol">(</a> <a id="1176" href="synthetic-homotopy-theory.circle.html#1996" class="Postulate">loop-𝕊¹</a><a id="1183" class="Symbol">)</a>
+      <a id="1191" class="Symbol">(</a> <a id="1193" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a><a id="1197" class="Symbol">))</a>
+
+<a id="compute-base-loop-htpy-𝕊¹"></a><a id="1201" href="synthetic-homotopy-theory.loop-homotopy-circle.html#1201" class="Function">compute-base-loop-htpy-𝕊¹</a> <a id="1227" class="Symbol">:</a> <a id="1229" href="synthetic-homotopy-theory.loop-homotopy-circle.html#943" class="Function">loop-htpy-𝕊¹</a> <a id="1242" href="synthetic-homotopy-theory.circle.html#1970" class="Postulate">base-𝕊¹</a> <a id="1250" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1252" href="synthetic-homotopy-theory.circle.html#1996" class="Postulate">loop-𝕊¹</a>
+<a id="1260" href="synthetic-homotopy-theory.loop-homotopy-circle.html#1201" class="Function">compute-base-loop-htpy-𝕊¹</a> <a id="1286" class="Symbol">=</a>
+  <a id="1290" href="synthetic-homotopy-theory.circle.html#3497" class="Function">base-dependent-universal-property-𝕊¹</a>
+    <a id="1331" class="Symbol">(</a> <a id="1333" href="foundation-core.homotopies.html#795" class="Function">eq-value</a> <a id="1342" href="foundation-core.function-types.html#307" class="Function">id</a> <a id="1345" href="foundation-core.function-types.html#307" class="Function">id</a><a id="1347" class="Symbol">)</a>
+    <a id="1353" class="Symbol">(</a> <a id="1355" href="synthetic-homotopy-theory.circle.html#1996" class="Postulate">loop-𝕊¹</a><a id="1362" class="Symbol">)</a>
+    <a id="1368" class="Symbol">(</a> <a id="1370" href="foundation-core.homotopies.html#1759" class="Function">map-compute-dependent-identification-eq-value-id-id</a>
+      <a id="1428" class="Symbol">(</a> <a id="1430" href="synthetic-homotopy-theory.circle.html#1996" class="Postulate">loop-𝕊¹</a><a id="1437" class="Symbol">)</a>
+      <a id="1445" class="Symbol">(</a> <a id="1447" href="synthetic-homotopy-theory.circle.html#1996" class="Postulate">loop-𝕊¹</a><a id="1454" class="Symbol">)</a>
+      <a id="1462" class="Symbol">(</a> <a id="1464" href="synthetic-homotopy-theory.circle.html#1996" class="Postulate">loop-𝕊¹</a><a id="1471" class="Symbol">)</a>
+      <a id="1479" class="Symbol">(</a> <a id="1481" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a><a id="1485" class="Symbol">))</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-loop-homotopy-on-the-circle-is-nontrivial">The loop homotopy on the circle is nontrivial</h3>
+<pre class="Agda"><a id="1567" class="Keyword">abstract</a>
+  <a id="is-not-refl-ev-base-loop-htpy-𝕊¹"></a><a id="1578" href="synthetic-homotopy-theory.loop-homotopy-circle.html#1578" class="Function">is-not-refl-ev-base-loop-htpy-𝕊¹</a> <a id="1611" class="Symbol">:</a> <a id="1613" href="synthetic-homotopy-theory.loop-homotopy-circle.html#943" class="Function">loop-htpy-𝕊¹</a> <a id="1626" href="synthetic-homotopy-theory.circle.html#1970" class="Postulate">base-𝕊¹</a> <a id="1634" href="foundation.negated-equality.html#739" class="Function Operator">≠</a> <a id="1636" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+  <a id="1643" href="synthetic-homotopy-theory.loop-homotopy-circle.html#1578" class="Function">is-not-refl-ev-base-loop-htpy-𝕊¹</a> <a id="1676" href="synthetic-homotopy-theory.loop-homotopy-circle.html#1676" class="Bound">p</a> <a id="1678" class="Symbol">=</a>
+    <a id="1684" href="synthetic-homotopy-theory.circle.html#5402" class="Function">is-nontrivial-loop-𝕊¹</a> <a id="1706" class="Symbol">(</a><a id="1707" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="1711" href="synthetic-homotopy-theory.loop-homotopy-circle.html#1201" class="Function">compute-base-loop-htpy-𝕊¹</a> <a id="1737" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a> <a id="1739" href="synthetic-homotopy-theory.loop-homotopy-circle.html#1676" class="Bound">p</a><a id="1740" class="Symbol">)</a>
+
+<a id="is-nontrivial-loop-htpy-𝕊¹&#39;"></a><a id="1743" href="synthetic-homotopy-theory.loop-homotopy-circle.html#1743" class="Function">is-nontrivial-loop-htpy-𝕊¹&#39;</a> <a id="1771" class="Symbol">:</a> <a id="1773" href="foundation-core.negation.html#645" class="Function Operator">¬</a> <a id="1775" class="Symbol">(</a><a id="1776" href="synthetic-homotopy-theory.loop-homotopy-circle.html#943" class="Function">loop-htpy-𝕊¹</a> <a id="1789" href="foundation-core.homotopies.html#2535" class="Function Operator">~</a> <a id="1791" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a><a id="1800" class="Symbol">)</a>
+<a id="1802" href="synthetic-homotopy-theory.loop-homotopy-circle.html#1743" class="Function">is-nontrivial-loop-htpy-𝕊¹&#39;</a> <a id="1830" href="synthetic-homotopy-theory.loop-homotopy-circle.html#1830" class="Bound">H</a> <a id="1832" class="Symbol">=</a>
+  <a id="1836" href="synthetic-homotopy-theory.loop-homotopy-circle.html#1578" class="Function">is-not-refl-ev-base-loop-htpy-𝕊¹</a> <a id="1869" class="Symbol">(</a><a id="1870" href="synthetic-homotopy-theory.loop-homotopy-circle.html#1830" class="Bound">H</a> <a id="1872" href="synthetic-homotopy-theory.circle.html#1970" class="Postulate">base-𝕊¹</a><a id="1879" class="Symbol">)</a>
+
+<a id="is-nontrivial-loop-htpy-𝕊¹"></a><a id="1882" href="synthetic-homotopy-theory.loop-homotopy-circle.html#1882" class="Function">is-nontrivial-loop-htpy-𝕊¹</a> <a id="1909" class="Symbol">:</a> <a id="1911" href="synthetic-homotopy-theory.loop-homotopy-circle.html#943" class="Function">loop-htpy-𝕊¹</a> <a id="1924" href="foundation.negated-equality.html#739" class="Function Operator">≠</a> <a id="1926" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a>
+<a id="1936" href="synthetic-homotopy-theory.loop-homotopy-circle.html#1882" class="Function">is-nontrivial-loop-htpy-𝕊¹</a> <a id="1963" class="Symbol">=</a>
+  <a id="1967" href="foundation.negated-equality.html#1678" class="Function">nonequal-Π</a> <a id="1978" href="synthetic-homotopy-theory.loop-homotopy-circle.html#943" class="Function">loop-htpy-𝕊¹</a> <a id="1991" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a> <a id="2001" href="synthetic-homotopy-theory.circle.html#1970" class="Postulate">base-𝕊¹</a> <a id="2009" href="synthetic-homotopy-theory.loop-homotopy-circle.html#1578" class="Function">is-not-refl-ev-base-loop-htpy-𝕊¹</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

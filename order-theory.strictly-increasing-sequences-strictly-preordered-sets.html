@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strictly increasing sequences in strictly preordered sets</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="strictly-increasing-sequences-in-strictly-preordered-sets">Strictly increasing sequences in strictly preordered sets</h1>
+<pre class="Agda"><a id="70" class="Keyword">module</a> <a id="77" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html" class="Module">order-theory.strictly-increasing-sequences-strictly-preordered-sets</a> <a id="145" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="201" class="Keyword">open</a> <a id="206" class="Keyword">import</a> <a id="213" href="elementary-number-theory.decidable-total-order-natural-numbers.html" class="Module">elementary-number-theory.decidable-total-order-natural-numbers</a>
+<a id="276" class="Keyword">open</a> <a id="281" class="Keyword">import</a> <a id="288" href="elementary-number-theory.inequality-natural-numbers.html" class="Module">elementary-number-theory.inequality-natural-numbers</a>
+<a id="340" class="Keyword">open</a> <a id="345" class="Keyword">import</a> <a id="352" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+<a id="393" class="Keyword">open</a> <a id="398" class="Keyword">import</a> <a id="405" href="elementary-number-theory.strict-inequality-natural-numbers.html" class="Module">elementary-number-theory.strict-inequality-natural-numbers</a>
+
+<a id="465" class="Keyword">open</a> <a id="470" class="Keyword">import</a> <a id="477" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="509" class="Keyword">open</a> <a id="514" class="Keyword">import</a> <a id="521" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="547" class="Keyword">open</a> <a id="552" class="Keyword">import</a> <a id="559" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="585" class="Keyword">open</a> <a id="590" class="Keyword">import</a> <a id="597" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="621" class="Keyword">open</a> <a id="626" class="Keyword">import</a> <a id="633" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="661" class="Keyword">open</a> <a id="666" class="Keyword">import</a> <a id="673" href="lists.sequences.html" class="Module">lists.sequences</a>
+
+<a id="690" class="Keyword">open</a> <a id="695" class="Keyword">import</a> <a id="702" href="order-theory.sequences-strictly-preordered-sets.html" class="Module">order-theory.sequences-strictly-preordered-sets</a>
+<a id="750" class="Keyword">open</a> <a id="755" class="Keyword">import</a> <a id="762" href="order-theory.strict-order-preserving-maps.html" class="Module">order-theory.strict-order-preserving-maps</a>
+<a id="804" class="Keyword">open</a> <a id="809" class="Keyword">import</a> <a id="816" href="order-theory.strictly-preordered-sets.html" class="Module">order-theory.strictly-preordered-sets</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A
+<a href="order-theory.sequences-strictly-preordered-sets.html">sequence in a strictly preordered set</a>
+is called
+<strong>strictly increasing</strong>
+if it <a href="order-theory.strict-order-preserving-maps.html">preserves</a> the
+<a href="elementary-number-theory.strict-inequality-natural-numbers.html">strict ordering on the natural numbers</a>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="strictly-increasing-sequences-in-strictly-preordered-sets_1">Strictly increasing sequences in strictly preordered sets</h3>
+<pre class="Agda"><a id="1334" class="Keyword">module</a> <a id="1341" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1341" class="Module">_</a>
+  <a id="1345" class="Symbol">{</a><a id="1346" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1346" class="Bound">l1</a> <a id="1349" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1349" class="Bound">l2</a> <a id="1352" class="Symbol">:</a> <a id="1354" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1359" class="Symbol">}</a> <a id="1361" class="Symbol">(</a><a id="1362" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1362" class="Bound">A</a> <a id="1364" class="Symbol">:</a> <a id="1366" href="order-theory.strictly-preordered-sets.html#1251" class="Function">Strictly-Preordered-Set</a> <a id="1390" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1346" class="Bound">l1</a> <a id="1393" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1349" class="Bound">l2</a><a id="1395" class="Symbol">)</a>
+  <a id="1399" class="Symbol">(</a><a id="1400" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1400" class="Bound">u</a> <a id="1402" class="Symbol">:</a> <a id="1404" href="order-theory.sequences-strictly-preordered-sets.html#696" class="Function">type-sequence-Strictly-Preordered-Set</a> <a id="1442" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1362" class="Bound">A</a><a id="1443" class="Symbol">)</a>
+  <a id="1447" class="Keyword">where</a>
+
+  <a id="1456" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1456" class="Function">is-strictly-increasing-prop-sequence-Strictly-Preordered-Set</a> <a id="1517" class="Symbol">:</a> <a id="1519" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1524" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1349" class="Bound">l2</a>
+  <a id="1529" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1456" class="Function">is-strictly-increasing-prop-sequence-Strictly-Preordered-Set</a> <a id="1590" class="Symbol">=</a>
+    <a id="1596" href="order-theory.strict-order-preserving-maps.html#3004" class="Function">preserves-strict-order-prop-map-Strictly-Preordered-Set</a>
+      <a id="1658" href="elementary-number-theory.strict-inequality-natural-numbers.html#5068" class="Function">strictly-preordered-set-ℕ</a>
+      <a id="1690" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1362" class="Bound">A</a>
+      <a id="1698" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1400" class="Bound">u</a>
+
+  <a id="1703" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1703" class="Function">is-strictly-increasing-sequence-Strictly-Preordered-Set</a> <a id="1759" class="Symbol">:</a> <a id="1761" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1764" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1349" class="Bound">l2</a>
+  <a id="1769" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1703" class="Function">is-strictly-increasing-sequence-Strictly-Preordered-Set</a> <a id="1825" class="Symbol">=</a>
+    <a id="1831" href="order-theory.strict-order-preserving-maps.html#3314" class="Function">preserves-strict-order-map-Strictly-Preordered-Set</a>
+      <a id="1888" href="elementary-number-theory.strict-inequality-natural-numbers.html#5068" class="Function">strictly-preordered-set-ℕ</a>
+      <a id="1920" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1362" class="Bound">A</a>
+      <a id="1928" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1400" class="Bound">u</a>
+
+  <a id="1933" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1933" class="Function">is-prop-is-strictly-increasing-sequence-Strictly-Preordered-Set</a> <a id="1997" class="Symbol">:</a>
+    <a id="2003" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="2011" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1703" class="Function">is-strictly-increasing-sequence-Strictly-Preordered-Set</a>
+  <a id="2069" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1933" class="Function">is-prop-is-strictly-increasing-sequence-Strictly-Preordered-Set</a> <a id="2133" class="Symbol">=</a>
+    <a id="2139" href="order-theory.strict-order-preserving-maps.html#3607" class="Function">is-prop-preserves-strict-order-map-Strictly-Preordered-Set</a>
+      <a id="2204" href="elementary-number-theory.strict-inequality-natural-numbers.html#5068" class="Function">strictly-preordered-set-ℕ</a>
+      <a id="2236" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1362" class="Bound">A</a>
+      <a id="2244" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1400" class="Bound">u</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="a-sequence-u-in-a-strictly-preordered-set-is-strictly-increasing-if-and-only-if-uₙ-uₙ₁-for-all-n-ℕ">A sequence <code>u</code> in a strictly preordered set is strictly increasing if and only if <code>uₙ &lt; uₙ₊₁</code> for all <code>n : ℕ</code></h3>
+<pre class="Agda"><a id="2389" class="Keyword">module</a> <a id="2396" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2396" class="Module">_</a>
+  <a id="2400" class="Symbol">{</a><a id="2401" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2401" class="Bound">l1</a> <a id="2404" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2404" class="Bound">l2</a> <a id="2407" class="Symbol">:</a> <a id="2409" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2414" class="Symbol">}</a> <a id="2416" class="Symbol">(</a><a id="2417" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2417" class="Bound">A</a> <a id="2419" class="Symbol">:</a> <a id="2421" href="order-theory.strictly-preordered-sets.html#1251" class="Function">Strictly-Preordered-Set</a> <a id="2445" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2401" class="Bound">l1</a> <a id="2448" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2404" class="Bound">l2</a><a id="2450" class="Symbol">)</a>
+  <a id="2454" class="Keyword">where</a>
+
+  <a id="2463" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2463" class="Function">is-strictly-increasing-le-succ-sequence-Strictly-Preordered-Set</a> <a id="2527" class="Symbol">:</a>
+    <a id="2533" class="Symbol">(</a><a id="2534" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2534" class="Bound">u</a> <a id="2536" class="Symbol">:</a> <a id="2538" href="order-theory.sequences-strictly-preordered-sets.html#696" class="Function">type-sequence-Strictly-Preordered-Set</a> <a id="2576" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2417" class="Bound">A</a><a id="2577" class="Symbol">)</a> <a id="2579" class="Symbol">→</a>
+    <a id="2585" class="Symbol">((</a><a id="2587" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2587" class="Bound">n</a> <a id="2589" class="Symbol">:</a> <a id="2591" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="2592" class="Symbol">)</a> <a id="2594" class="Symbol">→</a> <a id="2596" href="order-theory.strictly-preordered-sets.html#2327" class="Function">le-Strictly-Preordered-Set</a> <a id="2623" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2417" class="Bound">A</a> <a id="2625" class="Symbol">(</a><a id="2626" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2534" class="Bound">u</a> <a id="2628" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2587" class="Bound">n</a><a id="2629" class="Symbol">)</a> <a id="2631" class="Symbol">(</a><a id="2632" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2534" class="Bound">u</a> <a id="2634" class="Symbol">(</a><a id="2635" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="2642" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2587" class="Bound">n</a><a id="2643" class="Symbol">)))</a> <a id="2647" class="Symbol">→</a>
+    <a id="2653" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1703" class="Function">is-strictly-increasing-sequence-Strictly-Preordered-Set</a> <a id="2709" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2417" class="Bound">A</a> <a id="2711" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2534" class="Bound">u</a>
+  <a id="2715" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2463" class="Function">is-strictly-increasing-le-succ-sequence-Strictly-Preordered-Set</a>
+    <a id="2783" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2783" class="Bound">u</a> <a id="2785" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2785" class="Bound">H</a> <a id="2787" href="elementary-number-theory.natural-numbers.html#846" class="InductiveConstructor">zero-ℕ</a> <a id="2794" class="Symbol">(</a><a id="2795" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="2802" href="elementary-number-theory.natural-numbers.html#846" class="InductiveConstructor">zero-ℕ</a><a id="2808" class="Symbol">)</a> <a id="2810" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2810" class="Bound">I</a> <a id="2812" class="Symbol">=</a> <a id="2814" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2785" class="Bound">H</a> <a id="2816" href="elementary-number-theory.natural-numbers.html#846" class="InductiveConstructor">zero-ℕ</a>
+  <a id="2825" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2463" class="Function">is-strictly-increasing-le-succ-sequence-Strictly-Preordered-Set</a>
+    <a id="2893" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2893" class="Bound">u</a> <a id="2895" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2895" class="Bound">H</a> <a id="2897" href="elementary-number-theory.natural-numbers.html#846" class="InductiveConstructor">zero-ℕ</a> <a id="2904" class="Symbol">(</a><a id="2905" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="2912" class="Symbol">(</a><a id="2913" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="2920" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2920" class="Bound">n</a><a id="2921" class="Symbol">))</a> <a id="2924" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2924" class="Bound">I</a> <a id="2926" class="Symbol">=</a>
+      <a id="2934" href="order-theory.strictly-preordered-sets.html#2881" class="Function">is-transitive-le-Strictly-Preordered-Set</a> <a id="2975" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2417" class="Bound">A</a>
+        <a id="2985" class="Symbol">(</a> <a id="2987" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2893" class="Bound">u</a> <a id="2989" href="elementary-number-theory.natural-numbers.html#846" class="InductiveConstructor">zero-ℕ</a><a id="2995" class="Symbol">)</a>
+        <a id="3005" class="Symbol">(</a> <a id="3007" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2893" class="Bound">u</a> <a id="3009" class="Symbol">(</a><a id="3010" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="3017" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2920" class="Bound">n</a><a id="3018" class="Symbol">))</a>
+        <a id="3029" class="Symbol">(</a> <a id="3031" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2893" class="Bound">u</a> <a id="3033" class="Symbol">(</a><a id="3034" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="3041" class="Symbol">(</a><a id="3042" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="3049" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2920" class="Bound">n</a><a id="3050" class="Symbol">)))</a>
+        <a id="3062" class="Symbol">(</a> <a id="3064" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2895" class="Bound">H</a> <a id="3066" class="Symbol">(</a><a id="3067" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="3074" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2920" class="Bound">n</a><a id="3075" class="Symbol">))</a>
+        <a id="3086" class="Symbol">(</a> <a id="3088" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2463" class="Function">is-strictly-increasing-le-succ-sequence-Strictly-Preordered-Set</a>
+          <a id="3162" class="Symbol">(</a> <a id="3164" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2893" class="Bound">u</a><a id="3165" class="Symbol">)</a>
+          <a id="3177" class="Symbol">(</a> <a id="3179" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2895" class="Bound">H</a><a id="3180" class="Symbol">)</a>
+          <a id="3192" class="Symbol">(</a> <a id="3194" href="elementary-number-theory.natural-numbers.html#846" class="InductiveConstructor">zero-ℕ</a><a id="3200" class="Symbol">)</a>
+          <a id="3212" class="Symbol">(</a> <a id="3214" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="3221" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2920" class="Bound">n</a><a id="3222" class="Symbol">)</a>
+          <a id="3234" class="Symbol">(</a> <a id="3236" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2924" class="Bound">I</a><a id="3237" class="Symbol">))</a>
+  <a id="3242" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2463" class="Function">is-strictly-increasing-le-succ-sequence-Strictly-Preordered-Set</a>
+    <a id="3310" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3310" class="Bound">u</a> <a id="3312" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3312" class="Bound">H</a> <a id="3314" class="Symbol">(</a><a id="3315" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="3322" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3322" class="Bound">m</a><a id="3323" class="Symbol">)</a> <a id="3325" class="Symbol">(</a><a id="3326" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="3333" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3333" class="Bound">n</a><a id="3334" class="Symbol">)</a> <a id="3336" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3336" class="Bound">I</a> <a id="3338" class="Symbol">=</a>
+      <a id="3346" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2463" class="Function">is-strictly-increasing-le-succ-sequence-Strictly-Preordered-Set</a>
+        <a id="3418" class="Symbol">(</a> <a id="3420" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3310" class="Bound">u</a> <a id="3422" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="3424" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a><a id="3430" class="Symbol">)</a>
+        <a id="3440" class="Symbol">(</a> <a id="3442" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3312" class="Bound">H</a> <a id="3444" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="3446" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a><a id="3452" class="Symbol">)</a>
+        <a id="3462" class="Symbol">(</a> <a id="3464" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3322" class="Bound">m</a><a id="3465" class="Symbol">)</a>
+        <a id="3475" class="Symbol">(</a> <a id="3477" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3333" class="Bound">n</a><a id="3478" class="Symbol">)</a>
+        <a id="3488" class="Symbol">(</a> <a id="3490" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3336" class="Bound">I</a><a id="3491" class="Symbol">)</a>
+
+  <a id="3496" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3496" class="Function">le-succ-is-strictly-increasing-sequence-Strictly-Preordered-Set</a> <a id="3560" class="Symbol">:</a>
+    <a id="3566" class="Symbol">(</a><a id="3567" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3567" class="Bound">u</a> <a id="3569" class="Symbol">:</a> <a id="3571" href="order-theory.sequences-strictly-preordered-sets.html#696" class="Function">type-sequence-Strictly-Preordered-Set</a> <a id="3609" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2417" class="Bound">A</a><a id="3610" class="Symbol">)</a> <a id="3612" class="Symbol">→</a>
+    <a id="3618" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#1703" class="Function">is-strictly-increasing-sequence-Strictly-Preordered-Set</a> <a id="3674" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2417" class="Bound">A</a> <a id="3676" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3567" class="Bound">u</a> <a id="3678" class="Symbol">→</a>
+    <a id="3684" class="Symbol">((</a><a id="3686" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3686" class="Bound">n</a> <a id="3688" class="Symbol">:</a> <a id="3690" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="3691" class="Symbol">)</a> <a id="3693" class="Symbol">→</a> <a id="3695" href="order-theory.strictly-preordered-sets.html#2327" class="Function">le-Strictly-Preordered-Set</a> <a id="3722" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#2417" class="Bound">A</a> <a id="3724" class="Symbol">(</a><a id="3725" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3567" class="Bound">u</a> <a id="3727" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3686" class="Bound">n</a><a id="3728" class="Symbol">)</a> <a id="3730" class="Symbol">(</a><a id="3731" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3567" class="Bound">u</a> <a id="3733" class="Symbol">(</a><a id="3734" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="3741" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3686" class="Bound">n</a><a id="3742" class="Symbol">)))</a>
+  <a id="3748" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3496" class="Function">le-succ-is-strictly-increasing-sequence-Strictly-Preordered-Set</a>
+    <a id="3816" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3816" class="Bound">u</a> <a id="3818" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3818" class="Bound">H</a> <a id="3820" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3820" class="Bound">n</a> <a id="3822" class="Symbol">=</a> <a id="3824" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3818" class="Bound">H</a> <a id="3826" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3820" class="Bound">n</a> <a id="3828" class="Symbol">(</a><a id="3829" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="3836" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3820" class="Bound">n</a><a id="3837" class="Symbol">)</a> <a id="3839" class="Symbol">(</a><a id="3840" href="elementary-number-theory.strict-inequality-natural-numbers.html#7040" class="Function">succ-le-ℕ</a> <a id="3850" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3820" class="Bound">n</a><a id="3851" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

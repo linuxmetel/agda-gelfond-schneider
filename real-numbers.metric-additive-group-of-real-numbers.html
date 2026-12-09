@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The metric abelian group of real numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-metric-abelian-group-of-real-numbers">The metric abelian group of real numbers</h1>
+<pre class="Agda"><a id="53" class="Symbol">{-#</a> <a id="57" class="Keyword">OPTIONS</a> <a id="65" class="Pragma">--lossy-unification</a> <a id="85" class="Symbol">#-}</a>
+
+<a id="90" class="Keyword">module</a> <a id="97" href="real-numbers.metric-additive-group-of-real-numbers.html" class="Module">real-numbers.metric-additive-group-of-real-numbers</a> <a id="148" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="204" class="Keyword">open</a> <a id="209" class="Keyword">import</a> <a id="216" href="analysis.complete-metric-abelian-groups.html" class="Module">analysis.complete-metric-abelian-groups</a>
+<a id="256" class="Keyword">open</a> <a id="261" class="Keyword">import</a> <a id="268" href="analysis.metric-abelian-groups.html" class="Module">analysis.metric-abelian-groups</a>
+
+<a id="300" class="Keyword">open</a> <a id="305" class="Keyword">import</a> <a id="312" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="344" class="Keyword">open</a> <a id="349" class="Keyword">import</a> <a id="356" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="384" class="Keyword">open</a> <a id="389" class="Keyword">import</a> <a id="396" href="metric-spaces.pseudometric-spaces.html" class="Module">metric-spaces.pseudometric-spaces</a>
+
+<a id="431" class="Keyword">open</a> <a id="436" class="Keyword">import</a> <a id="443" href="real-numbers.cauchy-completeness-dedekind-real-numbers.html" class="Module">real-numbers.cauchy-completeness-dedekind-real-numbers</a>
+<a id="498" class="Keyword">open</a> <a id="503" class="Keyword">import</a> <a id="510" href="real-numbers.isometry-addition-real-numbers.html" class="Module">real-numbers.isometry-addition-real-numbers</a>
+<a id="554" class="Keyword">open</a> <a id="559" class="Keyword">import</a> <a id="566" href="real-numbers.isometry-negation-real-numbers.html" class="Module">real-numbers.isometry-negation-real-numbers</a>
+<a id="610" class="Keyword">open</a> <a id="615" class="Keyword">import</a> <a id="622" href="real-numbers.large-additive-group-of-real-numbers.html" class="Module">real-numbers.large-additive-group-of-real-numbers</a>
+<a id="672" class="Keyword">open</a> <a id="677" class="Keyword">import</a> <a id="684" href="real-numbers.metric-space-of-real-numbers.html" class="Module">real-numbers.metric-space-of-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The <a href="real-numbers.dedekind-real-numbers.html">Dedekind real numbers</a> form a
+<a href="analysis.metric-abelian-groups.html">metric abelian group</a> under
+<a href="real-numbers.addition-real-numbers.html">addition</a> with regards to their
+<a href="real-numbers.metric-space-of-real-numbers.html">standard metric space</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="metric-ab-add-ℝ"></a><a id="1057" href="real-numbers.metric-additive-group-of-real-numbers.html#1057" class="Function">metric-ab-add-ℝ</a> <a id="1073" class="Symbol">:</a> <a id="1075" class="Symbol">(</a><a id="1076" href="real-numbers.metric-additive-group-of-real-numbers.html#1076" class="Bound">l</a> <a id="1078" class="Symbol">:</a> <a id="1080" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1085" class="Symbol">)</a> <a id="1087" class="Symbol">→</a> <a id="1089" href="analysis.metric-abelian-groups.html#2276" class="Function">Metric-Ab</a> <a id="1099" class="Symbol">(</a><a id="1100" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1105" href="real-numbers.metric-additive-group-of-real-numbers.html#1076" class="Bound">l</a><a id="1106" class="Symbol">)</a> <a id="1108" href="real-numbers.metric-additive-group-of-real-numbers.html#1076" class="Bound">l</a>
+<a id="1110" href="real-numbers.metric-additive-group-of-real-numbers.html#1057" class="Function">metric-ab-add-ℝ</a> <a id="1126" href="real-numbers.metric-additive-group-of-real-numbers.html#1126" class="Bound">l</a> <a id="1128" class="Symbol">=</a>
+  <a id="1132" class="Symbol">(</a> <a id="1134" href="real-numbers.large-additive-group-of-real-numbers.html#2264" class="Function">ab-add-ℝ</a> <a id="1143" href="real-numbers.metric-additive-group-of-real-numbers.html#1126" class="Bound">l</a> <a id="1145" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="1151" href="metric-spaces.pseudometric-spaces.html#5980" class="Function">structure-Pseudometric-Space</a> <a id="1180" class="Symbol">(</a><a id="1181" href="real-numbers.metric-space-of-real-numbers.html#7002" class="Function">pseudometric-space-ℝ</a> <a id="1202" href="real-numbers.metric-additive-group-of-real-numbers.html#1126" class="Bound">l</a><a id="1203" class="Symbol">)</a> <a id="1205" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="1211" href="real-numbers.metric-space-of-real-numbers.html#8495" class="Function">is-extensional-pseudometric-space-ℝ</a> <a id="1247" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="1253" href="real-numbers.isometry-negation-real-numbers.html#2685" class="Function">is-isometry-neg-ℝ</a> <a id="1271" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="1277" href="real-numbers.isometry-addition-real-numbers.html#1712" class="Function">is-isometry-left-add-ℝ</a><a id="1299" class="Symbol">)</a>
+
+<a id="complete-metric-ab-add-ℝ"></a><a id="1302" href="real-numbers.metric-additive-group-of-real-numbers.html#1302" class="Function">complete-metric-ab-add-ℝ</a> <a id="1327" class="Symbol">:</a> <a id="1329" class="Symbol">(</a><a id="1330" href="real-numbers.metric-additive-group-of-real-numbers.html#1330" class="Bound">l</a> <a id="1332" class="Symbol">:</a> <a id="1334" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1339" class="Symbol">)</a> <a id="1341" class="Symbol">→</a> <a id="1343" href="analysis.complete-metric-abelian-groups.html#1058" class="Function">Complete-Metric-Ab</a> <a id="1362" class="Symbol">(</a><a id="1363" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1368" href="real-numbers.metric-additive-group-of-real-numbers.html#1330" class="Bound">l</a><a id="1369" class="Symbol">)</a> <a id="1371" href="real-numbers.metric-additive-group-of-real-numbers.html#1330" class="Bound">l</a>
+<a id="1373" href="real-numbers.metric-additive-group-of-real-numbers.html#1302" class="Function">complete-metric-ab-add-ℝ</a> <a id="1398" href="real-numbers.metric-additive-group-of-real-numbers.html#1398" class="Bound">l</a> <a id="1400" class="Symbol">=</a>
+  <a id="1404" class="Symbol">(</a> <a id="1406" href="real-numbers.metric-additive-group-of-real-numbers.html#1057" class="Function">metric-ab-add-ℝ</a> <a id="1422" href="real-numbers.metric-additive-group-of-real-numbers.html#1398" class="Bound">l</a> <a id="1424" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="1430" href="real-numbers.cauchy-completeness-dedekind-real-numbers.html#18085" class="Function">is-complete-metric-space-ℝ</a> <a id="1457" href="real-numbers.metric-additive-group-of-real-numbers.html#1398" class="Bound">l</a><a id="1458" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

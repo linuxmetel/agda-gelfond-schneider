@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Banach spaces</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="real-banach-spaces">Real Banach spaces</h1>
+<pre class="Agda"><a id="31" class="Symbol">{-#</a> <a id="35" class="Keyword">OPTIONS</a> <a id="43" class="Pragma">--lossy-unification</a> <a id="63" class="Symbol">#-}</a>
+
+<a id="68" class="Keyword">module</a> <a id="75" href="functional-analysis.real-banach-spaces.html" class="Module">functional-analysis.real-banach-spaces</a> <a id="114" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="170" class="Keyword">open</a> <a id="175" class="Keyword">import</a> <a id="182" href="elementary-number-theory.positive-rational-numbers.html" class="Module">elementary-number-theory.positive-rational-numbers</a>
+
+<a id="234" class="Keyword">open</a> <a id="239" class="Keyword">import</a> <a id="246" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="278" class="Keyword">open</a> <a id="283" class="Keyword">import</a> <a id="290" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="316" class="Keyword">open</a> <a id="321" class="Keyword">import</a> <a id="328" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="352" class="Keyword">open</a> <a id="357" class="Keyword">import</a> <a id="364" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="384" class="Keyword">open</a> <a id="389" class="Keyword">import</a> <a id="396" href="foundation.transport-along-identifications.html" class="Module">foundation.transport-along-identifications</a>
+<a id="439" class="Keyword">open</a> <a id="444" class="Keyword">import</a> <a id="451" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="479" class="Keyword">open</a> <a id="484" class="Keyword">import</a> <a id="491" href="linear-algebra.normed-real-vector-spaces.html" class="Module">linear-algebra.normed-real-vector-spaces</a>
+
+<a id="533" class="Keyword">open</a> <a id="538" class="Keyword">import</a> <a id="545" href="lists.sequences.html" class="Module">lists.sequences</a>
+
+<a id="562" class="Keyword">open</a> <a id="567" class="Keyword">import</a> <a id="574" href="metric-spaces.cauchy-sequences-complete-metric-spaces.html" class="Module">metric-spaces.cauchy-sequences-complete-metric-spaces</a>
+<a id="628" class="Keyword">open</a> <a id="633" class="Keyword">import</a> <a id="640" href="metric-spaces.cauchy-sequences-metric-spaces.html" class="Module">metric-spaces.cauchy-sequences-metric-spaces</a>
+<a id="685" class="Keyword">open</a> <a id="690" class="Keyword">import</a> <a id="697" href="metric-spaces.complete-metric-spaces.html" class="Module">metric-spaces.complete-metric-spaces</a>
+<a id="734" class="Keyword">open</a> <a id="739" class="Keyword">import</a> <a id="746" href="metric-spaces.limits-of-sequences-metric-spaces.html" class="Module">metric-spaces.limits-of-sequences-metric-spaces</a>
+<a id="794" class="Keyword">open</a> <a id="799" class="Keyword">import</a> <a id="806" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+
+<a id="835" class="Keyword">open</a> <a id="840" class="Keyword">import</a> <a id="847" href="real-numbers.cauchy-completeness-dedekind-real-numbers.html" class="Module">real-numbers.cauchy-completeness-dedekind-real-numbers</a>
+<a id="902" class="Keyword">open</a> <a id="907" class="Keyword">import</a> <a id="914" href="real-numbers.dedekind-real-numbers.html" class="Module">real-numbers.dedekind-real-numbers</a>
+<a id="949" class="Keyword">open</a> <a id="954" class="Keyword">import</a> <a id="961" href="real-numbers.nonnegative-real-numbers.html" class="Module">real-numbers.nonnegative-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A
+<strong>real Banach space</strong>
+is a <a href="linear-algebra.normed-real-vector-spaces.html">normed</a>
+<a href="linear-algebra.real-vector-spaces.html">real vector space</a> such that the
+<a href="metric-spaces.metric-spaces.html">metric space</a> induced by the norm is
+<a href="metric-spaces.complete-metric-spaces.html">complete</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="is-banach-prop-Normed-ℝ-Vector-Space"></a><a id="1389" href="functional-analysis.real-banach-spaces.html#1389" class="Function">is-banach-prop-Normed-ℝ-Vector-Space</a> <a id="1426" class="Symbol">:</a>
+  <a id="1430" class="Symbol">{</a><a id="1431" href="functional-analysis.real-banach-spaces.html#1431" class="Bound">l1</a> <a id="1434" href="functional-analysis.real-banach-spaces.html#1434" class="Bound">l2</a> <a id="1437" class="Symbol">:</a> <a id="1439" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1444" class="Symbol">}</a> <a id="1446" class="Symbol">(</a><a id="1447" href="functional-analysis.real-banach-spaces.html#1447" class="Bound">V</a> <a id="1449" class="Symbol">:</a> <a id="1451" href="linear-algebra.normed-real-vector-spaces.html#3146" class="Function">Normed-ℝ-Vector-Space</a> <a id="1473" href="functional-analysis.real-banach-spaces.html#1431" class="Bound">l1</a> <a id="1476" href="functional-analysis.real-banach-spaces.html#1434" class="Bound">l2</a><a id="1478" class="Symbol">)</a> <a id="1480" class="Symbol">→</a> <a id="1482" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1487" class="Symbol">(</a><a id="1488" href="functional-analysis.real-banach-spaces.html#1431" class="Bound">l1</a> <a id="1491" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1493" href="functional-analysis.real-banach-spaces.html#1434" class="Bound">l2</a><a id="1495" class="Symbol">)</a>
+<a id="1497" href="functional-analysis.real-banach-spaces.html#1389" class="Function">is-banach-prop-Normed-ℝ-Vector-Space</a> <a id="1534" href="functional-analysis.real-banach-spaces.html#1534" class="Bound">V</a> <a id="1536" class="Symbol">=</a>
+  <a id="1540" href="metric-spaces.complete-metric-spaces.html#2056" class="Function">is-complete-prop-Metric-Space</a> <a id="1570" class="Symbol">(</a><a id="1571" href="linear-algebra.normed-real-vector-spaces.html#10541" class="Function">metric-space-Normed-ℝ-Vector-Space</a> <a id="1606" href="functional-analysis.real-banach-spaces.html#1534" class="Bound">V</a><a id="1607" class="Symbol">)</a>
+
+<a id="is-banach-Normed-ℝ-Vector-Space"></a><a id="1610" href="functional-analysis.real-banach-spaces.html#1610" class="Function">is-banach-Normed-ℝ-Vector-Space</a> <a id="1642" class="Symbol">:</a>
+  <a id="1646" class="Symbol">{</a><a id="1647" href="functional-analysis.real-banach-spaces.html#1647" class="Bound">l1</a> <a id="1650" href="functional-analysis.real-banach-spaces.html#1650" class="Bound">l2</a> <a id="1653" class="Symbol">:</a> <a id="1655" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1660" class="Symbol">}</a> <a id="1662" class="Symbol">(</a><a id="1663" href="functional-analysis.real-banach-spaces.html#1663" class="Bound">V</a> <a id="1665" class="Symbol">:</a> <a id="1667" href="linear-algebra.normed-real-vector-spaces.html#3146" class="Function">Normed-ℝ-Vector-Space</a> <a id="1689" href="functional-analysis.real-banach-spaces.html#1647" class="Bound">l1</a> <a id="1692" href="functional-analysis.real-banach-spaces.html#1650" class="Bound">l2</a><a id="1694" class="Symbol">)</a> <a id="1696" class="Symbol">→</a> <a id="1698" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1701" class="Symbol">(</a><a id="1702" href="functional-analysis.real-banach-spaces.html#1647" class="Bound">l1</a> <a id="1705" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1707" href="functional-analysis.real-banach-spaces.html#1650" class="Bound">l2</a><a id="1709" class="Symbol">)</a>
+<a id="1711" href="functional-analysis.real-banach-spaces.html#1610" class="Function">is-banach-Normed-ℝ-Vector-Space</a> <a id="1743" href="functional-analysis.real-banach-spaces.html#1743" class="Bound">V</a> <a id="1745" class="Symbol">=</a>
+  <a id="1749" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1759" class="Symbol">(</a><a id="1760" href="functional-analysis.real-banach-spaces.html#1389" class="Function">is-banach-prop-Normed-ℝ-Vector-Space</a> <a id="1797" href="functional-analysis.real-banach-spaces.html#1743" class="Bound">V</a><a id="1798" class="Symbol">)</a>
+
+<a id="ℝ-Banach-Space"></a><a id="1801" href="functional-analysis.real-banach-spaces.html#1801" class="Function">ℝ-Banach-Space</a> <a id="1816" class="Symbol">:</a> <a id="1818" class="Symbol">(</a><a id="1819" href="functional-analysis.real-banach-spaces.html#1819" class="Bound">l1</a> <a id="1822" href="functional-analysis.real-banach-spaces.html#1822" class="Bound">l2</a> <a id="1825" class="Symbol">:</a> <a id="1827" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1832" class="Symbol">)</a> <a id="1834" class="Symbol">→</a> <a id="1836" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1839" class="Symbol">(</a><a id="1840" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1845" href="functional-analysis.real-banach-spaces.html#1819" class="Bound">l1</a> <a id="1848" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1850" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1855" href="functional-analysis.real-banach-spaces.html#1822" class="Bound">l2</a><a id="1857" class="Symbol">)</a>
+<a id="1859" href="functional-analysis.real-banach-spaces.html#1801" class="Function">ℝ-Banach-Space</a> <a id="1874" href="functional-analysis.real-banach-spaces.html#1874" class="Bound">l1</a> <a id="1877" href="functional-analysis.real-banach-spaces.html#1877" class="Bound">l2</a> <a id="1880" class="Symbol">=</a>
+  <a id="1884" href="foundation-core.subtypes.html#1831" class="Function">type-subtype</a> <a id="1897" class="Symbol">(</a><a id="1898" href="functional-analysis.real-banach-spaces.html#1389" class="Function">is-banach-prop-Normed-ℝ-Vector-Space</a> <a id="1935" class="Symbol">{</a><a id="1936" href="functional-analysis.real-banach-spaces.html#1874" class="Bound">l1</a><a id="1938" class="Symbol">}</a> <a id="1940" class="Symbol">{</a><a id="1941" href="functional-analysis.real-banach-spaces.html#1877" class="Bound">l2</a><a id="1943" class="Symbol">})</a>
+
+<a id="1947" class="Keyword">module</a> <a id="1954" href="functional-analysis.real-banach-spaces.html#1954" class="Module">_</a>
+  <a id="1958" class="Symbol">{</a><a id="1959" href="functional-analysis.real-banach-spaces.html#1959" class="Bound">l1</a> <a id="1962" href="functional-analysis.real-banach-spaces.html#1962" class="Bound">l2</a> <a id="1965" class="Symbol">:</a> <a id="1967" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1972" class="Symbol">}</a>
+  <a id="1976" class="Symbol">(</a><a id="1977" href="functional-analysis.real-banach-spaces.html#1977" class="Bound">V</a> <a id="1979" class="Symbol">:</a> <a id="1981" href="functional-analysis.real-banach-spaces.html#1801" class="Function">ℝ-Banach-Space</a> <a id="1996" href="functional-analysis.real-banach-spaces.html#1959" class="Bound">l1</a> <a id="1999" href="functional-analysis.real-banach-spaces.html#1962" class="Bound">l2</a><a id="2001" class="Symbol">)</a>
+  <a id="2005" class="Keyword">where</a>
+
+  <a id="2014" href="functional-analysis.real-banach-spaces.html#2014" class="Function">normed-vector-space-ℝ-Banach-Space</a> <a id="2049" class="Symbol">:</a> <a id="2051" href="linear-algebra.normed-real-vector-spaces.html#3146" class="Function">Normed-ℝ-Vector-Space</a> <a id="2073" href="functional-analysis.real-banach-spaces.html#1959" class="Bound">l1</a> <a id="2076" href="functional-analysis.real-banach-spaces.html#1962" class="Bound">l2</a>
+  <a id="2081" href="functional-analysis.real-banach-spaces.html#2014" class="Function">normed-vector-space-ℝ-Banach-Space</a> <a id="2116" class="Symbol">=</a> <a id="2118" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2122" href="functional-analysis.real-banach-spaces.html#1977" class="Bound">V</a>
+
+  <a id="2127" href="functional-analysis.real-banach-spaces.html#2127" class="Function">metric-space-ℝ-Banach-Space</a> <a id="2155" class="Symbol">:</a> <a id="2157" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="2170" href="functional-analysis.real-banach-spaces.html#1962" class="Bound">l2</a> <a id="2173" href="functional-analysis.real-banach-spaces.html#1959" class="Bound">l1</a>
+  <a id="2178" href="functional-analysis.real-banach-spaces.html#2127" class="Function">metric-space-ℝ-Banach-Space</a> <a id="2206" class="Symbol">=</a>
+    <a id="2212" href="linear-algebra.normed-real-vector-spaces.html#10541" class="Function">metric-space-Normed-ℝ-Vector-Space</a> <a id="2247" href="functional-analysis.real-banach-spaces.html#2014" class="Function">normed-vector-space-ℝ-Banach-Space</a>
+
+  <a id="2285" href="functional-analysis.real-banach-spaces.html#2285" class="Function">type-ℝ-Banach-Space</a> <a id="2305" class="Symbol">:</a> <a id="2307" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2310" href="functional-analysis.real-banach-spaces.html#1962" class="Bound">l2</a>
+  <a id="2315" href="functional-analysis.real-banach-spaces.html#2285" class="Function">type-ℝ-Banach-Space</a> <a id="2335" class="Symbol">=</a>
+    <a id="2341" href="linear-algebra.normed-real-vector-spaces.html#4245" class="Function">type-Normed-ℝ-Vector-Space</a> <a id="2368" href="functional-analysis.real-banach-spaces.html#2014" class="Function">normed-vector-space-ℝ-Banach-Space</a>
+
+  <a id="2406" href="functional-analysis.real-banach-spaces.html#2406" class="Function">neighborhood-ℝ-Banach-Space</a> <a id="2434" class="Symbol">:</a>
+    <a id="2440" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a> <a id="2443" class="Symbol">→</a> <a id="2445" href="functional-analysis.real-banach-spaces.html#2285" class="Function">type-ℝ-Banach-Space</a> <a id="2465" class="Symbol">→</a> <a id="2467" href="functional-analysis.real-banach-spaces.html#2285" class="Function">type-ℝ-Banach-Space</a> <a id="2487" class="Symbol">→</a> <a id="2489" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2492" href="functional-analysis.real-banach-spaces.html#1959" class="Bound">l1</a>
+  <a id="2497" href="functional-analysis.real-banach-spaces.html#2406" class="Function">neighborhood-ℝ-Banach-Space</a> <a id="2525" class="Symbol">=</a>
+    <a id="2531" href="metric-spaces.metric-spaces.html#6054" class="Function">neighborhood-Metric-Space</a> <a id="2557" href="functional-analysis.real-banach-spaces.html#2127" class="Function">metric-space-ℝ-Banach-Space</a>
+
+  <a id="2588" href="functional-analysis.real-banach-spaces.html#2588" class="Function">is-complete-metric-space-ℝ-Banach-Space</a> <a id="2628" class="Symbol">:</a>
+    <a id="2634" href="metric-spaces.complete-metric-spaces.html#2260" class="Function">is-complete-Metric-Space</a> <a id="2659" href="functional-analysis.real-banach-spaces.html#2127" class="Function">metric-space-ℝ-Banach-Space</a>
+  <a id="2689" href="functional-analysis.real-banach-spaces.html#2588" class="Function">is-complete-metric-space-ℝ-Banach-Space</a> <a id="2729" class="Symbol">=</a> <a id="2731" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2735" href="functional-analysis.real-banach-spaces.html#1977" class="Bound">V</a>
+
+  <a id="2740" href="functional-analysis.real-banach-spaces.html#2740" class="Function">complete-metric-space-ℝ-Banach-Space</a> <a id="2777" class="Symbol">:</a> <a id="2779" href="metric-spaces.complete-metric-spaces.html#2620" class="Function">Complete-Metric-Space</a> <a id="2801" href="functional-analysis.real-banach-spaces.html#1962" class="Bound">l2</a> <a id="2804" href="functional-analysis.real-banach-spaces.html#1959" class="Bound">l1</a>
+  <a id="2809" href="functional-analysis.real-banach-spaces.html#2740" class="Function">complete-metric-space-ℝ-Banach-Space</a> <a id="2846" class="Symbol">=</a>
+    <a id="2852" class="Symbol">(</a> <a id="2854" href="functional-analysis.real-banach-spaces.html#2127" class="Function">metric-space-ℝ-Banach-Space</a> <a id="2882" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2884" href="functional-analysis.real-banach-spaces.html#2588" class="Function">is-complete-metric-space-ℝ-Banach-Space</a><a id="2923" class="Symbol">)</a>
+
+  <a id="2928" href="functional-analysis.real-banach-spaces.html#2928" class="Function">map-norm-ℝ-Banach-Space</a> <a id="2952" class="Symbol">:</a> <a id="2954" href="functional-analysis.real-banach-spaces.html#2285" class="Function">type-ℝ-Banach-Space</a> <a id="2974" class="Symbol">→</a> <a id="2976" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="2978" href="functional-analysis.real-banach-spaces.html#1959" class="Bound">l1</a>
+  <a id="2983" href="functional-analysis.real-banach-spaces.html#2928" class="Function">map-norm-ℝ-Banach-Space</a> <a id="3007" class="Symbol">=</a>
+    <a id="3013" href="linear-algebra.normed-real-vector-spaces.html#6862" class="Function">map-norm-Normed-ℝ-Vector-Space</a> <a id="3044" href="functional-analysis.real-banach-spaces.html#2014" class="Function">normed-vector-space-ℝ-Banach-Space</a>
+
+  <a id="3082" href="functional-analysis.real-banach-spaces.html#3082" class="Function">nonnegative-norm-ℝ-Banach-Space</a> <a id="3114" class="Symbol">:</a> <a id="3116" href="functional-analysis.real-banach-spaces.html#2285" class="Function">type-ℝ-Banach-Space</a> <a id="3136" class="Symbol">→</a> <a id="3138" href="real-numbers.nonnegative-real-numbers.html#2313" class="Function">ℝ⁰⁺</a> <a id="3142" href="functional-analysis.real-banach-spaces.html#1959" class="Bound">l1</a>
+  <a id="3147" href="functional-analysis.real-banach-spaces.html#3082" class="Function">nonnegative-norm-ℝ-Banach-Space</a> <a id="3179" class="Symbol">=</a>
+    <a id="3185" href="linear-algebra.normed-real-vector-spaces.html#7004" class="Function">nonnegative-norm-Normed-ℝ-Vector-Space</a> <a id="3224" href="functional-analysis.real-banach-spaces.html#2014" class="Function">normed-vector-space-ℝ-Banach-Space</a>
+
+  <a id="3262" href="functional-analysis.real-banach-spaces.html#3262" class="Function">cauchy-sequence-ℝ-Banach-Space</a> <a id="3293" class="Symbol">:</a> <a id="3295" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3298" class="Symbol">(</a><a id="3299" href="functional-analysis.real-banach-spaces.html#1959" class="Bound">l1</a> <a id="3302" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="3304" href="functional-analysis.real-banach-spaces.html#1962" class="Bound">l2</a><a id="3306" class="Symbol">)</a>
+  <a id="3310" href="functional-analysis.real-banach-spaces.html#3262" class="Function">cauchy-sequence-ℝ-Banach-Space</a> <a id="3341" class="Symbol">=</a>
+    <a id="3347" href="metric-spaces.cauchy-sequences-metric-spaces.html#2091" class="Function">cauchy-sequence-Metric-Space</a> <a id="3376" href="functional-analysis.real-banach-spaces.html#2127" class="Function">metric-space-ℝ-Banach-Space</a>
+
+  <a id="3407" href="functional-analysis.real-banach-spaces.html#3407" class="Function">is-cauchy-sequence-ℝ-Banach-Space</a> <a id="3441" class="Symbol">:</a>
+    <a id="3447" href="lists.sequences.html#865" class="Function">sequence</a> <a id="3456" href="functional-analysis.real-banach-spaces.html#2285" class="Function">type-ℝ-Banach-Space</a> <a id="3476" class="Symbol">→</a> <a id="3478" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3481" href="functional-analysis.real-banach-spaces.html#1959" class="Bound">l1</a>
+  <a id="3486" href="functional-analysis.real-banach-spaces.html#3407" class="Function">is-cauchy-sequence-ℝ-Banach-Space</a> <a id="3520" class="Symbol">=</a>
+    <a id="3526" href="metric-spaces.cauchy-sequences-metric-spaces.html#1963" class="Function">is-cauchy-sequence-Metric-Space</a> <a id="3558" href="functional-analysis.real-banach-spaces.html#2127" class="Function">metric-space-ℝ-Banach-Space</a>
+
+  <a id="3589" href="functional-analysis.real-banach-spaces.html#3589" class="Function">map-cauchy-sequence-ℝ-Banach-Space</a> <a id="3624" class="Symbol">:</a>
+    <a id="3630" href="functional-analysis.real-banach-spaces.html#3262" class="Function">cauchy-sequence-ℝ-Banach-Space</a> <a id="3661" class="Symbol">→</a> <a id="3663" href="lists.sequences.html#865" class="Function">sequence</a> <a id="3672" href="functional-analysis.real-banach-spaces.html#2285" class="Function">type-ℝ-Banach-Space</a>
+  <a id="3694" href="functional-analysis.real-banach-spaces.html#3589" class="Function">map-cauchy-sequence-ℝ-Banach-Space</a> <a id="3729" class="Symbol">=</a> <a id="3731" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a>
+
+  <a id="3738" href="functional-analysis.real-banach-spaces.html#3738" class="Function">has-limit-sequence-ℝ-Banach-Space</a> <a id="3772" class="Symbol">:</a>
+    <a id="3778" href="lists.sequences.html#865" class="Function">sequence</a> <a id="3787" href="functional-analysis.real-banach-spaces.html#2285" class="Function">type-ℝ-Banach-Space</a> <a id="3807" class="Symbol">→</a> <a id="3809" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3812" class="Symbol">(</a><a id="3813" href="functional-analysis.real-banach-spaces.html#1959" class="Bound">l1</a> <a id="3816" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="3818" href="functional-analysis.real-banach-spaces.html#1962" class="Bound">l2</a><a id="3820" class="Symbol">)</a>
+  <a id="3824" href="functional-analysis.real-banach-spaces.html#3738" class="Function">has-limit-sequence-ℝ-Banach-Space</a> <a id="3858" class="Symbol">=</a>
+    <a id="3864" href="metric-spaces.limits-of-sequences-metric-spaces.html#7486" class="Function">has-limit-sequence-Metric-Space</a> <a id="3896" href="functional-analysis.real-banach-spaces.html#2127" class="Function">metric-space-ℝ-Banach-Space</a>
+
+  <a id="3927" href="functional-analysis.real-banach-spaces.html#3927" class="Function">has-limit-cauchy-sequence-ℝ-Banach-Space</a> <a id="3968" class="Symbol">:</a>
+    <a id="3974" class="Symbol">(</a><a id="3975" href="functional-analysis.real-banach-spaces.html#3975" class="Bound">σ</a> <a id="3977" class="Symbol">:</a> <a id="3979" href="functional-analysis.real-banach-spaces.html#3262" class="Function">cauchy-sequence-ℝ-Banach-Space</a><a id="4009" class="Symbol">)</a> <a id="4011" class="Symbol">→</a>
+    <a id="4017" href="functional-analysis.real-banach-spaces.html#3738" class="Function">has-limit-sequence-ℝ-Banach-Space</a> <a id="4051" class="Symbol">(</a><a id="4052" href="functional-analysis.real-banach-spaces.html#3589" class="Function">map-cauchy-sequence-ℝ-Banach-Space</a> <a id="4087" href="functional-analysis.real-banach-spaces.html#3975" class="Bound">σ</a><a id="4088" class="Symbol">)</a>
+  <a id="4092" href="functional-analysis.real-banach-spaces.html#3927" class="Function">has-limit-cauchy-sequence-ℝ-Banach-Space</a> <a id="4133" class="Symbol">=</a>
+    <a id="4139" href="metric-spaces.cauchy-sequences-complete-metric-spaces.html#2183" class="Function">has-limit-cauchy-sequence-Complete-Metric-Space</a>
+      <a id="4193" class="Symbol">(</a> <a id="4195" href="functional-analysis.real-banach-spaces.html#2740" class="Function">complete-metric-space-ℝ-Banach-Space</a><a id="4231" class="Symbol">)</a>
+
+  <a id="4236" href="functional-analysis.real-banach-spaces.html#4236" class="Function">dist-ℝ-Banach-Space</a> <a id="4256" class="Symbol">:</a> <a id="4258" class="Symbol">(</a><a id="4259" href="functional-analysis.real-banach-spaces.html#4259" class="Bound">u</a> <a id="4261" href="functional-analysis.real-banach-spaces.html#4261" class="Bound">v</a> <a id="4263" class="Symbol">:</a> <a id="4265" href="functional-analysis.real-banach-spaces.html#2285" class="Function">type-ℝ-Banach-Space</a><a id="4284" class="Symbol">)</a> <a id="4286" class="Symbol">→</a> <a id="4288" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="4290" href="functional-analysis.real-banach-spaces.html#1959" class="Bound">l1</a>
+  <a id="4295" href="functional-analysis.real-banach-spaces.html#4236" class="Function">dist-ℝ-Banach-Space</a> <a id="4315" class="Symbol">=</a>
+    <a id="4321" href="linear-algebra.normed-real-vector-spaces.html#7233" class="Function">dist-Normed-ℝ-Vector-Space</a> <a id="4348" href="functional-analysis.real-banach-spaces.html#2014" class="Function">normed-vector-space-ℝ-Banach-Space</a>
+
+  <a id="4386" href="functional-analysis.real-banach-spaces.html#4386" class="Function">symmetric-dist-ℝ-Banach-Space</a> <a id="4416" class="Symbol">:</a>
+    <a id="4422" class="Symbol">(</a><a id="4423" href="functional-analysis.real-banach-spaces.html#4423" class="Bound">u</a> <a id="4425" href="functional-analysis.real-banach-spaces.html#4425" class="Bound">v</a> <a id="4427" class="Symbol">:</a> <a id="4429" href="functional-analysis.real-banach-spaces.html#2285" class="Function">type-ℝ-Banach-Space</a><a id="4448" class="Symbol">)</a> <a id="4450" class="Symbol">→</a>
+    <a id="4456" href="functional-analysis.real-banach-spaces.html#4236" class="Function">dist-ℝ-Banach-Space</a> <a id="4476" href="functional-analysis.real-banach-spaces.html#4423" class="Bound">u</a> <a id="4478" href="functional-analysis.real-banach-spaces.html#4425" class="Bound">v</a> <a id="4480" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="4482" href="functional-analysis.real-banach-spaces.html#4236" class="Function">dist-ℝ-Banach-Space</a> <a id="4502" href="functional-analysis.real-banach-spaces.html#4425" class="Bound">v</a> <a id="4504" href="functional-analysis.real-banach-spaces.html#4423" class="Bound">u</a>
+  <a id="4508" href="functional-analysis.real-banach-spaces.html#4386" class="Function">symmetric-dist-ℝ-Banach-Space</a> <a id="4538" class="Symbol">=</a>
+    <a id="4544" href="linear-algebra.normed-real-vector-spaces.html#8687" class="Function">symmetric-dist-Normed-ℝ-Vector-Space</a> <a id="4581" href="functional-analysis.real-banach-spaces.html#2014" class="Function">normed-vector-space-ℝ-Banach-Space</a>
+
+  <a id="4619" href="functional-analysis.real-banach-spaces.html#4619" class="Function">diff-ℝ-Banach-Space</a> <a id="4639" class="Symbol">:</a>
+    <a id="4645" href="functional-analysis.real-banach-spaces.html#2285" class="Function">type-ℝ-Banach-Space</a> <a id="4665" class="Symbol">→</a> <a id="4667" href="functional-analysis.real-banach-spaces.html#2285" class="Function">type-ℝ-Banach-Space</a> <a id="4687" class="Symbol">→</a> <a id="4689" href="functional-analysis.real-banach-spaces.html#2285" class="Function">type-ℝ-Banach-Space</a>
+  <a id="4711" href="functional-analysis.real-banach-spaces.html#4619" class="Function">diff-ℝ-Banach-Space</a> <a id="4731" class="Symbol">=</a>
+    <a id="4737" href="linear-algebra.normed-real-vector-spaces.html#4825" class="Function">diff-Normed-ℝ-Vector-Space</a> <a id="4764" href="functional-analysis.real-banach-spaces.html#2014" class="Function">normed-vector-space-ℝ-Banach-Space</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-real-numbers-are-a-real-banach-space-with-norm-x-x">The real numbers are a real Banach space with norm <code>x ↦ |x|</code></h3>
+<pre class="Agda"><a id="4893" class="Keyword">abstract</a>
+  <a id="is-banach-normed-real-vector-space-ℝ"></a><a id="4904" href="functional-analysis.real-banach-spaces.html#4904" class="Function">is-banach-normed-real-vector-space-ℝ</a> <a id="4941" class="Symbol">:</a>
+    <a id="4947" class="Symbol">(</a><a id="4948" href="functional-analysis.real-banach-spaces.html#4948" class="Bound">l</a> <a id="4950" class="Symbol">:</a> <a id="4952" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="4957" class="Symbol">)</a> <a id="4959" class="Symbol">→</a>
+    <a id="4965" href="functional-analysis.real-banach-spaces.html#1610" class="Function">is-banach-Normed-ℝ-Vector-Space</a> <a id="4997" class="Symbol">(</a><a id="4998" href="linear-algebra.normed-real-vector-spaces.html#11076" class="Function">normed-real-vector-space-ℝ</a> <a id="5025" href="functional-analysis.real-banach-spaces.html#4948" class="Bound">l</a><a id="5026" class="Symbol">)</a>
+  <a id="5030" href="functional-analysis.real-banach-spaces.html#4904" class="Function">is-banach-normed-real-vector-space-ℝ</a> <a id="5067" href="functional-analysis.real-banach-spaces.html#5067" class="Bound">l</a> <a id="5069" class="Symbol">=</a>
+    <a id="5075" href="foundation-core.transport-along-identifications.html#950" class="Function">inv-tr</a>
+      <a id="5088" class="Symbol">(</a> <a id="5090" href="metric-spaces.complete-metric-spaces.html#2260" class="Function">is-complete-Metric-Space</a><a id="5114" class="Symbol">)</a>
+      <a id="5122" class="Symbol">(</a> <a id="5124" href="linear-algebra.normed-real-vector-spaces.html#11353" class="Function">eq-metric-space-normed-real-vector-space-metric-space-ℝ</a> <a id="5180" href="functional-analysis.real-banach-spaces.html#5067" class="Bound">l</a><a id="5181" class="Symbol">)</a>
+      <a id="5189" class="Symbol">(</a> <a id="5191" href="real-numbers.cauchy-completeness-dedekind-real-numbers.html#18085" class="Function">is-complete-metric-space-ℝ</a> <a id="5218" href="functional-analysis.real-banach-spaces.html#5067" class="Bound">l</a><a id="5219" class="Symbol">)</a>
+
+<a id="real-banach-space-ℝ"></a><a id="5222" href="functional-analysis.real-banach-spaces.html#5222" class="Function">real-banach-space-ℝ</a> <a id="5242" class="Symbol">:</a> <a id="5244" class="Symbol">(</a><a id="5245" href="functional-analysis.real-banach-spaces.html#5245" class="Bound">l</a> <a id="5247" class="Symbol">:</a> <a id="5249" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="5254" class="Symbol">)</a> <a id="5256" class="Symbol">→</a> <a id="5258" href="functional-analysis.real-banach-spaces.html#1801" class="Function">ℝ-Banach-Space</a> <a id="5273" href="functional-analysis.real-banach-spaces.html#5245" class="Bound">l</a> <a id="5275" class="Symbol">(</a><a id="5276" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="5281" href="functional-analysis.real-banach-spaces.html#5245" class="Bound">l</a><a id="5282" class="Symbol">)</a>
+<a id="5284" href="functional-analysis.real-banach-spaces.html#5222" class="Function">real-banach-space-ℝ</a> <a id="5304" href="functional-analysis.real-banach-spaces.html#5304" class="Bound">l</a> <a id="5306" class="Symbol">=</a>
+  <a id="5310" class="Symbol">(</a> <a id="5312" href="linear-algebra.normed-real-vector-spaces.html#11076" class="Function">normed-real-vector-space-ℝ</a> <a id="5339" href="functional-analysis.real-banach-spaces.html#5304" class="Bound">l</a> <a id="5341" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="5347" href="functional-analysis.real-banach-spaces.html#4904" class="Function">is-banach-normed-real-vector-space-ℝ</a> <a id="5384" href="functional-analysis.real-banach-spaces.html#5304" class="Bound">l</a><a id="5385" class="Symbol">)</a>
+</pre>
+<h2 id="external-links">External links</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Banach_space">Banach space</a> on Wikipedia</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

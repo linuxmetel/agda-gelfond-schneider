@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dense subsets of metric spaces</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="dense-subsets-of-metric-spaces">Dense subsets of metric spaces</h1>
+<pre class="Agda"><a id="43" class="Keyword">module</a> <a id="50" href="metric-spaces.dense-subsets-metric-spaces.html" class="Module">metric-spaces.dense-subsets-metric-spaces</a> <a id="92" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="148" class="Keyword">open</a> <a id="153" class="Keyword">import</a> <a id="160" href="elementary-number-theory.positive-rational-numbers.html" class="Module">elementary-number-theory.positive-rational-numbers</a>
+
+<a id="212" class="Keyword">open</a> <a id="217" class="Keyword">import</a> <a id="224" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="256" class="Keyword">open</a> <a id="261" class="Keyword">import</a> <a id="268" href="foundation.existential-quantification.html" class="Module">foundation.existential-quantification</a>
+<a id="306" class="Keyword">open</a> <a id="311" class="Keyword">import</a> <a id="318" href="foundation.full-subtypes.html" class="Module">foundation.full-subtypes</a>
+<a id="343" class="Keyword">open</a> <a id="348" class="Keyword">import</a> <a id="355" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="379" class="Keyword">open</a> <a id="384" class="Keyword">import</a> <a id="391" href="foundation.raising-universe-levels.html" class="Module">foundation.raising-universe-levels</a>
+<a id="426" class="Keyword">open</a> <a id="431" class="Keyword">import</a> <a id="438" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="458" class="Keyword">open</a> <a id="463" class="Keyword">import</a> <a id="470" href="foundation.unit-type.html" class="Module">foundation.unit-type</a>
+<a id="491" class="Keyword">open</a> <a id="496" class="Keyword">import</a> <a id="503" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="531" class="Keyword">open</a> <a id="536" class="Keyword">import</a> <a id="543" href="metric-spaces.closure-subsets-metric-spaces.html" class="Module">metric-spaces.closure-subsets-metric-spaces</a>
+<a id="587" class="Keyword">open</a> <a id="592" class="Keyword">import</a> <a id="599" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+<a id="627" class="Keyword">open</a> <a id="632" class="Keyword">import</a> <a id="639" href="metric-spaces.subspaces-metric-spaces.html" class="Module">metric-spaces.subspaces-metric-spaces</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <a href="foundation.subtypes.html">subset</a> <code>S</code> of a
+<a href="metric-spaces.metric-spaces.html">metric space</a> is
+<strong>dense</strong>
+if its <a href="metric-spaces.closure-subsets-metric-spaces.html">closure</a> is
+<a href="foundation.full-subtypes.html">full</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="1044" class="Keyword">module</a> <a id="1051" href="metric-spaces.dense-subsets-metric-spaces.html#1051" class="Module">_</a>
+  <a id="1055" class="Symbol">{</a><a id="1056" href="metric-spaces.dense-subsets-metric-spaces.html#1056" class="Bound">l1</a> <a id="1059" href="metric-spaces.dense-subsets-metric-spaces.html#1059" class="Bound">l2</a> <a id="1062" href="metric-spaces.dense-subsets-metric-spaces.html#1062" class="Bound">l3</a> <a id="1065" class="Symbol">:</a> <a id="1067" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1072" class="Symbol">}</a> <a id="1074" class="Symbol">(</a><a id="1075" href="metric-spaces.dense-subsets-metric-spaces.html#1075" class="Bound">X</a> <a id="1077" class="Symbol">:</a> <a id="1079" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1092" href="metric-spaces.dense-subsets-metric-spaces.html#1056" class="Bound">l1</a> <a id="1095" href="metric-spaces.dense-subsets-metric-spaces.html#1059" class="Bound">l2</a><a id="1097" class="Symbol">)</a> <a id="1099" class="Symbol">(</a><a id="1100" href="metric-spaces.dense-subsets-metric-spaces.html#1100" class="Bound">S</a> <a id="1102" class="Symbol">:</a> <a id="1104" href="metric-spaces.subspaces-metric-spaces.html#1604" class="Function">subset-Metric-Space</a> <a id="1124" href="metric-spaces.dense-subsets-metric-spaces.html#1062" class="Bound">l3</a> <a id="1127" href="metric-spaces.dense-subsets-metric-spaces.html#1075" class="Bound">X</a><a id="1128" class="Symbol">)</a>
+  <a id="1132" class="Keyword">where</a>
+
+  <a id="1141" href="metric-spaces.dense-subsets-metric-spaces.html#1141" class="Function">is-dense-prop-subset-Metric-Space</a> <a id="1175" class="Symbol">:</a> <a id="1177" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1182" class="Symbol">(</a><a id="1183" href="metric-spaces.dense-subsets-metric-spaces.html#1056" class="Bound">l1</a> <a id="1186" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1188" href="metric-spaces.dense-subsets-metric-spaces.html#1059" class="Bound">l2</a> <a id="1191" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1193" href="metric-spaces.dense-subsets-metric-spaces.html#1062" class="Bound">l3</a><a id="1195" class="Symbol">)</a>
+  <a id="1199" href="metric-spaces.dense-subsets-metric-spaces.html#1141" class="Function">is-dense-prop-subset-Metric-Space</a> <a id="1233" class="Symbol">=</a>
+    <a id="1239" href="foundation.full-subtypes.html#829" class="Function">is-full-subtype-Prop</a> <a id="1260" class="Symbol">(</a><a id="1261" href="metric-spaces.closure-subsets-metric-spaces.html#1665" class="Function">closure-subset-Metric-Space</a> <a id="1289" href="metric-spaces.dense-subsets-metric-spaces.html#1075" class="Bound">X</a> <a id="1291" href="metric-spaces.dense-subsets-metric-spaces.html#1100" class="Bound">S</a><a id="1292" class="Symbol">)</a>
+
+  <a id="1297" href="metric-spaces.dense-subsets-metric-spaces.html#1297" class="Function">is-dense-subset-Metric-Space</a> <a id="1326" class="Symbol">:</a> <a id="1328" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1331" class="Symbol">(</a><a id="1332" href="metric-spaces.dense-subsets-metric-spaces.html#1056" class="Bound">l1</a> <a id="1335" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1337" href="metric-spaces.dense-subsets-metric-spaces.html#1059" class="Bound">l2</a> <a id="1340" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1342" href="metric-spaces.dense-subsets-metric-spaces.html#1062" class="Bound">l3</a><a id="1344" class="Symbol">)</a>
+  <a id="1348" href="metric-spaces.dense-subsets-metric-spaces.html#1297" class="Function">is-dense-subset-Metric-Space</a> <a id="1377" class="Symbol">=</a> <a id="1379" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1389" href="metric-spaces.dense-subsets-metric-spaces.html#1141" class="Function">is-dense-prop-subset-Metric-Space</a>
+
+<a id="dense-subset-Metric-Space"></a><a id="1424" href="metric-spaces.dense-subsets-metric-spaces.html#1424" class="Function">dense-subset-Metric-Space</a> <a id="1450" class="Symbol">:</a>
+  <a id="1454" class="Symbol">{</a><a id="1455" href="metric-spaces.dense-subsets-metric-spaces.html#1455" class="Bound">l1</a> <a id="1458" href="metric-spaces.dense-subsets-metric-spaces.html#1458" class="Bound">l2</a> <a id="1461" class="Symbol">:</a> <a id="1463" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1468" class="Symbol">}</a> <a id="1470" class="Symbol">(</a><a id="1471" href="metric-spaces.dense-subsets-metric-spaces.html#1471" class="Bound">l3</a> <a id="1474" class="Symbol">:</a> <a id="1476" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1481" class="Symbol">)</a> <a id="1483" class="Symbol">(</a><a id="1484" href="metric-spaces.dense-subsets-metric-spaces.html#1484" class="Bound">X</a> <a id="1486" class="Symbol">:</a> <a id="1488" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1501" href="metric-spaces.dense-subsets-metric-spaces.html#1455" class="Bound">l1</a> <a id="1504" href="metric-spaces.dense-subsets-metric-spaces.html#1458" class="Bound">l2</a><a id="1506" class="Symbol">)</a> <a id="1508" class="Symbol">→</a> <a id="1510" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1513" class="Symbol">(</a><a id="1514" href="metric-spaces.dense-subsets-metric-spaces.html#1455" class="Bound">l1</a> <a id="1517" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1519" href="metric-spaces.dense-subsets-metric-spaces.html#1458" class="Bound">l2</a> <a id="1522" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1524" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1529" href="metric-spaces.dense-subsets-metric-spaces.html#1471" class="Bound">l3</a><a id="1531" class="Symbol">)</a>
+<a id="1533" href="metric-spaces.dense-subsets-metric-spaces.html#1424" class="Function">dense-subset-Metric-Space</a> <a id="1559" href="metric-spaces.dense-subsets-metric-spaces.html#1559" class="Bound">l3</a> <a id="1562" href="metric-spaces.dense-subsets-metric-spaces.html#1562" class="Bound">X</a> <a id="1564" class="Symbol">=</a>
+  <a id="1568" href="foundation-core.subtypes.html#1831" class="Function">type-subtype</a> <a id="1581" class="Symbol">(</a><a id="1582" href="metric-spaces.dense-subsets-metric-spaces.html#1141" class="Function">is-dense-prop-subset-Metric-Space</a> <a id="1616" class="Symbol">{</a><a id="1617" class="Argument">l3</a> <a id="1620" class="Symbol">=</a> <a id="1622" href="metric-spaces.dense-subsets-metric-spaces.html#1559" class="Bound">l3</a><a id="1624" class="Symbol">}</a> <a id="1626" href="metric-spaces.dense-subsets-metric-spaces.html#1562" class="Bound">X</a><a id="1627" class="Symbol">)</a>
+
+<a id="1630" class="Keyword">module</a> <a id="1637" href="metric-spaces.dense-subsets-metric-spaces.html#1637" class="Module">_</a>
+  <a id="1641" class="Symbol">{</a><a id="1642" href="metric-spaces.dense-subsets-metric-spaces.html#1642" class="Bound">l1</a> <a id="1645" href="metric-spaces.dense-subsets-metric-spaces.html#1645" class="Bound">l2</a> <a id="1648" href="metric-spaces.dense-subsets-metric-spaces.html#1648" class="Bound">l3</a> <a id="1651" class="Symbol">:</a> <a id="1653" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1658" class="Symbol">}</a>
+  <a id="1662" class="Symbol">(</a><a id="1663" href="metric-spaces.dense-subsets-metric-spaces.html#1663" class="Bound">X</a> <a id="1665" class="Symbol">:</a> <a id="1667" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1680" href="metric-spaces.dense-subsets-metric-spaces.html#1642" class="Bound">l1</a> <a id="1683" href="metric-spaces.dense-subsets-metric-spaces.html#1645" class="Bound">l2</a><a id="1685" class="Symbol">)</a>
+  <a id="1689" class="Symbol">(</a><a id="1690" href="metric-spaces.dense-subsets-metric-spaces.html#1690" class="Bound">S</a> <a id="1692" class="Symbol">:</a> <a id="1694" href="metric-spaces.dense-subsets-metric-spaces.html#1424" class="Function">dense-subset-Metric-Space</a> <a id="1720" href="metric-spaces.dense-subsets-metric-spaces.html#1648" class="Bound">l3</a> <a id="1723" href="metric-spaces.dense-subsets-metric-spaces.html#1663" class="Bound">X</a><a id="1724" class="Symbol">)</a>
+  <a id="1728" class="Keyword">where</a>
+
+  <a id="1737" href="metric-spaces.dense-subsets-metric-spaces.html#1737" class="Function">subset-dense-subset-Metric-Space</a> <a id="1770" class="Symbol">:</a> <a id="1772" href="metric-spaces.subspaces-metric-spaces.html#1604" class="Function">subset-Metric-Space</a> <a id="1792" href="metric-spaces.dense-subsets-metric-spaces.html#1648" class="Bound">l3</a> <a id="1795" href="metric-spaces.dense-subsets-metric-spaces.html#1663" class="Bound">X</a>
+  <a id="1799" href="metric-spaces.dense-subsets-metric-spaces.html#1737" class="Function">subset-dense-subset-Metric-Space</a> <a id="1832" class="Symbol">=</a> <a id="1834" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1838" href="metric-spaces.dense-subsets-metric-spaces.html#1690" class="Bound">S</a>
+
+  <a id="1843" href="metric-spaces.dense-subsets-metric-spaces.html#1843" class="Function">is-dense-subset-dense-subset-Metric-Space</a> <a id="1885" class="Symbol">:</a>
+    <a id="1891" href="metric-spaces.dense-subsets-metric-spaces.html#1297" class="Function">is-dense-subset-Metric-Space</a> <a id="1920" href="metric-spaces.dense-subsets-metric-spaces.html#1663" class="Bound">X</a> <a id="1922" href="metric-spaces.dense-subsets-metric-spaces.html#1737" class="Function">subset-dense-subset-Metric-Space</a>
+  <a id="1957" href="metric-spaces.dense-subsets-metric-spaces.html#1843" class="Function">is-dense-subset-dense-subset-Metric-Space</a> <a id="1999" class="Symbol">=</a> <a id="2001" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2005" href="metric-spaces.dense-subsets-metric-spaces.html#1690" class="Bound">S</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="a-metric-space-is-dense-in-itself">A metric space is dense in itself</h3>
+<pre class="Agda"><a id="2074" class="Keyword">module</a> <a id="2081" href="metric-spaces.dense-subsets-metric-spaces.html#2081" class="Module">_</a>
+  <a id="2085" class="Symbol">{</a><a id="2086" href="metric-spaces.dense-subsets-metric-spaces.html#2086" class="Bound">l1</a> <a id="2089" href="metric-spaces.dense-subsets-metric-spaces.html#2089" class="Bound">l2</a> <a id="2092" class="Symbol">:</a> <a id="2094" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2099" class="Symbol">}</a> <a id="2101" class="Symbol">(</a><a id="2102" href="metric-spaces.dense-subsets-metric-spaces.html#2102" class="Bound">X</a> <a id="2104" class="Symbol">:</a> <a id="2106" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="2119" href="metric-spaces.dense-subsets-metric-spaces.html#2086" class="Bound">l1</a> <a id="2122" href="metric-spaces.dense-subsets-metric-spaces.html#2089" class="Bound">l2</a><a id="2124" class="Symbol">)</a>
+  <a id="2128" class="Keyword">where</a>
+
+  <a id="2137" href="metric-spaces.dense-subsets-metric-spaces.html#2137" class="Function">is-dense-full-subset-Metric-Space</a> <a id="2171" class="Symbol">:</a>
+    <a id="2177" href="metric-spaces.dense-subsets-metric-spaces.html#1297" class="Function">is-dense-subset-Metric-Space</a> <a id="2206" href="metric-spaces.dense-subsets-metric-spaces.html#2102" class="Bound">X</a> <a id="2208" class="Symbol">(</a><a id="2209" href="metric-spaces.subspaces-metric-spaces.html#1894" class="Function">full-subset-Metric-Space</a> <a id="2234" href="metric-spaces.dense-subsets-metric-spaces.html#2102" class="Bound">X</a><a id="2235" class="Symbol">)</a>
+  <a id="2239" href="metric-spaces.dense-subsets-metric-spaces.html#2137" class="Function">is-dense-full-subset-Metric-Space</a> <a id="2273" href="metric-spaces.dense-subsets-metric-spaces.html#2273" class="Bound">x</a> <a id="2275" href="metric-spaces.dense-subsets-metric-spaces.html#2275" class="Bound">ε</a> <a id="2277" class="Symbol">=</a>
+    <a id="2283" href="foundation.existential-quantification.html#4412" class="Function">intro-exists</a> <a id="2296" href="metric-spaces.dense-subsets-metric-spaces.html#2273" class="Bound">x</a> <a id="2298" class="Symbol">(</a><a id="2299" href="metric-spaces.metric-spaces.html#7307" class="Function">refl-neighborhood-Metric-Space</a> <a id="2330" href="metric-spaces.dense-subsets-metric-spaces.html#2102" class="Bound">X</a> <a id="2332" href="metric-spaces.dense-subsets-metric-spaces.html#2275" class="Bound">ε</a> <a id="2334" href="metric-spaces.dense-subsets-metric-spaces.html#2273" class="Bound">x</a> <a id="2336" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2338" href="foundation-core.raising-universe-levels.html#847" class="InductiveConstructor">map-raise</a> <a id="2348" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a><a id="2352" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

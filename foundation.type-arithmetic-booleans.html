@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type arithmetic with the booleans</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="type-arithmetic-with-the-booleans">Type arithmetic with the booleans</h1>
+<pre class="Agda"><a id="46" class="Keyword">module</a> <a id="53" href="foundation.type-arithmetic-booleans.html" class="Module">foundation.type-arithmetic-booleans</a> <a id="89" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="145" class="Keyword">open</a> <a id="150" class="Keyword">import</a> <a id="157" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="189" class="Keyword">open</a> <a id="194" class="Keyword">import</a> <a id="201" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="229" class="Keyword">open</a> <a id="234" class="Keyword">import</a> <a id="241" href="foundation-core.booleans.html" class="Module">foundation-core.booleans</a>
+<a id="266" class="Keyword">open</a> <a id="271" class="Keyword">import</a> <a id="278" href="foundation-core.coproduct-types.html" class="Module">foundation-core.coproduct-types</a>
+<a id="310" class="Keyword">open</a> <a id="315" class="Keyword">import</a> <a id="322" href="foundation-core.equivalences.html" class="Module">foundation-core.equivalences</a>
+<a id="351" class="Keyword">open</a> <a id="356" class="Keyword">import</a> <a id="363" href="foundation-core.function-types.html" class="Module">foundation-core.function-types</a>
+<a id="394" class="Keyword">open</a> <a id="399" class="Keyword">import</a> <a id="406" href="foundation-core.homotopies.html" class="Module">foundation-core.homotopies</a>
+<a id="433" class="Keyword">open</a> <a id="438" class="Keyword">import</a> <a id="445" href="foundation-core.identity-types.html" class="Module">foundation-core.identity-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>We prove arithmetical laws involving the booleans</p>
+<h2 id="laws">Laws</h2>
+<h3 id="dependent-pairs-over-booleans-are-equivalent-to-coproducts">Dependent pairs over booleans are equivalent to coproducts</h3>
+<pre class="Agda"><a id="634" class="Keyword">module</a> <a id="641" href="foundation.type-arithmetic-booleans.html#641" class="Module">_</a>
+  <a id="645" class="Symbol">{</a><a id="646" href="foundation.type-arithmetic-booleans.html#646" class="Bound">l</a> <a id="648" class="Symbol">:</a> <a id="650" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="655" class="Symbol">}</a> <a id="657" class="Symbol">(</a><a id="658" href="foundation.type-arithmetic-booleans.html#658" class="Bound">A</a> <a id="660" class="Symbol">:</a> <a id="662" href="foundation-core.booleans.html#888" class="Datatype">bool</a> <a id="667" class="Symbol">→</a> <a id="669" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="672" href="foundation.type-arithmetic-booleans.html#646" class="Bound">l</a><a id="673" class="Symbol">)</a>
+  <a id="677" class="Keyword">where</a>
+
+  <a id="686" href="foundation.type-arithmetic-booleans.html#686" class="Function">map-Σ-bool-coproduct</a> <a id="707" class="Symbol">:</a> <a id="709" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="711" href="foundation-core.booleans.html#888" class="Datatype">bool</a> <a id="716" href="foundation.type-arithmetic-booleans.html#658" class="Bound">A</a> <a id="718" class="Symbol">→</a> <a id="720" href="foundation.type-arithmetic-booleans.html#658" class="Bound">A</a> <a id="722" href="foundation-core.booleans.html#912" class="InductiveConstructor">true</a> <a id="727" href="foundation-core.coproduct-types.html#389" class="Datatype Operator">+</a> <a id="729" href="foundation.type-arithmetic-booleans.html#658" class="Bound">A</a> <a id="731" href="foundation-core.booleans.html#917" class="InductiveConstructor">false</a>
+  <a id="739" href="foundation.type-arithmetic-booleans.html#686" class="Function">map-Σ-bool-coproduct</a> <a id="760" class="Symbol">(</a><a id="761" href="foundation.dependent-pair-types.html#664" class="InductiveConstructor">pair</a> <a id="766" href="foundation-core.booleans.html#912" class="InductiveConstructor">true</a> <a id="771" href="foundation.type-arithmetic-booleans.html#771" class="Bound">a</a><a id="772" class="Symbol">)</a> <a id="774" class="Symbol">=</a> <a id="776" href="foundation-core.coproduct-types.html#458" class="InductiveConstructor">inl</a> <a id="780" href="foundation.type-arithmetic-booleans.html#771" class="Bound">a</a>
+  <a id="784" href="foundation.type-arithmetic-booleans.html#686" class="Function">map-Σ-bool-coproduct</a> <a id="805" class="Symbol">(</a><a id="806" href="foundation.dependent-pair-types.html#664" class="InductiveConstructor">pair</a> <a id="811" href="foundation-core.booleans.html#917" class="InductiveConstructor">false</a> <a id="817" href="foundation.type-arithmetic-booleans.html#817" class="Bound">a</a><a id="818" class="Symbol">)</a> <a id="820" class="Symbol">=</a> <a id="822" href="foundation-core.coproduct-types.html#476" class="InductiveConstructor">inr</a> <a id="826" href="foundation.type-arithmetic-booleans.html#817" class="Bound">a</a>
+
+  <a id="831" href="foundation.type-arithmetic-booleans.html#831" class="Function">map-inv-Σ-bool-coproduct</a> <a id="856" class="Symbol">:</a> <a id="858" href="foundation.type-arithmetic-booleans.html#658" class="Bound">A</a> <a id="860" href="foundation-core.booleans.html#912" class="InductiveConstructor">true</a> <a id="865" href="foundation-core.coproduct-types.html#389" class="Datatype Operator">+</a> <a id="867" href="foundation.type-arithmetic-booleans.html#658" class="Bound">A</a> <a id="869" href="foundation-core.booleans.html#917" class="InductiveConstructor">false</a> <a id="875" class="Symbol">→</a> <a id="877" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="879" href="foundation-core.booleans.html#888" class="Datatype">bool</a> <a id="884" href="foundation.type-arithmetic-booleans.html#658" class="Bound">A</a>
+  <a id="888" href="foundation.type-arithmetic-booleans.html#831" class="Function">map-inv-Σ-bool-coproduct</a> <a id="913" class="Symbol">(</a><a id="914" href="foundation-core.coproduct-types.html#458" class="InductiveConstructor">inl</a> <a id="918" href="foundation.type-arithmetic-booleans.html#918" class="Bound">a</a><a id="919" class="Symbol">)</a> <a id="921" class="Symbol">=</a> <a id="923" href="foundation.dependent-pair-types.html#664" class="InductiveConstructor">pair</a> <a id="928" href="foundation-core.booleans.html#912" class="InductiveConstructor">true</a> <a id="933" href="foundation.type-arithmetic-booleans.html#918" class="Bound">a</a>
+  <a id="937" href="foundation.type-arithmetic-booleans.html#831" class="Function">map-inv-Σ-bool-coproduct</a> <a id="962" class="Symbol">(</a><a id="963" href="foundation-core.coproduct-types.html#476" class="InductiveConstructor">inr</a> <a id="967" href="foundation.type-arithmetic-booleans.html#967" class="Bound">a</a><a id="968" class="Symbol">)</a> <a id="970" class="Symbol">=</a> <a id="972" href="foundation.dependent-pair-types.html#664" class="InductiveConstructor">pair</a> <a id="977" href="foundation-core.booleans.html#917" class="InductiveConstructor">false</a> <a id="983" href="foundation.type-arithmetic-booleans.html#967" class="Bound">a</a>
+
+  <a id="988" href="foundation.type-arithmetic-booleans.html#988" class="Function">is-section-map-inv-Σ-bool-coproduct</a> <a id="1024" class="Symbol">:</a>
+    <a id="1030" class="Symbol">(</a> <a id="1032" href="foundation.type-arithmetic-booleans.html#686" class="Function">map-Σ-bool-coproduct</a> <a id="1053" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="1055" href="foundation.type-arithmetic-booleans.html#831" class="Function">map-inv-Σ-bool-coproduct</a><a id="1079" class="Symbol">)</a> <a id="1081" href="foundation-core.homotopies.html#2535" class="Function Operator">~</a> <a id="1083" href="foundation-core.function-types.html#307" class="Function">id</a>
+  <a id="1088" href="foundation.type-arithmetic-booleans.html#988" class="Function">is-section-map-inv-Σ-bool-coproduct</a> <a id="1124" class="Symbol">(</a><a id="1125" href="foundation-core.coproduct-types.html#458" class="InductiveConstructor">inl</a> <a id="1129" href="foundation.type-arithmetic-booleans.html#1129" class="Bound">a</a><a id="1130" class="Symbol">)</a> <a id="1132" class="Symbol">=</a> <a id="1134" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+  <a id="1141" href="foundation.type-arithmetic-booleans.html#988" class="Function">is-section-map-inv-Σ-bool-coproduct</a> <a id="1177" class="Symbol">(</a><a id="1178" href="foundation-core.coproduct-types.html#476" class="InductiveConstructor">inr</a> <a id="1182" href="foundation.type-arithmetic-booleans.html#1182" class="Bound">a</a><a id="1183" class="Symbol">)</a> <a id="1185" class="Symbol">=</a> <a id="1187" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+
+  <a id="1195" href="foundation.type-arithmetic-booleans.html#1195" class="Function">is-retraction-map-inv-Σ-bool-coproduct</a> <a id="1234" class="Symbol">:</a>
+    <a id="1240" class="Symbol">(</a> <a id="1242" href="foundation.type-arithmetic-booleans.html#831" class="Function">map-inv-Σ-bool-coproduct</a> <a id="1267" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="1269" href="foundation.type-arithmetic-booleans.html#686" class="Function">map-Σ-bool-coproduct</a><a id="1289" class="Symbol">)</a> <a id="1291" href="foundation-core.homotopies.html#2535" class="Function Operator">~</a> <a id="1293" href="foundation-core.function-types.html#307" class="Function">id</a>
+  <a id="1298" href="foundation.type-arithmetic-booleans.html#1195" class="Function">is-retraction-map-inv-Σ-bool-coproduct</a> <a id="1337" class="Symbol">(</a><a id="1338" href="foundation.dependent-pair-types.html#664" class="InductiveConstructor">pair</a> <a id="1343" href="foundation-core.booleans.html#912" class="InductiveConstructor">true</a> <a id="1348" href="foundation.type-arithmetic-booleans.html#1348" class="Bound">a</a><a id="1349" class="Symbol">)</a> <a id="1351" class="Symbol">=</a> <a id="1353" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+  <a id="1360" href="foundation.type-arithmetic-booleans.html#1195" class="Function">is-retraction-map-inv-Σ-bool-coproduct</a> <a id="1399" class="Symbol">(</a><a id="1400" href="foundation.dependent-pair-types.html#664" class="InductiveConstructor">pair</a> <a id="1405" href="foundation-core.booleans.html#917" class="InductiveConstructor">false</a> <a id="1411" href="foundation.type-arithmetic-booleans.html#1411" class="Bound">a</a><a id="1412" class="Symbol">)</a> <a id="1414" class="Symbol">=</a> <a id="1416" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+
+  <a id="1424" href="foundation.type-arithmetic-booleans.html#1424" class="Function">is-equiv-map-Σ-bool-coproduct</a> <a id="1454" class="Symbol">:</a> <a id="1456" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="1465" href="foundation.type-arithmetic-booleans.html#686" class="Function">map-Σ-bool-coproduct</a>
+  <a id="1488" href="foundation.type-arithmetic-booleans.html#1424" class="Function">is-equiv-map-Σ-bool-coproduct</a> <a id="1518" class="Symbol">=</a>
+    <a id="1524" href="foundation-core.equivalences.html#4851" class="Function">is-equiv-is-invertible</a>
+      <a id="1553" href="foundation.type-arithmetic-booleans.html#831" class="Function">map-inv-Σ-bool-coproduct</a>
+      <a id="1584" href="foundation.type-arithmetic-booleans.html#988" class="Function">is-section-map-inv-Σ-bool-coproduct</a>
+      <a id="1626" href="foundation.type-arithmetic-booleans.html#1195" class="Function">is-retraction-map-inv-Σ-bool-coproduct</a>
+
+  <a id="1668" href="foundation.type-arithmetic-booleans.html#1668" class="Function">equiv-Σ-bool-coproduct</a> <a id="1691" class="Symbol">:</a> <a id="1693" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1695" href="foundation-core.booleans.html#888" class="Datatype">bool</a> <a id="1700" href="foundation.type-arithmetic-booleans.html#658" class="Bound">A</a> <a id="1702" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="1704" class="Symbol">(</a><a id="1705" href="foundation.type-arithmetic-booleans.html#658" class="Bound">A</a> <a id="1707" href="foundation-core.booleans.html#912" class="InductiveConstructor">true</a> <a id="1712" href="foundation-core.coproduct-types.html#389" class="Datatype Operator">+</a> <a id="1714" href="foundation.type-arithmetic-booleans.html#658" class="Bound">A</a> <a id="1716" href="foundation-core.booleans.html#917" class="InductiveConstructor">false</a><a id="1721" class="Symbol">)</a>
+  <a id="1725" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1729" href="foundation.type-arithmetic-booleans.html#1668" class="Function">equiv-Σ-bool-coproduct</a> <a id="1752" class="Symbol">=</a> <a id="1754" href="foundation.type-arithmetic-booleans.html#686" class="Function">map-Σ-bool-coproduct</a>
+  <a id="1777" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1781" href="foundation.type-arithmetic-booleans.html#1668" class="Function">equiv-Σ-bool-coproduct</a> <a id="1804" class="Symbol">=</a> <a id="1806" href="foundation.type-arithmetic-booleans.html#1424" class="Function">is-equiv-map-Σ-bool-coproduct</a>
+
+  <a id="1839" href="foundation.type-arithmetic-booleans.html#1839" class="Function">is-equiv-map-inv-Σ-bool-coproduct</a> <a id="1873" class="Symbol">:</a> <a id="1875" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="1884" href="foundation.type-arithmetic-booleans.html#831" class="Function">map-inv-Σ-bool-coproduct</a>
+  <a id="1911" href="foundation.type-arithmetic-booleans.html#1839" class="Function">is-equiv-map-inv-Σ-bool-coproduct</a> <a id="1945" class="Symbol">=</a>
+    <a id="1951" href="foundation-core.equivalences.html#4851" class="Function">is-equiv-is-invertible</a>
+      <a id="1980" href="foundation.type-arithmetic-booleans.html#686" class="Function">map-Σ-bool-coproduct</a>
+      <a id="2007" href="foundation.type-arithmetic-booleans.html#1195" class="Function">is-retraction-map-inv-Σ-bool-coproduct</a>
+      <a id="2052" href="foundation.type-arithmetic-booleans.html#988" class="Function">is-section-map-inv-Σ-bool-coproduct</a>
+
+  <a id="2091" href="foundation.type-arithmetic-booleans.html#2091" class="Function">inv-equiv-Σ-bool-coproduct</a> <a id="2118" class="Symbol">:</a> <a id="2120" class="Symbol">(</a><a id="2121" href="foundation.type-arithmetic-booleans.html#658" class="Bound">A</a> <a id="2123" href="foundation-core.booleans.html#912" class="InductiveConstructor">true</a> <a id="2128" href="foundation-core.coproduct-types.html#389" class="Datatype Operator">+</a> <a id="2130" href="foundation.type-arithmetic-booleans.html#658" class="Bound">A</a> <a id="2132" href="foundation-core.booleans.html#917" class="InductiveConstructor">false</a><a id="2137" class="Symbol">)</a> <a id="2139" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="2141" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="2143" href="foundation-core.booleans.html#888" class="Datatype">bool</a> <a id="2148" href="foundation.type-arithmetic-booleans.html#658" class="Bound">A</a>
+  <a id="2152" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2156" href="foundation.type-arithmetic-booleans.html#2091" class="Function">inv-equiv-Σ-bool-coproduct</a> <a id="2183" class="Symbol">=</a> <a id="2185" href="foundation.type-arithmetic-booleans.html#831" class="Function">map-inv-Σ-bool-coproduct</a>
+  <a id="2212" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2216" href="foundation.type-arithmetic-booleans.html#2091" class="Function">inv-equiv-Σ-bool-coproduct</a> <a id="2243" class="Symbol">=</a> <a id="2245" href="foundation.type-arithmetic-booleans.html#1839" class="Function">is-equiv-map-inv-Σ-bool-coproduct</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

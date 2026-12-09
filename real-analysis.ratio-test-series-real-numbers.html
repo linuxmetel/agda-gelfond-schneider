@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ratio test for series in the real numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-ratio-test-for-series-in-the-real-numbers">The ratio test for series in the real numbers</h1>
+<pre class="Agda"><a id="58" class="Keyword">module</a> <a id="65" href="real-analysis.ratio-test-series-real-numbers.html" class="Module">real-analysis.ratio-test-series-real-numbers</a> <a id="110" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="166" class="Keyword">open</a> <a id="171" class="Keyword">import</a> <a id="178" href="elementary-number-theory.inequality-natural-numbers.html" class="Module">elementary-number-theory.inequality-natural-numbers</a>
+<a id="230" class="Keyword">open</a> <a id="235" class="Keyword">import</a> <a id="242" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="284" class="Keyword">open</a> <a id="289" class="Keyword">import</a> <a id="296" href="foundation.cartesian-product-types.html" class="Module">foundation.cartesian-product-types</a>
+<a id="331" class="Keyword">open</a> <a id="336" class="Keyword">import</a> <a id="343" href="foundation.conjunction.html" class="Module">foundation.conjunction</a>
+<a id="366" class="Keyword">open</a> <a id="371" class="Keyword">import</a> <a id="378" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="410" class="Keyword">open</a> <a id="415" class="Keyword">import</a> <a id="422" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="465" class="Keyword">open</a> <a id="470" class="Keyword">import</a> <a id="477" href="foundation.existential-quantification.html" class="Module">foundation.existential-quantification</a>
+<a id="515" class="Keyword">open</a> <a id="520" class="Keyword">import</a> <a id="527" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="553" class="Keyword">open</a> <a id="558" class="Keyword">import</a> <a id="565" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="602" class="Keyword">open</a> <a id="607" class="Keyword">import</a> <a id="614" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="638" class="Keyword">open</a> <a id="643" class="Keyword">import</a> <a id="650" href="foundation.transport-along-identifications.html" class="Module">foundation.transport-along-identifications</a>
+<a id="693" class="Keyword">open</a> <a id="698" class="Keyword">import</a> <a id="705" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="733" class="Keyword">open</a> <a id="738" class="Keyword">import</a> <a id="745" href="order-theory.large-posets.html" class="Module">order-theory.large-posets</a>
+
+<a id="772" class="Keyword">open</a> <a id="777" class="Keyword">import</a> <a id="784" href="real-analysis.absolute-convergence-series-real-numbers.html" class="Module">real-analysis.absolute-convergence-series-real-numbers</a>
+<a id="839" class="Keyword">open</a> <a id="844" class="Keyword">import</a> <a id="851" href="real-analysis.comparison-test-series-real-numbers.html" class="Module">real-analysis.comparison-test-series-real-numbers</a>
+<a id="901" class="Keyword">open</a> <a id="906" class="Keyword">import</a> <a id="913" href="real-analysis.convergent-series-real-numbers.html" class="Module">real-analysis.convergent-series-real-numbers</a>
+<a id="958" class="Keyword">open</a> <a id="963" class="Keyword">import</a> <a id="970" href="real-analysis.series-real-numbers.html" class="Module">real-analysis.series-real-numbers</a>
+
+<a id="1005" class="Keyword">open</a> <a id="1010" class="Keyword">import</a> <a id="1017" href="real-numbers.absolute-value-real-numbers.html" class="Module">real-numbers.absolute-value-real-numbers</a>
+<a id="1058" class="Keyword">open</a> <a id="1063" class="Keyword">import</a> <a id="1070" href="real-numbers.geometric-sequences-real-numbers.html" class="Module">real-numbers.geometric-sequences-real-numbers</a>
+<a id="1116" class="Keyword">open</a> <a id="1121" class="Keyword">import</a> <a id="1128" href="real-numbers.inequality-real-numbers.html" class="Module">real-numbers.inequality-real-numbers</a>
+<a id="1165" class="Keyword">open</a> <a id="1170" class="Keyword">import</a> <a id="1177" href="real-numbers.multiplication-nonnegative-real-numbers.html" class="Module">real-numbers.multiplication-nonnegative-real-numbers</a>
+<a id="1230" class="Keyword">open</a> <a id="1235" class="Keyword">import</a> <a id="1242" href="real-numbers.multiplication-real-numbers.html" class="Module">real-numbers.multiplication-real-numbers</a>
+<a id="1283" class="Keyword">open</a> <a id="1288" class="Keyword">import</a> <a id="1295" href="real-numbers.nonnegative-real-numbers.html" class="Module">real-numbers.nonnegative-real-numbers</a>
+<a id="1333" class="Keyword">open</a> <a id="1338" class="Keyword">import</a> <a id="1345" href="real-numbers.powers-real-numbers.html" class="Module">real-numbers.powers-real-numbers</a>
+<a id="1378" class="Keyword">open</a> <a id="1383" class="Keyword">import</a> <a id="1390" href="real-numbers.rational-real-numbers.html" class="Module">real-numbers.rational-real-numbers</a>
+<a id="1425" class="Keyword">open</a> <a id="1430" class="Keyword">import</a> <a id="1437" href="real-numbers.strict-inequality-nonnegative-real-numbers.html" class="Module">real-numbers.strict-inequality-nonnegative-real-numbers</a>
+<a id="1493" class="Keyword">open</a> <a id="1498" class="Keyword">import</a> <a id="1505" href="real-numbers.strict-inequality-real-numbers.html" class="Module">real-numbers.strict-inequality-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>To prove that a <a href="real-analysis.series-real-numbers.html">series</a> <code>∑ aₙ</code> of
+<a href="real-numbers.dedekind-real-numbers.html">real numbers</a>
+<a href="real-analysis.convergent-series-real-numbers.html">converges</a>, it is sufficient
+to show that <a href="foundation.existential-quantification.html">there exists</a> a
+<a href="real-numbers.nonnegative-real-numbers.html">nonnegative</a> real number <code>r</code>
+<a href="real-numbers.strict-inequality-real-numbers.html">less than</a> 1 such that for all
+<code>n</code>, <code>|aₙ₊₁| ≤ r|aₙ|</code>. This condition is known as the
+<strong>ratio test</strong>
+for series in the real numbers.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="2282" class="Keyword">module</a> <a id="2289" href="real-analysis.ratio-test-series-real-numbers.html#2289" class="Module">_</a>
+  <a id="2293" class="Symbol">{</a><a id="2294" href="real-analysis.ratio-test-series-real-numbers.html#2294" class="Bound">l</a> <a id="2296" class="Symbol">:</a> <a id="2298" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2303" class="Symbol">}</a>
+  <a id="2307" class="Symbol">(</a><a id="2308" href="real-analysis.ratio-test-series-real-numbers.html#2308" class="Bound">σ</a> <a id="2310" class="Symbol">:</a> <a id="2312" href="real-analysis.series-real-numbers.html#1352" class="Function">series-ℝ</a> <a id="2321" href="real-analysis.ratio-test-series-real-numbers.html#2294" class="Bound">l</a><a id="2322" class="Symbol">)</a>
+  <a id="2326" class="Keyword">where</a>
+
+  <a id="2335" href="real-analysis.ratio-test-series-real-numbers.html#2335" class="Function">ratio-test-prop-series-ℝ</a> <a id="2360" class="Symbol">:</a> <a id="2362" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="2367" class="Symbol">(</a><a id="2368" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="2373" href="real-analysis.ratio-test-series-real-numbers.html#2294" class="Bound">l</a><a id="2374" class="Symbol">)</a>
+  <a id="2378" href="real-analysis.ratio-test-series-real-numbers.html#2335" class="Function">ratio-test-prop-series-ℝ</a> <a id="2403" class="Symbol">=</a>
+    <a id="2409" href="foundation.existential-quantification.html#4238" class="Function">∃</a> <a id="2411" class="Symbol">(</a> <a id="2413" href="real-numbers.nonnegative-real-numbers.html#2313" class="Function">ℝ⁰⁺</a> <a id="2417" href="real-analysis.ratio-test-series-real-numbers.html#2294" class="Bound">l</a><a id="2418" class="Symbol">)</a>
+      <a id="2426" class="Symbol">(</a> <a id="2428" class="Symbol">λ</a> <a id="2430" href="real-analysis.ratio-test-series-real-numbers.html#2430" class="Bound">r</a> <a id="2432" class="Symbol">→</a>
+        <a id="2442" href="real-numbers.strict-inequality-nonnegative-real-numbers.html#1450" class="Function">le-prop-ℝ⁰⁺</a> <a id="2454" href="real-analysis.ratio-test-series-real-numbers.html#2430" class="Bound">r</a> <a id="2456" href="real-numbers.nonnegative-real-numbers.html#4974" class="Function">one-ℝ⁰⁺</a> <a id="2464" href="foundation.conjunction.html#2432" class="Function Operator">∧</a>
+        <a id="2474" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a>
+          <a id="2491" class="Symbol">(</a> <a id="2493" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="2494" class="Symbol">)</a>
+          <a id="2506" class="Symbol">(</a> <a id="2508" class="Symbol">λ</a> <a id="2510" href="real-analysis.ratio-test-series-real-numbers.html#2510" class="Bound">n</a> <a id="2512" class="Symbol">→</a>
+            <a id="2526" class="Symbol">(</a> <a id="2528" href="real-numbers.inequality-real-numbers.html#2980" class="Function">leq-prop-ℝ</a>
+              <a id="2553" class="Symbol">(</a> <a id="2555" href="real-numbers.absolute-value-real-numbers.html#2542" class="Function">abs-ℝ</a> <a id="2561" class="Symbol">(</a><a id="2562" href="real-analysis.series-real-numbers.html#1540" class="Function">term-series-ℝ</a> <a id="2576" href="real-analysis.ratio-test-series-real-numbers.html#2308" class="Bound">σ</a> <a id="2578" class="Symbol">(</a><a id="2579" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="2586" href="real-analysis.ratio-test-series-real-numbers.html#2510" class="Bound">n</a><a id="2587" class="Symbol">)))</a>
+              <a id="2605" class="Symbol">(</a> <a id="2607" href="real-numbers.nonnegative-real-numbers.html#2366" class="Function">real-ℝ⁰⁺</a> <a id="2616" href="real-analysis.ratio-test-series-real-numbers.html#2430" class="Bound">r</a> <a id="2618" href="real-numbers.multiplication-real-numbers.html#23799" class="Function Operator">*ℝ</a> <a id="2621" href="real-numbers.absolute-value-real-numbers.html#2542" class="Function">abs-ℝ</a> <a id="2627" class="Symbol">(</a><a id="2628" href="real-analysis.series-real-numbers.html#1540" class="Function">term-series-ℝ</a> <a id="2642" href="real-analysis.ratio-test-series-real-numbers.html#2308" class="Bound">σ</a> <a id="2644" href="real-analysis.ratio-test-series-real-numbers.html#2510" class="Bound">n</a><a id="2645" class="Symbol">)))))</a>
+
+  <a id="2654" href="real-analysis.ratio-test-series-real-numbers.html#2654" class="Function">ratio-test-series-ℝ</a> <a id="2674" class="Symbol">:</a> <a id="2676" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2679" class="Symbol">(</a><a id="2680" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="2685" href="real-analysis.ratio-test-series-real-numbers.html#2294" class="Bound">l</a><a id="2686" class="Symbol">)</a>
+  <a id="2690" href="real-analysis.ratio-test-series-real-numbers.html#2654" class="Function">ratio-test-series-ℝ</a> <a id="2710" class="Symbol">=</a> <a id="2712" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="2722" href="real-analysis.ratio-test-series-real-numbers.html#2335" class="Function">ratio-test-prop-series-ℝ</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-ratio-test-implies-convergence">The ratio test implies convergence</h3>
+<pre class="Agda"><a id="2815" class="Keyword">module</a> <a id="2822" href="real-analysis.ratio-test-series-real-numbers.html#2822" class="Module">_</a>
+  <a id="2826" class="Symbol">{</a><a id="2827" href="real-analysis.ratio-test-series-real-numbers.html#2827" class="Bound">l</a> <a id="2829" class="Symbol">:</a> <a id="2831" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2836" class="Symbol">}</a>
+  <a id="2840" class="Symbol">(</a><a id="2841" href="real-analysis.ratio-test-series-real-numbers.html#2841" class="Bound">σ</a> <a id="2843" class="Symbol">:</a> <a id="2845" href="real-analysis.series-real-numbers.html#1352" class="Function">series-ℝ</a> <a id="2854" href="real-analysis.ratio-test-series-real-numbers.html#2827" class="Bound">l</a><a id="2855" class="Symbol">)</a>
+  <a id="2859" class="Keyword">where</a>
+
+  <a id="2868" class="Keyword">abstract</a>
+    <a id="2881" href="real-analysis.ratio-test-series-real-numbers.html#2881" class="Function">is-convergent-ratio-test-series-ℝ</a> <a id="2915" class="Symbol">:</a>
+      <a id="2923" href="real-analysis.ratio-test-series-real-numbers.html#2654" class="Function">ratio-test-series-ℝ</a> <a id="2943" href="real-analysis.ratio-test-series-real-numbers.html#2841" class="Bound">σ</a> <a id="2945" class="Symbol">→</a> <a id="2947" href="real-analysis.convergent-series-real-numbers.html#1420" class="Function">is-convergent-series-ℝ</a> <a id="2970" href="real-analysis.ratio-test-series-real-numbers.html#2841" class="Bound">σ</a>
+    <a id="2976" href="real-analysis.ratio-test-series-real-numbers.html#2881" class="Function">is-convergent-ratio-test-series-ℝ</a> <a id="3010" href="real-analysis.ratio-test-series-real-numbers.html#3010" class="Bound">H</a> <a id="3012" class="Symbol">=</a>
+      <a id="3020" class="Keyword">let</a>
+        <a id="3032" class="Keyword">open</a> <a id="3037" href="order-theory.large-posets.html#7151" class="Module">inequality-reasoning-Large-Poset</a> <a id="3070" href="real-numbers.inequality-real-numbers.html#6913" class="Function">ℝ-Large-Poset</a>
+        <a id="3092" class="Keyword">open</a> <a id="3097" href="foundation.propositional-truncations.html#15811" class="Module">do-syntax-trunc-Prop</a> <a id="3118" class="Symbol">(</a><a id="3119" href="real-analysis.convergent-series-real-numbers.html#1299" class="Function">is-convergent-prop-series-ℝ</a> <a id="3147" href="real-analysis.ratio-test-series-real-numbers.html#2841" class="Bound">σ</a><a id="3148" class="Symbol">)</a>
+      <a id="3156" class="Keyword">in</a> <a id="3159" class="Keyword">do</a>
+        <a id="3170" class="Symbol">(</a><a id="3171" href="real-analysis.ratio-test-series-real-numbers.html#3171" class="Bound">r⁰⁺</a><a id="3174" class="Symbol">@(</a><a id="3176" href="real-analysis.ratio-test-series-real-numbers.html#3176" class="Bound">r</a> <a id="3178" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="3180" href="real-analysis.ratio-test-series-real-numbers.html#3180" class="Bound">0≤r</a><a id="3183" class="Symbol">)</a> <a id="3185" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="3187" href="real-analysis.ratio-test-series-real-numbers.html#3187" class="Bound">r&lt;1</a> <a id="3191" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="3193" href="real-analysis.ratio-test-series-real-numbers.html#3193" class="Bound">K</a><a id="3194" class="Symbol">)</a> <a id="3196" href="foundation.propositional-truncations.html#15870" class="Function Operator">←</a> <a id="3198" href="real-analysis.ratio-test-series-real-numbers.html#3010" class="Bound">H</a>
+        <a id="3208" class="Keyword">let</a> <a id="3212" href="real-analysis.ratio-test-series-real-numbers.html#3212" class="Bound">|σ₀|</a> <a id="3217" class="Symbol">=</a> <a id="3219" href="real-numbers.absolute-value-real-numbers.html#2542" class="Function">abs-ℝ</a> <a id="3225" class="Symbol">(</a><a id="3226" href="real-analysis.series-real-numbers.html#1540" class="Function">term-series-ℝ</a> <a id="3240" href="real-analysis.ratio-test-series-real-numbers.html#2841" class="Bound">σ</a> <a id="3242" class="Number">0</a><a id="3243" class="Symbol">)</a>
+        <a id="3253" href="real-analysis.absolute-convergence-series-real-numbers.html#1610" class="Function">is-convergent-is-absolutely-convergent-series-ℝ</a>
+          <a id="3311" class="Symbol">(</a> <a id="3313" href="real-analysis.ratio-test-series-real-numbers.html#2841" class="Bound">σ</a><a id="3314" class="Symbol">)</a>
+          <a id="3326" class="Symbol">(</a> <a id="3328" href="real-analysis.comparison-test-series-real-numbers.html#2839" class="Function">is-convergent-is-nonnegative-is-bounded-by-convergent-series-ℝ</a>
+            <a id="3403" class="Symbol">(</a> <a id="3405" href="real-analysis.series-real-numbers.html#1874" class="Function">map-abs-series-ℝ</a> <a id="3422" href="real-analysis.ratio-test-series-real-numbers.html#2841" class="Bound">σ</a><a id="3423" class="Symbol">)</a>
+            <a id="3437" class="Symbol">(</a> <a id="3439" href="real-numbers.geometric-sequences-real-numbers.html#8710" class="Function">convergent-standard-geometric-series-ℝ</a>
+              <a id="3492" class="Symbol">(</a> <a id="3494" href="real-analysis.ratio-test-series-real-numbers.html#3212" class="Bound">|σ₀|</a><a id="3498" class="Symbol">)</a>
+              <a id="3514" class="Symbol">(</a> <a id="3516" href="real-analysis.ratio-test-series-real-numbers.html#3176" class="Bound">r</a><a id="3517" class="Symbol">)</a>
+              <a id="3533" class="Symbol">(</a> <a id="3535" href="foundation-core.transport-along-identifications.html#950" class="Function">inv-tr</a> <a id="3542" class="Symbol">(λ</a> <a id="3545" href="real-analysis.ratio-test-series-real-numbers.html#3545" class="Bound">x</a> <a id="3547" class="Symbol">→</a> <a id="3549" href="real-numbers.strict-inequality-real-numbers.html#2453" class="Function">le-ℝ</a> <a id="3554" href="real-analysis.ratio-test-series-real-numbers.html#3545" class="Bound">x</a> <a id="3556" href="real-numbers.rational-real-numbers.html#2975" class="Function">one-ℝ</a><a id="3561" class="Symbol">)</a> <a id="3563" class="Symbol">(</a><a id="3564" href="real-numbers.absolute-value-real-numbers.html#4737" class="Function">abs-real-ℝ⁰⁺</a> <a id="3577" href="real-analysis.ratio-test-series-real-numbers.html#3171" class="Bound">r⁰⁺</a><a id="3580" class="Symbol">)</a> <a id="3582" href="real-analysis.ratio-test-series-real-numbers.html#3187" class="Bound">r&lt;1</a><a id="3585" class="Symbol">))</a>
+            <a id="3600" class="Symbol">(</a> <a id="3602" class="Symbol">λ</a> <a id="3604" href="real-analysis.ratio-test-series-real-numbers.html#3604" class="Bound">_</a> <a id="3606" class="Symbol">→</a> <a id="3608" href="real-numbers.absolute-value-real-numbers.html#3848" class="Function">is-nonnegative-abs-ℝ</a> <a id="3629" class="Symbol">_)</a>
+            <a id="3644" class="Symbol">(</a> <a id="3646" href="elementary-number-theory.natural-numbers.html#2052" class="Function">ind-ℕ</a>
+              <a id="3666" class="Symbol">(</a> <a id="3668" href="real-numbers.inequality-real-numbers.html#5337" class="Function">refl-leq-ℝ</a> <a id="3679" class="Symbol">_)</a>
+              <a id="3696" class="Symbol">(</a> <a id="3698" class="Symbol">λ</a> <a id="3700" href="real-analysis.ratio-test-series-real-numbers.html#3700" class="Bound">n</a> <a id="3702" href="real-analysis.ratio-test-series-real-numbers.html#3702" class="Bound">|σₙ|≤arⁿ</a> <a id="3711" class="Symbol">→</a>
+                <a id="3729" href="order-theory.large-posets.html#7343" class="Function Operator">chain-of-inequalities</a>
+                  <a id="3769" href="real-numbers.absolute-value-real-numbers.html#2542" class="Function">abs-ℝ</a> <a id="3775" class="Symbol">(</a><a id="3776" href="real-analysis.series-real-numbers.html#1540" class="Function">term-series-ℝ</a> <a id="3790" href="real-analysis.ratio-test-series-real-numbers.html#2841" class="Bound">σ</a> <a id="3792" class="Symbol">(</a><a id="3793" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="3800" href="real-analysis.ratio-test-series-real-numbers.html#3700" class="Bound">n</a><a id="3801" class="Symbol">))</a>
+                  <a id="3822" href="order-theory.large-posets.html#7488" class="Function">≤</a> <a id="3824" href="real-analysis.ratio-test-series-real-numbers.html#3176" class="Bound">r</a> <a id="3826" href="real-numbers.multiplication-real-numbers.html#23799" class="Function Operator">*ℝ</a> <a id="3829" href="real-numbers.absolute-value-real-numbers.html#2542" class="Function">abs-ℝ</a> <a id="3835" class="Symbol">(</a><a id="3836" href="real-analysis.series-real-numbers.html#1540" class="Function">term-series-ℝ</a> <a id="3850" href="real-analysis.ratio-test-series-real-numbers.html#2841" class="Bound">σ</a> <a id="3852" href="real-analysis.ratio-test-series-real-numbers.html#3700" class="Bound">n</a><a id="3853" class="Symbol">)</a>
+                    <a id="3875" href="order-theory.large-posets.html#7488" class="Function">by</a> <a id="3878" href="real-analysis.ratio-test-series-real-numbers.html#3193" class="Bound">K</a> <a id="3880" href="real-analysis.ratio-test-series-real-numbers.html#3700" class="Bound">n</a>
+                  <a id="3900" href="order-theory.large-posets.html#7488" class="Function">≤</a> <a id="3902" href="real-analysis.ratio-test-series-real-numbers.html#3176" class="Bound">r</a> <a id="3904" href="real-numbers.multiplication-real-numbers.html#23799" class="Function Operator">*ℝ</a> <a id="3907" href="real-numbers.geometric-sequences-real-numbers.html#2773" class="Function">seq-standard-geometric-sequence-ℝ</a> <a id="3941" href="real-analysis.ratio-test-series-real-numbers.html#3212" class="Bound">|σ₀|</a> <a id="3946" href="real-analysis.ratio-test-series-real-numbers.html#3176" class="Bound">r</a> <a id="3948" href="real-analysis.ratio-test-series-real-numbers.html#3700" class="Bound">n</a>
+                    <a id="3970" href="order-theory.large-posets.html#7488" class="Function">by</a> <a id="3973" href="real-numbers.multiplication-nonnegative-real-numbers.html#3141" class="Function">preserves-leq-left-mul-ℝ⁰⁺</a> <a id="4000" href="real-analysis.ratio-test-series-real-numbers.html#3171" class="Bound">r⁰⁺</a> <a id="4004" href="real-analysis.ratio-test-series-real-numbers.html#3702" class="Bound">|σₙ|≤arⁿ</a>
+                  <a id="4031" href="order-theory.large-posets.html#7488" class="Function">≤</a> <a id="4033" href="real-analysis.ratio-test-series-real-numbers.html#3176" class="Bound">r</a> <a id="4035" href="real-numbers.multiplication-real-numbers.html#23799" class="Function Operator">*ℝ</a> <a id="4038" class="Symbol">(</a><a id="4039" href="real-analysis.ratio-test-series-real-numbers.html#3212" class="Bound">|σ₀|</a> <a id="4044" href="real-numbers.multiplication-real-numbers.html#23799" class="Function Operator">*ℝ</a> <a id="4047" href="real-numbers.powers-real-numbers.html#3733" class="Function">power-ℝ</a> <a id="4055" href="real-analysis.ratio-test-series-real-numbers.html#3700" class="Bound">n</a> <a id="4057" href="real-analysis.ratio-test-series-real-numbers.html#3176" class="Bound">r</a><a id="4058" class="Symbol">)</a>
+                    <a id="4080" href="order-theory.large-posets.html#7488" class="Function">by</a>
+                      <a id="4105" href="real-numbers.inequality-real-numbers.html#5468" class="Function">leq-eq-ℝ</a>
+                        <a id="4138" class="Symbol">(</a> <a id="4140" href="real-numbers.multiplication-real-numbers.html#23864" class="Function">ap-mul-ℝ</a>
+                          <a id="4175" class="Symbol">(</a> <a id="4177" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a><a id="4181" class="Symbol">)</a>
+                          <a id="4209" class="Symbol">(</a> <a id="4211" href="real-numbers.geometric-sequences-real-numbers.html#3137" class="Function">compute-standard-geometric-sequence-ℝ</a> <a id="4249" href="real-analysis.ratio-test-series-real-numbers.html#3212" class="Bound">|σ₀|</a> <a id="4254" href="real-analysis.ratio-test-series-real-numbers.html#3176" class="Bound">r</a> <a id="4256" href="real-analysis.ratio-test-series-real-numbers.html#3700" class="Bound">n</a><a id="4257" class="Symbol">))</a>
+                  <a id="4278" href="order-theory.large-posets.html#7488" class="Function">≤</a> <a id="4280" href="real-analysis.ratio-test-series-real-numbers.html#3212" class="Bound">|σ₀|</a> <a id="4285" href="real-numbers.multiplication-real-numbers.html#23799" class="Function Operator">*ℝ</a> <a id="4288" class="Symbol">(</a><a id="4289" href="real-analysis.ratio-test-series-real-numbers.html#3176" class="Bound">r</a> <a id="4291" href="real-numbers.multiplication-real-numbers.html#23799" class="Function Operator">*ℝ</a> <a id="4294" href="real-numbers.powers-real-numbers.html#3733" class="Function">power-ℝ</a> <a id="4302" href="real-analysis.ratio-test-series-real-numbers.html#3700" class="Bound">n</a> <a id="4304" href="real-analysis.ratio-test-series-real-numbers.html#3176" class="Bound">r</a><a id="4305" class="Symbol">)</a>
+                    <a id="4327" href="order-theory.large-posets.html#7488" class="Function">by</a> <a id="4330" href="real-numbers.inequality-real-numbers.html#5468" class="Function">leq-eq-ℝ</a> <a id="4339" class="Symbol">(</a><a id="4340" href="real-numbers.multiplication-real-numbers.html#45905" class="Function">left-swap-mul-ℝ</a> <a id="4356" class="Symbol">_</a> <a id="4358" class="Symbol">_</a> <a id="4360" class="Symbol">_)</a>
+                  <a id="4381" href="order-theory.large-posets.html#7488" class="Function">≤</a> <a id="4383" href="real-analysis.ratio-test-series-real-numbers.html#3212" class="Bound">|σ₀|</a> <a id="4388" href="real-numbers.multiplication-real-numbers.html#23799" class="Function Operator">*ℝ</a> <a id="4391" href="real-numbers.powers-real-numbers.html#3733" class="Function">power-ℝ</a> <a id="4399" class="Symbol">(</a><a id="4400" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="4407" href="real-analysis.ratio-test-series-real-numbers.html#3700" class="Bound">n</a><a id="4408" class="Symbol">)</a> <a id="4410" href="real-analysis.ratio-test-series-real-numbers.html#3176" class="Bound">r</a>
+                    <a id="4432" href="order-theory.large-posets.html#7488" class="Function">by</a> <a id="4435" href="real-numbers.inequality-real-numbers.html#5468" class="Function">leq-eq-ℝ</a> <a id="4444" class="Symbol">(</a><a id="4445" href="real-numbers.multiplication-real-numbers.html#23864" class="Function">ap-mul-ℝ</a> <a id="4454" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a> <a id="4459" class="Symbol">(</a><a id="4460" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="4464" class="Symbol">(</a><a id="4465" href="real-numbers.powers-real-numbers.html#4843" class="Function">power-succ-ℝ&#39;</a> <a id="4479" href="real-analysis.ratio-test-series-real-numbers.html#3700" class="Bound">n</a> <a id="4481" href="real-analysis.ratio-test-series-real-numbers.html#3176" class="Bound">r</a><a id="4482" class="Symbol">)))</a>
+                  <a id="4504" href="order-theory.large-posets.html#7488" class="Function">≤</a> <a id="4506" href="real-numbers.geometric-sequences-real-numbers.html#2773" class="Function">seq-standard-geometric-sequence-ℝ</a> <a id="4540" href="real-analysis.ratio-test-series-real-numbers.html#3212" class="Bound">|σ₀|</a> <a id="4545" href="real-analysis.ratio-test-series-real-numbers.html#3176" class="Bound">r</a> <a id="4547" class="Symbol">(</a><a id="4548" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="4555" href="real-analysis.ratio-test-series-real-numbers.html#3700" class="Bound">n</a><a id="4556" class="Symbol">)</a>
+                    <a id="4578" href="order-theory.large-posets.html#7488" class="Function">by</a>
+                      <a id="4603" href="real-numbers.inequality-real-numbers.html#5468" class="Function">leq-eq-ℝ</a>
+                        <a id="4636" class="Symbol">(</a> <a id="4638" href="foundation-core.identity-types.html#6356" class="Function">inv</a>
+                          <a id="4668" class="Symbol">(</a> <a id="4670" href="real-numbers.geometric-sequences-real-numbers.html#3137" class="Function">compute-standard-geometric-sequence-ℝ</a>
+                            <a id="4736" class="Symbol">(</a> <a id="4738" href="real-analysis.ratio-test-series-real-numbers.html#3212" class="Bound">|σ₀|</a><a id="4742" class="Symbol">)</a>
+                            <a id="4772" class="Symbol">(</a> <a id="4774" href="real-analysis.ratio-test-series-real-numbers.html#3176" class="Bound">r</a><a id="4775" class="Symbol">)</a>
+                            <a id="4805" class="Symbol">(</a> <a id="4807" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="4814" href="real-analysis.ratio-test-series-real-numbers.html#3700" class="Bound">n</a><a id="4815" class="Symbol">))))))</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="https://unimath.github.io/agda-unimath/functional-analysis.ratio-test-series-real-banach-spaces.html">The ratio test for series in real Banach spaces</a></li>
+</ul>
+<h2 id="external-links">External links</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Ratio_test">Ratio test</a> on Wikipedia</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

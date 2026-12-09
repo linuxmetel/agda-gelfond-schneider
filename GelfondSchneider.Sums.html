@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有限和・有限積の共通の層</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="有限和有限積の共通の層">有限和・有限積の共通の層</h1>
+<p>有限和と有限積の補題をまとめた層．
+有限和の形は unimath のもの（<a href="commutative-algebra.sums-of-finite-sequences-of-elements-commutative-rings.html#sum-fin-sequence-type-Commutative-Ring"><code>sum-fin-sequence-type-Commutative-Ring</code></a>，<a href="real-numbers.sums-of-finite-sequences-of-real-numbers.html#sum-fin-sequence-ℝ"><code>sum-fin-sequence-ℝ</code></a> など）に統一し，
+添字は <a href="univalent-combinatorics.standard-finite-types.html#Fin"><code>Fin</code></a> に統一する．級数の部分和のための <code>sum-ℕ-Commutative-Ring</code> だけが例外である．</p>
+<table>
+<thead>
+<tr>
+<th>モジュール</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="GelfondSchneider.Sums.Homomorphisms.html"><code>Sums.Homomorphisms</code></a></td>
+<td>準同型・0 と和を保つ写像・実部と虚部・<a href="elementary-number-theory.integers.html#int-ℕ"><code>int-ℕ</code></a> と和の交換</td>
+</tr>
+<tr>
+<td><a href="GelfondSchneider.Sums.Reindexing.html"><code>Sums.Reindexing</code></a></td>
+<td><code>Fin m × Fin n ≃ Fin (m *ℕ n)</code> に沿った Fubini，二重和の順序の交換，零での延長</td>
+</tr>
+<tr>
+<td><a href="GelfondSchneider.Sums.NaturalIndexed.html"><code>Sums.NaturalIndexed</code></a></td>
+<td>自然数で添字づけた和 <code>sum-ℕ-Commutative-Ring</code> と，その性質・二重和</td>
+</tr>
+<tr>
+<td><a href="GelfondSchneider.Sums.Inequalities.html"><code>Sums.Inequalities</code></a></td>
+<td>実数・複素数・整数・自然数の和の不等式</td>
+</tr>
+<tr>
+<td><a href="GelfondSchneider.Sums.Products.html"><code>Sums.Products</code></a></td>
+<td>可換環での有限積（定数列の積は冪，零因子）</td>
+</tr>
+</tbody>
+</table>
+<p>和の補題は，まずこの層で探す．</p>
+<pre class="Agda"><a id="548" class="Keyword">module</a> <a id="555" href="GelfondSchneider.Sums.html" class="Module">GelfondSchneider.Sums</a> <a id="577" class="Keyword">where</a>
+
+<a id="584" class="Keyword">open</a> <a id="589" class="Keyword">import</a> <a id="596" href="GelfondSchneider.Sums.Homomorphisms.html" class="Module">GelfondSchneider.Sums.Homomorphisms</a> <a id="632" class="Keyword">public</a>
+<a id="639" class="Keyword">open</a> <a id="644" class="Keyword">import</a> <a id="651" href="GelfondSchneider.Sums.Reindexing.html" class="Module">GelfondSchneider.Sums.Reindexing</a> <a id="684" class="Keyword">public</a>
+<a id="691" class="Keyword">open</a> <a id="696" class="Keyword">import</a> <a id="703" href="GelfondSchneider.Sums.NaturalIndexed.html" class="Module">GelfondSchneider.Sums.NaturalIndexed</a> <a id="740" class="Keyword">public</a>
+<a id="747" class="Keyword">open</a> <a id="752" class="Keyword">import</a> <a id="759" href="GelfondSchneider.Sums.Inequalities.html" class="Module">GelfondSchneider.Sums.Inequalities</a> <a id="794" class="Keyword">public</a>
+<a id="801" class="Keyword">open</a> <a id="806" class="Keyword">import</a> <a id="813" href="GelfondSchneider.Sums.Products.html" class="Module">GelfondSchneider.Sums.Products</a> <a id="844" class="Keyword">public</a>
+</pre>
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>このモジュールは各モジュールを読み込むだけで，定義を持たない．出典は各モジュールの <code>## 参考文献</code> 節を見る．</li>
+</ul>
+<footer>Gelfond–Schneider の定理の構成的形式化．<a href="licenses.html#license-this-project">MIT License</a>．第三者の成果物については <a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convergent series in complete metric abelian groups</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="convergent-series-in-complete-metric-abelian-groups">Convergent series in complete metric abelian groups</h1>
+<pre class="Agda"><a id="64" class="Keyword">module</a> <a id="71" href="analysis.convergent-series-complete-metric-abelian-groups.html" class="Module">analysis.convergent-series-complete-metric-abelian-groups</a> <a id="129" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="185" class="Keyword">open</a> <a id="190" class="Keyword">import</a> <a id="197" href="analysis.complete-metric-abelian-groups.html" class="Module">analysis.complete-metric-abelian-groups</a>
+<a id="237" class="Keyword">open</a> <a id="242" class="Keyword">import</a> <a id="249" href="analysis.convergent-series-metric-abelian-groups.html" class="Module">analysis.convergent-series-metric-abelian-groups</a>
+<a id="298" class="Keyword">open</a> <a id="303" class="Keyword">import</a> <a id="310" href="analysis.series-complete-metric-abelian-groups.html" class="Module">analysis.series-complete-metric-abelian-groups</a>
+
+<a id="358" class="Keyword">open</a> <a id="363" class="Keyword">import</a> <a id="370" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="402" class="Keyword">open</a> <a id="407" class="Keyword">import</a> <a id="414" href="foundation.inhabited-types.html" class="Module">foundation.inhabited-types</a>
+<a id="441" class="Keyword">open</a> <a id="446" class="Keyword">import</a> <a id="453" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="477" class="Keyword">open</a> <a id="482" class="Keyword">import</a> <a id="489" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="509" class="Keyword">open</a> <a id="514" class="Keyword">import</a> <a id="521" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="549" class="Keyword">open</a> <a id="554" class="Keyword">import</a> <a id="561" href="metric-spaces.cauchy-sequences-complete-metric-spaces.html" class="Module">metric-spaces.cauchy-sequences-complete-metric-spaces</a>
+<a id="615" class="Keyword">open</a> <a id="620" class="Keyword">import</a> <a id="627" href="metric-spaces.cauchy-sequences-metric-spaces.html" class="Module">metric-spaces.cauchy-sequences-metric-spaces</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <a href="analysis.series-metric-abelian-groups.html">series</a>
+<a href="analysis.convergent-series-metric-abelian-groups.html">converges</a> in a
+<a href="analysis.complete-metric-abelian-groups.html">complete metric abelian group</a> if
+its partial sums form a
+<a href="metric-spaces.cauchy-sequences-metric-spaces.html">Cauchy sequence</a>.</p>
+<p>A slightly modified converse is also true: if a series converges, there
+<a href="foundation.existential-quantification.html">exists</a> a modulus making it a Cauchy
+sequence.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="1179" class="Keyword">module</a> <a id="1186" href="analysis.convergent-series-complete-metric-abelian-groups.html#1186" class="Module">_</a>
+  <a id="1190" class="Symbol">{</a><a id="1191" href="analysis.convergent-series-complete-metric-abelian-groups.html#1191" class="Bound">l1</a> <a id="1194" href="analysis.convergent-series-complete-metric-abelian-groups.html#1194" class="Bound">l2</a> <a id="1197" class="Symbol">:</a> <a id="1199" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1204" class="Symbol">}</a>
+  <a id="1208" class="Symbol">(</a><a id="1209" href="analysis.convergent-series-complete-metric-abelian-groups.html#1209" class="Bound">G</a> <a id="1211" class="Symbol">:</a> <a id="1213" href="analysis.complete-metric-abelian-groups.html#1058" class="Function">Complete-Metric-Ab</a> <a id="1232" href="analysis.convergent-series-complete-metric-abelian-groups.html#1191" class="Bound">l1</a> <a id="1235" href="analysis.convergent-series-complete-metric-abelian-groups.html#1194" class="Bound">l2</a><a id="1237" class="Symbol">)</a>
+  <a id="1241" class="Symbol">(</a><a id="1242" href="analysis.convergent-series-complete-metric-abelian-groups.html#1242" class="Bound">σ</a> <a id="1244" class="Symbol">:</a> <a id="1246" href="analysis.series-complete-metric-abelian-groups.html#678" class="Function">series-Complete-Metric-Ab</a> <a id="1272" href="analysis.convergent-series-complete-metric-abelian-groups.html#1209" class="Bound">G</a><a id="1273" class="Symbol">)</a>
+  <a id="1277" class="Keyword">where</a>
+
+  <a id="1286" href="analysis.convergent-series-complete-metric-abelian-groups.html#1286" class="Function">is-sum-prop-series-Complete-Metric-Ab</a> <a id="1324" class="Symbol">:</a> <a id="1326" href="analysis.complete-metric-abelian-groups.html#1701" class="Function">type-Complete-Metric-Ab</a> <a id="1350" href="analysis.convergent-series-complete-metric-abelian-groups.html#1209" class="Bound">G</a> <a id="1352" class="Symbol">→</a> <a id="1354" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1359" href="analysis.convergent-series-complete-metric-abelian-groups.html#1194" class="Bound">l2</a>
+  <a id="1364" href="analysis.convergent-series-complete-metric-abelian-groups.html#1286" class="Function">is-sum-prop-series-Complete-Metric-Ab</a> <a id="1402" class="Symbol">=</a> <a id="1404" href="analysis.convergent-series-metric-abelian-groups.html#1726" class="Function">is-sum-prop-series-Metric-Ab</a> <a id="1433" href="analysis.convergent-series-complete-metric-abelian-groups.html#1242" class="Bound">σ</a>
+
+  <a id="1438" href="analysis.convergent-series-complete-metric-abelian-groups.html#1438" class="Function">is-sum-series-Complete-Metric-Ab</a> <a id="1471" class="Symbol">:</a> <a id="1473" href="analysis.complete-metric-abelian-groups.html#1701" class="Function">type-Complete-Metric-Ab</a> <a id="1497" href="analysis.convergent-series-complete-metric-abelian-groups.html#1209" class="Bound">G</a> <a id="1499" class="Symbol">→</a> <a id="1501" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1504" href="analysis.convergent-series-complete-metric-abelian-groups.html#1194" class="Bound">l2</a>
+  <a id="1509" href="analysis.convergent-series-complete-metric-abelian-groups.html#1438" class="Function">is-sum-series-Complete-Metric-Ab</a> <a id="1542" class="Symbol">=</a> <a id="1544" href="analysis.convergent-series-metric-abelian-groups.html#1934" class="Function">is-sum-series-Metric-Ab</a> <a id="1568" href="analysis.convergent-series-complete-metric-abelian-groups.html#1242" class="Bound">σ</a>
+
+  <a id="1573" href="analysis.convergent-series-complete-metric-abelian-groups.html#1573" class="Function">is-convergent-prop-series-Complete-Metric-Ab</a> <a id="1618" class="Symbol">:</a> <a id="1620" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1625" class="Symbol">(</a><a id="1626" href="analysis.convergent-series-complete-metric-abelian-groups.html#1191" class="Bound">l1</a> <a id="1629" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1631" href="analysis.convergent-series-complete-metric-abelian-groups.html#1194" class="Bound">l2</a><a id="1633" class="Symbol">)</a>
+  <a id="1637" href="analysis.convergent-series-complete-metric-abelian-groups.html#1573" class="Function">is-convergent-prop-series-Complete-Metric-Ab</a> <a id="1682" class="Symbol">=</a>
+    <a id="1688" href="analysis.convergent-series-metric-abelian-groups.html#2061" class="Function">is-convergent-prop-series-Metric-Ab</a> <a id="1724" href="analysis.convergent-series-complete-metric-abelian-groups.html#1242" class="Bound">σ</a>
+
+  <a id="1729" href="analysis.convergent-series-complete-metric-abelian-groups.html#1729" class="Function">is-convergent-series-Complete-Metric-Ab</a> <a id="1769" class="Symbol">:</a> <a id="1771" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1774" class="Symbol">(</a><a id="1775" href="analysis.convergent-series-complete-metric-abelian-groups.html#1191" class="Bound">l1</a> <a id="1778" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1780" href="analysis.convergent-series-complete-metric-abelian-groups.html#1194" class="Bound">l2</a><a id="1782" class="Symbol">)</a>
+  <a id="1786" href="analysis.convergent-series-complete-metric-abelian-groups.html#1729" class="Function">is-convergent-series-Complete-Metric-Ab</a> <a id="1826" class="Symbol">=</a> <a id="1828" href="analysis.convergent-series-metric-abelian-groups.html#2276" class="Function">is-convergent-series-Metric-Ab</a> <a id="1859" href="analysis.convergent-series-complete-metric-abelian-groups.html#1242" class="Bound">σ</a>
+
+<a id="convergent-series-Complete-Metric-Ab"></a><a id="1862" href="analysis.convergent-series-complete-metric-abelian-groups.html#1862" class="Function">convergent-series-Complete-Metric-Ab</a> <a id="1899" class="Symbol">:</a>
+  <a id="1903" class="Symbol">{</a><a id="1904" href="analysis.convergent-series-complete-metric-abelian-groups.html#1904" class="Bound">l1</a> <a id="1907" href="analysis.convergent-series-complete-metric-abelian-groups.html#1907" class="Bound">l2</a> <a id="1910" class="Symbol">:</a> <a id="1912" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1917" class="Symbol">}</a> <a id="1919" class="Symbol">(</a><a id="1920" href="analysis.convergent-series-complete-metric-abelian-groups.html#1920" class="Bound">G</a> <a id="1922" class="Symbol">:</a> <a id="1924" href="analysis.complete-metric-abelian-groups.html#1058" class="Function">Complete-Metric-Ab</a> <a id="1943" href="analysis.convergent-series-complete-metric-abelian-groups.html#1904" class="Bound">l1</a> <a id="1946" href="analysis.convergent-series-complete-metric-abelian-groups.html#1907" class="Bound">l2</a><a id="1948" class="Symbol">)</a> <a id="1950" class="Symbol">→</a> <a id="1952" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1955" class="Symbol">(</a><a id="1956" href="analysis.convergent-series-complete-metric-abelian-groups.html#1904" class="Bound">l1</a> <a id="1959" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1961" href="analysis.convergent-series-complete-metric-abelian-groups.html#1907" class="Bound">l2</a><a id="1963" class="Symbol">)</a>
+<a id="1965" href="analysis.convergent-series-complete-metric-abelian-groups.html#1862" class="Function">convergent-series-Complete-Metric-Ab</a> <a id="2002" href="analysis.convergent-series-complete-metric-abelian-groups.html#2002" class="Bound">G</a> <a id="2004" class="Symbol">=</a>
+  <a id="2008" href="foundation-core.subtypes.html#1831" class="Function">type-subtype</a> <a id="2021" class="Symbol">(</a><a id="2022" href="analysis.convergent-series-complete-metric-abelian-groups.html#1573" class="Function">is-convergent-prop-series-Complete-Metric-Ab</a> <a id="2067" href="analysis.convergent-series-complete-metric-abelian-groups.html#2002" class="Bound">G</a><a id="2068" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="if-the-partial-sums-of-a-series-form-a-cauchy-sequence-the-series-converges">If the partial sums of a series form a Cauchy sequence, the series converges</h3>
+<pre class="Agda"><a id="2180" class="Keyword">module</a> <a id="2187" href="analysis.convergent-series-complete-metric-abelian-groups.html#2187" class="Module">_</a>
+  <a id="2191" class="Symbol">{</a><a id="2192" href="analysis.convergent-series-complete-metric-abelian-groups.html#2192" class="Bound">l1</a> <a id="2195" href="analysis.convergent-series-complete-metric-abelian-groups.html#2195" class="Bound">l2</a> <a id="2198" class="Symbol">:</a> <a id="2200" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2205" class="Symbol">}</a>
+  <a id="2209" class="Symbol">(</a><a id="2210" href="analysis.convergent-series-complete-metric-abelian-groups.html#2210" class="Bound">G</a> <a id="2212" class="Symbol">:</a> <a id="2214" href="analysis.complete-metric-abelian-groups.html#1058" class="Function">Complete-Metric-Ab</a> <a id="2233" href="analysis.convergent-series-complete-metric-abelian-groups.html#2192" class="Bound">l1</a> <a id="2236" href="analysis.convergent-series-complete-metric-abelian-groups.html#2195" class="Bound">l2</a><a id="2238" class="Symbol">)</a>
+  <a id="2242" class="Symbol">(</a><a id="2243" href="analysis.convergent-series-complete-metric-abelian-groups.html#2243" class="Bound">σ</a> <a id="2245" class="Symbol">:</a> <a id="2247" href="analysis.series-complete-metric-abelian-groups.html#678" class="Function">series-Complete-Metric-Ab</a> <a id="2273" href="analysis.convergent-series-complete-metric-abelian-groups.html#2210" class="Bound">G</a><a id="2274" class="Symbol">)</a>
+  <a id="2278" class="Keyword">where</a>
+
+  <a id="2287" href="analysis.convergent-series-complete-metric-abelian-groups.html#2287" class="Function">is-convergent-series-is-cauchy-sequence-partial-sum-series-Complete-Metric-Ab</a> <a id="2365" class="Symbol">:</a>
+    <a id="2371" href="metric-spaces.cauchy-sequences-metric-spaces.html#1963" class="Function">is-cauchy-sequence-Metric-Space</a>
+      <a id="2409" class="Symbol">(</a> <a id="2411" href="analysis.complete-metric-abelian-groups.html#1387" class="Function">metric-space-Complete-Metric-Ab</a> <a id="2443" href="analysis.convergent-series-complete-metric-abelian-groups.html#2210" class="Bound">G</a><a id="2444" class="Symbol">)</a>
+      <a id="2452" class="Symbol">(</a> <a id="2454" href="analysis.series-complete-metric-abelian-groups.html#1122" class="Function">partial-sum-series-Complete-Metric-Ab</a> <a id="2492" href="analysis.convergent-series-complete-metric-abelian-groups.html#2210" class="Bound">G</a> <a id="2494" href="analysis.convergent-series-complete-metric-abelian-groups.html#2243" class="Bound">σ</a><a id="2495" class="Symbol">)</a> <a id="2497" class="Symbol">→</a>
+    <a id="2503" href="analysis.convergent-series-complete-metric-abelian-groups.html#1729" class="Function">is-convergent-series-Complete-Metric-Ab</a> <a id="2543" href="analysis.convergent-series-complete-metric-abelian-groups.html#2210" class="Bound">G</a> <a id="2545" href="analysis.convergent-series-complete-metric-abelian-groups.html#2243" class="Bound">σ</a>
+  <a id="2549" href="analysis.convergent-series-complete-metric-abelian-groups.html#2287" class="Function">is-convergent-series-is-cauchy-sequence-partial-sum-series-Complete-Metric-Ab</a>
+    <a id="2631" href="analysis.convergent-series-complete-metric-abelian-groups.html#2631" class="Bound">H</a> <a id="2633" class="Symbol">=</a>
+    <a id="2639" href="metric-spaces.cauchy-sequences-complete-metric-spaces.html#2183" class="Function">has-limit-cauchy-sequence-Complete-Metric-Space</a>
+      <a id="2693" class="Symbol">(</a> <a id="2695" href="analysis.complete-metric-abelian-groups.html#1535" class="Function">complete-metric-space-Complete-Metric-Ab</a> <a id="2736" href="analysis.convergent-series-complete-metric-abelian-groups.html#2210" class="Bound">G</a><a id="2737" class="Symbol">)</a>
+      <a id="2745" class="Symbol">(</a> <a id="2747" href="analysis.series-complete-metric-abelian-groups.html#1122" class="Function">partial-sum-series-Complete-Metric-Ab</a> <a id="2785" href="analysis.convergent-series-complete-metric-abelian-groups.html#2210" class="Bound">G</a> <a id="2787" href="analysis.convergent-series-complete-metric-abelian-groups.html#2243" class="Bound">σ</a> <a id="2789" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2791" href="analysis.convergent-series-complete-metric-abelian-groups.html#2631" class="Bound">H</a><a id="2792" class="Symbol">)</a>
+</pre>
+<h3 id="if-a-series-converges-its-partial-sums-are-a-cauchy-sequence">If a series converges, its partial sums are a Cauchy sequence</h3>
+<pre class="Agda"><a id="2874" class="Keyword">module</a> <a id="2881" href="analysis.convergent-series-complete-metric-abelian-groups.html#2881" class="Module">_</a>
+  <a id="2885" class="Symbol">{</a><a id="2886" href="analysis.convergent-series-complete-metric-abelian-groups.html#2886" class="Bound">l1</a> <a id="2889" href="analysis.convergent-series-complete-metric-abelian-groups.html#2889" class="Bound">l2</a> <a id="2892" class="Symbol">:</a> <a id="2894" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2899" class="Symbol">}</a>
+  <a id="2903" class="Symbol">(</a><a id="2904" href="analysis.convergent-series-complete-metric-abelian-groups.html#2904" class="Bound">G</a> <a id="2906" class="Symbol">:</a> <a id="2908" href="analysis.complete-metric-abelian-groups.html#1058" class="Function">Complete-Metric-Ab</a> <a id="2927" href="analysis.convergent-series-complete-metric-abelian-groups.html#2886" class="Bound">l1</a> <a id="2930" href="analysis.convergent-series-complete-metric-abelian-groups.html#2889" class="Bound">l2</a><a id="2932" class="Symbol">)</a>
+  <a id="2936" class="Symbol">(</a><a id="2937" href="analysis.convergent-series-complete-metric-abelian-groups.html#2937" class="Bound">σ</a> <a id="2939" class="Symbol">:</a> <a id="2941" href="analysis.series-complete-metric-abelian-groups.html#678" class="Function">series-Complete-Metric-Ab</a> <a id="2967" href="analysis.convergent-series-complete-metric-abelian-groups.html#2904" class="Bound">G</a><a id="2968" class="Symbol">)</a>
+  <a id="2972" class="Keyword">where</a>
+
+  <a id="2981" class="Keyword">abstract</a>
+    <a id="2994" href="analysis.convergent-series-complete-metric-abelian-groups.html#2994" class="Function">is-cauchy-sequence-partial-sum-series-is-convergent-series-Complete-Metric-Ab</a> <a id="3072" class="Symbol">:</a>
+      <a id="3080" href="analysis.convergent-series-complete-metric-abelian-groups.html#1729" class="Function">is-convergent-series-Complete-Metric-Ab</a> <a id="3120" href="analysis.convergent-series-complete-metric-abelian-groups.html#2904" class="Bound">G</a> <a id="3122" href="analysis.convergent-series-complete-metric-abelian-groups.html#2937" class="Bound">σ</a> <a id="3124" class="Symbol">→</a>
+      <a id="3132" href="metric-spaces.cauchy-sequences-metric-spaces.html#1963" class="Function">is-cauchy-sequence-Metric-Space</a>
+        <a id="3172" class="Symbol">(</a> <a id="3174" href="analysis.complete-metric-abelian-groups.html#1387" class="Function">metric-space-Complete-Metric-Ab</a> <a id="3206" href="analysis.convergent-series-complete-metric-abelian-groups.html#2904" class="Bound">G</a><a id="3207" class="Symbol">)</a>
+        <a id="3217" class="Symbol">(</a> <a id="3219" href="analysis.series-complete-metric-abelian-groups.html#1122" class="Function">partial-sum-series-Complete-Metric-Ab</a> <a id="3257" href="analysis.convergent-series-complete-metric-abelian-groups.html#2904" class="Bound">G</a> <a id="3259" href="analysis.convergent-series-complete-metric-abelian-groups.html#2937" class="Bound">σ</a><a id="3260" class="Symbol">)</a>
+    <a id="3266" href="analysis.convergent-series-complete-metric-abelian-groups.html#2994" class="Function">is-cauchy-sequence-partial-sum-series-is-convergent-series-Complete-Metric-Ab</a> <a id="3344" class="Symbol">=</a>
+      <a id="3352" href="metric-spaces.cauchy-sequences-metric-spaces.html#3150" class="Function">is-cauchy-has-limit-sequence-Metric-Space</a>
+        <a id="3402" class="Symbol">(</a> <a id="3404" href="analysis.complete-metric-abelian-groups.html#1387" class="Function">metric-space-Complete-Metric-Ab</a> <a id="3436" href="analysis.convergent-series-complete-metric-abelian-groups.html#2904" class="Bound">G</a><a id="3437" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

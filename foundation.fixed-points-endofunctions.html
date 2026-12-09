@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed points of endofunctions</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="fixed-points-of-endofunctions">Fixed points of endofunctions</h1>
+<pre class="Agda"><a id="42" class="Keyword">module</a> <a id="49" href="foundation.fixed-points-endofunctions.html" class="Module">foundation.fixed-points-endofunctions</a> <a id="87" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="143" class="Keyword">open</a> <a id="148" class="Keyword">import</a> <a id="155" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="187" class="Keyword">open</a> <a id="192" class="Keyword">import</a> <a id="199" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="227" class="Keyword">open</a> <a id="232" class="Keyword">import</a> <a id="239" href="foundation-core.identity-types.html" class="Module">foundation-core.identity-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>Given an <a href="foundation-core.endomorphisms.html">endofunction</a> <code>f : A → A</code>, the type
+of <strong>fixed points</strong> is the type of elements <code>x : A</code> such that
+<code>f x ＝ x</code>.</p>
+<h2 id="definitions">Definitions</h2>
+<pre class="Agda"><a id="485" class="Keyword">module</a> <a id="492" href="foundation.fixed-points-endofunctions.html#492" class="Module">_</a>
+  <a id="496" class="Symbol">{</a><a id="497" href="foundation.fixed-points-endofunctions.html#497" class="Bound">l</a> <a id="499" class="Symbol">:</a> <a id="501" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="506" class="Symbol">}</a> <a id="508" class="Symbol">{</a><a id="509" href="foundation.fixed-points-endofunctions.html#509" class="Bound">A</a> <a id="511" class="Symbol">:</a> <a id="513" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="516" href="foundation.fixed-points-endofunctions.html#497" class="Bound">l</a><a id="517" class="Symbol">}</a> <a id="519" class="Symbol">(</a><a id="520" href="foundation.fixed-points-endofunctions.html#520" class="Bound">f</a> <a id="522" class="Symbol">:</a> <a id="524" href="foundation.fixed-points-endofunctions.html#509" class="Bound">A</a> <a id="526" class="Symbol">→</a> <a id="528" href="foundation.fixed-points-endofunctions.html#509" class="Bound">A</a><a id="529" class="Symbol">)</a>
+  <a id="533" class="Keyword">where</a>
+
+  <a id="542" href="foundation.fixed-points-endofunctions.html#542" class="Function">fixed-point</a> <a id="554" class="Symbol">:</a> <a id="556" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="559" href="foundation.fixed-points-endofunctions.html#497" class="Bound">l</a>
+  <a id="563" href="foundation.fixed-points-endofunctions.html#542" class="Function">fixed-point</a> <a id="575" class="Symbol">=</a> <a id="577" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="579" href="foundation.fixed-points-endofunctions.html#509" class="Bound">A</a> <a id="581" class="Symbol">(λ</a> <a id="584" href="foundation.fixed-points-endofunctions.html#584" class="Bound">x</a> <a id="586" class="Symbol">→</a> <a id="588" href="foundation.fixed-points-endofunctions.html#520" class="Bound">f</a> <a id="590" href="foundation.fixed-points-endofunctions.html#584" class="Bound">x</a> <a id="592" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="594" href="foundation.fixed-points-endofunctions.html#584" class="Bound">x</a><a id="595" class="Symbol">)</a>
+
+  <a id="600" href="foundation.fixed-points-endofunctions.html#600" class="Function">fixed-point&#39;</a> <a id="613" class="Symbol">:</a> <a id="615" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="618" href="foundation.fixed-points-endofunctions.html#497" class="Bound">l</a>
+  <a id="622" href="foundation.fixed-points-endofunctions.html#600" class="Function">fixed-point&#39;</a> <a id="635" class="Symbol">=</a> <a id="637" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="639" href="foundation.fixed-points-endofunctions.html#509" class="Bound">A</a> <a id="641" class="Symbol">(λ</a> <a id="644" href="foundation.fixed-points-endofunctions.html#644" class="Bound">x</a> <a id="646" class="Symbol">→</a> <a id="648" href="foundation.fixed-points-endofunctions.html#644" class="Bound">x</a> <a id="650" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="652" href="foundation.fixed-points-endofunctions.html#520" class="Bound">f</a> <a id="654" href="foundation.fixed-points-endofunctions.html#644" class="Bound">x</a><a id="655" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dependent products of monoids</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="dependent-products-of-monoids">Dependent products of monoids</h1>
+<pre class="Agda"><a id="42" class="Keyword">module</a> <a id="49" href="group-theory.dependent-products-monoids.html" class="Module">group-theory.dependent-products-monoids</a> <a id="89" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="145" class="Keyword">open</a> <a id="150" class="Keyword">import</a> <a id="157" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="189" class="Keyword">open</a> <a id="194" class="Keyword">import</a> <a id="201" href="foundation.function-extensionality.html" class="Module">foundation.function-extensionality</a>
+<a id="236" class="Keyword">open</a> <a id="241" class="Keyword">import</a> <a id="248" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="274" class="Keyword">open</a> <a id="279" class="Keyword">import</a> <a id="286" href="foundation.sets.html" class="Module">foundation.sets</a>
+<a id="302" class="Keyword">open</a> <a id="307" class="Keyword">import</a> <a id="314" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="342" class="Keyword">open</a> <a id="347" class="Keyword">import</a> <a id="354" href="group-theory.dependent-products-semigroups.html" class="Module">group-theory.dependent-products-semigroups</a>
+<a id="397" class="Keyword">open</a> <a id="402" class="Keyword">import</a> <a id="409" href="group-theory.monoids.html" class="Module">group-theory.monoids</a>
+<a id="430" class="Keyword">open</a> <a id="435" class="Keyword">import</a> <a id="442" href="group-theory.semigroups.html" class="Module">group-theory.semigroups</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>Given a family of monoids <code>Mᵢ</code> indexed by <code>i : I</code>, the dependent product
+<code>Π(i : I), Mᵢ</code> is a monoid consisting of dependent functions taking <code>i : I</code> to
+an element of the underlying type of <code>Mᵢ</code>. The multiplicative operation and the
+unit are given pointwise.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="774" class="Keyword">module</a> <a id="781" href="group-theory.dependent-products-monoids.html#781" class="Module">_</a>
+  <a id="785" class="Symbol">{</a><a id="786" href="group-theory.dependent-products-monoids.html#786" class="Bound">l1</a> <a id="789" href="group-theory.dependent-products-monoids.html#789" class="Bound">l2</a> <a id="792" class="Symbol">:</a> <a id="794" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="799" class="Symbol">}</a> <a id="801" class="Symbol">(</a><a id="802" href="group-theory.dependent-products-monoids.html#802" class="Bound">I</a> <a id="804" class="Symbol">:</a> <a id="806" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="809" href="group-theory.dependent-products-monoids.html#786" class="Bound">l1</a><a id="811" class="Symbol">)</a> <a id="813" class="Symbol">(</a><a id="814" href="group-theory.dependent-products-monoids.html#814" class="Bound">M</a> <a id="816" class="Symbol">:</a> <a id="818" href="group-theory.dependent-products-monoids.html#802" class="Bound">I</a> <a id="820" class="Symbol">→</a> <a id="822" href="group-theory.monoids.html#890" class="Function">Monoid</a> <a id="829" href="group-theory.dependent-products-monoids.html#789" class="Bound">l2</a><a id="831" class="Symbol">)</a>
+  <a id="835" class="Keyword">where</a>
+
+  <a id="844" href="group-theory.dependent-products-monoids.html#844" class="Function">semigroup-Π-Monoid</a> <a id="863" class="Symbol">:</a> <a id="865" href="group-theory.semigroups.html#878" class="Function">Semigroup</a> <a id="875" class="Symbol">(</a><a id="876" href="group-theory.dependent-products-monoids.html#786" class="Bound">l1</a> <a id="879" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="881" href="group-theory.dependent-products-monoids.html#789" class="Bound">l2</a><a id="883" class="Symbol">)</a>
+  <a id="887" href="group-theory.dependent-products-monoids.html#844" class="Function">semigroup-Π-Monoid</a> <a id="906" class="Symbol">=</a> <a id="908" href="group-theory.dependent-products-semigroups.html#1539" class="Function">Π-Semigroup</a> <a id="920" href="group-theory.dependent-products-monoids.html#802" class="Bound">I</a> <a id="922" class="Symbol">(λ</a> <a id="925" href="group-theory.dependent-products-monoids.html#925" class="Bound">i</a> <a id="927" class="Symbol">→</a> <a id="929" href="group-theory.monoids.html#1024" class="Function">semigroup-Monoid</a> <a id="946" class="Symbol">(</a><a id="947" href="group-theory.dependent-products-monoids.html#814" class="Bound">M</a> <a id="949" href="group-theory.dependent-products-monoids.html#925" class="Bound">i</a><a id="950" class="Symbol">))</a>
+
+  <a id="956" href="group-theory.dependent-products-monoids.html#956" class="Function">set-Π-Monoid</a> <a id="969" class="Symbol">:</a> <a id="971" href="foundation-core.sets.html#883" class="Function">Set</a> <a id="975" class="Symbol">(</a><a id="976" href="group-theory.dependent-products-monoids.html#786" class="Bound">l1</a> <a id="979" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="981" href="group-theory.dependent-products-monoids.html#789" class="Bound">l2</a><a id="983" class="Symbol">)</a>
+  <a id="987" href="group-theory.dependent-products-monoids.html#956" class="Function">set-Π-Monoid</a> <a id="1000" class="Symbol">=</a> <a id="1002" href="group-theory.semigroups.html#1019" class="Function">set-Semigroup</a> <a id="1016" href="group-theory.dependent-products-monoids.html#844" class="Function">semigroup-Π-Monoid</a>
+
+  <a id="1038" href="group-theory.dependent-products-monoids.html#1038" class="Function">type-Π-Monoid</a> <a id="1052" class="Symbol">:</a> <a id="1054" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1057" class="Symbol">(</a><a id="1058" href="group-theory.dependent-products-monoids.html#786" class="Bound">l1</a> <a id="1061" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1063" href="group-theory.dependent-products-monoids.html#789" class="Bound">l2</a><a id="1065" class="Symbol">)</a>
+  <a id="1069" href="group-theory.dependent-products-monoids.html#1038" class="Function">type-Π-Monoid</a> <a id="1083" class="Symbol">=</a> <a id="1085" href="group-theory.semigroups.html#1068" class="Function">type-Semigroup</a> <a id="1100" href="group-theory.dependent-products-monoids.html#844" class="Function">semigroup-Π-Monoid</a>
+
+  <a id="1122" href="group-theory.dependent-products-monoids.html#1122" class="Function">mul-Π-Monoid</a> <a id="1135" class="Symbol">:</a> <a id="1137" class="Symbol">(</a><a id="1138" href="group-theory.dependent-products-monoids.html#1138" class="Bound">f</a> <a id="1140" href="group-theory.dependent-products-monoids.html#1140" class="Bound">g</a> <a id="1142" class="Symbol">:</a> <a id="1144" href="group-theory.dependent-products-monoids.html#1038" class="Function">type-Π-Monoid</a><a id="1157" class="Symbol">)</a> <a id="1159" class="Symbol">→</a> <a id="1161" href="group-theory.dependent-products-monoids.html#1038" class="Function">type-Π-Monoid</a>
+  <a id="1177" href="group-theory.dependent-products-monoids.html#1122" class="Function">mul-Π-Monoid</a> <a id="1190" class="Symbol">=</a> <a id="1192" href="group-theory.semigroups.html#1350" class="Function">mul-Semigroup</a> <a id="1206" href="group-theory.dependent-products-monoids.html#844" class="Function">semigroup-Π-Monoid</a>
+
+  <a id="1228" href="group-theory.dependent-products-monoids.html#1228" class="Function">associative-mul-Π-Monoid</a> <a id="1253" class="Symbol">:</a>
+    <a id="1259" class="Symbol">(</a><a id="1260" href="group-theory.dependent-products-monoids.html#1260" class="Bound">f</a> <a id="1262" href="group-theory.dependent-products-monoids.html#1262" class="Bound">g</a> <a id="1264" href="group-theory.dependent-products-monoids.html#1264" class="Bound">h</a> <a id="1266" class="Symbol">:</a> <a id="1268" href="group-theory.dependent-products-monoids.html#1038" class="Function">type-Π-Monoid</a><a id="1281" class="Symbol">)</a> <a id="1283" class="Symbol">→</a>
+    <a id="1289" href="group-theory.dependent-products-monoids.html#1122" class="Function">mul-Π-Monoid</a> <a id="1302" class="Symbol">(</a><a id="1303" href="group-theory.dependent-products-monoids.html#1122" class="Function">mul-Π-Monoid</a> <a id="1316" href="group-theory.dependent-products-monoids.html#1260" class="Bound">f</a> <a id="1318" href="group-theory.dependent-products-monoids.html#1262" class="Bound">g</a><a id="1319" class="Symbol">)</a> <a id="1321" href="group-theory.dependent-products-monoids.html#1264" class="Bound">h</a> <a id="1323" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+    <a id="1329" href="group-theory.dependent-products-monoids.html#1122" class="Function">mul-Π-Monoid</a> <a id="1342" href="group-theory.dependent-products-monoids.html#1260" class="Bound">f</a> <a id="1344" class="Symbol">(</a><a id="1345" href="group-theory.dependent-products-monoids.html#1122" class="Function">mul-Π-Monoid</a> <a id="1358" href="group-theory.dependent-products-monoids.html#1262" class="Bound">g</a> <a id="1360" href="group-theory.dependent-products-monoids.html#1264" class="Bound">h</a><a id="1361" class="Symbol">)</a>
+  <a id="1365" href="group-theory.dependent-products-monoids.html#1228" class="Function">associative-mul-Π-Monoid</a> <a id="1390" class="Symbol">=</a>
+    <a id="1396" href="group-theory.semigroups.html#1752" class="Function">associative-mul-Semigroup</a> <a id="1422" href="group-theory.dependent-products-monoids.html#844" class="Function">semigroup-Π-Monoid</a>
+
+  <a id="1444" href="group-theory.dependent-products-monoids.html#1444" class="Function">unit-Π-Monoid</a> <a id="1458" class="Symbol">:</a> <a id="1460" href="group-theory.dependent-products-monoids.html#1038" class="Function">type-Π-Monoid</a>
+  <a id="1476" href="group-theory.dependent-products-monoids.html#1444" class="Function">unit-Π-Monoid</a> <a id="1490" href="group-theory.dependent-products-monoids.html#1490" class="Bound">i</a> <a id="1492" class="Symbol">=</a> <a id="1494" href="group-theory.monoids.html#2027" class="Function">unit-Monoid</a> <a id="1506" class="Symbol">(</a><a id="1507" href="group-theory.dependent-products-monoids.html#814" class="Bound">M</a> <a id="1509" href="group-theory.dependent-products-monoids.html#1490" class="Bound">i</a><a id="1510" class="Symbol">)</a>
+
+  <a id="1515" href="group-theory.dependent-products-monoids.html#1515" class="Function">left-unit-law-mul-Π-Monoid</a> <a id="1542" class="Symbol">:</a>
+    <a id="1548" class="Symbol">(</a><a id="1549" href="group-theory.dependent-products-monoids.html#1549" class="Bound">f</a> <a id="1551" class="Symbol">:</a> <a id="1553" href="group-theory.dependent-products-monoids.html#1038" class="Function">type-Π-Monoid</a><a id="1566" class="Symbol">)</a> <a id="1568" class="Symbol">→</a> <a id="1570" href="group-theory.dependent-products-monoids.html#1122" class="Function">mul-Π-Monoid</a> <a id="1583" href="group-theory.dependent-products-monoids.html#1444" class="Function">unit-Π-Monoid</a> <a id="1597" href="group-theory.dependent-products-monoids.html#1549" class="Bound">f</a> <a id="1599" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1601" href="group-theory.dependent-products-monoids.html#1549" class="Bound">f</a>
+  <a id="1605" href="group-theory.dependent-products-monoids.html#1515" class="Function">left-unit-law-mul-Π-Monoid</a> <a id="1632" href="group-theory.dependent-products-monoids.html#1632" class="Bound">f</a> <a id="1634" class="Symbol">=</a>
+    <a id="1640" href="foundation.function-extensionality.html#2346" class="Postulate">eq-htpy</a> <a id="1648" class="Symbol">(λ</a> <a id="1651" href="group-theory.dependent-products-monoids.html#1651" class="Bound">i</a> <a id="1653" class="Symbol">→</a> <a id="1655" href="group-theory.monoids.html#2273" class="Function">left-unit-law-mul-Monoid</a> <a id="1680" class="Symbol">(</a><a id="1681" href="group-theory.dependent-products-monoids.html#814" class="Bound">M</a> <a id="1683" href="group-theory.dependent-products-monoids.html#1651" class="Bound">i</a><a id="1684" class="Symbol">)</a> <a id="1686" class="Symbol">(</a><a id="1687" href="group-theory.dependent-products-monoids.html#1632" class="Bound">f</a> <a id="1689" href="group-theory.dependent-products-monoids.html#1651" class="Bound">i</a><a id="1690" class="Symbol">))</a>
+
+  <a id="1696" href="group-theory.dependent-products-monoids.html#1696" class="Function">right-unit-law-mul-Π-Monoid</a> <a id="1724" class="Symbol">:</a>
+    <a id="1730" class="Symbol">(</a><a id="1731" href="group-theory.dependent-products-monoids.html#1731" class="Bound">f</a> <a id="1733" class="Symbol">:</a> <a id="1735" href="group-theory.dependent-products-monoids.html#1038" class="Function">type-Π-Monoid</a><a id="1748" class="Symbol">)</a> <a id="1750" class="Symbol">→</a> <a id="1752" href="group-theory.dependent-products-monoids.html#1122" class="Function">mul-Π-Monoid</a> <a id="1765" href="group-theory.dependent-products-monoids.html#1731" class="Bound">f</a> <a id="1767" href="group-theory.dependent-products-monoids.html#1444" class="Function">unit-Π-Monoid</a> <a id="1781" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1783" href="group-theory.dependent-products-monoids.html#1731" class="Bound">f</a>
+  <a id="1787" href="group-theory.dependent-products-monoids.html#1696" class="Function">right-unit-law-mul-Π-Monoid</a> <a id="1815" href="group-theory.dependent-products-monoids.html#1815" class="Bound">f</a> <a id="1817" class="Symbol">=</a>
+    <a id="1823" href="foundation.function-extensionality.html#2346" class="Postulate">eq-htpy</a> <a id="1831" class="Symbol">(λ</a> <a id="1834" href="group-theory.dependent-products-monoids.html#1834" class="Bound">i</a> <a id="1836" class="Symbol">→</a> <a id="1838" href="group-theory.monoids.html#2407" class="Function">right-unit-law-mul-Monoid</a> <a id="1864" class="Symbol">(</a><a id="1865" href="group-theory.dependent-products-monoids.html#814" class="Bound">M</a> <a id="1867" href="group-theory.dependent-products-monoids.html#1834" class="Bound">i</a><a id="1868" class="Symbol">)</a> <a id="1870" class="Symbol">(</a><a id="1871" href="group-theory.dependent-products-monoids.html#1815" class="Bound">f</a> <a id="1873" href="group-theory.dependent-products-monoids.html#1834" class="Bound">i</a><a id="1874" class="Symbol">))</a>
+
+  <a id="1880" href="group-theory.dependent-products-monoids.html#1880" class="Function">is-unital-Π-Monoid</a> <a id="1899" class="Symbol">:</a> <a id="1901" href="group-theory.monoids.html#780" class="Function">is-unital-Semigroup</a> <a id="1921" href="group-theory.dependent-products-monoids.html#844" class="Function">semigroup-Π-Monoid</a>
+  <a id="1942" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1946" href="group-theory.dependent-products-monoids.html#1880" class="Function">is-unital-Π-Monoid</a> <a id="1965" class="Symbol">=</a> <a id="1967" href="group-theory.dependent-products-monoids.html#1444" class="Function">unit-Π-Monoid</a>
+  <a id="1983" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1987" class="Symbol">(</a><a id="1988" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1992" href="group-theory.dependent-products-monoids.html#1880" class="Function">is-unital-Π-Monoid</a><a id="2010" class="Symbol">)</a> <a id="2012" class="Symbol">=</a> <a id="2014" href="group-theory.dependent-products-monoids.html#1515" class="Function">left-unit-law-mul-Π-Monoid</a>
+  <a id="2043" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2047" class="Symbol">(</a><a id="2048" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2052" href="group-theory.dependent-products-monoids.html#1880" class="Function">is-unital-Π-Monoid</a><a id="2070" class="Symbol">)</a> <a id="2072" class="Symbol">=</a> <a id="2074" href="group-theory.dependent-products-monoids.html#1696" class="Function">right-unit-law-mul-Π-Monoid</a>
+
+  <a id="2105" href="group-theory.dependent-products-monoids.html#2105" class="Function">Π-Monoid</a> <a id="2114" class="Symbol">:</a> <a id="2116" href="group-theory.monoids.html#890" class="Function">Monoid</a> <a id="2123" class="Symbol">(</a><a id="2124" href="group-theory.dependent-products-monoids.html#786" class="Bound">l1</a> <a id="2127" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2129" href="group-theory.dependent-products-monoids.html#789" class="Bound">l2</a><a id="2131" class="Symbol">)</a>
+  <a id="2135" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2139" href="group-theory.dependent-products-monoids.html#2105" class="Function">Π-Monoid</a> <a id="2148" class="Symbol">=</a> <a id="2150" href="group-theory.dependent-products-monoids.html#844" class="Function">semigroup-Π-Monoid</a>
+  <a id="2171" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2175" href="group-theory.dependent-products-monoids.html#2105" class="Function">Π-Monoid</a> <a id="2184" class="Symbol">=</a> <a id="2186" href="group-theory.dependent-products-monoids.html#1880" class="Function">is-unital-Π-Monoid</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

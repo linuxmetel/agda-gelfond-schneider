@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rational Cauchy approximations</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="rational-cauchy-approximations">Rational Cauchy approximations</h1>
+<pre class="Agda"><a id="43" class="Keyword">module</a> <a id="50" href="metric-spaces.rational-cauchy-approximations.html" class="Module">metric-spaces.rational-cauchy-approximations</a> <a id="95" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="151" class="Keyword">open</a> <a id="156" class="Keyword">import</a> <a id="163" href="elementary-number-theory.absolute-value-rational-numbers.html" class="Module">elementary-number-theory.absolute-value-rational-numbers</a>
+<a id="220" class="Keyword">open</a> <a id="225" class="Keyword">import</a> <a id="232" href="elementary-number-theory.addition-positive-rational-numbers.html" class="Module">elementary-number-theory.addition-positive-rational-numbers</a>
+<a id="292" class="Keyword">open</a> <a id="297" class="Keyword">import</a> <a id="304" href="elementary-number-theory.distance-rational-numbers.html" class="Module">elementary-number-theory.distance-rational-numbers</a>
+<a id="355" class="Keyword">open</a> <a id="360" class="Keyword">import</a> <a id="367" href="elementary-number-theory.inequality-rational-numbers.html" class="Module">elementary-number-theory.inequality-rational-numbers</a>
+<a id="420" class="Keyword">open</a> <a id="425" class="Keyword">import</a> <a id="432" href="elementary-number-theory.positive-rational-numbers.html" class="Module">elementary-number-theory.positive-rational-numbers</a>
+<a id="483" class="Keyword">open</a> <a id="488" class="Keyword">import</a> <a id="495" href="elementary-number-theory.rational-numbers.html" class="Module">elementary-number-theory.rational-numbers</a>
+
+<a id="538" class="Keyword">open</a> <a id="543" class="Keyword">import</a> <a id="550" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="582" class="Keyword">open</a> <a id="587" class="Keyword">import</a> <a id="594" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="618" class="Keyword">open</a> <a id="623" class="Keyword">import</a> <a id="630" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="650" class="Keyword">open</a> <a id="655" class="Keyword">import</a> <a id="662" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="690" class="Keyword">open</a> <a id="695" class="Keyword">import</a> <a id="702" href="metric-spaces.cauchy-approximations-metric-spaces.html" class="Module">metric-spaces.cauchy-approximations-metric-spaces</a>
+<a id="752" class="Keyword">open</a> <a id="757" class="Keyword">import</a> <a id="764" href="metric-spaces.complete-metric-spaces.html" class="Module">metric-spaces.complete-metric-spaces</a>
+<a id="801" class="Keyword">open</a> <a id="806" class="Keyword">import</a> <a id="813" href="metric-spaces.convergent-cauchy-approximations-metric-spaces.html" class="Module">metric-spaces.convergent-cauchy-approximations-metric-spaces</a>
+<a id="874" class="Keyword">open</a> <a id="879" class="Keyword">import</a> <a id="886" href="metric-spaces.functoriality-short-maps-cauchy-pseudocompletions-of-metric-spaces.html" class="Module">metric-spaces.functoriality-short-maps-cauchy-pseudocompletions-of-metric-spaces</a>
+<a id="967" class="Keyword">open</a> <a id="972" class="Keyword">import</a> <a id="979" href="metric-spaces.isometries-metric-spaces.html" class="Module">metric-spaces.isometries-metric-spaces</a>
+<a id="1018" class="Keyword">open</a> <a id="1023" class="Keyword">import</a> <a id="1030" href="metric-spaces.limits-of-cauchy-approximations-metric-spaces.html" class="Module">metric-spaces.limits-of-cauchy-approximations-metric-spaces</a>
+<a id="1090" class="Keyword">open</a> <a id="1095" class="Keyword">import</a> <a id="1102" href="metric-spaces.metric-space-of-rational-numbers.html" class="Module">metric-spaces.metric-space-of-rational-numbers</a>
+<a id="1149" class="Keyword">open</a> <a id="1154" class="Keyword">import</a> <a id="1161" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+<a id="1189" class="Keyword">open</a> <a id="1194" class="Keyword">import</a> <a id="1201" href="metric-spaces.short-maps-metric-spaces.html" class="Module">metric-spaces.short-maps-metric-spaces</a>
+
+<a id="1241" class="Keyword">open</a> <a id="1246" class="Keyword">import</a> <a id="1253" href="real-numbers.cauchy-completeness-dedekind-real-numbers.html" class="Module">real-numbers.cauchy-completeness-dedekind-real-numbers</a>
+<a id="1308" class="Keyword">open</a> <a id="1313" class="Keyword">import</a> <a id="1320" href="real-numbers.dedekind-real-numbers.html" class="Module">real-numbers.dedekind-real-numbers</a>
+<a id="1355" class="Keyword">open</a> <a id="1360" class="Keyword">import</a> <a id="1367" href="real-numbers.metric-space-of-real-numbers.html" class="Module">real-numbers.metric-space-of-real-numbers</a>
+<a id="1409" class="Keyword">open</a> <a id="1414" class="Keyword">import</a> <a id="1421" href="real-numbers.rational-real-numbers.html" class="Module">real-numbers.rational-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p><strong>Rational Cauchy approximations</strong> are
+<a href="metric-spaces.cauchy-approximations-metric-spaces.html">Cauchy approximations</a> in
+the
+<a href="metric-spaces.metric-space-of-rational-numbers.html">metric space of rational numbers</a>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-type-of-rational-cauchy-approximations">The type of rational Cauchy approximations</h3>
+<pre class="Agda"><a id="cauchy-approximation-ℚ"></a><a id="1805" href="metric-spaces.rational-cauchy-approximations.html#1805" class="Function">cauchy-approximation-ℚ</a> <a id="1828" class="Symbol">:</a> <a id="1830" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1833" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="1839" href="metric-spaces.rational-cauchy-approximations.html#1805" class="Function">cauchy-approximation-ℚ</a> <a id="1862" class="Symbol">=</a>
+  <a id="1866" href="metric-spaces.cauchy-approximations-metric-spaces.html#2035" class="Function">cauchy-approximation-Metric-Space</a> <a id="1900" href="metric-spaces.metric-space-of-rational-numbers.html#7432" class="Function">metric-space-ℚ</a>
+
+<a id="map-cauchy-approximation-ℚ"></a><a id="1916" href="metric-spaces.rational-cauchy-approximations.html#1916" class="Function">map-cauchy-approximation-ℚ</a> <a id="1943" class="Symbol">:</a> <a id="1945" href="metric-spaces.rational-cauchy-approximations.html#1805" class="Function">cauchy-approximation-ℚ</a> <a id="1968" class="Symbol">→</a> <a id="1970" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a> <a id="1973" class="Symbol">→</a> <a id="1975" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a>
+<a id="1977" href="metric-spaces.rational-cauchy-approximations.html#1916" class="Function">map-cauchy-approximation-ℚ</a> <a id="2004" class="Symbol">=</a>
+  <a id="2008" href="metric-spaces.cauchy-approximations-metric-spaces.html#2301" class="Function">map-cauchy-approximation-Metric-Space</a>
+    <a id="2050" href="metric-spaces.metric-space-of-rational-numbers.html#7432" class="Function">metric-space-ℚ</a>
+
+<a id="is-cauchy-map-cauchy-approximation-ℚ"></a><a id="2066" href="metric-spaces.rational-cauchy-approximations.html#2066" class="Function">is-cauchy-map-cauchy-approximation-ℚ</a> <a id="2103" class="Symbol">:</a>
+  <a id="2107" class="Symbol">(</a><a id="2108" href="metric-spaces.rational-cauchy-approximations.html#2108" class="Bound">f</a> <a id="2110" class="Symbol">:</a> <a id="2112" href="metric-spaces.rational-cauchy-approximations.html#1805" class="Function">cauchy-approximation-ℚ</a><a id="2134" class="Symbol">)</a> <a id="2136" class="Symbol">→</a>
+  <a id="2140" href="metric-spaces.cauchy-approximations-metric-spaces.html#1855" class="Function">is-cauchy-approximation-Metric-Space</a>
+    <a id="2181" class="Symbol">(</a> <a id="2183" href="metric-spaces.metric-space-of-rational-numbers.html#7432" class="Function">metric-space-ℚ</a><a id="2197" class="Symbol">)</a>
+    <a id="2203" class="Symbol">(</a> <a id="2205" href="metric-spaces.rational-cauchy-approximations.html#1916" class="Function">map-cauchy-approximation-ℚ</a> <a id="2232" href="metric-spaces.rational-cauchy-approximations.html#2108" class="Bound">f</a><a id="2233" class="Symbol">)</a>
+<a id="2235" href="metric-spaces.rational-cauchy-approximations.html#2066" class="Function">is-cauchy-map-cauchy-approximation-ℚ</a> <a id="2272" class="Symbol">=</a>
+  <a id="2276" href="metric-spaces.cauchy-approximations-metric-spaces.html#2511" class="Function">is-cauchy-approximation-map-cauchy-approximation-Metric-Space</a>
+    <a id="2342" href="metric-spaces.metric-space-of-rational-numbers.html#7432" class="Function">metric-space-ℚ</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-distance-between-two-values-f-ε-and-f-δ-of-a-rational-cauchy-approximation-is-bounded-by-ε-δ">The distance between two values <code>f ε</code> and <code>f δ</code> of a rational Cauchy approximation is bounded by <code>ε + δ</code></h3>
+<pre class="Agda"><a id="bound-dist-map-cauchy-approximation-ℚ"></a><a id="2495" href="metric-spaces.rational-cauchy-approximations.html#2495" class="Function">bound-dist-map-cauchy-approximation-ℚ</a> <a id="2533" class="Symbol">:</a>
+  <a id="2537" class="Symbol">(</a><a id="2538" href="metric-spaces.rational-cauchy-approximations.html#2538" class="Bound">f</a> <a id="2540" class="Symbol">:</a> <a id="2542" href="metric-spaces.rational-cauchy-approximations.html#1805" class="Function">cauchy-approximation-ℚ</a><a id="2564" class="Symbol">)</a> <a id="2566" class="Symbol">→</a>
+  <a id="2570" class="Symbol">(</a><a id="2571" href="metric-spaces.rational-cauchy-approximations.html#2571" class="Bound">ε</a> <a id="2573" href="metric-spaces.rational-cauchy-approximations.html#2573" class="Bound">δ</a> <a id="2575" class="Symbol">:</a> <a id="2577" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a><a id="2579" class="Symbol">)</a> <a id="2581" class="Symbol">→</a>
+  <a id="2585" href="elementary-number-theory.inequality-rational-numbers.html#3021" class="Function">leq-ℚ</a>
+    <a id="2595" class="Symbol">(</a> <a id="2597" href="elementary-number-theory.distance-rational-numbers.html#1835" class="Function">rational-dist-ℚ</a>
+      <a id="2619" class="Symbol">(</a> <a id="2621" href="metric-spaces.rational-cauchy-approximations.html#1916" class="Function">map-cauchy-approximation-ℚ</a> <a id="2648" href="metric-spaces.rational-cauchy-approximations.html#2538" class="Bound">f</a> <a id="2650" href="metric-spaces.rational-cauchy-approximations.html#2571" class="Bound">ε</a><a id="2651" class="Symbol">)</a>
+      <a id="2659" class="Symbol">(</a> <a id="2661" href="metric-spaces.rational-cauchy-approximations.html#1916" class="Function">map-cauchy-approximation-ℚ</a> <a id="2688" href="metric-spaces.rational-cauchy-approximations.html#2538" class="Bound">f</a> <a id="2690" href="metric-spaces.rational-cauchy-approximations.html#2573" class="Bound">δ</a><a id="2691" class="Symbol">))</a>
+    <a id="2698" class="Symbol">(</a> <a id="2700" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a> <a id="2712" class="Symbol">(</a><a id="2713" href="metric-spaces.rational-cauchy-approximations.html#2571" class="Bound">ε</a> <a id="2715" href="elementary-number-theory.addition-positive-rational-numbers.html#3124" class="Function Operator">+ℚ⁺</a> <a id="2719" href="metric-spaces.rational-cauchy-approximations.html#2573" class="Bound">δ</a><a id="2720" class="Symbol">))</a>
+<a id="2723" href="metric-spaces.rational-cauchy-approximations.html#2495" class="Function">bound-dist-map-cauchy-approximation-ℚ</a> <a id="2761" href="metric-spaces.rational-cauchy-approximations.html#2761" class="Bound">f</a> <a id="2763" href="metric-spaces.rational-cauchy-approximations.html#2763" class="Bound">ε</a> <a id="2765" href="metric-spaces.rational-cauchy-approximations.html#2765" class="Bound">δ</a> <a id="2767" class="Symbol">=</a>
+  <a id="2771" href="metric-spaces.metric-space-of-rational-numbers.html#7824" class="Function">leq-dist-neighborhood-ℚ</a>
+    <a id="2799" class="Symbol">(</a> <a id="2801" href="metric-spaces.rational-cauchy-approximations.html#2763" class="Bound">ε</a> <a id="2803" href="elementary-number-theory.addition-positive-rational-numbers.html#3124" class="Function Operator">+ℚ⁺</a> <a id="2807" href="metric-spaces.rational-cauchy-approximations.html#2765" class="Bound">δ</a><a id="2808" class="Symbol">)</a>
+    <a id="2814" class="Symbol">(</a> <a id="2816" href="metric-spaces.rational-cauchy-approximations.html#1916" class="Function">map-cauchy-approximation-ℚ</a> <a id="2843" href="metric-spaces.rational-cauchy-approximations.html#2761" class="Bound">f</a> <a id="2845" href="metric-spaces.rational-cauchy-approximations.html#2763" class="Bound">ε</a><a id="2846" class="Symbol">)</a>
+    <a id="2852" class="Symbol">(</a> <a id="2854" href="metric-spaces.rational-cauchy-approximations.html#1916" class="Function">map-cauchy-approximation-ℚ</a> <a id="2881" href="metric-spaces.rational-cauchy-approximations.html#2761" class="Bound">f</a> <a id="2883" href="metric-spaces.rational-cauchy-approximations.html#2765" class="Bound">δ</a><a id="2884" class="Symbol">)</a>
+    <a id="2890" class="Symbol">(</a> <a id="2892" href="metric-spaces.rational-cauchy-approximations.html#2066" class="Function">is-cauchy-map-cauchy-approximation-ℚ</a> <a id="2929" href="metric-spaces.rational-cauchy-approximations.html#2761" class="Bound">f</a> <a id="2931" href="metric-spaces.rational-cauchy-approximations.html#2763" class="Bound">ε</a> <a id="2933" href="metric-spaces.rational-cauchy-approximations.html#2765" class="Bound">δ</a><a id="2934" class="Symbol">)</a>
+</pre>
+<h3 id="any-rational-cauchy-approximation-has-a-limit-in-the-reals">Any rational Cauchy approximation has a limit in the reals</h3>
+<pre class="Agda"><a id="real-limit-cauchy-approximation-ℚ"></a><a id="3013" href="metric-spaces.rational-cauchy-approximations.html#3013" class="Function">real-limit-cauchy-approximation-ℚ</a> <a id="3047" class="Symbol">:</a> <a id="3049" href="metric-spaces.rational-cauchy-approximations.html#1805" class="Function">cauchy-approximation-ℚ</a> <a id="3072" class="Symbol">→</a> <a id="3074" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="3076" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="3082" href="metric-spaces.rational-cauchy-approximations.html#3013" class="Function">real-limit-cauchy-approximation-ℚ</a> <a id="3116" href="metric-spaces.rational-cauchy-approximations.html#3116" class="Bound">f</a> <a id="3118" class="Symbol">=</a>
+  <a id="3122" href="metric-spaces.complete-metric-spaces.html#5993" class="Function">limit-cauchy-approximation-Complete-Metric-Space</a>
+    <a id="3175" class="Symbol">(</a> <a id="3177" href="real-numbers.cauchy-completeness-dedekind-real-numbers.html#18243" class="Function">complete-metric-space-ℝ</a> <a id="3201" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="3206" class="Symbol">)</a>
+    <a id="3212" class="Symbol">(</a> <a id="3214" href="metric-spaces.functoriality-short-maps-cauchy-pseudocompletions-of-metric-spaces.html#2636" class="Function">map-short-map-cauchy-pseudocompletion-Metric-Space</a>
+      <a id="3271" class="Symbol">(</a> <a id="3273" href="metric-spaces.metric-space-of-rational-numbers.html#7432" class="Function">metric-space-ℚ</a><a id="3287" class="Symbol">)</a>
+      <a id="3295" class="Symbol">(</a> <a id="3297" href="real-numbers.metric-space-of-real-numbers.html#8846" class="Function">metric-space-ℝ</a> <a id="3312" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="3317" class="Symbol">)</a>
+      <a id="3325" class="Symbol">(</a> <a id="3327" href="metric-spaces.isometries-metric-spaces.html#14754" class="Function">short-map-isometry-Metric-Space</a>
+        <a id="3367" class="Symbol">(</a> <a id="3369" href="metric-spaces.metric-space-of-rational-numbers.html#7432" class="Function">metric-space-ℚ</a><a id="3383" class="Symbol">)</a>
+        <a id="3393" class="Symbol">(</a> <a id="3395" href="real-numbers.metric-space-of-real-numbers.html#8846" class="Function">metric-space-ℝ</a> <a id="3410" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="3415" class="Symbol">)</a>
+        <a id="3425" class="Symbol">(</a> <a id="3427" href="real-numbers.metric-space-of-real-numbers.html#13641" class="Function">isometry-real-ℚ</a><a id="3442" class="Symbol">))</a>
+      <a id="3451" class="Symbol">(</a> <a id="3453" href="metric-spaces.rational-cauchy-approximations.html#3116" class="Bound">f</a><a id="3454" class="Symbol">))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

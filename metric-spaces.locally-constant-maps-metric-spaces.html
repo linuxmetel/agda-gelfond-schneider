@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locally constant maps in metric spaces</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="locally-constant-maps-in-metric-spaces">Locally constant maps in metric spaces</h1>
+<pre class="Agda"><a id="51" class="Keyword">module</a> <a id="58" href="metric-spaces.locally-constant-maps-metric-spaces.html" class="Module">metric-spaces.locally-constant-maps-metric-spaces</a> <a id="108" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="164" class="Keyword">open</a> <a id="169" class="Keyword">import</a> <a id="176" href="elementary-number-theory.positive-rational-numbers.html" class="Module">elementary-number-theory.positive-rational-numbers</a>
+
+<a id="228" class="Keyword">open</a> <a id="233" class="Keyword">import</a> <a id="240" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="287" class="Keyword">open</a> <a id="292" class="Keyword">import</a> <a id="299" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="331" class="Keyword">open</a> <a id="336" class="Keyword">import</a> <a id="343" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="386" class="Keyword">open</a> <a id="391" class="Keyword">import</a> <a id="398" href="foundation.equivalence-relations.html" class="Module">foundation.equivalence-relations</a>
+<a id="431" class="Keyword">open</a> <a id="436" class="Keyword">import</a> <a id="443" href="foundation.existential-quantification.html" class="Module">foundation.existential-quantification</a>
+<a id="481" class="Keyword">open</a> <a id="486" class="Keyword">import</a> <a id="493" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="519" class="Keyword">open</a> <a id="524" class="Keyword">import</a> <a id="531" href="foundation.functoriality-propositional-truncation.html" class="Module">foundation.functoriality-propositional-truncation</a>
+<a id="581" class="Keyword">open</a> <a id="586" class="Keyword">import</a> <a id="593" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="630" class="Keyword">open</a> <a id="635" class="Keyword">import</a> <a id="642" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="666" class="Keyword">open</a> <a id="671" class="Keyword">import</a> <a id="678" href="foundation.sets.html" class="Module">foundation.sets</a>
+<a id="694" class="Keyword">open</a> <a id="699" class="Keyword">import</a> <a id="706" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="726" class="Keyword">open</a> <a id="731" class="Keyword">import</a> <a id="738" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="766" class="Keyword">open</a> <a id="771" class="Keyword">import</a> <a id="778" href="metric-spaces.elements-at-bounded-distance-metric-spaces.html" class="Module">metric-spaces.elements-at-bounded-distance-metric-spaces</a>
+<a id="835" class="Keyword">open</a> <a id="840" class="Keyword">import</a> <a id="847" href="metric-spaces.maps-metric-spaces.html" class="Module">metric-spaces.maps-metric-spaces</a>
+<a id="880" class="Keyword">open</a> <a id="885" class="Keyword">import</a> <a id="892" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+<a id="920" class="Keyword">open</a> <a id="925" class="Keyword">import</a> <a id="932" href="metric-spaces.short-maps-metric-spaces.html" class="Module">metric-spaces.short-maps-metric-spaces</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <a href="metric-spaces.maps-metric-spaces.html">map</a> between
+<a href="metric-spaces.metric-spaces.html">metric spaces</a> is
+<strong>locally constant</strong>
+if
+<a href="metric-spaces.elements-at-bounded-distance-metric-spaces.html">elements at bounded distance</a>
+have <a href="foundation.identity-types.html">identical</a> images. All locally constant maps
+are <a href="metric-spaces.short-maps-metric-spaces.html">short</a>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-property-of-being-a-locally-constant-map">The property of being a locally constant map</h3>
+<pre class="Agda"><a id="1525" class="Keyword">module</a> <a id="1532" href="metric-spaces.locally-constant-maps-metric-spaces.html#1532" class="Module">_</a>
+  <a id="1536" class="Symbol">{</a><a id="1537" href="metric-spaces.locally-constant-maps-metric-spaces.html#1537" class="Bound">l1</a> <a id="1540" href="metric-spaces.locally-constant-maps-metric-spaces.html#1540" class="Bound">l2</a> <a id="1543" href="metric-spaces.locally-constant-maps-metric-spaces.html#1543" class="Bound">l1&#39;</a> <a id="1547" href="metric-spaces.locally-constant-maps-metric-spaces.html#1547" class="Bound">l2&#39;</a> <a id="1551" class="Symbol">:</a> <a id="1553" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1558" class="Symbol">}</a> <a id="1560" class="Symbol">(</a><a id="1561" href="metric-spaces.locally-constant-maps-metric-spaces.html#1561" class="Bound">A</a> <a id="1563" class="Symbol">:</a> <a id="1565" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1578" href="metric-spaces.locally-constant-maps-metric-spaces.html#1537" class="Bound">l1</a> <a id="1581" href="metric-spaces.locally-constant-maps-metric-spaces.html#1540" class="Bound">l2</a><a id="1583" class="Symbol">)</a> <a id="1585" class="Symbol">(</a><a id="1586" href="metric-spaces.locally-constant-maps-metric-spaces.html#1586" class="Bound">B</a> <a id="1588" class="Symbol">:</a> <a id="1590" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1603" href="metric-spaces.locally-constant-maps-metric-spaces.html#1543" class="Bound">l1&#39;</a> <a id="1607" href="metric-spaces.locally-constant-maps-metric-spaces.html#1547" class="Bound">l2&#39;</a><a id="1610" class="Symbol">)</a>
+  <a id="1614" class="Symbol">(</a><a id="1615" href="metric-spaces.locally-constant-maps-metric-spaces.html#1615" class="Bound">f</a> <a id="1617" class="Symbol">:</a> <a id="1619" href="metric-spaces.maps-metric-spaces.html#859" class="Function">map-Metric-Space</a> <a id="1636" href="metric-spaces.locally-constant-maps-metric-spaces.html#1561" class="Bound">A</a> <a id="1638" href="metric-spaces.locally-constant-maps-metric-spaces.html#1586" class="Bound">B</a><a id="1639" class="Symbol">)</a>
+  <a id="1643" class="Keyword">where</a>
+
+  <a id="1652" href="metric-spaces.locally-constant-maps-metric-spaces.html#1652" class="Function">is-locally-constant-prop-map-Metric-Space</a> <a id="1694" class="Symbol">:</a> <a id="1696" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1701" class="Symbol">(</a><a id="1702" href="metric-spaces.locally-constant-maps-metric-spaces.html#1537" class="Bound">l1</a> <a id="1705" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1707" href="metric-spaces.locally-constant-maps-metric-spaces.html#1540" class="Bound">l2</a> <a id="1710" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1712" href="metric-spaces.locally-constant-maps-metric-spaces.html#1543" class="Bound">l1&#39;</a><a id="1715" class="Symbol">)</a>
+  <a id="1719" href="metric-spaces.locally-constant-maps-metric-spaces.html#1652" class="Function">is-locally-constant-prop-map-Metric-Space</a> <a id="1761" class="Symbol">=</a>
+    <a id="1767" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a>
+      <a id="1780" class="Symbol">(</a> <a id="1782" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="1800" href="metric-spaces.locally-constant-maps-metric-spaces.html#1561" class="Bound">A</a><a id="1801" class="Symbol">)</a>
+      <a id="1809" class="Symbol">(</a> <a id="1811" class="Symbol">λ</a> <a id="1813" href="metric-spaces.locally-constant-maps-metric-spaces.html#1813" class="Bound">x</a> <a id="1815" class="Symbol">→</a>
+        <a id="1825" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a>
+          <a id="1842" class="Symbol">(</a> <a id="1844" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="1862" href="metric-spaces.locally-constant-maps-metric-spaces.html#1561" class="Bound">A</a><a id="1863" class="Symbol">)</a>
+          <a id="1875" class="Symbol">(</a> <a id="1877" class="Symbol">λ</a> <a id="1879" href="metric-spaces.locally-constant-maps-metric-spaces.html#1879" class="Bound">y</a> <a id="1881" class="Symbol">→</a>
+            <a id="1895" href="metric-spaces.elements-at-bounded-distance-metric-spaces.html#2225" class="Function">bounded-dist-prop-Metric-Space</a> <a id="1926" href="metric-spaces.locally-constant-maps-metric-spaces.html#1561" class="Bound">A</a> <a id="1928" href="metric-spaces.locally-constant-maps-metric-spaces.html#1813" class="Bound">x</a> <a id="1930" href="metric-spaces.locally-constant-maps-metric-spaces.html#1879" class="Bound">y</a> <a id="1932" href="foundation.dependent-products-propositions.html#3251" class="Function Operator">⇒</a>
+            <a id="1946" href="foundation-core.sets.html#1102" class="Function">Id-Prop</a>
+              <a id="1968" class="Symbol">(</a> <a id="1970" href="metric-spaces.metric-spaces.html#11459" class="Function">set-Metric-Space</a> <a id="1987" href="metric-spaces.locally-constant-maps-metric-spaces.html#1586" class="Bound">B</a><a id="1988" class="Symbol">)</a>
+              <a id="2004" class="Symbol">(</a> <a id="2006" href="metric-spaces.locally-constant-maps-metric-spaces.html#1615" class="Bound">f</a> <a id="2008" href="metric-spaces.locally-constant-maps-metric-spaces.html#1813" class="Bound">x</a><a id="2009" class="Symbol">)</a>
+              <a id="2025" class="Symbol">(</a> <a id="2027" href="metric-spaces.locally-constant-maps-metric-spaces.html#1615" class="Bound">f</a> <a id="2029" href="metric-spaces.locally-constant-maps-metric-spaces.html#1879" class="Bound">y</a><a id="2030" class="Symbol">)))</a>
+
+  <a id="2037" href="metric-spaces.locally-constant-maps-metric-spaces.html#2037" class="Function">is-locally-constant-map-Metric-Space</a> <a id="2074" class="Symbol">:</a> <a id="2076" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2079" class="Symbol">(</a><a id="2080" href="metric-spaces.locally-constant-maps-metric-spaces.html#1537" class="Bound">l1</a> <a id="2083" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2085" href="metric-spaces.locally-constant-maps-metric-spaces.html#1540" class="Bound">l2</a> <a id="2088" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2090" href="metric-spaces.locally-constant-maps-metric-spaces.html#1543" class="Bound">l1&#39;</a><a id="2093" class="Symbol">)</a>
+  <a id="2097" href="metric-spaces.locally-constant-maps-metric-spaces.html#2037" class="Function">is-locally-constant-map-Metric-Space</a> <a id="2134" class="Symbol">=</a>
+    <a id="2140" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="2150" href="metric-spaces.locally-constant-maps-metric-spaces.html#1652" class="Function">is-locally-constant-prop-map-Metric-Space</a>
+
+  <a id="2195" class="Keyword">abstract</a>
+    <a id="2208" href="metric-spaces.locally-constant-maps-metric-spaces.html#2208" class="Function">is-prop-is-locally-constant-map-Metric-Space</a> <a id="2253" class="Symbol">:</a>
+      <a id="2261" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="2269" href="metric-spaces.locally-constant-maps-metric-spaces.html#2037" class="Function">is-locally-constant-map-Metric-Space</a>
+    <a id="2310" href="metric-spaces.locally-constant-maps-metric-spaces.html#2208" class="Function">is-prop-is-locally-constant-map-Metric-Space</a> <a id="2355" class="Symbol">=</a>
+      <a id="2363" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="2381" href="metric-spaces.locally-constant-maps-metric-spaces.html#1652" class="Function">is-locally-constant-prop-map-Metric-Space</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="locally-constant-maps-are-short">Locally constant maps are short</h3>
+<pre class="Agda"><a id="2488" class="Keyword">module</a> <a id="2495" href="metric-spaces.locally-constant-maps-metric-spaces.html#2495" class="Module">_</a>
+  <a id="2499" class="Symbol">{</a><a id="2500" href="metric-spaces.locally-constant-maps-metric-spaces.html#2500" class="Bound">l1</a> <a id="2503" href="metric-spaces.locally-constant-maps-metric-spaces.html#2503" class="Bound">l2</a> <a id="2506" href="metric-spaces.locally-constant-maps-metric-spaces.html#2506" class="Bound">l1&#39;</a> <a id="2510" href="metric-spaces.locally-constant-maps-metric-spaces.html#2510" class="Bound">l2&#39;</a> <a id="2514" class="Symbol">:</a> <a id="2516" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2521" class="Symbol">}</a> <a id="2523" class="Symbol">(</a><a id="2524" href="metric-spaces.locally-constant-maps-metric-spaces.html#2524" class="Bound">A</a> <a id="2526" class="Symbol">:</a> <a id="2528" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="2541" href="metric-spaces.locally-constant-maps-metric-spaces.html#2500" class="Bound">l1</a> <a id="2544" href="metric-spaces.locally-constant-maps-metric-spaces.html#2503" class="Bound">l2</a><a id="2546" class="Symbol">)</a> <a id="2548" class="Symbol">(</a><a id="2549" href="metric-spaces.locally-constant-maps-metric-spaces.html#2549" class="Bound">B</a> <a id="2551" class="Symbol">:</a> <a id="2553" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="2566" href="metric-spaces.locally-constant-maps-metric-spaces.html#2506" class="Bound">l1&#39;</a> <a id="2570" href="metric-spaces.locally-constant-maps-metric-spaces.html#2510" class="Bound">l2&#39;</a><a id="2573" class="Symbol">)</a>
+  <a id="2577" class="Symbol">(</a><a id="2578" href="metric-spaces.locally-constant-maps-metric-spaces.html#2578" class="Bound">f</a> <a id="2580" class="Symbol">:</a> <a id="2582" href="metric-spaces.maps-metric-spaces.html#859" class="Function">map-Metric-Space</a> <a id="2599" href="metric-spaces.locally-constant-maps-metric-spaces.html#2524" class="Bound">A</a> <a id="2601" href="metric-spaces.locally-constant-maps-metric-spaces.html#2549" class="Bound">B</a><a id="2602" class="Symbol">)</a>
+  <a id="2606" class="Keyword">where</a>
+
+  <a id="2615" class="Keyword">abstract</a>
+    <a id="2628" href="metric-spaces.locally-constant-maps-metric-spaces.html#2628" class="Function">is-short-map-is-locally-constant-map-Metric-Space</a> <a id="2678" class="Symbol">:</a>
+      <a id="2686" href="metric-spaces.locally-constant-maps-metric-spaces.html#2037" class="Function">is-locally-constant-map-Metric-Space</a> <a id="2723" href="metric-spaces.locally-constant-maps-metric-spaces.html#2524" class="Bound">A</a> <a id="2725" href="metric-spaces.locally-constant-maps-metric-spaces.html#2549" class="Bound">B</a> <a id="2727" href="metric-spaces.locally-constant-maps-metric-spaces.html#2578" class="Bound">f</a> <a id="2729" class="Symbol">→</a>
+      <a id="2737" href="metric-spaces.short-maps-metric-spaces.html#1973" class="Function">is-short-map-Metric-Space</a> <a id="2763" href="metric-spaces.locally-constant-maps-metric-spaces.html#2524" class="Bound">A</a> <a id="2765" href="metric-spaces.locally-constant-maps-metric-spaces.html#2549" class="Bound">B</a> <a id="2767" href="metric-spaces.locally-constant-maps-metric-spaces.html#2578" class="Bound">f</a>
+    <a id="2773" href="metric-spaces.locally-constant-maps-metric-spaces.html#2628" class="Function">is-short-map-is-locally-constant-map-Metric-Space</a> <a id="2823" href="metric-spaces.locally-constant-maps-metric-spaces.html#2823" class="Bound">H</a> <a id="2825" href="metric-spaces.locally-constant-maps-metric-spaces.html#2825" class="Bound">d</a> <a id="2827" href="metric-spaces.locally-constant-maps-metric-spaces.html#2827" class="Bound">x</a> <a id="2829" href="metric-spaces.locally-constant-maps-metric-spaces.html#2829" class="Bound">y</a> <a id="2831" href="metric-spaces.locally-constant-maps-metric-spaces.html#2831" class="Bound">Nxy</a> <a id="2835" class="Symbol">=</a>
+      <a id="2843" href="metric-spaces.metric-spaces.html#10032" class="Function">sim-eq-Metric-Space</a>
+        <a id="2871" class="Symbol">(</a> <a id="2873" href="metric-spaces.locally-constant-maps-metric-spaces.html#2549" class="Bound">B</a><a id="2874" class="Symbol">)</a>
+        <a id="2884" class="Symbol">(</a> <a id="2886" href="metric-spaces.locally-constant-maps-metric-spaces.html#2578" class="Bound">f</a> <a id="2888" href="metric-spaces.locally-constant-maps-metric-spaces.html#2827" class="Bound">x</a><a id="2889" class="Symbol">)</a>
+        <a id="2899" class="Symbol">(</a> <a id="2901" href="metric-spaces.locally-constant-maps-metric-spaces.html#2578" class="Bound">f</a> <a id="2903" href="metric-spaces.locally-constant-maps-metric-spaces.html#2829" class="Bound">y</a><a id="2904" class="Symbol">)</a>
+        <a id="2914" class="Symbol">(</a> <a id="2916" href="metric-spaces.locally-constant-maps-metric-spaces.html#2823" class="Bound">H</a> <a id="2918" href="metric-spaces.locally-constant-maps-metric-spaces.html#2827" class="Bound">x</a> <a id="2920" href="metric-spaces.locally-constant-maps-metric-spaces.html#2829" class="Bound">y</a> <a id="2922" class="Symbol">(</a><a id="2923" href="foundation.existential-quantification.html#4412" class="Function">intro-exists</a> <a id="2936" href="metric-spaces.locally-constant-maps-metric-spaces.html#2825" class="Bound">d</a> <a id="2938" href="metric-spaces.locally-constant-maps-metric-spaces.html#2831" class="Bound">Nxy</a><a id="2941" class="Symbol">))</a>
+        <a id="2952" class="Symbol">(</a> <a id="2954" href="metric-spaces.locally-constant-maps-metric-spaces.html#2825" class="Bound">d</a><a id="2955" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dedekind finite types</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="dedekind-finite-types">Dedekind finite types</h1>
+<pre class="Agda"><a id="34" class="Keyword">module</a> <a id="41" href="univalent-combinatorics.dedekind-finite-types.html" class="Module">univalent-combinatorics.dedekind-finite-types</a> <a id="87" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="143" class="Keyword">open</a> <a id="148" class="Keyword">import</a> <a id="155" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="187" class="Keyword">open</a> <a id="192" class="Keyword">import</a> <a id="199" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="242" class="Keyword">open</a> <a id="247" class="Keyword">import</a> <a id="254" href="foundation.embeddings.html" class="Module">foundation.embeddings</a>
+<a id="276" class="Keyword">open</a> <a id="281" class="Keyword">import</a> <a id="288" href="foundation.equivalences.html" class="Module">foundation.equivalences</a>
+<a id="312" class="Keyword">open</a> <a id="317" class="Keyword">import</a> <a id="324" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="350" class="Keyword">open</a> <a id="355" class="Keyword">import</a> <a id="362" href="foundation.functoriality-propositional-truncation.html" class="Module">foundation.functoriality-propositional-truncation</a>
+<a id="412" class="Keyword">open</a> <a id="417" class="Keyword">import</a> <a id="424" href="foundation.homotopies.html" class="Module">foundation.homotopies</a>
+<a id="446" class="Keyword">open</a> <a id="451" class="Keyword">import</a> <a id="458" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="484" class="Keyword">open</a> <a id="489" class="Keyword">import</a> <a id="496" href="foundation.injective-maps.html" class="Module">foundation.injective-maps</a>
+<a id="522" class="Keyword">open</a> <a id="527" class="Keyword">import</a> <a id="534" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="571" class="Keyword">open</a> <a id="576" class="Keyword">import</a> <a id="583" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="607" class="Keyword">open</a> <a id="612" class="Keyword">import</a> <a id="619" href="foundation.sets.html" class="Module">foundation.sets</a>
+<a id="635" class="Keyword">open</a> <a id="640" class="Keyword">import</a> <a id="647" href="foundation.split-surjective-maps.html" class="Module">foundation.split-surjective-maps</a>
+<a id="680" class="Keyword">open</a> <a id="685" class="Keyword">import</a> <a id="692" href="foundation.surjective-maps.html" class="Module">foundation.surjective-maps</a>
+<a id="719" class="Keyword">open</a> <a id="724" class="Keyword">import</a> <a id="731" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p><strong>Dedekind finite types</strong>
+are types <code>X</code> with the <a href="foundation-core.propositions.html">property</a> that every
+self-<a href="foundation-core.embeddings.html">embedding</a> <code>X ↪ X</code> is an
+<a href="foundation-core.equivalences.html">equivalence</a>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-predicate-of-being-a-dedekind-finite-type">The predicate of being a Dedekind finite type</h3>
+<pre class="Agda"><a id="is-dedekind-finite-Prop"></a><a id="1135" href="univalent-combinatorics.dedekind-finite-types.html#1135" class="Function">is-dedekind-finite-Prop</a> <a id="1159" class="Symbol">:</a> <a id="1161" class="Symbol">{</a><a id="1162" href="univalent-combinatorics.dedekind-finite-types.html#1162" class="Bound">l</a> <a id="1164" class="Symbol">:</a> <a id="1166" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1171" class="Symbol">}</a> <a id="1173" class="Symbol">→</a> <a id="1175" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1178" href="univalent-combinatorics.dedekind-finite-types.html#1162" class="Bound">l</a> <a id="1180" class="Symbol">→</a> <a id="1182" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1187" href="univalent-combinatorics.dedekind-finite-types.html#1162" class="Bound">l</a>
+<a id="1189" href="univalent-combinatorics.dedekind-finite-types.html#1135" class="Function">is-dedekind-finite-Prop</a> <a id="1213" href="univalent-combinatorics.dedekind-finite-types.html#1213" class="Bound">X</a> <a id="1215" class="Symbol">=</a>
+  <a id="1219" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a>
+    <a id="1230" class="Symbol">(</a> <a id="1232" href="univalent-combinatorics.dedekind-finite-types.html#1213" class="Bound">X</a> <a id="1234" class="Symbol">→</a> <a id="1236" href="univalent-combinatorics.dedekind-finite-types.html#1213" class="Bound">X</a><a id="1237" class="Symbol">)</a>
+    <a id="1243" class="Symbol">(</a> <a id="1245" class="Symbol">λ</a> <a id="1247" href="univalent-combinatorics.dedekind-finite-types.html#1247" class="Bound">f</a> <a id="1249" class="Symbol">→</a> <a id="1251" href="foundation.dependent-products-propositions.html#2651" class="Function">function-Prop</a> <a id="1265" class="Symbol">(</a><a id="1266" href="foundation-core.embeddings.html#1178" class="Function">is-emb</a> <a id="1273" href="univalent-combinatorics.dedekind-finite-types.html#1247" class="Bound">f</a><a id="1274" class="Symbol">)</a> <a id="1276" class="Symbol">(</a><a id="1277" href="foundation.equivalences.html#5188" class="Function">is-equiv-Prop</a> <a id="1291" href="univalent-combinatorics.dedekind-finite-types.html#1247" class="Bound">f</a><a id="1292" class="Symbol">))</a>
+
+<a id="is-dedekind-finite"></a><a id="1296" href="univalent-combinatorics.dedekind-finite-types.html#1296" class="Function">is-dedekind-finite</a> <a id="1315" class="Symbol">:</a> <a id="1317" class="Symbol">{</a><a id="1318" href="univalent-combinatorics.dedekind-finite-types.html#1318" class="Bound">l</a> <a id="1320" class="Symbol">:</a> <a id="1322" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1327" class="Symbol">}</a> <a id="1329" class="Symbol">→</a> <a id="1331" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1334" href="univalent-combinatorics.dedekind-finite-types.html#1318" class="Bound">l</a> <a id="1336" class="Symbol">→</a> <a id="1338" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1341" href="univalent-combinatorics.dedekind-finite-types.html#1318" class="Bound">l</a>
+<a id="1343" href="univalent-combinatorics.dedekind-finite-types.html#1296" class="Function">is-dedekind-finite</a> <a id="1362" href="univalent-combinatorics.dedekind-finite-types.html#1362" class="Bound">X</a> <a id="1364" class="Symbol">=</a> <a id="1366" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1376" class="Symbol">(</a><a id="1377" href="univalent-combinatorics.dedekind-finite-types.html#1135" class="Function">is-dedekind-finite-Prop</a> <a id="1401" href="univalent-combinatorics.dedekind-finite-types.html#1362" class="Bound">X</a><a id="1402" class="Symbol">)</a>
+</pre>
+<h3 id="the-subuniverse-of-dedekind-finite-types">The subuniverse of Dedekind finite types</h3>
+<pre class="Agda"><a id="Dedekind-Finite-Type"></a><a id="1463" href="univalent-combinatorics.dedekind-finite-types.html#1463" class="Function">Dedekind-Finite-Type</a> <a id="1484" class="Symbol">:</a> <a id="1486" class="Symbol">(</a><a id="1487" href="univalent-combinatorics.dedekind-finite-types.html#1487" class="Bound">l</a> <a id="1489" class="Symbol">:</a> <a id="1491" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1496" class="Symbol">)</a> <a id="1498" class="Symbol">→</a> <a id="1500" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1503" class="Symbol">(</a><a id="1504" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1509" href="univalent-combinatorics.dedekind-finite-types.html#1487" class="Bound">l</a><a id="1510" class="Symbol">)</a>
+<a id="1512" href="univalent-combinatorics.dedekind-finite-types.html#1463" class="Function">Dedekind-Finite-Type</a> <a id="1533" href="univalent-combinatorics.dedekind-finite-types.html#1533" class="Bound">l</a> <a id="1535" class="Symbol">=</a> <a id="1537" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1539" class="Symbol">(</a><a id="1540" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1543" href="univalent-combinatorics.dedekind-finite-types.html#1533" class="Bound">l</a><a id="1544" class="Symbol">)</a> <a id="1546" href="univalent-combinatorics.dedekind-finite-types.html#1296" class="Function">is-dedekind-finite</a>
+
+<a id="1566" class="Keyword">module</a> <a id="1573" href="univalent-combinatorics.dedekind-finite-types.html#1573" class="Module">_</a>
+  <a id="1577" class="Symbol">{</a><a id="1578" href="univalent-combinatorics.dedekind-finite-types.html#1578" class="Bound">l</a> <a id="1580" class="Symbol">:</a> <a id="1582" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1587" class="Symbol">}</a> <a id="1589" class="Symbol">(</a><a id="1590" href="univalent-combinatorics.dedekind-finite-types.html#1590" class="Bound">X</a> <a id="1592" class="Symbol">:</a> <a id="1594" href="univalent-combinatorics.dedekind-finite-types.html#1463" class="Function">Dedekind-Finite-Type</a> <a id="1615" href="univalent-combinatorics.dedekind-finite-types.html#1578" class="Bound">l</a><a id="1616" class="Symbol">)</a>
+  <a id="1620" class="Keyword">where</a>
+
+  <a id="1629" href="univalent-combinatorics.dedekind-finite-types.html#1629" class="Function">type-Dedekind-Finite-Type</a> <a id="1655" class="Symbol">:</a> <a id="1657" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1660" href="univalent-combinatorics.dedekind-finite-types.html#1578" class="Bound">l</a>
+  <a id="1664" href="univalent-combinatorics.dedekind-finite-types.html#1629" class="Function">type-Dedekind-Finite-Type</a> <a id="1690" class="Symbol">=</a> <a id="1692" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1696" href="univalent-combinatorics.dedekind-finite-types.html#1590" class="Bound">X</a>
+
+  <a id="1701" href="univalent-combinatorics.dedekind-finite-types.html#1701" class="Function">is-dedekind-finite-Dedekind-Finite-Type</a> <a id="1741" class="Symbol">:</a>
+    <a id="1747" href="univalent-combinatorics.dedekind-finite-types.html#1296" class="Function">is-dedekind-finite</a> <a id="1766" href="univalent-combinatorics.dedekind-finite-types.html#1629" class="Function">type-Dedekind-Finite-Type</a>
+  <a id="1794" href="univalent-combinatorics.dedekind-finite-types.html#1701" class="Function">is-dedekind-finite-Dedekind-Finite-Type</a> <a id="1834" class="Symbol">=</a> <a id="1836" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1840" href="univalent-combinatorics.dedekind-finite-types.html#1590" class="Bound">X</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="if-two-dedekind-finite-types-mutually-embed-they-are-equivalent">If two Dedekind finite types mutually embed, they are equivalent</h3>
+<p>This can be understood as a constructive
+<a href="https://unimath.github.io/agda-unimath/foundation.cantor-schroder-bernstein-escardo.html">Cantor–Schröder–Bernstein theorem</a>
+for Dedekind finite types.</p>
+<p><strong>Proof.</strong> Given embeddings <code>f : X ↪ Y</code> and <code>g : Y ↪ X</code>, we have a commuting
+diagram</p>
+<pre><code class="language-text">       g ∘ f
+    X ------&gt; X
+    |       ∧ |
+  f |   g /   | f
+    |   /     |
+    ∨ /       ∨
+    Y ------&gt; Y.
+       f ∘ g
+</code></pre>
+<p>The top and bottom rows are equivalences by Dedekind finiteness, so by the
+6-for-2 property of equivalences every edge in this diagram is an equivalence. ∎</p>
+<pre class="Agda"><a id="2475" class="Keyword">module</a> <a id="2482" href="univalent-combinatorics.dedekind-finite-types.html#2482" class="Module">_</a>
+  <a id="2486" class="Symbol">{</a><a id="2487" href="univalent-combinatorics.dedekind-finite-types.html#2487" class="Bound">l1</a> <a id="2490" href="univalent-combinatorics.dedekind-finite-types.html#2490" class="Bound">l2</a> <a id="2493" class="Symbol">:</a> <a id="2495" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2500" class="Symbol">}</a>
+  <a id="2504" class="Symbol">(</a><a id="2505" href="univalent-combinatorics.dedekind-finite-types.html#2505" class="Bound">X</a> <a id="2507" class="Symbol">:</a> <a id="2509" href="univalent-combinatorics.dedekind-finite-types.html#1463" class="Function">Dedekind-Finite-Type</a> <a id="2530" href="univalent-combinatorics.dedekind-finite-types.html#2487" class="Bound">l1</a><a id="2532" class="Symbol">)</a> <a id="2534" class="Symbol">(</a><a id="2535" href="univalent-combinatorics.dedekind-finite-types.html#2535" class="Bound">Y</a> <a id="2537" class="Symbol">:</a> <a id="2539" href="univalent-combinatorics.dedekind-finite-types.html#1463" class="Function">Dedekind-Finite-Type</a> <a id="2560" href="univalent-combinatorics.dedekind-finite-types.html#2490" class="Bound">l2</a><a id="2562" class="Symbol">)</a>
+  <a id="2566" class="Symbol">(</a><a id="2567" href="univalent-combinatorics.dedekind-finite-types.html#2567" class="Bound">f</a> <a id="2569" class="Symbol">:</a> <a id="2571" href="univalent-combinatorics.dedekind-finite-types.html#1629" class="Function">type-Dedekind-Finite-Type</a> <a id="2597" href="univalent-combinatorics.dedekind-finite-types.html#2505" class="Bound">X</a> <a id="2599" href="foundation-core.embeddings.html#1627" class="Function Operator">↪</a> <a id="2601" href="univalent-combinatorics.dedekind-finite-types.html#1629" class="Function">type-Dedekind-Finite-Type</a> <a id="2627" href="univalent-combinatorics.dedekind-finite-types.html#2535" class="Bound">Y</a><a id="2628" class="Symbol">)</a>
+  <a id="2632" class="Symbol">(</a><a id="2633" href="univalent-combinatorics.dedekind-finite-types.html#2633" class="Bound">g</a> <a id="2635" class="Symbol">:</a> <a id="2637" href="univalent-combinatorics.dedekind-finite-types.html#1629" class="Function">type-Dedekind-Finite-Type</a> <a id="2663" href="univalent-combinatorics.dedekind-finite-types.html#2535" class="Bound">Y</a> <a id="2665" href="foundation-core.embeddings.html#1627" class="Function Operator">↪</a> <a id="2667" href="univalent-combinatorics.dedekind-finite-types.html#1629" class="Function">type-Dedekind-Finite-Type</a> <a id="2693" href="univalent-combinatorics.dedekind-finite-types.html#2505" class="Bound">X</a><a id="2694" class="Symbol">)</a>
+  <a id="2698" class="Keyword">where</a>
+
+  <a id="2707" href="univalent-combinatorics.dedekind-finite-types.html#2707" class="Function">is-equiv-map-Cantor-Schröder-Bernstein-Dedekind-Finite-Type</a> <a id="2767" class="Symbol">:</a>
+    <a id="2773" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="2782" class="Symbol">(</a><a id="2783" href="foundation-core.embeddings.html#1770" class="Function">map-emb</a> <a id="2791" href="univalent-combinatorics.dedekind-finite-types.html#2567" class="Bound">f</a><a id="2792" class="Symbol">)</a>
+  <a id="2796" href="univalent-combinatorics.dedekind-finite-types.html#2707" class="Function">is-equiv-map-Cantor-Schröder-Bernstein-Dedekind-Finite-Type</a> <a id="2856" class="Symbol">=</a>
+    <a id="2862" href="foundation.equivalences.html#12575" class="Function">is-equiv-left-is-equiv-top-is-equiv-bottom-square</a>
+      <a id="2918" class="Symbol">(</a> <a id="2920" href="foundation-core.embeddings.html#1770" class="Function">map-emb</a> <a id="2928" href="univalent-combinatorics.dedekind-finite-types.html#2567" class="Bound">f</a><a id="2929" class="Symbol">)</a>
+      <a id="2937" class="Symbol">(</a> <a id="2939" href="foundation-core.embeddings.html#1770" class="Function">map-emb</a> <a id="2947" href="univalent-combinatorics.dedekind-finite-types.html#2567" class="Bound">f</a><a id="2948" class="Symbol">)</a>
+      <a id="2956" class="Symbol">(</a> <a id="2958" href="foundation-core.embeddings.html#1770" class="Function">map-emb</a> <a id="2966" href="univalent-combinatorics.dedekind-finite-types.html#2633" class="Bound">g</a><a id="2967" class="Symbol">)</a>
+      <a id="2975" class="Symbol">(</a> <a id="2977" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a><a id="2986" class="Symbol">)</a>
+      <a id="2994" class="Symbol">(</a> <a id="2996" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a><a id="3005" class="Symbol">)</a>
+      <a id="3013" class="Symbol">(</a> <a id="3015" href="univalent-combinatorics.dedekind-finite-types.html#1701" class="Function">is-dedekind-finite-Dedekind-Finite-Type</a> <a id="3055" href="univalent-combinatorics.dedekind-finite-types.html#2505" class="Bound">X</a>
+        <a id="3065" class="Symbol">(</a> <a id="3067" href="foundation-core.embeddings.html#1770" class="Function">map-emb</a> <a id="3075" href="univalent-combinatorics.dedekind-finite-types.html#2633" class="Bound">g</a> <a id="3077" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="3079" href="foundation-core.embeddings.html#1770" class="Function">map-emb</a> <a id="3087" href="univalent-combinatorics.dedekind-finite-types.html#2567" class="Bound">f</a><a id="3088" class="Symbol">)</a>
+        <a id="3098" class="Symbol">(</a> <a id="3100" href="foundation.embeddings.html#3757" class="Function">is-emb-map-comp-emb</a> <a id="3120" href="univalent-combinatorics.dedekind-finite-types.html#2633" class="Bound">g</a> <a id="3122" href="univalent-combinatorics.dedekind-finite-types.html#2567" class="Bound">f</a><a id="3123" class="Symbol">))</a>
+      <a id="3132" class="Symbol">(</a> <a id="3134" href="univalent-combinatorics.dedekind-finite-types.html#1701" class="Function">is-dedekind-finite-Dedekind-Finite-Type</a> <a id="3174" href="univalent-combinatorics.dedekind-finite-types.html#2535" class="Bound">Y</a>
+        <a id="3184" class="Symbol">(</a> <a id="3186" href="foundation-core.embeddings.html#1770" class="Function">map-emb</a> <a id="3194" href="univalent-combinatorics.dedekind-finite-types.html#2567" class="Bound">f</a> <a id="3196" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="3198" href="foundation-core.embeddings.html#1770" class="Function">map-emb</a> <a id="3206" href="univalent-combinatorics.dedekind-finite-types.html#2633" class="Bound">g</a><a id="3207" class="Symbol">)</a>
+        <a id="3217" class="Symbol">(</a> <a id="3219" href="foundation.embeddings.html#3757" class="Function">is-emb-map-comp-emb</a> <a id="3239" href="univalent-combinatorics.dedekind-finite-types.html#2567" class="Bound">f</a> <a id="3241" href="univalent-combinatorics.dedekind-finite-types.html#2633" class="Bound">g</a><a id="3242" class="Symbol">))</a>
+
+  <a id="3248" href="univalent-combinatorics.dedekind-finite-types.html#3248" class="Function">Cantor-Schröder-Bernstein-Dedekind-Finite-Type</a> <a id="3295" class="Symbol">:</a>
+    <a id="3301" href="univalent-combinatorics.dedekind-finite-types.html#1629" class="Function">type-Dedekind-Finite-Type</a> <a id="3327" href="univalent-combinatorics.dedekind-finite-types.html#2505" class="Bound">X</a> <a id="3329" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="3331" href="univalent-combinatorics.dedekind-finite-types.html#1629" class="Function">type-Dedekind-Finite-Type</a> <a id="3357" href="univalent-combinatorics.dedekind-finite-types.html#2535" class="Bound">Y</a>
+  <a id="3361" href="univalent-combinatorics.dedekind-finite-types.html#3248" class="Function">Cantor-Schröder-Bernstein-Dedekind-Finite-Type</a> <a id="3408" class="Symbol">=</a>
+    <a id="3414" class="Symbol">(</a> <a id="3416" href="foundation-core.embeddings.html#1770" class="Function">map-emb</a> <a id="3424" href="univalent-combinatorics.dedekind-finite-types.html#2567" class="Bound">f</a> <a id="3426" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="3428" href="univalent-combinatorics.dedekind-finite-types.html#2707" class="Function">is-equiv-map-Cantor-Schröder-Bernstein-Dedekind-Finite-Type</a><a id="3487" class="Symbol">)</a>
+</pre>
+<h3 id="if-all-elements-are-merely-equal-then-the-type-is-dedekind-finite">If all elements are merely equal, then the type is Dedekind finite</h3>
+<pre class="Agda"><a id="is-dedekind-finite-all-elements-merely-equal"></a><a id="3574" href="univalent-combinatorics.dedekind-finite-types.html#3574" class="Function">is-dedekind-finite-all-elements-merely-equal</a> <a id="3619" class="Symbol">:</a>
+  <a id="3623" class="Symbol">{</a><a id="3624" href="univalent-combinatorics.dedekind-finite-types.html#3624" class="Bound">l</a> <a id="3626" class="Symbol">:</a> <a id="3628" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3633" class="Symbol">}</a> <a id="3635" class="Symbol">{</a><a id="3636" href="univalent-combinatorics.dedekind-finite-types.html#3636" class="Bound">X</a> <a id="3638" class="Symbol">:</a> <a id="3640" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3643" href="univalent-combinatorics.dedekind-finite-types.html#3624" class="Bound">l</a><a id="3644" class="Symbol">}</a> <a id="3646" class="Symbol">→</a> <a id="3648" class="Symbol">((</a><a id="3650" href="univalent-combinatorics.dedekind-finite-types.html#3650" class="Bound">x</a> <a id="3652" href="univalent-combinatorics.dedekind-finite-types.html#3652" class="Bound">y</a> <a id="3654" class="Symbol">:</a> <a id="3656" href="univalent-combinatorics.dedekind-finite-types.html#3636" class="Bound">X</a><a id="3657" class="Symbol">)</a> <a id="3659" class="Symbol">→</a> <a id="3661" href="foundation.propositional-truncations.html#1766" class="Function Operator">║</a> <a id="3663" href="univalent-combinatorics.dedekind-finite-types.html#3650" class="Bound">x</a> <a id="3665" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="3667" href="univalent-combinatorics.dedekind-finite-types.html#3652" class="Bound">y</a> <a id="3669" href="foundation.propositional-truncations.html#1766" class="Function Operator">║₋₁</a><a id="3672" class="Symbol">)</a> <a id="3674" class="Symbol">→</a> <a id="3676" href="univalent-combinatorics.dedekind-finite-types.html#1296" class="Function">is-dedekind-finite</a> <a id="3695" href="univalent-combinatorics.dedekind-finite-types.html#3636" class="Bound">X</a>
+<a id="3697" href="univalent-combinatorics.dedekind-finite-types.html#3574" class="Function">is-dedekind-finite-all-elements-merely-equal</a> <a id="3742" href="univalent-combinatorics.dedekind-finite-types.html#3742" class="Bound">H</a> <a id="3744" href="univalent-combinatorics.dedekind-finite-types.html#3744" class="Bound">f</a> <a id="3746" class="Symbol">=</a>
+  <a id="3750" href="foundation.surjective-maps.html#16624" class="Function">is-equiv-is-emb-is-surjective</a> <a id="3780" class="Symbol">(λ</a> <a id="3783" href="univalent-combinatorics.dedekind-finite-types.html#3783" class="Bound">x</a> <a id="3785" class="Symbol">→</a> <a id="3787" href="foundation.functoriality-propositional-truncation.html#1317" class="Function">map-trunc-Prop</a> <a id="3802" class="Symbol">(</a><a id="3803" href="univalent-combinatorics.dedekind-finite-types.html#3783" class="Bound">x</a> <a id="3805" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,_</a><a id="3807" class="Symbol">)</a> <a id="3809" class="Symbol">(</a><a id="3810" href="univalent-combinatorics.dedekind-finite-types.html#3742" class="Bound">H</a> <a id="3812" class="Symbol">(</a><a id="3813" href="univalent-combinatorics.dedekind-finite-types.html#3744" class="Bound">f</a> <a id="3815" href="univalent-combinatorics.dedekind-finite-types.html#3783" class="Bound">x</a><a id="3816" class="Symbol">)</a> <a id="3818" href="univalent-combinatorics.dedekind-finite-types.html#3783" class="Bound">x</a><a id="3819" class="Symbol">))</a>
+</pre>
+<h3 id="propositions-are-dedekind-finite">Propositions are Dedekind finite</h3>
+<pre class="Agda"><a id="is-dedekind-finite-is-prop"></a><a id="3873" href="univalent-combinatorics.dedekind-finite-types.html#3873" class="Function">is-dedekind-finite-is-prop</a> <a id="3900" class="Symbol">:</a>
+  <a id="3904" class="Symbol">{</a><a id="3905" href="univalent-combinatorics.dedekind-finite-types.html#3905" class="Bound">l</a> <a id="3907" class="Symbol">:</a> <a id="3909" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3914" class="Symbol">}</a> <a id="3916" class="Symbol">{</a><a id="3917" href="univalent-combinatorics.dedekind-finite-types.html#3917" class="Bound">X</a> <a id="3919" class="Symbol">:</a> <a id="3921" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3924" href="univalent-combinatorics.dedekind-finite-types.html#3905" class="Bound">l</a><a id="3925" class="Symbol">}</a> <a id="3927" class="Symbol">→</a> <a id="3929" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="3937" href="univalent-combinatorics.dedekind-finite-types.html#3917" class="Bound">X</a> <a id="3939" class="Symbol">→</a> <a id="3941" href="univalent-combinatorics.dedekind-finite-types.html#1296" class="Function">is-dedekind-finite</a> <a id="3960" href="univalent-combinatorics.dedekind-finite-types.html#3917" class="Bound">X</a>
+<a id="3962" href="univalent-combinatorics.dedekind-finite-types.html#3873" class="Function">is-dedekind-finite-is-prop</a> <a id="3989" href="univalent-combinatorics.dedekind-finite-types.html#3989" class="Bound">H</a> <a id="3991" href="univalent-combinatorics.dedekind-finite-types.html#3991" class="Bound">f</a> <a id="3993" href="univalent-combinatorics.dedekind-finite-types.html#3993" class="Bound">is-emb-f</a> <a id="4002" class="Symbol">=</a>
+  <a id="4006" href="foundation.split-surjective-maps.html#2951" class="Function">is-equiv-is-split-surjective-is-injective</a> <a id="4048" href="univalent-combinatorics.dedekind-finite-types.html#3991" class="Bound">f</a>
+    <a id="4054" class="Symbol">(</a> <a id="4056" href="foundation-core.injective-maps.html#3331" class="Function">is-injective-is-emb</a> <a id="4076" href="univalent-combinatorics.dedekind-finite-types.html#3993" class="Bound">is-emb-f</a><a id="4084" class="Symbol">)</a>
+    <a id="4090" class="Symbol">(</a> <a id="4092" class="Symbol">λ</a> <a id="4094" href="univalent-combinatorics.dedekind-finite-types.html#4094" class="Bound">x</a> <a id="4096" class="Symbol">→</a> <a id="4098" class="Symbol">(</a><a id="4099" href="univalent-combinatorics.dedekind-finite-types.html#4094" class="Bound">x</a> <a id="4101" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="4103" href="foundation-core.propositions.html#2546" class="Function">eq-is-prop</a> <a id="4114" href="univalent-combinatorics.dedekind-finite-types.html#3989" class="Bound">H</a><a id="4115" class="Symbol">))</a>
+</pre>
+<h2 id="comments">Comments</h2>
+<p>It seems to be an open problem whether Dedekind finite types are closed under
+coproducts or products. [Sto87]</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="https://unimath.github.io/agda-unimath/univalent-combinatorics.dual-dedekind-finite-types.html">Dual Dedekind finite types</a></li>
+<li><a href="univalent-combinatorics.finite-types.html">Finite types</a></li>
+<li><a href="https://unimath.github.io/agda-unimath/univalent-combinatorics.kuratowski-finite-sets.html">Kuratowski finite sets</a></li>
+<li><a href="univalent-combinatorics.subfinite-types.html">Subfinite types</a></li>
+<li><a href="univalent-combinatorics.subfinitely-enumerable-types.html">Subfinitely enumerable types</a></li>
+</ul>
+<h2 id="references">References</h2>
+<p>[Sto87]</p>
+<h2 id="external-links">External links</h2>
+<ul>
+<li>
+<p><a href="https://www.cs.bham.ac.uk/~mhe/TypeTopology/Fin.Dedekind.html"><code>Fin.Dedekind</code></a>
+  at TypeTopology</p>
+</li>
+<li>
+<p><a href="https://ncatlab.org/nlab/show/finite+object#dedekind_finiteness">finite object#Dedekind finiteness</a>
+  at $n$Lab</p>
+</li>
+<li>
+<p><a href="https://ncatlab.org/nlab/show/finite+set">finite set</a> at $n$Lab</p>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Dedekind-infinite_set">Dedekind-infinite set</a>
+  at Wikipedia</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

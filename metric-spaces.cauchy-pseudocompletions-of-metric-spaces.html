@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cauchy pseudocompletion of a metric space</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-cauchy-pseudocompletion-of-a-metric-space">The Cauchy pseudocompletion of a metric space</h1>
+<pre class="Agda"><a id="58" class="Keyword">module</a> <a id="65" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html" class="Module">metric-spaces.cauchy-pseudocompletions-of-metric-spaces</a> <a id="121" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="177" class="Keyword">open</a> <a id="182" class="Keyword">import</a> <a id="189" href="elementary-number-theory.addition-positive-rational-numbers.html" class="Module">elementary-number-theory.addition-positive-rational-numbers</a>
+<a id="249" class="Keyword">open</a> <a id="254" class="Keyword">import</a> <a id="261" href="elementary-number-theory.positive-rational-numbers.html" class="Module">elementary-number-theory.positive-rational-numbers</a>
+
+<a id="313" class="Keyword">open</a> <a id="318" class="Keyword">import</a> <a id="325" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="372" class="Keyword">open</a> <a id="377" class="Keyword">import</a> <a id="384" href="foundation.binary-relations.html" class="Module">foundation.binary-relations</a>
+<a id="412" class="Keyword">open</a> <a id="417" class="Keyword">import</a> <a id="424" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="456" class="Keyword">open</a> <a id="461" class="Keyword">import</a> <a id="468" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="494" class="Keyword">open</a> <a id="499" class="Keyword">import</a> <a id="506" href="foundation.homotopies.html" class="Module">foundation.homotopies</a>
+<a id="528" class="Keyword">open</a> <a id="533" class="Keyword">import</a> <a id="540" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="566" class="Keyword">open</a> <a id="571" class="Keyword">import</a> <a id="578" href="foundation.transport-along-identifications.html" class="Module">foundation.transport-along-identifications</a>
+<a id="621" class="Keyword">open</a> <a id="626" class="Keyword">import</a> <a id="633" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="661" class="Keyword">open</a> <a id="666" class="Keyword">import</a> <a id="673" href="metric-spaces.cauchy-approximations-in-cauchy-pseudocompletions-of-pseudometric-spaces.html" class="Module">metric-spaces.cauchy-approximations-in-cauchy-pseudocompletions-of-pseudometric-spaces</a>
+<a id="760" class="Keyword">open</a> <a id="765" class="Keyword">import</a> <a id="772" href="metric-spaces.cauchy-approximations-metric-spaces.html" class="Module">metric-spaces.cauchy-approximations-metric-spaces</a>
+<a id="822" class="Keyword">open</a> <a id="827" class="Keyword">import</a> <a id="834" href="metric-spaces.cauchy-approximations-pseudometric-spaces.html" class="Module">metric-spaces.cauchy-approximations-pseudometric-spaces</a>
+<a id="890" class="Keyword">open</a> <a id="895" class="Keyword">import</a> <a id="902" href="metric-spaces.cauchy-pseudocompletions-of-pseudometric-spaces.html" class="Module">metric-spaces.cauchy-pseudocompletions-of-pseudometric-spaces</a>
+<a id="964" class="Keyword">open</a> <a id="969" class="Keyword">import</a> <a id="976" href="metric-spaces.isometries-pseudometric-spaces.html" class="Module">metric-spaces.isometries-pseudometric-spaces</a>
+<a id="1021" class="Keyword">open</a> <a id="1026" class="Keyword">import</a> <a id="1033" href="metric-spaces.limits-of-cauchy-approximations-pseudometric-spaces.html" class="Module">metric-spaces.limits-of-cauchy-approximations-pseudometric-spaces</a>
+<a id="1099" class="Keyword">open</a> <a id="1104" class="Keyword">import</a> <a id="1111" href="metric-spaces.maps-pseudometric-spaces.html" class="Module">metric-spaces.maps-pseudometric-spaces</a>
+<a id="1150" class="Keyword">open</a> <a id="1155" class="Keyword">import</a> <a id="1162" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+<a id="1190" class="Keyword">open</a> <a id="1195" class="Keyword">import</a> <a id="1202" href="metric-spaces.pseudometric-spaces.html" class="Module">metric-spaces.pseudometric-spaces</a>
+<a id="1236" class="Keyword">open</a> <a id="1241" class="Keyword">import</a> <a id="1248" href="metric-spaces.rational-neighborhood-relations.html" class="Module">metric-spaces.rational-neighborhood-relations</a>
+<a id="1294" class="Keyword">open</a> <a id="1299" class="Keyword">import</a> <a id="1306" href="metric-spaces.reflexive-rational-neighborhood-relations.html" class="Module">metric-spaces.reflexive-rational-neighborhood-relations</a>
+<a id="1362" class="Keyword">open</a> <a id="1367" class="Keyword">import</a> <a id="1374" href="metric-spaces.saturated-rational-neighborhood-relations.html" class="Module">metric-spaces.saturated-rational-neighborhood-relations</a>
+<a id="1430" class="Keyword">open</a> <a id="1435" class="Keyword">import</a> <a id="1442" href="metric-spaces.short-maps-pseudometric-spaces.html" class="Module">metric-spaces.short-maps-pseudometric-spaces</a>
+<a id="1487" class="Keyword">open</a> <a id="1492" class="Keyword">import</a> <a id="1499" href="metric-spaces.similarity-of-elements-pseudometric-spaces.html" class="Module">metric-spaces.similarity-of-elements-pseudometric-spaces</a>
+<a id="1556" class="Keyword">open</a> <a id="1561" class="Keyword">import</a> <a id="1568" href="metric-spaces.symmetric-rational-neighborhood-relations.html" class="Module">metric-spaces.symmetric-rational-neighborhood-relations</a>
+<a id="1624" class="Keyword">open</a> <a id="1629" class="Keyword">import</a> <a id="1636" href="metric-spaces.triangular-rational-neighborhood-relations.html" class="Module">metric-spaces.triangular-rational-neighborhood-relations</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The
+<strong>Cauchy pseudocompletion</strong>
+of a <a href="metric-spaces.metric-spaces.html">metric space</a> <code>M</code> is the
+<a href="metric-spaces.cauchy-pseudocompletions-of-pseudometric-spaces.html">Cauchy pseudocompletion</a>
+of its underlying <a href="metric-spaces.pseudometric-spaces.html">pseudometric space</a>:
+the pseudometric space of
+<a href="metric-spaces.cauchy-approximations-pseudometric-spaces.html">Cauchy approximations</a>
+in <code>M</code> where two Cauchy approximations <code>x</code> and <code>y</code> are in a
+<a href="metric-spaces.rational-neighborhood-relations.html"><code>d</code>-neighborhood</a> of one
+another if for all <code>δ ε : ℚ⁺</code>, <code>x δ</code> and <code>y ε</code> are in a
+<code>(δ + ε + d)</code>-neighborhood of one another in <code>M</code>.</p>
+<p>Any Cauchy approximation in the Cauchy pseudocompletion has a
+<a href="metric-spaces.limits-of-cauchy-approximations-pseudometric-spaces.html">limit</a>.
+If the metric space is <a href="metric-spaces.complete-metric-spaces.html">complete</a>, it
+is a <a href="foundation.retracts-of-types.html">retract</a> of its Cauchy pseudocompletion.</p>
+<h2 id="definition">Definition</h2>
+<h3 id="the-cauchy-pseudocompletion-of-a-metric-space_1">The Cauchy pseudocompletion of a metric space</h3>
+<pre class="Agda"><a id="2800" class="Keyword">module</a> <a id="2807" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2807" class="Module">_</a>
+  <a id="2811" class="Symbol">{</a><a id="2812" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2812" class="Bound">l1</a> <a id="2815" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2815" class="Bound">l2</a> <a id="2818" class="Symbol">:</a> <a id="2820" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2825" class="Symbol">}</a> <a id="2827" class="Symbol">(</a><a id="2828" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2828" class="Bound">M</a> <a id="2830" class="Symbol">:</a> <a id="2832" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="2845" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2812" class="Bound">l1</a> <a id="2848" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2815" class="Bound">l2</a><a id="2850" class="Symbol">)</a>
+  <a id="2854" class="Keyword">where</a>
+
+  <a id="2863" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2863" class="Function">cauchy-pseudocompletion-Metric-Space</a> <a id="2900" class="Symbol">:</a>
+    <a id="2906" href="metric-spaces.pseudometric-spaces.html#5714" class="Function">Pseudometric-Space</a> <a id="2925" class="Symbol">(</a><a id="2926" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2812" class="Bound">l1</a> <a id="2929" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2931" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2815" class="Bound">l2</a><a id="2933" class="Symbol">)</a> <a id="2935" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2815" class="Bound">l2</a>
+  <a id="2940" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2863" class="Function">cauchy-pseudocompletion-Metric-Space</a> <a id="2977" class="Symbol">=</a>
+    <a id="2983" href="metric-spaces.cauchy-pseudocompletions-of-pseudometric-spaces.html#9497" class="Function">cauchy-pseudocompletion-Pseudometric-Space</a>
+      <a id="3032" class="Symbol">(</a> <a id="3034" href="metric-spaces.metric-spaces.html#5326" class="Function">pseudometric-Metric-Space</a> <a id="3060" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2828" class="Bound">M</a><a id="3061" class="Symbol">)</a>
+</pre>
+<h3 id="the-cauchy-pseudocompletion-neighborhood-relation-on-the-type-of-cauchy-approximations-in-a-pseudometric-space">The Cauchy pseudocompletion neighborhood relation on the type of Cauchy approximations in a pseudometric space</h3>
+<pre class="Agda"><a id="3192" class="Keyword">module</a> <a id="3199" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3199" class="Module">_</a>
+  <a id="3203" class="Symbol">{</a><a id="3204" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3204" class="Bound">l1</a> <a id="3207" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3207" class="Bound">l2</a> <a id="3210" class="Symbol">:</a> <a id="3212" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3217" class="Symbol">}</a> <a id="3219" class="Symbol">(</a><a id="3220" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3220" class="Bound">M</a> <a id="3222" class="Symbol">:</a> <a id="3224" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="3237" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3204" class="Bound">l1</a> <a id="3240" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3207" class="Bound">l2</a><a id="3242" class="Symbol">)</a>
+  <a id="3246" class="Keyword">where</a>
+
+  <a id="3255" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3255" class="Function">neighborhood-prop-cauchy-pseudocompletion-Metric-Space</a> <a id="3310" class="Symbol">:</a>
+    <a id="3316" href="metric-spaces.rational-neighborhood-relations.html#1967" class="Function">Rational-Neighborhood-Relation</a> <a id="3347" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3207" class="Bound">l2</a>
+      <a id="3356" class="Symbol">(</a><a id="3357" href="metric-spaces.cauchy-approximations-metric-spaces.html#2035" class="Function">cauchy-approximation-Metric-Space</a> <a id="3391" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3220" class="Bound">M</a><a id="3392" class="Symbol">)</a>
+  <a id="3396" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3255" class="Function">neighborhood-prop-cauchy-pseudocompletion-Metric-Space</a> <a id="3451" class="Symbol">=</a>
+    <a id="3457" href="metric-spaces.cauchy-pseudocompletions-of-pseudometric-spaces.html#2351" class="Function">neighborhood-prop-cauchy-pseudocompletion-Pseudometric-Space</a>
+      <a id="3524" class="Symbol">(</a> <a id="3526" href="metric-spaces.metric-spaces.html#5326" class="Function">pseudometric-Metric-Space</a> <a id="3552" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3220" class="Bound">M</a><a id="3553" class="Symbol">)</a>
+
+  <a id="3558" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3558" class="Function">neighborhood-cauchy-pseudocompletion-Metric-Space</a> <a id="3608" class="Symbol">:</a>
+    <a id="3614" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a> <a id="3617" class="Symbol">→</a> <a id="3619" href="foundation.binary-relations.html#1309" class="Function">Relation</a> <a id="3628" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3207" class="Bound">l2</a> <a id="3631" class="Symbol">(</a><a id="3632" href="metric-spaces.cauchy-approximations-metric-spaces.html#2035" class="Function">cauchy-approximation-Metric-Space</a> <a id="3666" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3220" class="Bound">M</a><a id="3667" class="Symbol">)</a>
+  <a id="3671" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3558" class="Function">neighborhood-cauchy-pseudocompletion-Metric-Space</a> <a id="3721" class="Symbol">=</a>
+    <a id="3727" href="metric-spaces.cauchy-pseudocompletions-of-pseudometric-spaces.html#2923" class="Function">neighborhood-cauchy-pseudocompletion-Pseudometric-Space</a>
+      <a id="3789" class="Symbol">(</a> <a id="3791" href="metric-spaces.metric-spaces.html#5326" class="Function">pseudometric-Metric-Space</a> <a id="3817" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3220" class="Bound">M</a><a id="3818" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-neighborhood-relation-is-reflexive">The neighborhood relation is reflexive</h3>
+<pre class="Agda"><a id="3892" class="Keyword">module</a> <a id="3899" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3899" class="Module">_</a>
+  <a id="3903" class="Symbol">{</a><a id="3904" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3904" class="Bound">l1</a> <a id="3907" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3907" class="Bound">l2</a> <a id="3910" class="Symbol">:</a> <a id="3912" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3917" class="Symbol">}</a> <a id="3919" class="Symbol">(</a><a id="3920" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3920" class="Bound">M</a> <a id="3922" class="Symbol">:</a> <a id="3924" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="3937" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3904" class="Bound">l1</a> <a id="3940" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3907" class="Bound">l2</a><a id="3942" class="Symbol">)</a>
+  <a id="3946" class="Keyword">where</a> <a id="3952" class="Keyword">abstract</a>
+
+  <a id="3964" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3964" class="Function">is-reflexive-neighborhood-cauchy-pseudocompletion-Metric-Space</a> <a id="4027" class="Symbol">:</a>
+    <a id="4033" href="metric-spaces.reflexive-rational-neighborhood-relations.html#1248" class="Function">is-reflexive-Rational-Neighborhood-Relation</a>
+      <a id="4083" class="Symbol">(</a> <a id="4085" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3255" class="Function">neighborhood-prop-cauchy-pseudocompletion-Metric-Space</a> <a id="4140" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3920" class="Bound">M</a><a id="4141" class="Symbol">)</a>
+  <a id="4145" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3964" class="Function">is-reflexive-neighborhood-cauchy-pseudocompletion-Metric-Space</a> <a id="4208" class="Symbol">=</a>
+    <a id="4214" href="metric-spaces.cauchy-pseudocompletions-of-pseudometric-spaces.html#3385" class="Function">is-reflexive-neighborhood-cauchy-pseudocompletion-Pseudometric-Space</a>
+      <a id="4289" class="Symbol">(</a> <a id="4291" href="metric-spaces.metric-spaces.html#5326" class="Function">pseudometric-Metric-Space</a> <a id="4317" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3920" class="Bound">M</a><a id="4318" class="Symbol">)</a>
+</pre>
+<h3 id="the-neighborhood-relation-is-symmetric">The neighborhood relation is symmetric</h3>
+<pre class="Agda"><a id="4377" class="Keyword">module</a> <a id="4384" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4384" class="Module">_</a>
+  <a id="4388" class="Symbol">{</a><a id="4389" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4389" class="Bound">l1</a> <a id="4392" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4392" class="Bound">l2</a> <a id="4395" class="Symbol">:</a> <a id="4397" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="4402" class="Symbol">}</a> <a id="4404" class="Symbol">(</a><a id="4405" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4405" class="Bound">M</a> <a id="4407" class="Symbol">:</a> <a id="4409" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="4422" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4389" class="Bound">l1</a> <a id="4425" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4392" class="Bound">l2</a><a id="4427" class="Symbol">)</a>
+  <a id="4431" class="Keyword">where</a> <a id="4437" class="Keyword">abstract</a>
+
+  <a id="4449" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4449" class="Function">is-symmetric-neighborhood-cauchy-pseudocompletion-Metric-Space</a> <a id="4512" class="Symbol">:</a>
+    <a id="4518" href="metric-spaces.symmetric-rational-neighborhood-relations.html#1192" class="Function">is-symmetric-Rational-Neighborhood-Relation</a>
+      <a id="4568" class="Symbol">(</a> <a id="4570" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3255" class="Function">neighborhood-prop-cauchy-pseudocompletion-Metric-Space</a> <a id="4625" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4405" class="Bound">M</a><a id="4626" class="Symbol">)</a>
+  <a id="4630" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4449" class="Function">is-symmetric-neighborhood-cauchy-pseudocompletion-Metric-Space</a> <a id="4693" class="Symbol">=</a>
+    <a id="4699" href="metric-spaces.cauchy-pseudocompletions-of-pseudometric-spaces.html#4180" class="Function">is-symmetric-neighborhood-cauchy-pseudocompletion-Pseudometric-Space</a>
+      <a id="4774" class="Symbol">(</a> <a id="4776" href="metric-spaces.metric-spaces.html#5326" class="Function">pseudometric-Metric-Space</a> <a id="4802" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4405" class="Bound">M</a><a id="4803" class="Symbol">)</a>
+</pre>
+<h3 id="the-neighborhood-relation-is-triangular">The neighborhood relation is triangular</h3>
+<pre class="Agda"><a id="4863" class="Keyword">module</a> <a id="4870" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4870" class="Module">_</a>
+  <a id="4874" class="Symbol">{</a><a id="4875" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4875" class="Bound">l1</a> <a id="4878" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4878" class="Bound">l2</a> <a id="4881" class="Symbol">:</a> <a id="4883" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="4888" class="Symbol">}</a> <a id="4890" class="Symbol">(</a><a id="4891" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4891" class="Bound">M</a> <a id="4893" class="Symbol">:</a> <a id="4895" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="4908" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4875" class="Bound">l1</a> <a id="4911" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4878" class="Bound">l2</a><a id="4913" class="Symbol">)</a>
+  <a id="4917" class="Keyword">where</a> <a id="4923" class="Keyword">abstract</a>
+
+  <a id="4935" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4935" class="Function">is-triangular-neighborhood-cauchy-pseudocompletion-Metric-Space</a> <a id="4999" class="Symbol">:</a>
+    <a id="5005" href="metric-spaces.triangular-rational-neighborhood-relations.html#1992" class="Function">is-triangular-Rational-Neighborhood-Relation</a>
+      <a id="5056" class="Symbol">(</a> <a id="5058" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3255" class="Function">neighborhood-prop-cauchy-pseudocompletion-Metric-Space</a> <a id="5113" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4891" class="Bound">M</a><a id="5114" class="Symbol">)</a>
+  <a id="5118" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4935" class="Function">is-triangular-neighborhood-cauchy-pseudocompletion-Metric-Space</a> <a id="5182" class="Symbol">=</a>
+    <a id="5188" href="metric-spaces.cauchy-pseudocompletions-of-pseudometric-spaces.html#5011" class="Function">is-triangular-neighborhood-cauchy-pseudocompletion-Pseudometric-Space</a>
+      <a id="5264" class="Symbol">(</a> <a id="5266" href="metric-spaces.metric-spaces.html#5326" class="Function">pseudometric-Metric-Space</a> <a id="5292" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#4891" class="Bound">M</a><a id="5293" class="Symbol">)</a>
+</pre>
+<h3 id="the-neighborhood-relation-is-saturated">The neighborhood relation is saturated</h3>
+<pre class="Agda"><a id="5352" class="Keyword">module</a> <a id="5359" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5359" class="Module">_</a>
+  <a id="5363" class="Symbol">{</a><a id="5364" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5364" class="Bound">l1</a> <a id="5367" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5367" class="Bound">l2</a> <a id="5370" class="Symbol">:</a> <a id="5372" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="5377" class="Symbol">}</a> <a id="5379" class="Symbol">(</a><a id="5380" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5380" class="Bound">M</a> <a id="5382" class="Symbol">:</a> <a id="5384" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="5397" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5364" class="Bound">l1</a> <a id="5400" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5367" class="Bound">l2</a><a id="5402" class="Symbol">)</a>
+  <a id="5406" class="Keyword">where</a> <a id="5412" class="Keyword">abstract</a>
+
+  <a id="5424" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5424" class="Function">is-saturated-neighborhood-cauchy-pseudocompletion-Metric-Space</a> <a id="5487" class="Symbol">:</a>
+    <a id="5493" href="metric-spaces.saturated-rational-neighborhood-relations.html#3388" class="Function">is-saturated-Rational-Neighborhood-Relation</a>
+      <a id="5543" class="Symbol">(</a> <a id="5545" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#3255" class="Function">neighborhood-prop-cauchy-pseudocompletion-Metric-Space</a> <a id="5600" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5380" class="Bound">M</a><a id="5601" class="Symbol">)</a>
+  <a id="5605" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5424" class="Function">is-saturated-neighborhood-cauchy-pseudocompletion-Metric-Space</a> <a id="5668" class="Symbol">=</a>
+    <a id="5674" href="metric-spaces.cauchy-pseudocompletions-of-pseudometric-spaces.html#8522" class="Function">is-saturated-neighborhood-cauchy-pseudocompletion-Pseudometric-Space</a>
+      <a id="5749" class="Symbol">(</a> <a id="5751" href="metric-spaces.metric-spaces.html#5326" class="Function">pseudometric-Metric-Space</a> <a id="5777" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5380" class="Bound">M</a><a id="5778" class="Symbol">)</a>
+</pre>
+<h3 id="the-unit-isometry-from-a-metric-space-to-its-cauchy-pseudocompletion">The unit isometry from a metric space to its Cauchy pseudocompletion</h3>
+<pre class="Agda"><a id="5867" class="Keyword">module</a> <a id="5874" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5874" class="Module">_</a>
+  <a id="5878" class="Symbol">{</a><a id="5879" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5879" class="Bound">l1</a> <a id="5882" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5882" class="Bound">l2</a> <a id="5885" class="Symbol">:</a> <a id="5887" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="5892" class="Symbol">}</a> <a id="5894" class="Symbol">(</a><a id="5895" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5895" class="Bound">M</a> <a id="5897" class="Symbol">:</a> <a id="5899" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="5912" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5879" class="Bound">l1</a> <a id="5915" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5882" class="Bound">l2</a><a id="5917" class="Symbol">)</a>
+  <a id="5921" class="Keyword">where</a>
+
+  <a id="5930" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5930" class="Function">isometry-unit-cauchy-pseudocompletion-Metric-Space</a> <a id="5981" class="Symbol">:</a>
+    <a id="5987" href="metric-spaces.isometries-pseudometric-spaces.html#2735" class="Function">isometry-Pseudometric-Space</a>
+      <a id="6021" class="Symbol">(</a> <a id="6023" href="metric-spaces.metric-spaces.html#5326" class="Function">pseudometric-Metric-Space</a> <a id="6049" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5895" class="Bound">M</a><a id="6050" class="Symbol">)</a>
+      <a id="6058" class="Symbol">(</a> <a id="6060" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2863" class="Function">cauchy-pseudocompletion-Metric-Space</a> <a id="6097" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5895" class="Bound">M</a><a id="6098" class="Symbol">)</a>
+  <a id="6102" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5930" class="Function">isometry-unit-cauchy-pseudocompletion-Metric-Space</a> <a id="6153" class="Symbol">=</a>
+    <a id="6159" href="metric-spaces.cauchy-pseudocompletions-of-pseudometric-spaces.html#12486" class="Function">isometry-unit-cauchy-pseudocompletion-Pseudometric-Space</a>
+      <a id="6222" class="Symbol">(</a> <a id="6224" href="metric-spaces.metric-spaces.html#5326" class="Function">pseudometric-Metric-Space</a> <a id="6250" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5895" class="Bound">M</a><a id="6251" class="Symbol">)</a>
+
+  <a id="6256" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#6256" class="Function">short-map-unit-cauchy-pseudocompletion-Metric-Space</a> <a id="6308" class="Symbol">:</a>
+    <a id="6314" href="metric-spaces.short-maps-pseudometric-spaces.html#2611" class="Function">short-map-Pseudometric-Space</a>
+      <a id="6349" class="Symbol">(</a> <a id="6351" href="metric-spaces.metric-spaces.html#5326" class="Function">pseudometric-Metric-Space</a> <a id="6377" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5895" class="Bound">M</a><a id="6378" class="Symbol">)</a>
+      <a id="6386" class="Symbol">(</a> <a id="6388" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2863" class="Function">cauchy-pseudocompletion-Metric-Space</a> <a id="6425" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5895" class="Bound">M</a><a id="6426" class="Symbol">)</a>
+  <a id="6430" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#6256" class="Function">short-map-unit-cauchy-pseudocompletion-Metric-Space</a> <a id="6482" class="Symbol">=</a>
+    <a id="6488" href="metric-spaces.isometries-pseudometric-spaces.html#13909" class="Function">short-map-isometry-Pseudometric-Space</a>
+      <a id="6532" class="Symbol">(</a> <a id="6534" href="metric-spaces.metric-spaces.html#5326" class="Function">pseudometric-Metric-Space</a> <a id="6560" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5895" class="Bound">M</a><a id="6561" class="Symbol">)</a>
+      <a id="6569" class="Symbol">(</a> <a id="6571" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2863" class="Function">cauchy-pseudocompletion-Metric-Space</a> <a id="6608" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5895" class="Bound">M</a><a id="6609" class="Symbol">)</a>
+      <a id="6617" class="Symbol">(</a> <a id="6619" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5930" class="Function">isometry-unit-cauchy-pseudocompletion-Metric-Space</a><a id="6669" class="Symbol">)</a>
+
+  <a id="6674" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#6674" class="Function">map-unit-cauchy-pseudocompletion-Metric-Space</a> <a id="6720" class="Symbol">:</a>
+    <a id="6726" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="6744" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5895" class="Bound">M</a> <a id="6746" class="Symbol">→</a> <a id="6748" href="metric-spaces.cauchy-approximations-metric-spaces.html#2035" class="Function">cauchy-approximation-Metric-Space</a> <a id="6782" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5895" class="Bound">M</a>
+  <a id="6786" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#6674" class="Function">map-unit-cauchy-pseudocompletion-Metric-Space</a> <a id="6832" class="Symbol">=</a>
+    <a id="6838" href="metric-spaces.isometries-pseudometric-spaces.html#3041" class="Function">map-isometry-Pseudometric-Space</a>
+      <a id="6876" class="Symbol">(</a> <a id="6878" href="metric-spaces.metric-spaces.html#5326" class="Function">pseudometric-Metric-Space</a> <a id="6904" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5895" class="Bound">M</a><a id="6905" class="Symbol">)</a>
+      <a id="6913" class="Symbol">(</a> <a id="6915" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2863" class="Function">cauchy-pseudocompletion-Metric-Space</a> <a id="6952" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5895" class="Bound">M</a><a id="6953" class="Symbol">)</a>
+      <a id="6961" class="Symbol">(</a> <a id="6963" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5930" class="Function">isometry-unit-cauchy-pseudocompletion-Metric-Space</a><a id="7013" class="Symbol">)</a>
+
+  <a id="7018" class="Keyword">abstract</a>
+    <a id="7031" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7031" class="Function">is-isometry-map-unit-cauchy-pseudocompletion-Metric-Space</a> <a id="7089" class="Symbol">:</a>
+      <a id="7097" href="metric-spaces.isometries-pseudometric-spaces.html#2235" class="Function">is-isometry-Pseudometric-Space</a>
+        <a id="7136" class="Symbol">(</a> <a id="7138" href="metric-spaces.metric-spaces.html#5326" class="Function">pseudometric-Metric-Space</a> <a id="7164" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5895" class="Bound">M</a><a id="7165" class="Symbol">)</a>
+        <a id="7175" class="Symbol">(</a> <a id="7177" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2863" class="Function">cauchy-pseudocompletion-Metric-Space</a> <a id="7214" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5895" class="Bound">M</a><a id="7215" class="Symbol">)</a>
+        <a id="7225" class="Symbol">(</a> <a id="7227" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#6674" class="Function">map-unit-cauchy-pseudocompletion-Metric-Space</a><a id="7272" class="Symbol">)</a>
+    <a id="7278" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7031" class="Function">is-isometry-map-unit-cauchy-pseudocompletion-Metric-Space</a> <a id="7336" class="Symbol">=</a>
+      <a id="7344" href="metric-spaces.isometries-pseudometric-spaces.html#3147" class="Function">is-isometry-map-isometry-Pseudometric-Space</a>
+        <a id="7396" class="Symbol">(</a> <a id="7398" href="metric-spaces.metric-spaces.html#5326" class="Function">pseudometric-Metric-Space</a> <a id="7424" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5895" class="Bound">M</a><a id="7425" class="Symbol">)</a>
+        <a id="7435" class="Symbol">(</a> <a id="7437" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2863" class="Function">cauchy-pseudocompletion-Metric-Space</a> <a id="7474" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5895" class="Bound">M</a><a id="7475" class="Symbol">)</a>
+        <a id="7485" class="Symbol">(</a> <a id="7487" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#5930" class="Function">isometry-unit-cauchy-pseudocompletion-Metric-Space</a><a id="7537" class="Symbol">)</a>
+</pre>
+<h3 id="any-cauchy-approximation-in-the-cauchy-pseudocompletion-of-a-metric-space-has-a-limit">Any Cauchy approximation in the Cauchy pseudocompletion of a metric space has a limit</h3>
+<pre class="Agda"><a id="7643" class="Keyword">module</a> <a id="7650" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7650" class="Module">_</a>
+  <a id="7654" class="Symbol">{</a> <a id="7656" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7656" class="Bound">l1</a> <a id="7659" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7659" class="Bound">l2</a> <a id="7662" class="Symbol">:</a> <a id="7664" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="7669" class="Symbol">}</a> <a id="7671" class="Symbol">(</a><a id="7672" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7672" class="Bound">M</a> <a id="7674" class="Symbol">:</a> <a id="7676" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="7689" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7656" class="Bound">l1</a> <a id="7692" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7659" class="Bound">l2</a><a id="7694" class="Symbol">)</a>
+  <a id="7698" class="Symbol">(</a> <a id="7700" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7700" class="Bound">U</a> <a id="7702" class="Symbol">:</a>
+    <a id="7708" href="metric-spaces.cauchy-approximations-pseudometric-spaces.html#2044" class="Function">cauchy-approximation-Pseudometric-Space</a>
+      <a id="7754" class="Symbol">(</a> <a id="7756" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2863" class="Function">cauchy-pseudocompletion-Metric-Space</a> <a id="7793" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7672" class="Bound">M</a><a id="7794" class="Symbol">))</a>
+  <a id="7799" class="Keyword">where</a>
+
+  <a id="7808" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7808" class="Function">has-limit-cauchy-approximation-cauchy-pseudocompletion-Metric-Space</a> <a id="7876" class="Symbol">:</a>
+    <a id="7882" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="7884" class="Symbol">(</a> <a id="7886" href="metric-spaces.cauchy-approximations-metric-spaces.html#2035" class="Function">cauchy-approximation-Metric-Space</a> <a id="7920" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7672" class="Bound">M</a><a id="7921" class="Symbol">)</a>
+      <a id="7929" class="Symbol">(</a> <a id="7931" href="metric-spaces.limits-of-cauchy-approximations-pseudometric-spaces.html#2080" class="Function">is-limit-cauchy-approximation-Pseudometric-Space</a>
+        <a id="7988" class="Symbol">(</a> <a id="7990" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2863" class="Function">cauchy-pseudocompletion-Metric-Space</a> <a id="8027" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7672" class="Bound">M</a><a id="8028" class="Symbol">)</a>
+        <a id="8038" class="Symbol">(</a> <a id="8040" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7700" class="Bound">U</a><a id="8041" class="Symbol">))</a>
+  <a id="8046" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7808" class="Function">has-limit-cauchy-approximation-cauchy-pseudocompletion-Metric-Space</a> <a id="8114" class="Symbol">=</a>
+    <a id="8120" href="metric-spaces.cauchy-approximations-in-cauchy-pseudocompletions-of-pseudometric-spaces.html#7527" class="Function">has-limit-cauchy-approximation-cauchy-pseudocompletion-Pseudometric-Space</a>
+      <a id="8200" class="Symbol">(</a> <a id="8202" href="metric-spaces.metric-spaces.html#5326" class="Function">pseudometric-Metric-Space</a> <a id="8228" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7672" class="Bound">M</a><a id="8229" class="Symbol">)</a>
+      <a id="8237" class="Symbol">(</a> <a id="8239" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7700" class="Bound">U</a><a id="8240" class="Symbol">)</a>
+
+  <a id="8245" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#8245" class="Function">lim-cauchy-approximation-cauchy-pseudocompletion-Metric-Space</a> <a id="8307" class="Symbol">:</a>
+    <a id="8313" href="metric-spaces.cauchy-approximations-metric-spaces.html#2035" class="Function">cauchy-approximation-Metric-Space</a> <a id="8347" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7672" class="Bound">M</a>
+  <a id="8351" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#8245" class="Function">lim-cauchy-approximation-cauchy-pseudocompletion-Metric-Space</a> <a id="8413" class="Symbol">=</a>
+    <a id="8419" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="8423" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7808" class="Function">has-limit-cauchy-approximation-cauchy-pseudocompletion-Metric-Space</a>
+
+  <a id="8494" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#8494" class="Function">is-limit-lim-cauchy-approximation-cauchy-pseudocompletion-Metric-Space</a> <a id="8565" class="Symbol">:</a>
+    <a id="8571" href="metric-spaces.limits-of-cauchy-approximations-pseudometric-spaces.html#2080" class="Function">is-limit-cauchy-approximation-Pseudometric-Space</a>
+      <a id="8626" class="Symbol">(</a> <a id="8628" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2863" class="Function">cauchy-pseudocompletion-Metric-Space</a> <a id="8665" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7672" class="Bound">M</a><a id="8666" class="Symbol">)</a>
+      <a id="8674" class="Symbol">(</a> <a id="8676" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7700" class="Bound">U</a><a id="8677" class="Symbol">)</a>
+      <a id="8685" class="Symbol">(</a> <a id="8687" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#8245" class="Function">lim-cauchy-approximation-cauchy-pseudocompletion-Metric-Space</a><a id="8748" class="Symbol">)</a>
+  <a id="8752" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#8494" class="Function">is-limit-lim-cauchy-approximation-cauchy-pseudocompletion-Metric-Space</a> <a id="8823" class="Symbol">=</a>
+    <a id="8829" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="8833" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#7808" class="Function">has-limit-cauchy-approximation-cauchy-pseudocompletion-Metric-Space</a>
+</pre>
+<h3 id="the-isometry-from-a-cauchy-approximation-in-the-cauchy-pseudocompletion-to-its-limit">The isometry from a Cauchy approximation in the Cauchy pseudocompletion to its limit</h3>
+<pre class="Agda"><a id="9004" class="Keyword">module</a> <a id="9011" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#9011" class="Module">_</a>
+  <a id="9015" class="Symbol">{</a><a id="9016" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#9016" class="Bound">l1</a> <a id="9019" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#9019" class="Bound">l2</a> <a id="9022" class="Symbol">:</a> <a id="9024" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="9029" class="Symbol">}</a> <a id="9031" class="Symbol">(</a><a id="9032" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#9032" class="Bound">M</a> <a id="9034" class="Symbol">:</a> <a id="9036" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="9049" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#9016" class="Bound">l1</a> <a id="9052" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#9019" class="Bound">l2</a><a id="9054" class="Symbol">)</a>
+  <a id="9058" class="Keyword">where</a>
+
+  <a id="9067" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#9067" class="Function">isometry-lim-cauchy-approximation-cauchy-pseudocompletion-Metric-Space</a> <a id="9138" class="Symbol">:</a>
+    <a id="9144" href="metric-spaces.isometries-pseudometric-spaces.html#2735" class="Function">isometry-Pseudometric-Space</a>
+      <a id="9178" class="Symbol">(</a> <a id="9180" href="metric-spaces.cauchy-pseudocompletions-of-pseudometric-spaces.html#9497" class="Function">cauchy-pseudocompletion-Pseudometric-Space</a>
+        <a id="9231" class="Symbol">(</a> <a id="9233" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2863" class="Function">cauchy-pseudocompletion-Metric-Space</a> <a id="9270" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#9032" class="Bound">M</a><a id="9271" class="Symbol">))</a>
+      <a id="9280" class="Symbol">(</a> <a id="9282" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#2863" class="Function">cauchy-pseudocompletion-Metric-Space</a> <a id="9319" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#9032" class="Bound">M</a><a id="9320" class="Symbol">)</a>
+  <a id="9324" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#9067" class="Function">isometry-lim-cauchy-approximation-cauchy-pseudocompletion-Metric-Space</a> <a id="9395" class="Symbol">=</a>
+    <a id="9401" href="metric-spaces.cauchy-approximations-in-cauchy-pseudocompletions-of-pseudometric-spaces.html#15587" class="Function">isometry-lim-cauchy-approximation-cauchy-pseudocompletion-Pseudometric-Space</a>
+      <a id="9484" class="Symbol">(</a> <a id="9486" href="metric-spaces.metric-spaces.html#5326" class="Function">pseudometric-Metric-Space</a> <a id="9512" href="metric-spaces.cauchy-pseudocompletions-of-metric-spaces.html#9032" class="Bound">M</a><a id="9513" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

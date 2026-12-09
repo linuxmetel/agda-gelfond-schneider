@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Large equivalence relations</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="large-equivalence-relations">Large equivalence relations</h1>
+<pre class="Agda"><a id="40" class="Keyword">module</a> <a id="47" href="foundation.large-equivalence-relations.html" class="Module">foundation.large-equivalence-relations</a> <a id="86" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="142" class="Keyword">open</a> <a id="147" class="Keyword">import</a> <a id="154" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="186" class="Keyword">open</a> <a id="191" class="Keyword">import</a> <a id="198" href="foundation.equivalence-relations.html" class="Module">foundation.equivalence-relations</a>
+<a id="231" class="Keyword">open</a> <a id="236" class="Keyword">import</a> <a id="243" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="269" class="Keyword">open</a> <a id="274" class="Keyword">import</a> <a id="281" href="foundation.large-binary-relations.html" class="Module">foundation.large-binary-relations</a>
+<a id="315" class="Keyword">open</a> <a id="320" class="Keyword">import</a> <a id="327" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="351" class="Keyword">open</a> <a id="356" class="Keyword">import</a> <a id="363" href="foundation.transport-along-identifications.html" class="Module">foundation.transport-along-identifications</a>
+<a id="406" class="Keyword">open</a> <a id="411" class="Keyword">import</a> <a id="418" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>large equivalence relation</strong> is a
+<a href="order-theory.large-preorders.html">large preorder</a> that is
+<a href="foundation.large-binary-relations.html">symmetric</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="685" class="Keyword">record</a>
+  <a id="Large-Equivalence-Relation"></a><a id="694" href="foundation.large-equivalence-relations.html#694" class="Record">Large-Equivalence-Relation</a>
+    <a id="725" class="Symbol">{</a><a id="726" href="foundation.large-equivalence-relations.html#726" class="Bound">α</a> <a id="728" class="Symbol">:</a> <a id="730" href="Agda.Primitive.html#800" class="Postulate">Level</a> <a id="736" class="Symbol">→</a> <a id="738" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="743" class="Symbol">}</a> <a id="745" class="Symbol">(</a><a id="746" href="foundation.large-equivalence-relations.html#746" class="Bound">β</a> <a id="748" class="Symbol">:</a> <a id="750" href="Agda.Primitive.html#800" class="Postulate">Level</a> <a id="756" class="Symbol">→</a> <a id="758" href="Agda.Primitive.html#800" class="Postulate">Level</a> <a id="764" class="Symbol">→</a> <a id="766" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="771" class="Symbol">)</a>
+    <a id="777" class="Symbol">(</a><a id="778" href="foundation.large-equivalence-relations.html#778" class="Bound">X</a> <a id="780" class="Symbol">:</a> <a id="782" class="Symbol">(</a><a id="783" href="foundation.large-equivalence-relations.html#783" class="Bound">l</a> <a id="785" class="Symbol">:</a> <a id="787" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="792" class="Symbol">)</a> <a id="794" class="Symbol">→</a> <a id="796" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="799" class="Symbol">(</a><a id="800" href="foundation.large-equivalence-relations.html#726" class="Bound">α</a> <a id="802" href="foundation.large-equivalence-relations.html#783" class="Bound">l</a><a id="803" class="Symbol">))</a> <a id="806" class="Symbol">:</a> <a id="808" href="foundation.universe-levels.html#165" class="Primitive">UUω</a>
+  <a id="814" class="Keyword">where</a>
+
+  <a id="823" class="Keyword">constructor</a>
+    <a id="make-Large-Equivalence-Relation"></a><a id="839" href="foundation.large-equivalence-relations.html#839" class="InductiveConstructor">make-Large-Equivalence-Relation</a>
+
+  <a id="874" class="Keyword">field</a>
+    <a id="Large-Equivalence-Relation.sim-prop-Large-Equivalence-Relation"></a><a id="884" href="foundation.large-equivalence-relations.html#884" class="Field">sim-prop-Large-Equivalence-Relation</a> <a id="920" class="Symbol">:</a> <a id="922" href="foundation.large-binary-relations.html#1559" class="Function">Large-Relation-Prop</a> <a id="942" href="foundation.large-equivalence-relations.html#746" class="Bound">β</a> <a id="944" href="foundation.large-equivalence-relations.html#778" class="Bound">X</a>
+    <a id="Large-Equivalence-Relation.refl-sim-Large-Equivalence-Relation"></a><a id="950" href="foundation.large-equivalence-relations.html#950" class="Field">refl-sim-Large-Equivalence-Relation</a> <a id="986" class="Symbol">:</a>
+      <a id="994" href="foundation.large-binary-relations.html#3985" class="Function">is-reflexive-Large-Relation-Prop</a> <a id="1027" href="foundation.large-equivalence-relations.html#778" class="Bound">X</a> <a id="1029" href="foundation.large-equivalence-relations.html#884" class="Field">sim-prop-Large-Equivalence-Relation</a>
+    <a id="Large-Equivalence-Relation.symmetric-sim-Large-Equivalence-Relation"></a><a id="1069" href="foundation.large-equivalence-relations.html#1069" class="Field">symmetric-sim-Large-Equivalence-Relation</a> <a id="1110" class="Symbol">:</a>
+      <a id="1118" href="foundation.large-binary-relations.html#4139" class="Function">is-symmetric-Large-Relation-Prop</a> <a id="1151" href="foundation.large-equivalence-relations.html#778" class="Bound">X</a> <a id="1153" href="foundation.large-equivalence-relations.html#884" class="Field">sim-prop-Large-Equivalence-Relation</a>
+    <a id="Large-Equivalence-Relation.transitive-sim-Large-Equivalence-Relation"></a><a id="1193" href="foundation.large-equivalence-relations.html#1193" class="Field">transitive-sim-Large-Equivalence-Relation</a> <a id="1235" class="Symbol">:</a>
+      <a id="1243" href="foundation.large-binary-relations.html#4293" class="Function">is-transitive-Large-Relation-Prop</a> <a id="1277" href="foundation.large-equivalence-relations.html#778" class="Bound">X</a> <a id="1279" href="foundation.large-equivalence-relations.html#884" class="Field">sim-prop-Large-Equivalence-Relation</a>
+
+  <a id="Large-Equivalence-Relation.sim-Large-Equivalence-Relation"></a><a id="1318" href="foundation.large-equivalence-relations.html#1318" class="Function">sim-Large-Equivalence-Relation</a> <a id="1349" class="Symbol">:</a>
+    <a id="1355" href="foundation.large-binary-relations.html#1050" class="Function">Large-Relation</a> <a id="1370" href="foundation.large-equivalence-relations.html#746" class="Bound">β</a> <a id="1372" href="foundation.large-equivalence-relations.html#778" class="Bound">X</a>
+  <a id="1376" href="foundation.large-equivalence-relations.html#1318" class="Function">sim-Large-Equivalence-Relation</a> <a id="1407" href="foundation.large-equivalence-relations.html#1407" class="Bound">x</a> <a id="1409" href="foundation.large-equivalence-relations.html#1409" class="Bound">y</a> <a id="1411" class="Symbol">=</a>
+    <a id="1417" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1427" class="Symbol">(</a><a id="1428" href="foundation.large-equivalence-relations.html#884" class="Field">sim-prop-Large-Equivalence-Relation</a> <a id="1464" href="foundation.large-equivalence-relations.html#1407" class="Bound">x</a> <a id="1466" href="foundation.large-equivalence-relations.html#1409" class="Bound">y</a><a id="1467" class="Symbol">)</a>
+
+  <a id="Large-Equivalence-Relation.sim-eq-Large-Equivalence-Relation"></a><a id="1472" href="foundation.large-equivalence-relations.html#1472" class="Function">sim-eq-Large-Equivalence-Relation</a> <a id="1506" class="Symbol">:</a>
+    <a id="1512" class="Symbol">{</a><a id="1513" href="foundation.large-equivalence-relations.html#1513" class="Bound">l</a> <a id="1515" class="Symbol">:</a> <a id="1517" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1522" class="Symbol">}</a> <a id="1524" class="Symbol">{</a><a id="1525" href="foundation.large-equivalence-relations.html#1525" class="Bound">x</a> <a id="1527" href="foundation.large-equivalence-relations.html#1527" class="Bound">y</a> <a id="1529" class="Symbol">:</a> <a id="1531" href="foundation.large-equivalence-relations.html#778" class="Bound">X</a> <a id="1533" href="foundation.large-equivalence-relations.html#1513" class="Bound">l</a><a id="1534" class="Symbol">}</a> <a id="1536" class="Symbol">→</a>
+    <a id="1542" href="foundation.large-equivalence-relations.html#1525" class="Bound">x</a> <a id="1544" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1546" href="foundation.large-equivalence-relations.html#1527" class="Bound">y</a> <a id="1548" class="Symbol">→</a> <a id="1550" href="foundation.large-equivalence-relations.html#1318" class="Function">sim-Large-Equivalence-Relation</a> <a id="1581" href="foundation.large-equivalence-relations.html#1525" class="Bound">x</a> <a id="1583" href="foundation.large-equivalence-relations.html#1527" class="Bound">y</a>
+  <a id="1587" href="foundation.large-equivalence-relations.html#1472" class="Function">sim-eq-Large-Equivalence-Relation</a> <a id="1621" class="Symbol">{</a><a id="1622" class="Argument">x</a> <a id="1624" class="Symbol">=</a> <a id="1626" href="foundation.large-equivalence-relations.html#1626" class="Bound">x</a><a id="1627" class="Symbol">}</a> <a id="1629" href="foundation.large-equivalence-relations.html#1629" class="Bound">x=y</a> <a id="1633" class="Symbol">=</a>
+    <a id="1639" href="foundation-core.transport-along-identifications.html#908" class="Function">tr</a>
+      <a id="1648" class="Symbol">(</a> <a id="1650" href="foundation.large-equivalence-relations.html#1318" class="Function">sim-Large-Equivalence-Relation</a> <a id="1681" href="foundation.large-equivalence-relations.html#1626" class="Bound">x</a><a id="1682" class="Symbol">)</a>
+      <a id="1690" class="Symbol">(</a> <a id="1692" href="foundation.large-equivalence-relations.html#1629" class="Bound">x=y</a><a id="1695" class="Symbol">)</a>
+      <a id="1703" class="Symbol">(</a> <a id="1705" href="foundation.large-equivalence-relations.html#950" class="Field">refl-sim-Large-Equivalence-Relation</a> <a id="1741" href="foundation.large-equivalence-relations.html#1626" class="Bound">x</a><a id="1742" class="Symbol">)</a>
+
+  <a id="Large-Equivalence-Relation.equivalence-relation-Large-Equivalence-Relation"></a><a id="1747" href="foundation.large-equivalence-relations.html#1747" class="Function">equivalence-relation-Large-Equivalence-Relation</a> <a id="1795" class="Symbol">:</a>
+    <a id="1801" class="Symbol">(</a><a id="1802" href="foundation.large-equivalence-relations.html#1802" class="Bound">l</a> <a id="1804" class="Symbol">:</a> <a id="1806" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1811" class="Symbol">)</a> <a id="1813" class="Symbol">→</a>
+    <a id="1819" href="foundation-core.equivalence-relations.html#1205" class="Function">equivalence-relation</a> <a id="1840" class="Symbol">(</a><a id="1841" href="foundation.large-equivalence-relations.html#746" class="Bound">β</a> <a id="1843" href="foundation.large-equivalence-relations.html#1802" class="Bound">l</a> <a id="1845" href="foundation.large-equivalence-relations.html#1802" class="Bound">l</a><a id="1846" class="Symbol">)</a> <a id="1848" class="Symbol">(</a><a id="1849" href="foundation.large-equivalence-relations.html#778" class="Bound">X</a> <a id="1851" href="foundation.large-equivalence-relations.html#1802" class="Bound">l</a><a id="1852" class="Symbol">)</a>
+  <a id="1856" href="foundation.large-equivalence-relations.html#1747" class="Function">equivalence-relation-Large-Equivalence-Relation</a> <a id="1904" href="foundation.large-equivalence-relations.html#1904" class="Bound">l</a> <a id="1906" class="Symbol">=</a>
+    <a id="1912" class="Symbol">(</a> <a id="1914" href="foundation.large-equivalence-relations.html#884" class="Field">sim-prop-Large-Equivalence-Relation</a> <a id="1950" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="1958" href="foundation.large-equivalence-relations.html#950" class="Field">refl-sim-Large-Equivalence-Relation</a> <a id="1994" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="2002" href="foundation.large-equivalence-relations.html#1069" class="Field">symmetric-sim-Large-Equivalence-Relation</a> <a id="2043" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="2051" href="foundation.large-equivalence-relations.html#1193" class="Field">transitive-sim-Large-Equivalence-Relation</a><a id="2092" class="Symbol">)</a>
+
+<a id="2095" class="Keyword">open</a> <a id="2100" href="foundation.large-equivalence-relations.html#694" class="Module">Large-Equivalence-Relation</a> <a id="2127" class="Keyword">public</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

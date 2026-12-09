@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strict inequality of positive real numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="strict-inequality-of-positive-real-numbers">Strict inequality of positive real numbers</h1>
+<pre class="Agda"><a id="55" class="Symbol">{-#</a> <a id="59" class="Keyword">OPTIONS</a> <a id="67" class="Pragma">--lossy-unification</a> <a id="87" class="Symbol">#-}</a>
+
+<a id="92" class="Keyword">module</a> <a id="99" href="real-numbers.strict-inequality-positive-real-numbers.html" class="Module">real-numbers.strict-inequality-positive-real-numbers</a> <a id="152" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="208" class="Keyword">open</a> <a id="213" class="Keyword">import</a> <a id="220" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="244" class="Keyword">open</a> <a id="249" class="Keyword">import</a> <a id="256" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="284" class="Keyword">open</a> <a id="289" class="Keyword">import</a> <a id="296" href="real-numbers.positive-real-numbers.html" class="Module">real-numbers.positive-real-numbers</a>
+<a id="331" class="Keyword">open</a> <a id="336" class="Keyword">import</a> <a id="343" href="real-numbers.strict-inequality-real-numbers.html" class="Module">real-numbers.strict-inequality-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The
+<strong>standard strict ordering</strong>
+on the <a href="real-numbers.positive-real-numbers.html">positive real numbers</a> is
+inherited from the
+<a href="real-numbers.strict-inequality-real-numbers.html">standard strict ordering</a> on
+<a href="real-numbers.dedekind-real-numbers.html">real numbers</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="le-prop-ℝ⁺"></a><a id="763" href="real-numbers.strict-inequality-positive-real-numbers.html#763" class="Function">le-prop-ℝ⁺</a> <a id="774" class="Symbol">:</a> <a id="776" class="Symbol">{</a><a id="777" href="real-numbers.strict-inequality-positive-real-numbers.html#777" class="Bound">l1</a> <a id="780" href="real-numbers.strict-inequality-positive-real-numbers.html#780" class="Bound">l2</a> <a id="783" class="Symbol">:</a> <a id="785" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="790" class="Symbol">}</a> <a id="792" class="Symbol">→</a> <a id="794" href="real-numbers.positive-real-numbers.html#2495" class="Function">ℝ⁺</a> <a id="797" href="real-numbers.strict-inequality-positive-real-numbers.html#777" class="Bound">l1</a> <a id="800" class="Symbol">→</a> <a id="802" href="real-numbers.positive-real-numbers.html#2495" class="Function">ℝ⁺</a> <a id="805" href="real-numbers.strict-inequality-positive-real-numbers.html#780" class="Bound">l2</a> <a id="808" class="Symbol">→</a> <a id="810" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="815" class="Symbol">(</a><a id="816" href="real-numbers.strict-inequality-positive-real-numbers.html#777" class="Bound">l1</a> <a id="819" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="821" href="real-numbers.strict-inequality-positive-real-numbers.html#780" class="Bound">l2</a><a id="823" class="Symbol">)</a>
+<a id="825" href="real-numbers.strict-inequality-positive-real-numbers.html#763" class="Function">le-prop-ℝ⁺</a> <a id="836" href="real-numbers.strict-inequality-positive-real-numbers.html#836" class="Bound">x</a> <a id="838" href="real-numbers.strict-inequality-positive-real-numbers.html#838" class="Bound">y</a> <a id="840" class="Symbol">=</a> <a id="842" href="real-numbers.strict-inequality-real-numbers.html#2705" class="Function">le-prop-ℝ</a> <a id="852" class="Symbol">(</a><a id="853" href="real-numbers.positive-real-numbers.html#2570" class="Function">real-ℝ⁺</a> <a id="861" href="real-numbers.strict-inequality-positive-real-numbers.html#836" class="Bound">x</a><a id="862" class="Symbol">)</a> <a id="864" class="Symbol">(</a><a id="865" href="real-numbers.positive-real-numbers.html#2570" class="Function">real-ℝ⁺</a> <a id="873" href="real-numbers.strict-inequality-positive-real-numbers.html#838" class="Bound">y</a><a id="874" class="Symbol">)</a>
+
+<a id="le-ℝ⁺"></a><a id="877" href="real-numbers.strict-inequality-positive-real-numbers.html#877" class="Function">le-ℝ⁺</a> <a id="883" class="Symbol">:</a> <a id="885" class="Symbol">{</a><a id="886" href="real-numbers.strict-inequality-positive-real-numbers.html#886" class="Bound">l1</a> <a id="889" href="real-numbers.strict-inequality-positive-real-numbers.html#889" class="Bound">l2</a> <a id="892" class="Symbol">:</a> <a id="894" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="899" class="Symbol">}</a> <a id="901" class="Symbol">→</a> <a id="903" href="real-numbers.positive-real-numbers.html#2495" class="Function">ℝ⁺</a> <a id="906" href="real-numbers.strict-inequality-positive-real-numbers.html#886" class="Bound">l1</a> <a id="909" class="Symbol">→</a> <a id="911" href="real-numbers.positive-real-numbers.html#2495" class="Function">ℝ⁺</a> <a id="914" href="real-numbers.strict-inequality-positive-real-numbers.html#889" class="Bound">l2</a> <a id="917" class="Symbol">→</a> <a id="919" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="922" class="Symbol">(</a><a id="923" href="real-numbers.strict-inequality-positive-real-numbers.html#886" class="Bound">l1</a> <a id="926" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="928" href="real-numbers.strict-inequality-positive-real-numbers.html#889" class="Bound">l2</a><a id="930" class="Symbol">)</a>
+<a id="932" href="real-numbers.strict-inequality-positive-real-numbers.html#877" class="Function">le-ℝ⁺</a> <a id="938" href="real-numbers.strict-inequality-positive-real-numbers.html#938" class="Bound">x</a> <a id="940" href="real-numbers.strict-inequality-positive-real-numbers.html#940" class="Bound">y</a> <a id="942" class="Symbol">=</a> <a id="944" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="954" class="Symbol">(</a><a id="955" href="real-numbers.strict-inequality-positive-real-numbers.html#763" class="Function">le-prop-ℝ⁺</a> <a id="966" href="real-numbers.strict-inequality-positive-real-numbers.html#938" class="Bound">x</a> <a id="968" href="real-numbers.strict-inequality-positive-real-numbers.html#940" class="Bound">y</a><a id="969" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

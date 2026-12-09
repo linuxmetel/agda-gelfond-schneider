@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The unit type</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-unit-type">The unit type</h1>
+<pre class="Agda"><a id="26" class="Keyword">module</a> <a id="33" href="foundation.unit-type.html" class="Module">foundation.unit-type</a> <a id="54" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="110" class="Keyword">open</a> <a id="115" class="Keyword">import</a> <a id="122" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="154" class="Keyword">open</a> <a id="159" class="Keyword">import</a> <a id="166" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="194" class="Keyword">open</a> <a id="199" class="Keyword">import</a> <a id="206" href="foundation-core.constant-maps.html" class="Module">foundation-core.constant-maps</a>
+<a id="236" class="Keyword">open</a> <a id="241" class="Keyword">import</a> <a id="248" href="foundation-core.contractible-types.html" class="Module">foundation-core.contractible-types</a>
+<a id="283" class="Keyword">open</a> <a id="288" class="Keyword">import</a> <a id="295" href="foundation-core.diagonal-maps-of-types.html" class="Module">foundation-core.diagonal-maps-of-types</a>
+<a id="334" class="Keyword">open</a> <a id="339" class="Keyword">import</a> <a id="346" href="foundation-core.equivalences.html" class="Module">foundation-core.equivalences</a>
+<a id="375" class="Keyword">open</a> <a id="380" class="Keyword">import</a> <a id="387" href="foundation-core.homotopies.html" class="Module">foundation-core.homotopies</a>
+<a id="414" class="Keyword">open</a> <a id="419" class="Keyword">import</a> <a id="426" href="foundation-core.identity-types.html" class="Module">foundation-core.identity-types</a>
+<a id="457" class="Keyword">open</a> <a id="462" class="Keyword">import</a> <a id="469" href="foundation-core.injective-maps.html" class="Module">foundation-core.injective-maps</a>
+<a id="500" class="Keyword">open</a> <a id="505" class="Keyword">import</a> <a id="512" href="foundation-core.propositions.html" class="Module">foundation-core.propositions</a>
+<a id="541" class="Keyword">open</a> <a id="546" class="Keyword">import</a> <a id="553" href="foundation-core.retractions.html" class="Module">foundation-core.retractions</a>
+<a id="581" class="Keyword">open</a> <a id="586" class="Keyword">import</a> <a id="593" href="foundation-core.sets.html" class="Module">foundation-core.sets</a>
+<a id="614" class="Keyword">open</a> <a id="619" class="Keyword">import</a> <a id="626" href="foundation-core.truncated-types.html" class="Module">foundation-core.truncated-types</a>
+<a id="658" class="Keyword">open</a> <a id="663" class="Keyword">import</a> <a id="670" href="foundation-core.truncation-levels.html" class="Module">foundation-core.truncation-levels</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The <strong>unit type</strong> is a type inductively generated by a single point.</p>
+<h2 id="definition">Definition</h2>
+<h3 id="the-unit-type_1">The unit type</h3>
+<pre class="Agda"><a id="842" class="Keyword">record</a> <a id="unit"></a><a id="849" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="854" class="Symbol">:</a> <a id="856" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="859" href="Agda.Primitive.html#973" class="Primitive">lzero</a> <a id="865" class="Keyword">where</a>
+  <a id="873" class="Keyword">instance</a> <a id="882" class="Keyword">constructor</a> <a id="star"></a><a id="894" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a>
+
+<a id="900" class="Symbol">{-#</a> <a id="904" class="Keyword">BUILTIN</a> <a id="912" class="Keyword">UNIT</a> <a id="917" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="922" class="Symbol">#-}</a>
+</pre>
+<h3 id="the-induction-principle-of-the-unit-type">The induction principle of the unit type</h3>
+<pre class="Agda"><a id="ind-unit"></a><a id="985" href="foundation.unit-type.html#985" class="Function">ind-unit</a> <a id="994" class="Symbol">:</a> <a id="996" class="Symbol">{</a><a id="997" href="foundation.unit-type.html#997" class="Bound">l</a> <a id="999" class="Symbol">:</a> <a id="1001" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1006" class="Symbol">}</a> <a id="1008" class="Symbol">{</a><a id="1009" href="foundation.unit-type.html#1009" class="Bound">P</a> <a id="1011" class="Symbol">:</a> <a id="1013" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="1018" class="Symbol">→</a> <a id="1020" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1023" href="foundation.unit-type.html#997" class="Bound">l</a><a id="1024" class="Symbol">}</a> <a id="1026" class="Symbol">→</a> <a id="1028" href="foundation.unit-type.html#1009" class="Bound">P</a> <a id="1030" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a> <a id="1035" class="Symbol">→</a> <a id="1037" class="Symbol">(</a><a id="1038" href="foundation.unit-type.html#1038" class="Bound">x</a> <a id="1040" class="Symbol">:</a> <a id="1042" href="foundation.unit-type.html#849" class="Record">unit</a><a id="1046" class="Symbol">)</a> <a id="1048" class="Symbol">→</a> <a id="1050" href="foundation.unit-type.html#1009" class="Bound">P</a> <a id="1052" href="foundation.unit-type.html#1038" class="Bound">x</a>
+<a id="1054" href="foundation.unit-type.html#985" class="Function">ind-unit</a> <a id="1063" href="foundation.unit-type.html#1063" class="Bound">p</a> <a id="1065" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a> <a id="1070" class="Symbol">=</a> <a id="1072" href="foundation.unit-type.html#1063" class="Bound">p</a>
+</pre>
+<h3 id="the-terminal-map-out-of-a-type">The terminal map out of a type</h3>
+<pre class="Agda"><a id="1123" class="Keyword">module</a> <a id="1130" href="foundation.unit-type.html#1130" class="Module">_</a>
+  <a id="1134" class="Symbol">{</a><a id="1135" href="foundation.unit-type.html#1135" class="Bound">l</a> <a id="1137" class="Symbol">:</a> <a id="1139" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1144" class="Symbol">}</a> <a id="1146" class="Symbol">(</a><a id="1147" href="foundation.unit-type.html#1147" class="Bound">A</a> <a id="1149" class="Symbol">:</a> <a id="1151" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1154" href="foundation.unit-type.html#1135" class="Bound">l</a><a id="1155" class="Symbol">)</a>
+  <a id="1159" class="Keyword">where</a>
+
+  <a id="1168" href="foundation.unit-type.html#1168" class="Function">terminal-map</a> <a id="1181" class="Symbol">:</a> <a id="1183" href="foundation.unit-type.html#1147" class="Bound">A</a> <a id="1185" class="Symbol">→</a> <a id="1187" href="foundation.unit-type.html#849" class="Record">unit</a>
+  <a id="1194" href="foundation.unit-type.html#1168" class="Function">terminal-map</a> <a id="1207" class="Symbol">=</a> <a id="1209" href="foundation-core.constant-maps.html#472" class="Function">const</a> <a id="1215" href="foundation.unit-type.html#1147" class="Bound">A</a> <a id="1217" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a>
+</pre>
+<h3 id="points-as-maps-out-of-the-unit-type">Points as maps out of the unit type</h3>
+<pre class="Agda"><a id="1276" class="Keyword">module</a> <a id="1283" href="foundation.unit-type.html#1283" class="Module">_</a>
+  <a id="1287" class="Symbol">{</a><a id="1288" href="foundation.unit-type.html#1288" class="Bound">l</a> <a id="1290" class="Symbol">:</a> <a id="1292" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1297" class="Symbol">}</a> <a id="1299" class="Symbol">{</a><a id="1300" href="foundation.unit-type.html#1300" class="Bound">A</a> <a id="1302" class="Symbol">:</a> <a id="1304" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1307" href="foundation.unit-type.html#1288" class="Bound">l</a><a id="1308" class="Symbol">}</a>
+  <a id="1312" class="Keyword">where</a>
+
+  <a id="1321" href="foundation.unit-type.html#1321" class="Function">point</a> <a id="1327" class="Symbol">:</a> <a id="1329" href="foundation.unit-type.html#1300" class="Bound">A</a> <a id="1331" class="Symbol">→</a> <a id="1333" class="Symbol">(</a><a id="1334" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="1339" class="Symbol">→</a> <a id="1341" href="foundation.unit-type.html#1300" class="Bound">A</a><a id="1342" class="Symbol">)</a>
+  <a id="1346" href="foundation.unit-type.html#1321" class="Function">point</a> <a id="1352" class="Symbol">=</a> <a id="1354" href="foundation-core.diagonal-maps-of-types.html#846" class="Function">diagonal-exponential</a> <a id="1375" href="foundation.unit-type.html#1300" class="Bound">A</a> <a id="1377" href="foundation.unit-type.html#849" class="Record">unit</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-unit-type-is-contractible">The unit type is contractible</h3>
+<pre class="Agda"><a id="1445" class="Keyword">abstract</a>
+  <a id="is-contr-unit"></a><a id="1456" href="foundation.unit-type.html#1456" class="Function">is-contr-unit</a> <a id="1470" class="Symbol">:</a> <a id="1472" href="foundation-core.contractible-types.html#866" class="Function">is-contr</a> <a id="1481" href="foundation.unit-type.html#849" class="Record">unit</a>
+  <a id="1488" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1492" href="foundation.unit-type.html#1456" class="Function">is-contr-unit</a> <a id="1506" class="Symbol">=</a> <a id="1508" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a>
+  <a id="1515" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1519" href="foundation.unit-type.html#1456" class="Function">is-contr-unit</a> <a id="1533" class="Symbol">_</a> <a id="1535" class="Symbol">=</a> <a id="1537" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+</pre>
+<h3 id="any-contractible-type-is-equivalent-to-the-unit-type">Any contractible type is equivalent to the unit type</h3>
+<pre class="Agda"><a id="1613" class="Keyword">module</a> <a id="1620" href="foundation.unit-type.html#1620" class="Module">_</a>
+  <a id="1624" class="Symbol">{</a><a id="1625" href="foundation.unit-type.html#1625" class="Bound">l</a> <a id="1627" class="Symbol">:</a> <a id="1629" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1634" class="Symbol">}</a> <a id="1636" class="Symbol">{</a><a id="1637" href="foundation.unit-type.html#1637" class="Bound">A</a> <a id="1639" class="Symbol">:</a> <a id="1641" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1644" href="foundation.unit-type.html#1625" class="Bound">l</a><a id="1645" class="Symbol">}</a>
+  <a id="1649" class="Keyword">where</a>
+
+  <a id="1658" href="foundation.unit-type.html#1658" class="Function">is-equiv-terminal-map-is-contr</a> <a id="1689" class="Symbol">:</a> <a id="1691" href="foundation-core.contractible-types.html#866" class="Function">is-contr</a> <a id="1700" href="foundation.unit-type.html#1637" class="Bound">A</a> <a id="1702" class="Symbol">→</a> <a id="1704" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="1713" class="Symbol">(</a><a id="1714" href="foundation.unit-type.html#1168" class="Function">terminal-map</a> <a id="1727" href="foundation.unit-type.html#1637" class="Bound">A</a><a id="1728" class="Symbol">)</a>
+  <a id="1732" href="foundation.unit-type.html#1658" class="Function">is-equiv-terminal-map-is-contr</a> <a id="1763" href="foundation.unit-type.html#1763" class="Bound">H</a> <a id="1765" class="Symbol">=</a>
+    <a id="1771" href="foundation-core.equivalences.html#4851" class="Function">is-equiv-is-invertible</a> <a id="1794" class="Symbol">(λ</a> <a id="1797" href="foundation.unit-type.html#1797" class="Bound">_</a> <a id="1799" class="Symbol">→</a> <a id="1801" href="foundation-core.contractible-types.html#958" class="Function">center</a> <a id="1808" href="foundation.unit-type.html#1763" class="Bound">H</a><a id="1809" class="Symbol">)</a> <a id="1811" class="Symbol">(λ</a> <a id="1814" href="foundation.unit-type.html#1814" class="Bound">_</a> <a id="1816" class="Symbol">→</a> <a id="1818" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a><a id="1822" class="Symbol">)</a> <a id="1824" class="Symbol">(</a><a id="1825" href="foundation-core.contractible-types.html#1296" class="Function">contraction</a> <a id="1837" href="foundation.unit-type.html#1763" class="Bound">H</a><a id="1838" class="Symbol">)</a>
+
+  <a id="1843" href="foundation.unit-type.html#1843" class="Function">equiv-unit-is-contr</a> <a id="1863" class="Symbol">:</a> <a id="1865" href="foundation-core.contractible-types.html#866" class="Function">is-contr</a> <a id="1874" href="foundation.unit-type.html#1637" class="Bound">A</a> <a id="1876" class="Symbol">→</a> <a id="1878" href="foundation.unit-type.html#1637" class="Bound">A</a> <a id="1880" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="1882" href="foundation.unit-type.html#849" class="Record">unit</a>
+  <a id="1889" href="foundation.unit-type.html#1843" class="Function">equiv-unit-is-contr</a> <a id="1909" href="foundation.unit-type.html#1909" class="Bound">H</a> <a id="1911" class="Symbol">=</a> <a id="1913" href="foundation.unit-type.html#1168" class="Function">terminal-map</a> <a id="1926" href="foundation.unit-type.html#1637" class="Bound">A</a> <a id="1928" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1930" href="foundation.unit-type.html#1658" class="Function">is-equiv-terminal-map-is-contr</a> <a id="1961" href="foundation.unit-type.html#1909" class="Bound">H</a>
+
+  <a id="1966" href="foundation.unit-type.html#1966" class="Function">is-contr-retraction-terminal-map</a> <a id="1999" class="Symbol">:</a> <a id="2001" href="foundation-core.retractions.html#874" class="Function">retraction</a> <a id="2012" class="Symbol">(</a><a id="2013" href="foundation.unit-type.html#1168" class="Function">terminal-map</a> <a id="2026" href="foundation.unit-type.html#1637" class="Bound">A</a><a id="2027" class="Symbol">)</a> <a id="2029" class="Symbol">→</a> <a id="2031" href="foundation-core.contractible-types.html#866" class="Function">is-contr</a> <a id="2040" href="foundation.unit-type.html#1637" class="Bound">A</a>
+  <a id="2044" href="foundation.unit-type.html#1966" class="Function">is-contr-retraction-terminal-map</a> <a id="2077" class="Symbol">(</a><a id="2078" href="foundation.unit-type.html#2078" class="Bound">h</a> <a id="2080" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2082" href="foundation.unit-type.html#2082" class="Bound">H</a><a id="2083" class="Symbol">)</a> <a id="2085" class="Symbol">=</a> <a id="2087" href="foundation.unit-type.html#2078" class="Bound">h</a> <a id="2089" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a> <a id="2094" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2096" href="foundation.unit-type.html#2082" class="Bound">H</a>
+
+  <a id="2101" href="foundation.unit-type.html#2101" class="Function">is-contr-is-equiv-terminal-map</a> <a id="2132" class="Symbol">:</a> <a id="2134" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="2143" class="Symbol">(</a><a id="2144" href="foundation.unit-type.html#1168" class="Function">terminal-map</a> <a id="2157" href="foundation.unit-type.html#1637" class="Bound">A</a><a id="2158" class="Symbol">)</a> <a id="2160" class="Symbol">→</a> <a id="2162" href="foundation-core.contractible-types.html#866" class="Function">is-contr</a> <a id="2171" href="foundation.unit-type.html#1637" class="Bound">A</a>
+  <a id="2175" href="foundation.unit-type.html#2101" class="Function">is-contr-is-equiv-terminal-map</a> <a id="2206" href="foundation.unit-type.html#2206" class="Bound">H</a> <a id="2208" class="Symbol">=</a>
+    <a id="2214" href="foundation.unit-type.html#1966" class="Function">is-contr-retraction-terminal-map</a> <a id="2247" class="Symbol">(</a><a id="2248" href="foundation-core.equivalences.html#1811" class="Function">retraction-is-equiv</a> <a id="2268" href="foundation.unit-type.html#2206" class="Bound">H</a><a id="2269" class="Symbol">)</a>
+
+  <a id="2274" href="foundation.unit-type.html#2274" class="Function">is-contr-equiv-unit</a> <a id="2294" class="Symbol">:</a> <a id="2296" href="foundation.unit-type.html#1637" class="Bound">A</a> <a id="2298" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="2300" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="2305" class="Symbol">→</a> <a id="2307" href="foundation-core.contractible-types.html#866" class="Function">is-contr</a> <a id="2316" href="foundation.unit-type.html#1637" class="Bound">A</a>
+  <a id="2320" href="foundation.unit-type.html#2274" class="Function">is-contr-equiv-unit</a> <a id="2340" href="foundation.unit-type.html#2340" class="Bound">e</a> <a id="2342" class="Symbol">=</a> <a id="2344" class="Symbol">(</a><a id="2345" href="foundation-core.equivalences.html#8070" class="Function">map-inv-equiv</a> <a id="2359" href="foundation.unit-type.html#2340" class="Bound">e</a> <a id="2361" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a> <a id="2366" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2368" href="foundation-core.equivalences.html#8302" class="Function">is-retraction-map-inv-equiv</a> <a id="2396" href="foundation.unit-type.html#2340" class="Bound">e</a><a id="2397" class="Symbol">)</a>
+
+  <a id="2402" href="foundation.unit-type.html#2402" class="Function">is-contr-equiv-unit&#39;</a> <a id="2423" class="Symbol">:</a> <a id="2425" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="2430" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="2432" href="foundation.unit-type.html#1637" class="Bound">A</a> <a id="2434" class="Symbol">→</a> <a id="2436" href="foundation-core.contractible-types.html#866" class="Function">is-contr</a> <a id="2445" href="foundation.unit-type.html#1637" class="Bound">A</a>
+  <a id="2449" href="foundation.unit-type.html#2402" class="Function">is-contr-equiv-unit&#39;</a> <a id="2470" href="foundation.unit-type.html#2470" class="Bound">e</a> <a id="2472" class="Symbol">=</a> <a id="2474" class="Symbol">(</a><a id="2475" href="foundation-core.equivalences.html#2754" class="Function">map-equiv</a> <a id="2485" href="foundation.unit-type.html#2470" class="Bound">e</a> <a id="2487" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a> <a id="2492" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2494" href="foundation-core.equivalences.html#8153" class="Function">is-section-map-inv-equiv</a> <a id="2519" href="foundation.unit-type.html#2470" class="Bound">e</a><a id="2520" class="Symbol">)</a>
+</pre>
+<h3 id="the-unit-type-is-a-proposition">The unit type is a proposition</h3>
+<pre class="Agda"><a id="2571" class="Keyword">abstract</a>
+  <a id="is-prop-unit"></a><a id="2582" href="foundation.unit-type.html#2582" class="Function">is-prop-unit</a> <a id="2595" class="Symbol">:</a> <a id="2597" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="2605" href="foundation.unit-type.html#849" class="Record">unit</a>
+  <a id="2612" href="foundation.unit-type.html#2582" class="Function">is-prop-unit</a> <a id="2625" class="Symbol">=</a> <a id="2627" href="foundation-core.contractible-types.html#6046" class="Function">is-prop-is-contr</a> <a id="2644" href="foundation.unit-type.html#1456" class="Function">is-contr-unit</a>
+
+<a id="unit-Prop"></a><a id="2659" href="foundation.unit-type.html#2659" class="Function">unit-Prop</a> <a id="2669" class="Symbol">:</a> <a id="2671" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="2676" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="2682" href="foundation.unit-type.html#2659" class="Function">unit-Prop</a> <a id="2692" class="Symbol">=</a> <a id="2694" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="2699" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2701" href="foundation.unit-type.html#2582" class="Function">is-prop-unit</a>
+</pre>
+<h3 id="the-unit-type-is-a-set">The unit type is a set</h3>
+<pre class="Agda"><a id="2755" class="Keyword">abstract</a>
+  <a id="is-set-unit"></a><a id="2766" href="foundation.unit-type.html#2766" class="Function">is-set-unit</a> <a id="2778" class="Symbol">:</a> <a id="2780" href="foundation-core.sets.html#808" class="Function">is-set</a> <a id="2787" href="foundation.unit-type.html#849" class="Record">unit</a>
+  <a id="2794" href="foundation.unit-type.html#2766" class="Function">is-set-unit</a> <a id="2806" class="Symbol">=</a> <a id="2808" href="foundation-core.truncated-types.html#1921" class="Function">is-trunc-succ-is-trunc</a> <a id="2831" href="foundation-core.truncation-levels.html#628" class="Function">neg-one-𝕋</a> <a id="2841" href="foundation.unit-type.html#2582" class="Function">is-prop-unit</a>
+
+<a id="unit-Set"></a><a id="2855" href="foundation.unit-type.html#2855" class="Function">unit-Set</a> <a id="2864" class="Symbol">:</a> <a id="2866" href="foundation-core.sets.html#883" class="Function">Set</a> <a id="2870" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="2876" href="foundation.unit-type.html#2855" class="Function">unit-Set</a> <a id="2885" class="Symbol">=</a> <a id="2887" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="2892" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2894" href="foundation.unit-type.html#2766" class="Function">is-set-unit</a>
+</pre>
+<h3 id="all-parallel-maps-into-unit-are-equal">All parallel maps into <a href="foundation.unit-type.html#unit"><code>unit</code></a> are equal</h3>
+<pre class="Agda"><a id="2964" class="Keyword">module</a> <a id="2971" href="foundation.unit-type.html#2971" class="Module">_</a>
+  <a id="2975" class="Symbol">{</a><a id="2976" href="foundation.unit-type.html#2976" class="Bound">l</a> <a id="2978" class="Symbol">:</a> <a id="2980" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2985" class="Symbol">}</a> <a id="2987" class="Symbol">{</a><a id="2988" href="foundation.unit-type.html#2988" class="Bound">A</a> <a id="2990" class="Symbol">:</a> <a id="2992" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2995" href="foundation.unit-type.html#2976" class="Bound">l</a><a id="2996" class="Symbol">}</a> <a id="2998" class="Symbol">{</a><a id="2999" href="foundation.unit-type.html#2999" class="Bound">f</a> <a id="3001" href="foundation.unit-type.html#3001" class="Bound">g</a> <a id="3003" class="Symbol">:</a> <a id="3005" href="foundation.unit-type.html#2988" class="Bound">A</a> <a id="3007" class="Symbol">→</a> <a id="3009" href="foundation.unit-type.html#849" class="Record">unit</a><a id="3013" class="Symbol">}</a>
+  <a id="3017" class="Keyword">where</a>
+
+  <a id="3026" href="foundation.unit-type.html#3026" class="Function">eq-map-into-unit</a> <a id="3043" class="Symbol">:</a> <a id="3045" href="foundation.unit-type.html#2999" class="Bound">f</a> <a id="3047" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="3049" href="foundation.unit-type.html#3001" class="Bound">g</a>
+  <a id="3053" href="foundation.unit-type.html#3026" class="Function">eq-map-into-unit</a> <a id="3070" class="Symbol">=</a> <a id="3072" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+</pre>
+<h3 id="the-map-point-x-is-injective-for-every-x">The map <code>point x</code> is injective for every <code>x</code></h3>
+<pre class="Agda"><a id="3140" class="Keyword">module</a> <a id="3147" href="foundation.unit-type.html#3147" class="Module">_</a>
+  <a id="3151" class="Symbol">{</a><a id="3152" href="foundation.unit-type.html#3152" class="Bound">l</a> <a id="3154" class="Symbol">:</a> <a id="3156" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3161" class="Symbol">}</a> <a id="3163" class="Symbol">{</a><a id="3164" href="foundation.unit-type.html#3164" class="Bound">A</a> <a id="3166" class="Symbol">:</a> <a id="3168" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3171" href="foundation.unit-type.html#3152" class="Bound">l</a><a id="3172" class="Symbol">}</a> <a id="3174" class="Symbol">(</a><a id="3175" href="foundation.unit-type.html#3175" class="Bound">x</a> <a id="3177" class="Symbol">:</a> <a id="3179" href="foundation.unit-type.html#3164" class="Bound">A</a><a id="3180" class="Symbol">)</a>
+  <a id="3184" class="Keyword">where</a>
+
+  <a id="3193" href="foundation.unit-type.html#3193" class="Function">is-injective-point</a> <a id="3212" class="Symbol">:</a> <a id="3214" href="foundation-core.injective-maps.html#1182" class="Function">is-injective</a> <a id="3227" class="Symbol">(</a><a id="3228" href="foundation.unit-type.html#1321" class="Function">point</a> <a id="3234" href="foundation.unit-type.html#3175" class="Bound">x</a><a id="3235" class="Symbol">)</a>
+  <a id="3239" href="foundation.unit-type.html#3193" class="Function">is-injective-point</a> <a id="3258" class="Symbol">_</a> <a id="3260" class="Symbol">=</a> <a id="3262" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+
+  <a id="3270" href="foundation.unit-type.html#3270" class="Function">point-injection</a> <a id="3286" class="Symbol">:</a> <a id="3288" href="foundation-core.injective-maps.html#1328" class="Function">injection</a> <a id="3298" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="3303" href="foundation.unit-type.html#3164" class="Bound">A</a>
+  <a id="3307" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="3311" href="foundation.unit-type.html#3270" class="Function">point-injection</a> <a id="3327" class="Symbol">=</a> <a id="3329" href="foundation.unit-type.html#1321" class="Function">point</a> <a id="3335" href="foundation.unit-type.html#3175" class="Bound">x</a>
+  <a id="3339" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="3343" href="foundation.unit-type.html#3270" class="Function">point-injection</a> <a id="3359" class="Symbol">=</a> <a id="3361" href="foundation.unit-type.html#3193" class="Function">is-injective-point</a>
+</pre>
+<h3 id="the-map-point-x-has-a-retraction-for-every-x">The map <code>point x</code> has a retraction for every <code>x</code></h3>
+<pre class="Agda"><a id="3447" class="Keyword">module</a> <a id="3454" href="foundation.unit-type.html#3454" class="Module">_</a>
+  <a id="3458" class="Symbol">{</a><a id="3459" href="foundation.unit-type.html#3459" class="Bound">l</a> <a id="3461" class="Symbol">:</a> <a id="3463" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3468" class="Symbol">}</a> <a id="3470" class="Symbol">{</a><a id="3471" href="foundation.unit-type.html#3471" class="Bound">A</a> <a id="3473" class="Symbol">:</a> <a id="3475" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3478" href="foundation.unit-type.html#3459" class="Bound">l</a><a id="3479" class="Symbol">}</a> <a id="3481" class="Symbol">(</a><a id="3482" href="foundation.unit-type.html#3482" class="Bound">x</a> <a id="3484" class="Symbol">:</a> <a id="3486" href="foundation.unit-type.html#3471" class="Bound">A</a><a id="3487" class="Symbol">)</a>
+  <a id="3491" class="Keyword">where</a>
+
+  <a id="3500" href="foundation.unit-type.html#3500" class="Function">retraction-point</a> <a id="3517" class="Symbol">:</a> <a id="3519" href="foundation-core.retractions.html#874" class="Function">retraction</a> <a id="3530" class="Symbol">(</a><a id="3531" href="foundation.unit-type.html#1321" class="Function">point</a> <a id="3537" href="foundation.unit-type.html#3482" class="Bound">x</a><a id="3538" class="Symbol">)</a>
+  <a id="3542" href="foundation.unit-type.html#3500" class="Function">retraction-point</a> <a id="3559" class="Symbol">=</a> <a id="3561" href="foundation.unit-type.html#1168" class="Function">terminal-map</a> <a id="3574" href="foundation.unit-type.html#3471" class="Bound">A</a> <a id="3576" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="3578" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a>
+</pre>
+<h3 id="contractibility-of-dependent-sums-over-the-unit-type">Contractibility of dependent sums over the unit type</h3>
+<pre class="Agda"><a id="3659" class="Keyword">abstract</a>
+  <a id="is-contr-Σ-unit"></a><a id="3670" href="foundation.unit-type.html#3670" class="Function">is-contr-Σ-unit</a> <a id="3686" class="Symbol">:</a>
+    <a id="3692" class="Symbol">{</a><a id="3693" href="foundation.unit-type.html#3693" class="Bound">l</a> <a id="3695" class="Symbol">:</a> <a id="3697" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3702" class="Symbol">}</a> <a id="3704" class="Symbol">{</a><a id="3705" href="foundation.unit-type.html#3705" class="Bound">B</a> <a id="3707" class="Symbol">:</a> <a id="3709" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="3714" class="Symbol">→</a> <a id="3716" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3719" href="foundation.unit-type.html#3693" class="Bound">l</a><a id="3720" class="Symbol">}</a> <a id="3722" class="Symbol">→</a> <a id="3724" href="foundation-core.contractible-types.html#866" class="Function">is-contr</a> <a id="3733" class="Symbol">(</a><a id="3734" href="foundation.unit-type.html#3705" class="Bound">B</a> <a id="3736" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a><a id="3740" class="Symbol">)</a> <a id="3742" class="Symbol">→</a> <a id="3744" href="foundation-core.contractible-types.html#866" class="Function">is-contr</a> <a id="3753" class="Symbol">(</a><a id="3754" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="3756" href="foundation.unit-type.html#849" class="Record">unit</a> <a id="3761" href="foundation.unit-type.html#3705" class="Bound">B</a><a id="3762" class="Symbol">)</a>
+  <a id="3766" href="foundation.unit-type.html#3670" class="Function">is-contr-Σ-unit</a> <a id="3782" class="Symbol">=</a> <a id="3784" href="foundation-core.contractible-types.html#3791" class="Function">is-contr-Σ</a> <a id="3795" href="foundation.unit-type.html#1456" class="Function">is-contr-unit</a> <a id="3809" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>独立と従属，肯定形</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="独立と従属肯定形">独立と従属，肯定形</h1>
+<p><a href="GelfondSchneider.Transcendence.Definitions.html"><code>GelfondSchneider.Transcendence.Definitions</code></a> の代数的独立・従属・強い独立のあいだの関係を示す．
+多項式の等号の決定可能性（<a href="GelfondSchneider.Polynomials.DecidableEquality.html"><code>GelfondSchneider.Polynomials.DecidableEquality</code></a>）を使う．</p>
+<pre class="Agda"><a id="161" class="Keyword">module</a> <a id="168" href="GelfondSchneider.Transcendence.Basic.html" class="Module">GelfondSchneider.Transcendence.Basic</a> <a id="205" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="261" class="Keyword">open</a> <a id="266" class="Keyword">import</a> <a id="273" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+<a id="300" class="Keyword">open</a> <a id="305" class="Keyword">import</a> <a id="312" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="338" class="Keyword">open</a> <a id="343" class="Keyword">import</a> <a id="350" href="foundation.transport-along-identifications.html" class="Module">foundation.transport-along-identifications</a>
+<a id="393" class="Keyword">open</a> <a id="398" class="Keyword">import</a> <a id="405" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="437" class="Keyword">open</a> <a id="442" class="Keyword">import</a> <a id="449" href="foundation.cartesian-product-types.html" class="Module">foundation.cartesian-product-types</a>
+<a id="484" class="Keyword">open</a> <a id="489" class="Keyword">import</a> <a id="496" href="foundation.coproduct-types.html" class="Module">foundation.coproduct-types</a>
+<a id="523" class="Keyword">open</a> <a id="528" class="Keyword">import</a> <a id="535" href="foundation.empty-types.html" class="Module">foundation.empty-types</a>
+<a id="558" class="Keyword">open</a> <a id="563" class="Keyword">import</a> <a id="570" href="foundation.negation.html" class="Module">foundation.negation</a>
+<a id="590" class="Keyword">open</a> <a id="595" class="Keyword">import</a> <a id="602" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="626" class="Keyword">open</a> <a id="631" class="Keyword">import</a> <a id="638" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="675" class="Keyword">open</a> <a id="680" class="Keyword">import</a> <a id="687" href="foundation.existential-quantification.html" class="Module">foundation.existential-quantification</a>
+<a id="725" class="Keyword">open</a> <a id="730" class="Keyword">import</a> <a id="737" href="foundation.logical-equivalences.html" class="Module">foundation.logical-equivalences</a>
+
+<a id="770" class="Keyword">open</a> <a id="775" class="Keyword">import</a> <a id="782" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="824" class="Keyword">open</a> <a id="829" class="Keyword">import</a> <a id="836" href="commutative-algebra.heyting-fields.html" class="Module">commutative-algebra.heyting-fields</a>
+
+<a id="872" class="Keyword">open</a> <a id="877" class="Keyword">import</a> <a id="884" href="univalent-combinatorics.standard-finite-types.html" class="Module">univalent-combinatorics.standard-finite-types</a>
+
+<a id="931" class="Keyword">open</a> <a id="936" class="Keyword">import</a> <a id="943" href="GelfondSchneider.Polynomials.Multivariate.html" class="Module">GelfondSchneider.Polynomials.Multivariate</a>
+<a id="985" class="Keyword">open</a> <a id="990" class="Keyword">import</a> <a id="997" href="GelfondSchneider.Transcendence.Definitions.html" class="Module">GelfondSchneider.Transcendence.Definitions</a>
+<a id="1040" class="Keyword">open</a> <a id="1045" class="Keyword">import</a> <a id="1052" href="GelfondSchneider.Polynomials.DecidableEquality.html" class="Module">GelfondSchneider.Polynomials.DecidableEquality</a>
+</pre>
+
+
+</details>
+
+<h2 id="独立と従属">独立と従属</h2>
+<ul>
+<li>
+<p>独立 ⇒ ¬従属：従属の証拠 $(f, f \neq 0, f(a) = 0)$ があれば，独立性から $f = 0$ となり矛盾．
+  目標が命題（空型）なので ∃ を外してよい．</p>
+</li>
+<li>
+<p>¬従属 ⇒ 独立：$f(a) = 0$ とする．$f = 0$ かどうかは決定可能
+  （<a href="GelfondSchneider.Polynomials.DecidableEquality.html#has-decidable-equality-integer-polynomial"><code>has-decidable-equality-integer-polynomial</code></a>）．$f \neq 0$ なら $f$ が従属の証拠になり矛盾．</p>
+</li>
+</ul>
+<pre class="Agda"><a id="1352" class="Keyword">module</a> <a id="1359" href="GelfondSchneider.Transcendence.Basic.html#1359" class="Module">_</a>
+  <a id="1363" class="Symbol">{</a><a id="1364" href="GelfondSchneider.Transcendence.Basic.html#1364" class="Bound">l</a> <a id="1366" class="Symbol">:</a> <a id="1368" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1373" class="Symbol">}</a> <a id="1375" class="Symbol">(</a><a id="1376" href="GelfondSchneider.Transcendence.Basic.html#1376" class="Bound">F</a> <a id="1378" class="Symbol">:</a> <a id="1380" href="commutative-algebra.heyting-fields.html#3006" class="Function">Heyting-Field</a> <a id="1394" href="GelfondSchneider.Transcendence.Basic.html#1364" class="Bound">l</a><a id="1395" class="Symbol">)</a>
+  <a id="1399" class="Keyword">where</a>
+
+  <a id="1408" href="GelfondSchneider.Transcendence.Basic.html#1408" class="Function">not-dependent-is-algebraically-independent-Heyting-Field</a> <a id="1465" class="Symbol">:</a>
+    <a id="1471" class="Symbol">(</a><a id="1472" href="GelfondSchneider.Transcendence.Basic.html#1472" class="Bound">n</a> <a id="1474" class="Symbol">:</a> <a id="1476" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="1477" class="Symbol">)</a> <a id="1479" class="Symbol">(</a><a id="1480" href="GelfondSchneider.Transcendence.Basic.html#1480" class="Bound">a</a> <a id="1482" class="Symbol">:</a> <a id="1484" href="univalent-combinatorics.standard-finite-types.html#2581" class="Function">Fin</a> <a id="1488" href="GelfondSchneider.Transcendence.Basic.html#1472" class="Bound">n</a> <a id="1490" class="Symbol">→</a> <a id="1492" href="commutative-algebra.heyting-fields.html#3934" class="Function">type-Heyting-Field</a> <a id="1511" href="GelfondSchneider.Transcendence.Basic.html#1376" class="Bound">F</a><a id="1512" class="Symbol">)</a> <a id="1514" class="Symbol">→</a>
+    <a id="1520" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1530" class="Symbol">(</a><a id="1531" href="GelfondSchneider.Transcendence.Definitions.html#2808" class="Function">is-algebraically-independent-prop-Heyting-Field</a> <a id="1579" href="GelfondSchneider.Transcendence.Basic.html#1376" class="Bound">F</a> <a id="1581" href="GelfondSchneider.Transcendence.Basic.html#1472" class="Bound">n</a> <a id="1583" href="GelfondSchneider.Transcendence.Basic.html#1480" class="Bound">a</a><a id="1584" class="Symbol">)</a> <a id="1586" class="Symbol">→</a>
+    <a id="1592" href="foundation-core.negation.html#645" class="Function Operator">¬</a> <a id="1594" class="Symbol">(</a><a id="1595" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1605" class="Symbol">(</a><a id="1606" href="GelfondSchneider.Transcendence.Definitions.html#2487" class="Function">is-algebraically-dependent-prop-Heyting-Field</a> <a id="1652" href="GelfondSchneider.Transcendence.Basic.html#1376" class="Bound">F</a> <a id="1654" href="GelfondSchneider.Transcendence.Basic.html#1472" class="Bound">n</a> <a id="1656" href="GelfondSchneider.Transcendence.Basic.html#1480" class="Bound">a</a><a id="1657" class="Symbol">))</a>
+  <a id="1662" href="GelfondSchneider.Transcendence.Basic.html#1408" class="Function">not-dependent-is-algebraically-independent-Heyting-Field</a> <a id="1719" href="GelfondSchneider.Transcendence.Basic.html#1719" class="Bound">n</a> <a id="1721" href="GelfondSchneider.Transcendence.Basic.html#1721" class="Bound">a</a> <a id="1723" href="GelfondSchneider.Transcendence.Basic.html#1723" class="Bound">H</a> <a id="1725" class="Symbol">=</a>
+    <a id="1731" href="foundation.propositional-truncations.html#5905" class="Function">map-universal-property-trunc-Prop</a> <a id="1765" href="foundation-core.empty-types.html#2523" class="Function">empty-Prop</a>
+      <a id="1782" class="Symbol">(</a> <a id="1784" class="Symbol">λ</a> <a id="1786" class="Symbol">(</a><a id="1787" href="GelfondSchneider.Transcendence.Basic.html#1787" class="Bound">f</a> <a id="1789" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1791" href="GelfondSchneider.Transcendence.Basic.html#1791" class="Bound">f≠0</a> <a id="1795" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1797" href="GelfondSchneider.Transcendence.Basic.html#1797" class="Bound">f[a]=0</a><a id="1803" class="Symbol">)</a> <a id="1805" class="Symbol">→</a> <a id="1807" href="GelfondSchneider.Transcendence.Basic.html#1791" class="Bound">f≠0</a> <a id="1811" class="Symbol">(</a><a id="1812" href="GelfondSchneider.Transcendence.Basic.html#1723" class="Bound">H</a> <a id="1814" href="GelfondSchneider.Transcendence.Basic.html#1787" class="Bound">f</a> <a id="1816" href="GelfondSchneider.Transcendence.Basic.html#1797" class="Bound">f[a]=0</a><a id="1822" class="Symbol">))</a>
+
+  <a id="1828" href="GelfondSchneider.Transcendence.Basic.html#1828" class="Function">is-algebraically-independent-not-dependent-Heyting-Field</a> <a id="1885" class="Symbol">:</a>
+    <a id="1891" class="Symbol">(</a><a id="1892" href="GelfondSchneider.Transcendence.Basic.html#1892" class="Bound">n</a> <a id="1894" class="Symbol">:</a> <a id="1896" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="1897" class="Symbol">)</a> <a id="1899" class="Symbol">(</a><a id="1900" href="GelfondSchneider.Transcendence.Basic.html#1900" class="Bound">a</a> <a id="1902" class="Symbol">:</a> <a id="1904" href="univalent-combinatorics.standard-finite-types.html#2581" class="Function">Fin</a> <a id="1908" href="GelfondSchneider.Transcendence.Basic.html#1892" class="Bound">n</a> <a id="1910" class="Symbol">→</a> <a id="1912" href="commutative-algebra.heyting-fields.html#3934" class="Function">type-Heyting-Field</a> <a id="1931" href="GelfondSchneider.Transcendence.Basic.html#1376" class="Bound">F</a><a id="1932" class="Symbol">)</a> <a id="1934" class="Symbol">→</a>
+    <a id="1940" href="foundation-core.negation.html#645" class="Function Operator">¬</a> <a id="1942" class="Symbol">(</a><a id="1943" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1953" class="Symbol">(</a><a id="1954" href="GelfondSchneider.Transcendence.Definitions.html#2487" class="Function">is-algebraically-dependent-prop-Heyting-Field</a> <a id="2000" href="GelfondSchneider.Transcendence.Basic.html#1376" class="Bound">F</a> <a id="2002" href="GelfondSchneider.Transcendence.Basic.html#1892" class="Bound">n</a> <a id="2004" href="GelfondSchneider.Transcendence.Basic.html#1900" class="Bound">a</a><a id="2005" class="Symbol">))</a> <a id="2008" class="Symbol">→</a>
+    <a id="2014" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="2024" class="Symbol">(</a><a id="2025" href="GelfondSchneider.Transcendence.Definitions.html#2808" class="Function">is-algebraically-independent-prop-Heyting-Field</a> <a id="2073" href="GelfondSchneider.Transcendence.Basic.html#1376" class="Bound">F</a> <a id="2075" href="GelfondSchneider.Transcendence.Basic.html#1892" class="Bound">n</a> <a id="2077" href="GelfondSchneider.Transcendence.Basic.html#1900" class="Bound">a</a><a id="2078" class="Symbol">)</a>
+  <a id="2082" href="GelfondSchneider.Transcendence.Basic.html#1828" class="Function">is-algebraically-independent-not-dependent-Heyting-Field</a> <a id="2139" href="GelfondSchneider.Transcendence.Basic.html#2139" class="Bound">n</a> <a id="2141" href="GelfondSchneider.Transcendence.Basic.html#2141" class="Bound">a</a> <a id="2143" href="GelfondSchneider.Transcendence.Basic.html#2143" class="Bound">nD</a> <a id="2146" href="GelfondSchneider.Transcendence.Basic.html#2146" class="Bound">f</a> <a id="2148" href="GelfondSchneider.Transcendence.Basic.html#2148" class="Bound">f[a]=0</a>
+    <a id="2159" class="Keyword">with</a> <a id="2164" href="GelfondSchneider.Polynomials.DecidableEquality.html#3773" class="Function">has-decidable-equality-integer-polynomial</a> <a id="2206" href="GelfondSchneider.Transcendence.Basic.html#2139" class="Bound">n</a> <a id="2208" href="GelfondSchneider.Transcendence.Basic.html#2146" class="Bound">f</a> <a id="2210" class="Symbol">(</a><a id="2211" href="GelfondSchneider.Polynomials.Multivariate.html#1603" class="Function">zero-integer-polynomial</a> <a id="2235" href="GelfondSchneider.Transcendence.Basic.html#2139" class="Bound">n</a><a id="2236" class="Symbol">)</a>
+  <a id="2240" class="Symbol">...</a> <a id="2244" class="Symbol">|</a> <a id="2246" href="foundation-core.coproduct-types.html#458" class="InductiveConstructor">inl</a> <a id="2250" href="GelfondSchneider.Transcendence.Basic.html#2250" class="Bound">f=0</a> <a id="2254" class="Symbol">=</a> <a id="2256" href="GelfondSchneider.Transcendence.Basic.html#2250" class="Bound">f=0</a>
+  <a id="2262" class="Symbol">...</a> <a id="2266" class="Symbol">|</a> <a id="2268" href="foundation-core.coproduct-types.html#476" class="InductiveConstructor">inr</a> <a id="2272" href="GelfondSchneider.Transcendence.Basic.html#2272" class="Bound">f≠0</a> <a id="2276" class="Symbol">=</a> <a id="2278" href="foundation-core.empty-types.html#904" class="Function">ex-falso</a> <a id="2287" class="Symbol">(</a><a id="2288" class="Bound">nD</a> <a id="2291" class="Symbol">(</a><a id="2292" href="foundation.existential-quantification.html#4412" class="Function">intro-exists</a> <a id="2305" class="Bound">f</a> <a id="2307" class="Symbol">(</a><a id="2308" href="GelfondSchneider.Transcendence.Basic.html#2272" class="Bound">f≠0</a> <a id="2312" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2314" class="Bound">f[a]=0</a><a id="2320" class="Symbol">)))</a>
+
+  <a id="2327" href="GelfondSchneider.Transcendence.Basic.html#2327" class="Function">is-algebraically-independent-iff-not-dependent</a> <a id="2374" class="Symbol">:</a>
+    <a id="2380" class="Symbol">(</a><a id="2381" href="GelfondSchneider.Transcendence.Basic.html#2381" class="Bound">n</a> <a id="2383" class="Symbol">:</a> <a id="2385" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="2386" class="Symbol">)</a> <a id="2388" class="Symbol">(</a><a id="2389" href="GelfondSchneider.Transcendence.Basic.html#2389" class="Bound">a</a> <a id="2391" class="Symbol">:</a> <a id="2393" href="univalent-combinatorics.standard-finite-types.html#2581" class="Function">Fin</a> <a id="2397" href="GelfondSchneider.Transcendence.Basic.html#2381" class="Bound">n</a> <a id="2399" class="Symbol">→</a> <a id="2401" href="commutative-algebra.heyting-fields.html#3934" class="Function">type-Heyting-Field</a> <a id="2420" href="GelfondSchneider.Transcendence.Basic.html#1376" class="Bound">F</a><a id="2421" class="Symbol">)</a> <a id="2423" class="Symbol">→</a>
+    <a id="2429" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="2439" class="Symbol">(</a><a id="2440" href="GelfondSchneider.Transcendence.Definitions.html#2808" class="Function">is-algebraically-independent-prop-Heyting-Field</a> <a id="2488" href="GelfondSchneider.Transcendence.Basic.html#1376" class="Bound">F</a> <a id="2490" href="GelfondSchneider.Transcendence.Basic.html#2381" class="Bound">n</a> <a id="2492" href="GelfondSchneider.Transcendence.Basic.html#2389" class="Bound">a</a><a id="2493" class="Symbol">)</a> <a id="2495" href="foundation-core.logical-equivalences.html#1498" class="Function Operator">↔</a>
+    <a id="2501" href="foundation-core.negation.html#645" class="Function Operator">¬</a> <a id="2503" class="Symbol">(</a><a id="2504" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="2514" class="Symbol">(</a><a id="2515" href="GelfondSchneider.Transcendence.Definitions.html#2487" class="Function">is-algebraically-dependent-prop-Heyting-Field</a> <a id="2561" href="GelfondSchneider.Transcendence.Basic.html#1376" class="Bound">F</a> <a id="2563" href="GelfondSchneider.Transcendence.Basic.html#2381" class="Bound">n</a> <a id="2565" href="GelfondSchneider.Transcendence.Basic.html#2389" class="Bound">a</a><a id="2566" class="Symbol">))</a>
+  <a id="2571" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2575" class="Symbol">(</a><a id="2576" href="GelfondSchneider.Transcendence.Basic.html#2327" class="Function">is-algebraically-independent-iff-not-dependent</a> <a id="2623" href="GelfondSchneider.Transcendence.Basic.html#2623" class="Bound">n</a> <a id="2625" href="GelfondSchneider.Transcendence.Basic.html#2625" class="Bound">a</a><a id="2626" class="Symbol">)</a> <a id="2628" class="Symbol">=</a>
+    <a id="2634" href="GelfondSchneider.Transcendence.Basic.html#1408" class="Function">not-dependent-is-algebraically-independent-Heyting-Field</a> <a id="2691" href="GelfondSchneider.Transcendence.Basic.html#2623" class="Bound">n</a> <a id="2693" href="GelfondSchneider.Transcendence.Basic.html#2625" class="Bound">a</a>
+  <a id="2697" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2701" class="Symbol">(</a><a id="2702" href="GelfondSchneider.Transcendence.Basic.html#2327" class="Function">is-algebraically-independent-iff-not-dependent</a> <a id="2749" href="GelfondSchneider.Transcendence.Basic.html#2749" class="Bound">n</a> <a id="2751" href="GelfondSchneider.Transcendence.Basic.html#2751" class="Bound">a</a><a id="2752" class="Symbol">)</a> <a id="2754" class="Symbol">=</a>
+    <a id="2760" href="GelfondSchneider.Transcendence.Basic.html#1828" class="Function">is-algebraically-independent-not-dependent-Heyting-Field</a> <a id="2817" href="GelfondSchneider.Transcendence.Basic.html#2749" class="Bound">n</a> <a id="2819" href="GelfondSchneider.Transcendence.Basic.html#2751" class="Bound">a</a>
+</pre>
+<h2 id="強い独立-独立">強い独立 ⇒ 独立</h2>
+<p>$f(a) = 0$ とする．$f = 0$ かどうかを決定し，$f \neq 0$ なら強い独立性から $f(a) \mathrel{\#} 0$，
+つまり $0 \mathrel{\#} 0$ となり，アパートネスの反反射性（<code>antirefl-apart-Heyting-Field</code>）に反する．</p>
+<pre class="Agda">  <a id="3003" href="GelfondSchneider.Transcendence.Basic.html#3003" class="Function">is-algebraically-independent-is-strongly-independent</a> <a id="3056" class="Symbol">:</a>
+    <a id="3062" class="Symbol">(</a><a id="3063" href="GelfondSchneider.Transcendence.Basic.html#3063" class="Bound">n</a> <a id="3065" class="Symbol">:</a> <a id="3067" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="3068" class="Symbol">)</a> <a id="3070" class="Symbol">(</a><a id="3071" href="GelfondSchneider.Transcendence.Basic.html#3071" class="Bound">a</a> <a id="3073" class="Symbol">:</a> <a id="3075" href="univalent-combinatorics.standard-finite-types.html#2581" class="Function">Fin</a> <a id="3079" href="GelfondSchneider.Transcendence.Basic.html#3063" class="Bound">n</a> <a id="3081" class="Symbol">→</a> <a id="3083" href="commutative-algebra.heyting-fields.html#3934" class="Function">type-Heyting-Field</a> <a id="3102" href="GelfondSchneider.Transcendence.Basic.html#1376" class="Bound">F</a><a id="3103" class="Symbol">)</a> <a id="3105" class="Symbol">→</a>
+    <a id="3111" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="3121" class="Symbol">(</a><a id="3122" href="GelfondSchneider.Transcendence.Definitions.html#3252" class="Function">is-strongly-algebraically-independent-prop-Heyting-Field</a> <a id="3179" href="GelfondSchneider.Transcendence.Basic.html#1376" class="Bound">F</a> <a id="3181" href="GelfondSchneider.Transcendence.Basic.html#3063" class="Bound">n</a> <a id="3183" href="GelfondSchneider.Transcendence.Basic.html#3071" class="Bound">a</a><a id="3184" class="Symbol">)</a> <a id="3186" class="Symbol">→</a>
+    <a id="3192" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="3202" class="Symbol">(</a><a id="3203" href="GelfondSchneider.Transcendence.Definitions.html#2808" class="Function">is-algebraically-independent-prop-Heyting-Field</a> <a id="3251" href="GelfondSchneider.Transcendence.Basic.html#1376" class="Bound">F</a> <a id="3253" href="GelfondSchneider.Transcendence.Basic.html#3063" class="Bound">n</a> <a id="3255" href="GelfondSchneider.Transcendence.Basic.html#3071" class="Bound">a</a><a id="3256" class="Symbol">)</a>
+  <a id="3260" href="GelfondSchneider.Transcendence.Basic.html#3003" class="Function">is-algebraically-independent-is-strongly-independent</a> <a id="3313" href="GelfondSchneider.Transcendence.Basic.html#3313" class="Bound">n</a> <a id="3315" href="GelfondSchneider.Transcendence.Basic.html#3315" class="Bound">a</a> <a id="3317" href="GelfondSchneider.Transcendence.Basic.html#3317" class="Bound">S</a> <a id="3319" href="GelfondSchneider.Transcendence.Basic.html#3319" class="Bound">f</a> <a id="3321" href="GelfondSchneider.Transcendence.Basic.html#3321" class="Bound">f[a]=0</a>
+    <a id="3332" class="Keyword">with</a> <a id="3337" href="GelfondSchneider.Polynomials.DecidableEquality.html#3773" class="Function">has-decidable-equality-integer-polynomial</a> <a id="3379" href="GelfondSchneider.Transcendence.Basic.html#3313" class="Bound">n</a> <a id="3381" href="GelfondSchneider.Transcendence.Basic.html#3319" class="Bound">f</a> <a id="3383" class="Symbol">(</a><a id="3384" href="GelfondSchneider.Polynomials.Multivariate.html#1603" class="Function">zero-integer-polynomial</a> <a id="3408" href="GelfondSchneider.Transcendence.Basic.html#3313" class="Bound">n</a><a id="3409" class="Symbol">)</a>
+  <a id="3413" class="Symbol">...</a> <a id="3417" class="Symbol">|</a> <a id="3419" href="foundation-core.coproduct-types.html#458" class="InductiveConstructor">inl</a> <a id="3423" href="GelfondSchneider.Transcendence.Basic.html#3423" class="Bound">f=0</a> <a id="3427" class="Symbol">=</a> <a id="3429" href="GelfondSchneider.Transcendence.Basic.html#3423" class="Bound">f=0</a>
+  <a id="3435" class="Symbol">...</a> <a id="3439" class="Symbol">|</a> <a id="3441" href="foundation-core.coproduct-types.html#476" class="InductiveConstructor">inr</a> <a id="3445" href="GelfondSchneider.Transcendence.Basic.html#3445" class="Bound">f≠0</a> <a id="3449" class="Symbol">=</a>
+    <a id="3455" href="foundation-core.empty-types.html#904" class="Function">ex-falso</a>
+      <a id="3470" class="Symbol">(</a> <a id="3472" href="commutative-algebra.heyting-fields.html#9728" class="Function">antirefl-apart-Heyting-Field</a> <a id="3501" href="GelfondSchneider.Transcendence.Basic.html#1376" class="Bound">F</a>
+        <a id="3511" class="Symbol">(</a> <a id="3513" href="commutative-algebra.heyting-fields.html#4094" class="Function">zero-Heyting-Field</a> <a id="3532" href="GelfondSchneider.Transcendence.Basic.html#1376" class="Bound">F</a><a id="3533" class="Symbol">)</a>
+        <a id="3543" class="Symbol">(</a> <a id="3545" href="foundation-core.transport-along-identifications.html#908" class="Function">tr</a>
+          <a id="3558" class="Symbol">(</a> <a id="3560" class="Symbol">λ</a> <a id="3562" href="GelfondSchneider.Transcendence.Basic.html#3562" class="Bound">x</a> <a id="3564" class="Symbol">→</a> <a id="3566" href="commutative-algebra.heyting-fields.html#9588" class="Function">apart-Heyting-Field</a> <a id="3586" href="GelfondSchneider.Transcendence.Basic.html#1376" class="Bound">F</a> <a id="3588" href="GelfondSchneider.Transcendence.Basic.html#3562" class="Bound">x</a> <a id="3590" class="Symbol">(</a><a id="3591" href="commutative-algebra.heyting-fields.html#4094" class="Function">zero-Heyting-Field</a> <a id="3610" href="GelfondSchneider.Transcendence.Basic.html#1376" class="Bound">F</a><a id="3611" class="Symbol">))</a>
+          <a id="3624" class="Symbol">(</a> <a id="3626" class="Bound">f[a]=0</a><a id="3632" class="Symbol">)</a>
+          <a id="3644" class="Symbol">(</a> <a id="3646" class="Bound">S</a> <a id="3648" class="Bound">f</a> <a id="3650" href="GelfondSchneider.Transcendence.Basic.html#3445" class="Bound">f≠0</a><a id="3653" class="Symbol">)))</a>
+</pre>
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>
+<p>agda-unimath, <em>Heyting fields</em>,
+  <a href="commutative-algebra.heyting-fields.html">https://unimath.github.io/agda-unimath/commutative-algebra.heyting-fields.html</a>
+  （ソース <a href="commutative-algebra.heyting-fields.html"><code>commutative-algebra/heyting-fields.lagda.md</code></a> の
+  「Invertibility of <code>x - y</code> is a tight apartness relation」節を読んだ）
+  — <code>apart-Heyting-Field</code> と <code>antirefl-apart-Heyting-Field</code>．
+  <code>is-algebraically-independent-is-strongly-independent</code> で使用．</p>
+</li>
+<li>
+<p>証明そのもの（決定可能な等号による場合分け，∃ の除去）は自前の構成で，特定の文献には依っていない．</p>
+</li>
+</ul>
+<footer>Gelfond–Schneider の定理の構成的形式化．<a href="licenses.html#license-this-project">MIT License</a>．第三者の成果物については <a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

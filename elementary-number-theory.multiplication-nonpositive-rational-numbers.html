@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiplication by nonpositive rational numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="multiplication-by-nonpositive-rational-numbers">Multiplication by nonpositive rational numbers</h1>
+<pre class="Agda"><a id="59" class="Symbol">{-#</a> <a id="63" class="Keyword">OPTIONS</a> <a id="71" class="Pragma">--lossy-unification</a> <a id="91" class="Symbol">#-}</a>
+
+<a id="96" class="Keyword">module</a> <a id="103" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html" class="Module">elementary-number-theory.multiplication-nonpositive-rational-numbers</a> <a id="172" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="228" class="Keyword">open</a> <a id="233" class="Keyword">import</a> <a id="240" href="elementary-number-theory.inequality-rational-numbers.html" class="Module">elementary-number-theory.inequality-rational-numbers</a>
+<a id="293" class="Keyword">open</a> <a id="298" class="Keyword">import</a> <a id="305" href="elementary-number-theory.multiplication-nonnegative-rational-numbers.html" class="Module">elementary-number-theory.multiplication-nonnegative-rational-numbers</a>
+<a id="374" class="Keyword">open</a> <a id="379" class="Keyword">import</a> <a id="386" href="elementary-number-theory.multiplication-rational-numbers.html" class="Module">elementary-number-theory.multiplication-rational-numbers</a>
+<a id="443" class="Keyword">open</a> <a id="448" class="Keyword">import</a> <a id="455" href="elementary-number-theory.nonnegative-rational-numbers.html" class="Module">elementary-number-theory.nonnegative-rational-numbers</a>
+<a id="509" class="Keyword">open</a> <a id="514" class="Keyword">import</a> <a id="521" href="elementary-number-theory.nonpositive-rational-numbers.html" class="Module">elementary-number-theory.nonpositive-rational-numbers</a>
+<a id="575" class="Keyword">open</a> <a id="580" class="Keyword">import</a> <a id="587" href="elementary-number-theory.rational-numbers.html" class="Module">elementary-number-theory.rational-numbers</a>
+
+<a id="630" class="Keyword">open</a> <a id="635" class="Keyword">import</a> <a id="642" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="689" class="Keyword">open</a> <a id="694" class="Keyword">import</a> <a id="701" href="foundation.binary-transport.html" class="Module">foundation.binary-transport</a>
+<a id="729" class="Keyword">open</a> <a id="734" class="Keyword">import</a> <a id="741" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="773" class="Keyword">open</a> <a id="778" class="Keyword">import</a> <a id="785" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="811" class="Keyword">open</a> <a id="816" class="Keyword">import</a> <a id="823" href="foundation.transport-along-identifications.html" class="Module">foundation.transport-along-identifications</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The product of two
+<a href="elementary-number-theory.nonpositive-rational-numbers.html">nonpositive rational numbers</a>
+is their <a href="elementary-number-theory.multiplication-rational-numbers.html">product</a>
+as <a href="elementary-number-theory.rational-numbers.html">rational numbers</a>, and is
+<a href="elementary-number-theory.nonnegative-rational-numbers.html">nonnegative</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="1253" class="Keyword">opaque</a>
+  <a id="1262" class="Keyword">unfolding</a> <a id="1272" href="elementary-number-theory.nonpositive-rational-numbers.html#1492" class="Function">is-nonpositive-ℚ</a>
+
+  <a id="is-nonnegative-mul-nonpositive-ℚ"></a><a id="1292" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1292" class="Function">is-nonnegative-mul-nonpositive-ℚ</a> <a id="1325" class="Symbol">:</a>
+    <a id="1331" class="Symbol">{</a><a id="1332" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1332" class="Bound">x</a> <a id="1334" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1334" class="Bound">y</a> <a id="1336" class="Symbol">:</a> <a id="1338" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a><a id="1339" class="Symbol">}</a> <a id="1341" class="Symbol">→</a> <a id="1343" href="elementary-number-theory.nonpositive-rational-numbers.html#1492" class="Function">is-nonpositive-ℚ</a> <a id="1360" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1332" class="Bound">x</a> <a id="1362" class="Symbol">→</a> <a id="1364" href="elementary-number-theory.nonpositive-rational-numbers.html#1492" class="Function">is-nonpositive-ℚ</a> <a id="1381" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1334" class="Bound">y</a> <a id="1383" class="Symbol">→</a>
+    <a id="1389" href="elementary-number-theory.nonnegative-rational-numbers.html#2177" class="Function">is-nonnegative-ℚ</a> <a id="1406" class="Symbol">(</a><a id="1407" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1332" class="Bound">x</a> <a id="1409" href="elementary-number-theory.multiplication-rational-numbers.html#2037" class="Function Operator">*ℚ</a> <a id="1412" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1334" class="Bound">y</a><a id="1413" class="Symbol">)</a>
+  <a id="1417" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1292" class="Function">is-nonnegative-mul-nonpositive-ℚ</a> <a id="1450" class="Symbol">{</a><a id="1451" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1451" class="Bound">x</a><a id="1452" class="Symbol">}</a> <a id="1454" class="Symbol">{</a><a id="1455" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1455" class="Bound">y</a><a id="1456" class="Symbol">}</a> <a id="1458" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1458" class="Bound">nonpos-x</a> <a id="1467" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1467" class="Bound">nonpos-y</a> <a id="1476" class="Symbol">=</a>
+    <a id="1482" href="foundation-core.transport-along-identifications.html#908" class="Function">tr</a>
+      <a id="1491" class="Symbol">(</a> <a id="1493" href="elementary-number-theory.nonnegative-rational-numbers.html#2177" class="Function">is-nonnegative-ℚ</a><a id="1509" class="Symbol">)</a>
+      <a id="1517" class="Symbol">(</a> <a id="1519" href="elementary-number-theory.multiplication-rational-numbers.html#8801" class="Function">negative-law-mul-ℚ</a> <a id="1538" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1451" class="Bound">x</a> <a id="1540" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1455" class="Bound">y</a><a id="1541" class="Symbol">)</a>
+      <a id="1549" class="Symbol">(</a> <a id="1551" href="elementary-number-theory.multiplication-nonnegative-rational-numbers.html#1833" class="Function">is-nonnegative-mul-ℚ</a> <a id="1572" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1458" class="Bound">nonpos-x</a> <a id="1581" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1467" class="Bound">nonpos-y</a><a id="1589" class="Symbol">)</a>
+
+<a id="mul-nonpositive-ℚ"></a><a id="1592" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1592" class="Function">mul-nonpositive-ℚ</a> <a id="1610" class="Symbol">:</a> <a id="1612" href="elementary-number-theory.nonpositive-rational-numbers.html#1939" class="Function">ℚ⁰⁻</a> <a id="1616" class="Symbol">→</a> <a id="1618" href="elementary-number-theory.nonpositive-rational-numbers.html#1939" class="Function">ℚ⁰⁻</a> <a id="1622" class="Symbol">→</a> <a id="1624" href="elementary-number-theory.nonnegative-rational-numbers.html#2682" class="Function">ℚ⁰⁺</a>
+<a id="1628" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1592" class="Function">mul-nonpositive-ℚ</a> <a id="1646" class="Symbol">(</a><a id="1647" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1647" class="Bound">p</a> <a id="1649" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1651" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1651" class="Bound">nonpos-p</a><a id="1659" class="Symbol">)</a> <a id="1661" class="Symbol">(</a><a id="1662" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1662" class="Bound">q</a> <a id="1664" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1666" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1666" class="Bound">nonpos-q</a><a id="1674" class="Symbol">)</a> <a id="1676" class="Symbol">=</a>
+  <a id="1680" class="Symbol">(</a><a id="1681" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1647" class="Bound">p</a> <a id="1683" href="elementary-number-theory.multiplication-rational-numbers.html#2037" class="Function Operator">*ℚ</a> <a id="1686" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1662" class="Bound">q</a> <a id="1688" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1690" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1292" class="Function">is-nonnegative-mul-nonpositive-ℚ</a> <a id="1723" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1651" class="Bound">nonpos-p</a> <a id="1732" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1666" class="Bound">nonpos-q</a><a id="1740" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="multiplication-by-a-nonpositive-rational-number-reverses-inequality">Multiplication by a nonpositive rational number reverses inequality</h3>
+<pre class="Agda"><a id="1843" class="Keyword">opaque</a>
+  <a id="1852" class="Keyword">unfolding</a> <a id="1862" href="elementary-number-theory.nonpositive-rational-numbers.html#1492" class="Function">is-nonpositive-ℚ</a>
+
+  <a id="reverses-leq-right-mul-ℚ⁰⁻"></a><a id="1882" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1882" class="Function">reverses-leq-right-mul-ℚ⁰⁻</a> <a id="1909" class="Symbol">:</a>
+    <a id="1915" class="Symbol">(</a><a id="1916" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1916" class="Bound">p</a> <a id="1918" class="Symbol">:</a> <a id="1920" href="elementary-number-theory.nonpositive-rational-numbers.html#1939" class="Function">ℚ⁰⁻</a><a id="1923" class="Symbol">)</a> <a id="1925" class="Symbol">(</a><a id="1926" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1926" class="Bound">q</a> <a id="1928" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1928" class="Bound">r</a> <a id="1930" class="Symbol">:</a> <a id="1932" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a><a id="1933" class="Symbol">)</a> <a id="1935" class="Symbol">→</a> <a id="1937" href="elementary-number-theory.inequality-rational-numbers.html#3021" class="Function">leq-ℚ</a> <a id="1943" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1926" class="Bound">q</a> <a id="1945" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1928" class="Bound">r</a> <a id="1947" class="Symbol">→</a>
+    <a id="1953" href="elementary-number-theory.inequality-rational-numbers.html#3021" class="Function">leq-ℚ</a> <a id="1959" class="Symbol">(</a><a id="1960" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1928" class="Bound">r</a> <a id="1962" href="elementary-number-theory.multiplication-rational-numbers.html#2037" class="Function Operator">*ℚ</a> <a id="1965" href="elementary-number-theory.nonpositive-rational-numbers.html#2017" class="Function">rational-ℚ⁰⁻</a> <a id="1978" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1916" class="Bound">p</a><a id="1979" class="Symbol">)</a> <a id="1981" class="Symbol">(</a><a id="1982" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1926" class="Bound">q</a> <a id="1984" href="elementary-number-theory.multiplication-rational-numbers.html#2037" class="Function Operator">*ℚ</a> <a id="1987" href="elementary-number-theory.nonpositive-rational-numbers.html#2017" class="Function">rational-ℚ⁰⁻</a> <a id="2000" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1916" class="Bound">p</a><a id="2001" class="Symbol">)</a>
+  <a id="2005" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#1882" class="Function">reverses-leq-right-mul-ℚ⁰⁻</a> <a id="2032" class="Symbol">(</a><a id="2033" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#2033" class="Bound">p</a> <a id="2035" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2037" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#2037" class="Bound">nonpos-p</a><a id="2045" class="Symbol">)</a> <a id="2047" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#2047" class="Bound">q</a> <a id="2049" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#2049" class="Bound">r</a> <a id="2051" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#2051" class="Bound">q≤r</a> <a id="2055" class="Symbol">=</a>
+    <a id="2061" href="foundation.binary-transport.html#801" class="Function">binary-tr</a>
+      <a id="2077" class="Symbol">(</a> <a id="2079" href="elementary-number-theory.inequality-rational-numbers.html#3021" class="Function">leq-ℚ</a><a id="2084" class="Symbol">)</a>
+      <a id="2092" class="Symbol">(</a> <a id="2094" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="2097" href="elementary-number-theory.rational-numbers.html#4065" class="Function">neg-ℚ</a> <a id="2103" class="Symbol">(</a><a id="2104" href="elementary-number-theory.multiplication-rational-numbers.html#8549" class="Function">right-negative-law-mul-ℚ</a> <a id="2129" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#2049" class="Bound">r</a> <a id="2131" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#2033" class="Bound">p</a><a id="2132" class="Symbol">)</a> <a id="2134" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a> <a id="2136" href="elementary-number-theory.rational-numbers.html#9699" class="Function">neg-neg-ℚ</a> <a id="2146" class="Symbol">_)</a>
+      <a id="2155" class="Symbol">(</a> <a id="2157" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="2160" href="elementary-number-theory.rational-numbers.html#4065" class="Function">neg-ℚ</a> <a id="2166" class="Symbol">(</a><a id="2167" href="elementary-number-theory.multiplication-rational-numbers.html#8549" class="Function">right-negative-law-mul-ℚ</a> <a id="2192" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#2047" class="Bound">q</a> <a id="2194" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#2033" class="Bound">p</a><a id="2195" class="Symbol">)</a> <a id="2197" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a> <a id="2199" href="elementary-number-theory.rational-numbers.html#9699" class="Function">neg-neg-ℚ</a> <a id="2209" class="Symbol">_)</a>
+      <a id="2218" class="Symbol">(</a> <a id="2220" href="elementary-number-theory.inequality-rational-numbers.html#13306" class="Function">neg-leq-ℚ</a>
+        <a id="2238" class="Symbol">(</a> <a id="2240" href="elementary-number-theory.multiplication-nonnegative-rational-numbers.html#2738" class="Function">preserves-leq-right-mul-ℚ⁰⁺</a> <a id="2268" class="Symbol">(</a><a id="2269" href="elementary-number-theory.rational-numbers.html#4065" class="Function">neg-ℚ</a> <a id="2275" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#2033" class="Bound">p</a> <a id="2277" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2279" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#2037" class="Bound">nonpos-p</a><a id="2287" class="Symbol">)</a> <a id="2289" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#2047" class="Bound">q</a> <a id="2291" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#2049" class="Bound">r</a> <a id="2293" href="elementary-number-theory.multiplication-nonpositive-rational-numbers.html#2051" class="Bound">q≤r</a><a id="2296" class="Symbol">))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conjugation of complex numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="conjugation-of-complex-numbers">Conjugation of complex numbers</h1>
+<pre class="Agda"><a id="43" class="Keyword">module</a> <a id="50" href="complex-numbers.conjugation-complex-numbers.html" class="Module">complex-numbers.conjugation-complex-numbers</a> <a id="94" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="150" class="Keyword">open</a> <a id="155" class="Keyword">import</a> <a id="162" href="complex-numbers.complex-numbers.html" class="Module">complex-numbers.complex-numbers</a>
+<a id="194" class="Keyword">open</a> <a id="199" class="Keyword">import</a> <a id="206" href="complex-numbers.raising-universe-levels-complex-numbers.html" class="Module">complex-numbers.raising-universe-levels-complex-numbers</a>
+
+<a id="263" class="Keyword">open</a> <a id="268" class="Keyword">import</a> <a id="275" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="322" class="Keyword">open</a> <a id="327" class="Keyword">import</a> <a id="334" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="360" class="Keyword">open</a> <a id="365" class="Keyword">import</a> <a id="372" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="400" class="Keyword">open</a> <a id="405" class="Keyword">import</a> <a id="412" href="real-numbers.dedekind-real-numbers.html" class="Module">real-numbers.dedekind-real-numbers</a>
+<a id="447" class="Keyword">open</a> <a id="452" class="Keyword">import</a> <a id="459" href="real-numbers.negation-real-numbers.html" class="Module">real-numbers.negation-real-numbers</a>
+<a id="494" class="Keyword">open</a> <a id="499" class="Keyword">import</a> <a id="506" href="real-numbers.raising-universe-levels-real-numbers.html" class="Module">real-numbers.raising-universe-levels-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The
+<strong>conjugate</strong>
+of a <a href="complex-numbers.complex-numbers.html">complex number</a> <code>a + bi</code> is <code>a - bi</code>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="conjugate-ℂ"></a><a id="805" href="complex-numbers.conjugation-complex-numbers.html#805" class="Function">conjugate-ℂ</a> <a id="817" class="Symbol">:</a> <a id="819" class="Symbol">{</a><a id="820" href="complex-numbers.conjugation-complex-numbers.html#820" class="Bound">l</a> <a id="822" class="Symbol">:</a> <a id="824" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="829" class="Symbol">}</a> <a id="831" class="Symbol">→</a> <a id="833" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="835" href="complex-numbers.conjugation-complex-numbers.html#820" class="Bound">l</a> <a id="837" class="Symbol">→</a> <a id="839" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="841" href="complex-numbers.conjugation-complex-numbers.html#820" class="Bound">l</a>
+<a id="843" href="complex-numbers.conjugation-complex-numbers.html#805" class="Function">conjugate-ℂ</a> <a id="855" class="Symbol">(</a><a id="856" href="complex-numbers.conjugation-complex-numbers.html#856" class="Bound">a</a> <a id="858" class="InductiveConstructor Operator">+iℂ</a> <a id="862" href="complex-numbers.conjugation-complex-numbers.html#862" class="Bound">b</a><a id="863" class="Symbol">)</a> <a id="865" class="Symbol">=</a> <a id="867" href="complex-numbers.conjugation-complex-numbers.html#856" class="Bound">a</a> <a id="869" class="InductiveConstructor Operator">+iℂ</a> <a id="873" href="real-numbers.negation-real-numbers.html#2571" class="Function">neg-ℝ</a> <a id="879" href="complex-numbers.conjugation-complex-numbers.html#862" class="Bound">b</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="conjugation-is-an-involution">Conjugation is an involution</h3>
+<pre class="Agda"><a id="943" class="Keyword">abstract</a>
+  <a id="is-involution-conjugate-ℂ"></a><a id="954" href="complex-numbers.conjugation-complex-numbers.html#954" class="Function">is-involution-conjugate-ℂ</a> <a id="980" class="Symbol">:</a>
+    <a id="986" class="Symbol">{</a><a id="987" href="complex-numbers.conjugation-complex-numbers.html#987" class="Bound">l</a> <a id="989" class="Symbol">:</a> <a id="991" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="996" class="Symbol">}</a> <a id="998" class="Symbol">(</a><a id="999" href="complex-numbers.conjugation-complex-numbers.html#999" class="Bound">z</a> <a id="1001" class="Symbol">:</a> <a id="1003" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="1005" href="complex-numbers.conjugation-complex-numbers.html#987" class="Bound">l</a><a id="1006" class="Symbol">)</a> <a id="1008" class="Symbol">→</a> <a id="1010" href="complex-numbers.conjugation-complex-numbers.html#805" class="Function">conjugate-ℂ</a> <a id="1022" class="Symbol">(</a><a id="1023" href="complex-numbers.conjugation-complex-numbers.html#805" class="Function">conjugate-ℂ</a> <a id="1035" href="complex-numbers.conjugation-complex-numbers.html#999" class="Bound">z</a><a id="1036" class="Symbol">)</a> <a id="1038" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1040" href="complex-numbers.conjugation-complex-numbers.html#999" class="Bound">z</a>
+  <a id="1044" href="complex-numbers.conjugation-complex-numbers.html#954" class="Function">is-involution-conjugate-ℂ</a> <a id="1070" class="Symbol">(</a><a id="1071" href="complex-numbers.conjugation-complex-numbers.html#1071" class="Bound">a</a> <a id="1073" class="InductiveConstructor Operator">+iℂ</a> <a id="1077" href="complex-numbers.conjugation-complex-numbers.html#1077" class="Bound">b</a><a id="1078" class="Symbol">)</a> <a id="1080" class="Symbol">=</a> <a id="1082" href="complex-numbers.complex-numbers.html#1400" class="Function">eq-ℂ</a> <a id="1087" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a> <a id="1092" class="Symbol">(</a><a id="1093" href="real-numbers.negation-real-numbers.html#2878" class="Function">neg-neg-ℝ</a> <a id="1103" href="complex-numbers.conjugation-complex-numbers.html#1077" class="Bound">b</a><a id="1104" class="Symbol">)</a>
+</pre>
+<h3 id="conjugating-raised-complex-numbers">Conjugating raised complex numbers</h3>
+<pre class="Agda"><a id="1159" class="Keyword">abstract</a>
+  <a id="conjugate-raise-ℂ"></a><a id="1170" href="complex-numbers.conjugation-complex-numbers.html#1170" class="Function">conjugate-raise-ℂ</a> <a id="1188" class="Symbol">:</a>
+    <a id="1194" class="Symbol">{</a><a id="1195" href="complex-numbers.conjugation-complex-numbers.html#1195" class="Bound">l0</a> <a id="1198" class="Symbol">:</a> <a id="1200" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1205" class="Symbol">}</a> <a id="1207" class="Symbol">(</a><a id="1208" href="complex-numbers.conjugation-complex-numbers.html#1208" class="Bound">l</a> <a id="1210" class="Symbol">:</a> <a id="1212" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1217" class="Symbol">)</a> <a id="1219" class="Symbol">(</a><a id="1220" href="complex-numbers.conjugation-complex-numbers.html#1220" class="Bound">z</a> <a id="1222" class="Symbol">:</a> <a id="1224" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="1226" href="complex-numbers.conjugation-complex-numbers.html#1195" class="Bound">l0</a><a id="1228" class="Symbol">)</a> <a id="1230" class="Symbol">→</a>
+    <a id="1236" href="complex-numbers.conjugation-complex-numbers.html#805" class="Function">conjugate-ℂ</a> <a id="1248" class="Symbol">(</a><a id="1249" href="complex-numbers.raising-universe-levels-complex-numbers.html#1071" class="Function">raise-ℂ</a> <a id="1257" href="complex-numbers.conjugation-complex-numbers.html#1208" class="Bound">l</a> <a id="1259" href="complex-numbers.conjugation-complex-numbers.html#1220" class="Bound">z</a><a id="1260" class="Symbol">)</a> <a id="1262" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1264" href="complex-numbers.raising-universe-levels-complex-numbers.html#1071" class="Function">raise-ℂ</a> <a id="1272" href="complex-numbers.conjugation-complex-numbers.html#1208" class="Bound">l</a> <a id="1274" class="Symbol">(</a><a id="1275" href="complex-numbers.conjugation-complex-numbers.html#805" class="Function">conjugate-ℂ</a> <a id="1287" href="complex-numbers.conjugation-complex-numbers.html#1220" class="Bound">z</a><a id="1288" class="Symbol">)</a>
+  <a id="1292" href="complex-numbers.conjugation-complex-numbers.html#1170" class="Function">conjugate-raise-ℂ</a> <a id="1310" href="complex-numbers.conjugation-complex-numbers.html#1310" class="Bound">l</a> <a id="1312" class="Symbol">(</a><a id="1313" href="complex-numbers.conjugation-complex-numbers.html#1313" class="Bound">a</a> <a id="1315" class="InductiveConstructor Operator">+iℂ</a> <a id="1319" href="complex-numbers.conjugation-complex-numbers.html#1319" class="Bound">b</a><a id="1320" class="Symbol">)</a> <a id="1322" class="Symbol">=</a> <a id="1324" href="complex-numbers.complex-numbers.html#1400" class="Function">eq-ℂ</a> <a id="1329" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a> <a id="1334" class="Symbol">(</a><a id="1335" href="real-numbers.negation-real-numbers.html#4580" class="Function">neg-raise-ℝ</a> <a id="1347" href="complex-numbers.conjugation-complex-numbers.html#1310" class="Bound">l</a> <a id="1349" href="complex-numbers.conjugation-complex-numbers.html#1319" class="Bound">b</a><a id="1350" class="Symbol">)</a>
+</pre>
+<h3 id="the-conjugate-of-one-ℂ-is-one-ℂ">The conjugate of <a href="complex-numbers.complex-numbers.html#one-ℂ"><code>one-ℂ</code></a> is <a href="complex-numbers.complex-numbers.html#one-ℂ"><code>one-ℂ</code></a></h3>
+<pre class="Agda"><a id="1406" class="Keyword">abstract</a>
+  <a id="conjugate-one-ℂ"></a><a id="1417" href="complex-numbers.conjugation-complex-numbers.html#1417" class="Function">conjugate-one-ℂ</a> <a id="1433" class="Symbol">:</a> <a id="1435" href="complex-numbers.conjugation-complex-numbers.html#805" class="Function">conjugate-ℂ</a> <a id="1447" href="complex-numbers.complex-numbers.html#2279" class="Function">one-ℂ</a> <a id="1453" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1455" href="complex-numbers.complex-numbers.html#2279" class="Function">one-ℂ</a>
+  <a id="1463" href="complex-numbers.conjugation-complex-numbers.html#1417" class="Function">conjugate-one-ℂ</a> <a id="1479" class="Symbol">=</a> <a id="1481" href="complex-numbers.complex-numbers.html#1400" class="Function">eq-ℂ</a> <a id="1486" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a> <a id="1491" href="real-numbers.negation-real-numbers.html#3694" class="Function">neg-zero-ℝ</a>
+</pre>
+<h3 id="the-conjugate-of-complex-ℝ-x-is-complex-ℝ-x">The conjugate of <code>complex-ℝ x</code> is <code>complex-ℝ x</code></h3>
+<pre class="Agda"><a id="1568" class="Keyword">abstract</a>
+  <a id="conjugate-complex-ℝ"></a><a id="1579" href="complex-numbers.conjugation-complex-numbers.html#1579" class="Function">conjugate-complex-ℝ</a> <a id="1599" class="Symbol">:</a>
+    <a id="1605" class="Symbol">{</a><a id="1606" href="complex-numbers.conjugation-complex-numbers.html#1606" class="Bound">l</a> <a id="1608" class="Symbol">:</a> <a id="1610" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1615" class="Symbol">}</a> <a id="1617" class="Symbol">(</a><a id="1618" href="complex-numbers.conjugation-complex-numbers.html#1618" class="Bound">x</a> <a id="1620" class="Symbol">:</a> <a id="1622" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="1624" href="complex-numbers.conjugation-complex-numbers.html#1606" class="Bound">l</a><a id="1625" class="Symbol">)</a> <a id="1627" class="Symbol">→</a> <a id="1629" href="complex-numbers.conjugation-complex-numbers.html#805" class="Function">conjugate-ℂ</a> <a id="1641" class="Symbol">(</a><a id="1642" href="complex-numbers.complex-numbers.html#1573" class="Function">complex-ℝ</a> <a id="1652" href="complex-numbers.conjugation-complex-numbers.html#1618" class="Bound">x</a><a id="1653" class="Symbol">)</a> <a id="1655" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1657" href="complex-numbers.complex-numbers.html#1573" class="Function">complex-ℝ</a> <a id="1667" href="complex-numbers.conjugation-complex-numbers.html#1618" class="Bound">x</a>
+  <a id="1671" href="complex-numbers.conjugation-complex-numbers.html#1579" class="Function">conjugate-complex-ℝ</a> <a id="1691" class="Symbol">{</a><a id="1692" href="complex-numbers.conjugation-complex-numbers.html#1692" class="Bound">l</a><a id="1693" class="Symbol">}</a> <a id="1695" href="complex-numbers.conjugation-complex-numbers.html#1695" class="Bound">x</a> <a id="1697" class="Symbol">=</a>
+    <a id="1703" href="complex-numbers.complex-numbers.html#1400" class="Function">eq-ℂ</a> <a id="1708" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a> <a id="1713" class="Symbol">(</a><a id="1714" href="real-numbers.negation-real-numbers.html#4580" class="Function">neg-raise-ℝ</a> <a id="1726" class="Symbol">_</a> <a id="1728" class="Symbol">_</a> <a id="1730" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a> <a id="1732" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="1735" class="Symbol">(</a><a id="1736" href="real-numbers.raising-universe-levels-real-numbers.html#2789" class="Function">raise-ℝ</a> <a id="1744" href="complex-numbers.conjugation-complex-numbers.html#1692" class="Bound">l</a><a id="1745" class="Symbol">)</a> <a id="1747" href="real-numbers.negation-real-numbers.html#3694" class="Function">neg-zero-ℝ</a><a id="1757" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

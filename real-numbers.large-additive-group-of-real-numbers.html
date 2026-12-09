@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The large additive group of Dedekind real numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-large-additive-group-of-dedekind-real-numbers">The large additive group of Dedekind real numbers</h1>
+<pre class="Agda"><a id="62" class="Symbol">{-#</a> <a id="66" class="Keyword">OPTIONS</a> <a id="74" class="Pragma">--lossy-unification</a> <a id="94" class="Symbol">#-}</a>
+
+<a id="99" class="Keyword">module</a> <a id="106" href="real-numbers.large-additive-group-of-real-numbers.html" class="Module">real-numbers.large-additive-group-of-real-numbers</a> <a id="156" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="212" class="Keyword">open</a> <a id="217" class="Keyword">import</a> <a id="224" href="elementary-number-theory.additive-group-of-rational-numbers.html" class="Module">elementary-number-theory.additive-group-of-rational-numbers</a>
+
+<a id="285" class="Keyword">open</a> <a id="290" class="Keyword">import</a> <a id="297" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="329" class="Keyword">open</a> <a id="334" class="Keyword">import</a> <a id="341" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="367" class="Keyword">open</a> <a id="372" class="Keyword">import</a> <a id="379" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="407" class="Keyword">open</a> <a id="412" class="Keyword">import</a> <a id="419" href="group-theory.abelian-groups.html" class="Module">group-theory.abelian-groups</a>
+<a id="447" class="Keyword">open</a> <a id="452" class="Keyword">import</a> <a id="459" href="group-theory.homomorphisms-abelian-groups.html" class="Module">group-theory.homomorphisms-abelian-groups</a>
+<a id="501" class="Keyword">open</a> <a id="506" class="Keyword">import</a> <a id="513" href="group-theory.large-abelian-groups.html" class="Module">group-theory.large-abelian-groups</a>
+<a id="547" class="Keyword">open</a> <a id="552" class="Keyword">import</a> <a id="559" href="group-theory.large-commutative-monoids.html" class="Module">group-theory.large-commutative-monoids</a>
+<a id="598" class="Keyword">open</a> <a id="603" class="Keyword">import</a> <a id="610" href="group-theory.large-groups.html" class="Module">group-theory.large-groups</a>
+<a id="636" class="Keyword">open</a> <a id="641" class="Keyword">import</a> <a id="648" href="group-theory.large-monoids.html" class="Module">group-theory.large-monoids</a>
+<a id="675" class="Keyword">open</a> <a id="680" class="Keyword">import</a> <a id="687" href="group-theory.large-semigroups.html" class="Module">group-theory.large-semigroups</a>
+
+<a id="718" class="Keyword">open</a> <a id="723" class="Keyword">import</a> <a id="730" href="real-numbers.addition-real-numbers.html" class="Module">real-numbers.addition-real-numbers</a>
+<a id="765" class="Keyword">open</a> <a id="770" class="Keyword">import</a> <a id="777" href="real-numbers.dedekind-real-numbers.html" class="Module">real-numbers.dedekind-real-numbers</a>
+<a id="812" class="Keyword">open</a> <a id="817" class="Keyword">import</a> <a id="824" href="real-numbers.negation-real-numbers.html" class="Module">real-numbers.negation-real-numbers</a>
+<a id="859" class="Keyword">open</a> <a id="864" class="Keyword">import</a> <a id="871" href="real-numbers.raising-universe-levels-real-numbers.html" class="Module">real-numbers.raising-universe-levels-real-numbers</a>
+<a id="921" class="Keyword">open</a> <a id="926" class="Keyword">import</a> <a id="933" href="real-numbers.rational-real-numbers.html" class="Module">real-numbers.rational-real-numbers</a>
+<a id="968" class="Keyword">open</a> <a id="973" class="Keyword">import</a> <a id="980" href="real-numbers.similarity-real-numbers.html" class="Module">real-numbers.similarity-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The <a href="real-numbers.dedekind-real-numbers.html">Dedekind real numbers</a> form a
+<a href="group-theory.large-abelian-groups.html">large abelian group</a> under
+<a href="real-numbers.addition-real-numbers.html">addition</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="large-semigroup-add-ℝ"></a><a id="1258" href="real-numbers.large-additive-group-of-real-numbers.html#1258" class="Function">large-semigroup-add-ℝ</a> <a id="1280" class="Symbol">:</a> <a id="1282" href="group-theory.large-semigroups.html#1285" class="Record">Large-Semigroup</a> <a id="1298" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1303" class="Symbol">(</a><a id="1304" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="1307" class="Symbol">)</a>
+<a id="1309" href="real-numbers.large-additive-group-of-real-numbers.html#1258" class="Function">large-semigroup-add-ℝ</a> <a id="1331" class="Symbol">=</a>
+  <a id="1335" href="group-theory.large-semigroups.html#1382" class="InductiveConstructor">make-Large-Semigroup</a>
+    <a id="1360" class="Symbol">(</a> <a id="1362" href="real-numbers.raising-universe-levels-real-numbers.html#3639" class="Function">cumulative-large-set-ℝ</a><a id="1384" class="Symbol">)</a>
+    <a id="1390" class="Symbol">(</a> <a id="1392" href="real-numbers.addition-real-numbers.html#8925" class="Function">sim-preserving-binary-operator-add-ℝ</a><a id="1428" class="Symbol">)</a>
+    <a id="1434" class="Symbol">(</a> <a id="1436" href="real-numbers.addition-real-numbers.html#5491" class="Function">associative-add-ℝ</a><a id="1453" class="Symbol">)</a>
+
+<a id="large-monoid-add-ℝ"></a><a id="1456" href="real-numbers.large-additive-group-of-real-numbers.html#1456" class="Function">large-monoid-add-ℝ</a> <a id="1475" class="Symbol">:</a> <a id="1477" href="group-theory.large-monoids.html#1557" class="Record">Large-Monoid</a> <a id="1490" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1495" class="Symbol">(</a><a id="1496" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="1499" class="Symbol">)</a>
+<a id="1501" href="real-numbers.large-additive-group-of-real-numbers.html#1456" class="Function">large-monoid-add-ℝ</a> <a id="1520" class="Symbol">=</a>
+  <a id="1524" href="group-theory.large-monoids.html#1648" class="InductiveConstructor">make-Large-Monoid</a>
+    <a id="1546" class="Symbol">(</a> <a id="1548" href="real-numbers.large-additive-group-of-real-numbers.html#1258" class="Function">large-semigroup-add-ℝ</a><a id="1569" class="Symbol">)</a>
+    <a id="1575" class="Symbol">(</a> <a id="1577" href="real-numbers.rational-real-numbers.html#2896" class="Function">zero-ℝ</a><a id="1583" class="Symbol">)</a>
+    <a id="1589" class="Symbol">(</a> <a id="1591" href="real-numbers.addition-real-numbers.html#5896" class="Function">left-unit-law-add-ℝ</a><a id="1610" class="Symbol">)</a>
+    <a id="1616" class="Symbol">(</a> <a id="1618" href="real-numbers.addition-real-numbers.html#6096" class="Function">right-unit-law-add-ℝ</a><a id="1638" class="Symbol">)</a>
+
+<a id="large-commutative-monoid-add-ℝ"></a><a id="1641" href="real-numbers.large-additive-group-of-real-numbers.html#1641" class="Function">large-commutative-monoid-add-ℝ</a> <a id="1672" class="Symbol">:</a> <a id="1674" href="group-theory.large-commutative-monoids.html#1132" class="Record">Large-Commutative-Monoid</a> <a id="1699" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1704" class="Symbol">(</a><a id="1705" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="1708" class="Symbol">)</a>
+<a id="1710" href="real-numbers.large-additive-group-of-real-numbers.html#1641" class="Function">large-commutative-monoid-add-ℝ</a> <a id="1741" class="Symbol">=</a>
+  <a id="1745" href="group-theory.large-commutative-monoids.html#1238" class="InductiveConstructor">make-Large-Commutative-Monoid</a>
+    <a id="1779" class="Symbol">(</a> <a id="1781" href="real-numbers.large-additive-group-of-real-numbers.html#1456" class="Function">large-monoid-add-ℝ</a><a id="1799" class="Symbol">)</a>
+    <a id="1805" class="Symbol">(</a> <a id="1807" href="real-numbers.addition-real-numbers.html#5184" class="Function">commutative-add-ℝ</a><a id="1824" class="Symbol">)</a>
+
+<a id="large-group-add-ℝ"></a><a id="1827" href="real-numbers.large-additive-group-of-real-numbers.html#1827" class="Function">large-group-add-ℝ</a> <a id="1845" class="Symbol">:</a> <a id="1847" href="group-theory.large-groups.html#1263" class="Record">Large-Group</a> <a id="1859" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1864" class="Symbol">(</a><a id="1865" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="1868" class="Symbol">)</a>
+<a id="1870" href="real-numbers.large-additive-group-of-real-numbers.html#1827" class="Function">large-group-add-ℝ</a> <a id="1888" class="Symbol">=</a>
+  <a id="1892" href="group-theory.large-groups.html#1353" class="InductiveConstructor">make-Large-Group</a>
+    <a id="1913" class="Symbol">(</a> <a id="1915" href="real-numbers.large-additive-group-of-real-numbers.html#1456" class="Function">large-monoid-add-ℝ</a><a id="1933" class="Symbol">)</a>
+    <a id="1939" class="Symbol">(</a> <a id="1941" href="real-numbers.negation-real-numbers.html#2571" class="Function">neg-ℝ</a><a id="1946" class="Symbol">)</a>
+    <a id="1952" class="Symbol">(</a> <a id="1954" class="Symbol">λ</a> <a id="1956" href="real-numbers.large-additive-group-of-real-numbers.html#1956" class="Bound">_</a> <a id="1958" href="real-numbers.large-additive-group-of-real-numbers.html#1958" class="Bound">_</a> <a id="1960" class="Symbol">→</a> <a id="1962" href="real-numbers.negation-real-numbers.html#4205" class="Function">preserves-sim-neg-ℝ</a><a id="1981" class="Symbol">)</a>
+    <a id="1987" class="Symbol">(</a> <a id="1989" href="real-numbers.addition-real-numbers.html#7651" class="Function">eq-left-inverse-law-add-ℝ</a><a id="2014" class="Symbol">)</a>
+    <a id="2020" class="Symbol">(</a> <a id="2022" href="real-numbers.addition-real-numbers.html#7414" class="Function">eq-right-inverse-law-add-ℝ</a><a id="2048" class="Symbol">)</a>
+
+<a id="large-ab-add-ℝ"></a><a id="2051" href="real-numbers.large-additive-group-of-real-numbers.html#2051" class="Function">large-ab-add-ℝ</a> <a id="2066" class="Symbol">:</a> <a id="2068" href="group-theory.large-abelian-groups.html#1023" class="Record">Large-Ab</a> <a id="2077" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="2082" class="Symbol">(</a><a id="2083" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="2086" class="Symbol">)</a>
+<a id="2088" href="real-numbers.large-additive-group-of-real-numbers.html#2051" class="Function">large-ab-add-ℝ</a> <a id="2103" class="Symbol">=</a>
+  <a id="2107" href="group-theory.large-abelian-groups.html#1111" class="InductiveConstructor">make-Large-Ab</a>
+    <a id="2125" class="Symbol">(</a> <a id="2127" href="real-numbers.large-additive-group-of-real-numbers.html#1827" class="Function">large-group-add-ℝ</a><a id="2144" class="Symbol">)</a>
+    <a id="2150" class="Symbol">(</a> <a id="2152" href="real-numbers.addition-real-numbers.html#5184" class="Function">commutative-add-ℝ</a><a id="2169" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-small-abelian-group-of-real-numbers-at-a-universe-level">The small abelian group of real numbers at a universe level</h3>
+<pre class="Agda"><a id="ab-add-ℝ"></a><a id="2264" href="real-numbers.large-additive-group-of-real-numbers.html#2264" class="Function">ab-add-ℝ</a> <a id="2273" class="Symbol">:</a> <a id="2275" class="Symbol">(</a><a id="2276" href="real-numbers.large-additive-group-of-real-numbers.html#2276" class="Bound">l</a> <a id="2278" class="Symbol">:</a> <a id="2280" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2285" class="Symbol">)</a> <a id="2287" class="Symbol">→</a> <a id="2289" href="group-theory.abelian-groups.html#2585" class="Function">Ab</a> <a id="2292" class="Symbol">(</a><a id="2293" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="2298" href="real-numbers.large-additive-group-of-real-numbers.html#2276" class="Bound">l</a><a id="2299" class="Symbol">)</a>
+<a id="2301" href="real-numbers.large-additive-group-of-real-numbers.html#2264" class="Function">ab-add-ℝ</a> <a id="2310" class="Symbol">=</a> <a id="2312" href="group-theory.large-abelian-groups.html#12084" class="Function">ab-Large-Ab</a> <a id="2324" href="real-numbers.large-additive-group-of-real-numbers.html#2051" class="Function">large-ab-add-ℝ</a>
+</pre>
+<h3 id="the-canonical-embedding-of-rational-numbers-in-the-real-numbers-is-an-abelian-group-homomorphism">The canonical embedding of rational numbers in the real numbers is an abelian group homomorphism</h3>
+<pre class="Agda"><a id="hom-ab-add-real-ℚ"></a><a id="2454" href="real-numbers.large-additive-group-of-real-numbers.html#2454" class="Function">hom-ab-add-real-ℚ</a> <a id="2472" class="Symbol">:</a> <a id="2474" href="group-theory.homomorphisms-abelian-groups.html#1887" class="Function">hom-Ab</a> <a id="2481" href="elementary-number-theory.additive-group-of-rational-numbers.html#2116" class="Function">abelian-group-add-ℚ</a> <a id="2501" class="Symbol">(</a><a id="2502" href="real-numbers.large-additive-group-of-real-numbers.html#2264" class="Function">ab-add-ℝ</a> <a id="2511" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="2516" class="Symbol">)</a>
+<a id="2518" href="real-numbers.large-additive-group-of-real-numbers.html#2454" class="Function">hom-ab-add-real-ℚ</a> <a id="2536" class="Symbol">=</a> <a id="2538" class="Symbol">(</a><a id="2539" href="real-numbers.rational-real-numbers.html#2408" class="Function">real-ℚ</a> <a id="2546" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2548" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="2552" class="Symbol">(</a><a id="2553" href="real-numbers.addition-real-numbers.html#13872" class="Function">add-real-ℚ</a> <a id="2564" class="Symbol">_</a> <a id="2566" class="Symbol">_))</a>
+</pre>
+<h3 id="raising-the-universe-levels-of-real-numbers-is-an-abelian-group-homomorphism">Raising the universe levels of real numbers is an abelian group homomorphism</h3>
+<pre class="Agda"><a id="hom-ab-add-raise-ℝ"></a><a id="2665" href="real-numbers.large-additive-group-of-real-numbers.html#2665" class="Function">hom-ab-add-raise-ℝ</a> <a id="2684" class="Symbol">:</a> <a id="2686" class="Symbol">(</a><a id="2687" href="real-numbers.large-additive-group-of-real-numbers.html#2687" class="Bound">l1</a> <a id="2690" href="real-numbers.large-additive-group-of-real-numbers.html#2690" class="Bound">l2</a> <a id="2693" class="Symbol">:</a> <a id="2695" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2700" class="Symbol">)</a> <a id="2702" class="Symbol">→</a> <a id="2704" href="group-theory.homomorphisms-abelian-groups.html#1887" class="Function">hom-Ab</a> <a id="2711" class="Symbol">(</a><a id="2712" href="real-numbers.large-additive-group-of-real-numbers.html#2264" class="Function">ab-add-ℝ</a> <a id="2721" href="real-numbers.large-additive-group-of-real-numbers.html#2687" class="Bound">l1</a><a id="2723" class="Symbol">)</a> <a id="2725" class="Symbol">(</a><a id="2726" href="real-numbers.large-additive-group-of-real-numbers.html#2264" class="Function">ab-add-ℝ</a> <a id="2735" class="Symbol">(</a><a id="2736" href="real-numbers.large-additive-group-of-real-numbers.html#2687" class="Bound">l1</a> <a id="2739" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2741" href="real-numbers.large-additive-group-of-real-numbers.html#2690" class="Bound">l2</a><a id="2743" class="Symbol">))</a>
+<a id="2746" href="real-numbers.large-additive-group-of-real-numbers.html#2665" class="Function">hom-ab-add-raise-ℝ</a> <a id="2765" class="Symbol">=</a> <a id="2767" href="group-theory.large-abelian-groups.html#16059" class="Function">hom-raise-Large-Ab</a> <a id="2786" href="real-numbers.large-additive-group-of-real-numbers.html#2051" class="Function">large-ab-add-ℝ</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

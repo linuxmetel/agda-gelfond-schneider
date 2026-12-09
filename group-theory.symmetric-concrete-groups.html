@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symmetric concrete groups</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="symmetric-concrete-groups">Symmetric concrete groups</h1>
+<pre class="Agda"><a id="38" class="Keyword">module</a> <a id="45" href="group-theory.symmetric-concrete-groups.html" class="Module">group-theory.symmetric-concrete-groups</a> <a id="84" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="140" class="Keyword">open</a> <a id="145" class="Keyword">import</a> <a id="152" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="184" class="Keyword">open</a> <a id="189" class="Keyword">import</a> <a id="196" href="foundation.equivalences.html" class="Module">foundation.equivalences</a>
+<a id="220" class="Keyword">open</a> <a id="225" class="Keyword">import</a> <a id="232" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="258" class="Keyword">open</a> <a id="263" class="Keyword">import</a> <a id="270" href="foundation.mere-equality.html" class="Module">foundation.mere-equality</a>
+<a id="295" class="Keyword">open</a> <a id="300" class="Keyword">import</a> <a id="307" href="foundation.sets.html" class="Module">foundation.sets</a>
+<a id="323" class="Keyword">open</a> <a id="328" class="Keyword">import</a> <a id="335" href="foundation.subtype-identity-principle.html" class="Module">foundation.subtype-identity-principle</a>
+<a id="373" class="Keyword">open</a> <a id="378" class="Keyword">import</a> <a id="385" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="413" class="Keyword">open</a> <a id="418" class="Keyword">import</a> <a id="425" href="group-theory.automorphism-groups.html" class="Module">group-theory.automorphism-groups</a>
+<a id="458" class="Keyword">open</a> <a id="463" class="Keyword">import</a> <a id="470" href="group-theory.concrete-groups.html" class="Module">group-theory.concrete-groups</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The <strong>symmetric concrete group</strong> of a <a href="foundation-core.sets.html">set</a> <code>X</code> is the
+<a href="foundation.connected-components-universes.html">connected component</a> of the
+universe of sets at <code>X</code>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="729" class="Keyword">module</a> <a id="736" href="group-theory.symmetric-concrete-groups.html#736" class="Module">_</a>
+  <a id="740" class="Symbol">{</a><a id="741" href="group-theory.symmetric-concrete-groups.html#741" class="Bound">l</a> <a id="743" class="Symbol">:</a> <a id="745" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="750" class="Symbol">}</a> <a id="752" class="Symbol">(</a><a id="753" href="group-theory.symmetric-concrete-groups.html#753" class="Bound">A</a> <a id="755" class="Symbol">:</a> <a id="757" href="foundation-core.sets.html#883" class="Function">Set</a> <a id="761" href="group-theory.symmetric-concrete-groups.html#741" class="Bound">l</a><a id="762" class="Symbol">)</a>
+  <a id="766" class="Keyword">where</a>
+
+  <a id="775" href="group-theory.symmetric-concrete-groups.html#775" class="Function">classifying-type-symmetric-Concrete-Group</a> <a id="817" class="Symbol">:</a> <a id="819" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="822" class="Symbol">(</a><a id="823" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="828" href="group-theory.symmetric-concrete-groups.html#741" class="Bound">l</a><a id="829" class="Symbol">)</a>
+  <a id="833" href="group-theory.symmetric-concrete-groups.html#775" class="Function">classifying-type-symmetric-Concrete-Group</a> <a id="875" class="Symbol">=</a>
+    <a id="881" href="group-theory.automorphism-groups.html#1150" class="Function">classifying-type-Automorphism-Group</a> <a id="917" class="Symbol">(</a><a id="918" href="foundation.sets.html#1320" class="Function">Set-1-Type</a> <a id="929" href="group-theory.symmetric-concrete-groups.html#741" class="Bound">l</a><a id="930" class="Symbol">)</a> <a id="932" href="group-theory.symmetric-concrete-groups.html#753" class="Bound">A</a>
+
+  <a id="937" href="group-theory.symmetric-concrete-groups.html#937" class="Function">shape-symmetric-Concrete-Group</a> <a id="968" class="Symbol">:</a> <a id="970" href="group-theory.symmetric-concrete-groups.html#775" class="Function">classifying-type-symmetric-Concrete-Group</a>
+  <a id="1014" href="group-theory.symmetric-concrete-groups.html#937" class="Function">shape-symmetric-Concrete-Group</a> <a id="1045" class="Symbol">=</a> <a id="1047" href="group-theory.automorphism-groups.html#1280" class="Function">shape-Automorphism-Group</a> <a id="1072" class="Symbol">(</a><a id="1073" href="foundation.sets.html#1320" class="Function">Set-1-Type</a> <a id="1084" href="group-theory.symmetric-concrete-groups.html#741" class="Bound">l</a><a id="1085" class="Symbol">)</a> <a id="1087" href="group-theory.symmetric-concrete-groups.html#753" class="Bound">A</a>
+
+  <a id="1092" href="group-theory.symmetric-concrete-groups.html#1092" class="Function">symmetric-Concrete-Group</a> <a id="1117" class="Symbol">:</a> <a id="1119" href="group-theory.concrete-groups.html#1215" class="Function">Concrete-Group</a> <a id="1134" class="Symbol">(</a><a id="1135" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1140" href="group-theory.symmetric-concrete-groups.html#741" class="Bound">l</a><a id="1141" class="Symbol">)</a>
+  <a id="1145" href="group-theory.symmetric-concrete-groups.html#1092" class="Function">symmetric-Concrete-Group</a> <a id="1170" class="Symbol">=</a> <a id="1172" href="group-theory.automorphism-groups.html#1404" class="Function">Automorphism-Group</a> <a id="1191" class="Symbol">(</a><a id="1192" href="foundation.sets.html#1320" class="Function">Set-1-Type</a> <a id="1203" href="group-theory.symmetric-concrete-groups.html#741" class="Bound">l</a><a id="1204" class="Symbol">)</a> <a id="1206" href="group-theory.symmetric-concrete-groups.html#753" class="Bound">A</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="characterizing-equality-of-the-classifying-type-of-the-symmetric-concrete-groups">Characterizing equality of the classifying type of the symmetric concrete groups</h3>
+<pre class="Agda"><a id="1322" class="Keyword">module</a> <a id="1329" href="group-theory.symmetric-concrete-groups.html#1329" class="Module">_</a>
+  <a id="1333" class="Symbol">{</a><a id="1334" href="group-theory.symmetric-concrete-groups.html#1334" class="Bound">l</a> <a id="1336" class="Symbol">:</a> <a id="1338" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1343" class="Symbol">}</a> <a id="1345" class="Symbol">(</a><a id="1346" href="group-theory.symmetric-concrete-groups.html#1346" class="Bound">A</a> <a id="1348" class="Symbol">:</a> <a id="1350" href="foundation-core.sets.html#883" class="Function">Set</a> <a id="1354" href="group-theory.symmetric-concrete-groups.html#1334" class="Bound">l</a><a id="1355" class="Symbol">)</a>
+  <a id="1359" class="Keyword">where</a>
+
+  <a id="1368" href="group-theory.symmetric-concrete-groups.html#1368" class="Function">equiv-classifying-type-symmetric-Concrete-Group</a> <a id="1416" class="Symbol">:</a>
+    <a id="1422" class="Symbol">(</a><a id="1423" href="group-theory.symmetric-concrete-groups.html#1423" class="Bound">X</a> <a id="1425" href="group-theory.symmetric-concrete-groups.html#1425" class="Bound">Y</a> <a id="1427" class="Symbol">:</a> <a id="1429" href="group-theory.symmetric-concrete-groups.html#775" class="Function">classifying-type-symmetric-Concrete-Group</a> <a id="1471" href="group-theory.symmetric-concrete-groups.html#1346" class="Bound">A</a><a id="1472" class="Symbol">)</a> <a id="1474" class="Symbol">→</a> <a id="1476" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1479" href="group-theory.symmetric-concrete-groups.html#1334" class="Bound">l</a>
+  <a id="1483" href="group-theory.symmetric-concrete-groups.html#1368" class="Function">equiv-classifying-type-symmetric-Concrete-Group</a> <a id="1531" href="group-theory.symmetric-concrete-groups.html#1531" class="Bound">X</a> <a id="1533" href="group-theory.symmetric-concrete-groups.html#1533" class="Bound">Y</a> <a id="1535" class="Symbol">=</a>
+    <a id="1541" href="foundation.sets.html#5119" class="Function">equiv-Set</a> <a id="1551" class="Symbol">(</a><a id="1552" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1556" href="group-theory.symmetric-concrete-groups.html#1531" class="Bound">X</a><a id="1557" class="Symbol">)</a> <a id="1559" class="Symbol">(</a><a id="1560" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1564" href="group-theory.symmetric-concrete-groups.html#1533" class="Bound">Y</a><a id="1565" class="Symbol">)</a>
+
+  <a id="1570" href="group-theory.symmetric-concrete-groups.html#1570" class="Function">type-symmetric-Concrete-Group</a> <a id="1600" class="Symbol">:</a> <a id="1602" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1605" href="group-theory.symmetric-concrete-groups.html#1334" class="Bound">l</a>
+  <a id="1609" href="group-theory.symmetric-concrete-groups.html#1570" class="Function">type-symmetric-Concrete-Group</a> <a id="1639" class="Symbol">=</a>
+    <a id="1645" href="group-theory.symmetric-concrete-groups.html#1368" class="Function">equiv-classifying-type-symmetric-Concrete-Group</a>
+      <a id="1699" class="Symbol">(</a> <a id="1701" href="group-theory.symmetric-concrete-groups.html#937" class="Function">shape-symmetric-Concrete-Group</a> <a id="1732" href="group-theory.symmetric-concrete-groups.html#1346" class="Bound">A</a><a id="1733" class="Symbol">)</a>
+      <a id="1741" class="Symbol">(</a> <a id="1743" href="group-theory.symmetric-concrete-groups.html#937" class="Function">shape-symmetric-Concrete-Group</a> <a id="1774" href="group-theory.symmetric-concrete-groups.html#1346" class="Bound">A</a><a id="1775" class="Symbol">)</a>
+
+  <a id="1780" href="group-theory.symmetric-concrete-groups.html#1780" class="Function">extensionality-classifying-type-symmetric-Concrete-Group</a> <a id="1837" class="Symbol">:</a>
+    <a id="1843" class="Symbol">(</a><a id="1844" href="group-theory.symmetric-concrete-groups.html#1844" class="Bound">X</a> <a id="1846" href="group-theory.symmetric-concrete-groups.html#1846" class="Bound">Y</a> <a id="1848" class="Symbol">:</a> <a id="1850" href="group-theory.symmetric-concrete-groups.html#775" class="Function">classifying-type-symmetric-Concrete-Group</a> <a id="1892" href="group-theory.symmetric-concrete-groups.html#1346" class="Bound">A</a><a id="1893" class="Symbol">)</a> <a id="1895" class="Symbol">→</a>
+    <a id="1901" class="Symbol">(</a><a id="1902" href="group-theory.symmetric-concrete-groups.html#1844" class="Bound">X</a> <a id="1904" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1906" href="group-theory.symmetric-concrete-groups.html#1846" class="Bound">Y</a><a id="1907" class="Symbol">)</a> <a id="1909" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="1911" href="group-theory.symmetric-concrete-groups.html#1368" class="Function">equiv-classifying-type-symmetric-Concrete-Group</a> <a id="1959" href="group-theory.symmetric-concrete-groups.html#1844" class="Bound">X</a> <a id="1961" href="group-theory.symmetric-concrete-groups.html#1846" class="Bound">Y</a>
+  <a id="1965" href="group-theory.symmetric-concrete-groups.html#1780" class="Function">extensionality-classifying-type-symmetric-Concrete-Group</a> <a id="2022" href="group-theory.symmetric-concrete-groups.html#2022" class="Bound">X</a> <a id="2024" class="Symbol">=</a>
+    <a id="2030" href="foundation.subtype-identity-principle.html#2892" class="Function">extensionality-type-subtype</a>
+      <a id="2064" class="Symbol">(</a> <a id="2066" class="Symbol">λ</a> <a id="2068" href="group-theory.symmetric-concrete-groups.html#2068" class="Bound">Y</a> <a id="2070" class="Symbol">→</a> <a id="2072" href="foundation.mere-equality.html#1339" class="Function">mere-eq-Prop</a> <a id="2085" href="group-theory.symmetric-concrete-groups.html#2068" class="Bound">Y</a> <a id="2087" href="group-theory.symmetric-concrete-groups.html#1346" class="Bound">A</a><a id="2088" class="Symbol">)</a>
+      <a id="2096" class="Symbol">(</a> <a id="2098" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2102" href="group-theory.symmetric-concrete-groups.html#2022" class="Bound">X</a><a id="2103" class="Symbol">)</a>
+      <a id="2111" class="Symbol">(</a> <a id="2113" href="foundation-core.equivalences.html#3922" class="Function">id-equiv</a><a id="2121" class="Symbol">)</a>
+      <a id="2129" class="Symbol">(</a> <a id="2131" href="foundation.sets.html#5950" class="Function">extensionality-Set</a> <a id="2150" class="Symbol">(</a><a id="2151" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2155" href="group-theory.symmetric-concrete-groups.html#2022" class="Bound">X</a><a id="2156" class="Symbol">))</a>
+
+  <a id="2162" href="group-theory.symmetric-concrete-groups.html#2162" class="Function">equiv-eq-classifying-type-symmetric-Concrete-Group</a> <a id="2213" class="Symbol">:</a>
+    <a id="2219" class="Symbol">(</a><a id="2220" href="group-theory.symmetric-concrete-groups.html#2220" class="Bound">X</a> <a id="2222" href="group-theory.symmetric-concrete-groups.html#2222" class="Bound">Y</a> <a id="2224" class="Symbol">:</a> <a id="2226" href="group-theory.symmetric-concrete-groups.html#775" class="Function">classifying-type-symmetric-Concrete-Group</a> <a id="2268" href="group-theory.symmetric-concrete-groups.html#1346" class="Bound">A</a><a id="2269" class="Symbol">)</a> <a id="2271" class="Symbol">→</a>
+    <a id="2277" class="Symbol">(</a><a id="2278" href="group-theory.symmetric-concrete-groups.html#2220" class="Bound">X</a> <a id="2280" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2282" href="group-theory.symmetric-concrete-groups.html#2222" class="Bound">Y</a><a id="2283" class="Symbol">)</a> <a id="2285" class="Symbol">→</a> <a id="2287" href="group-theory.symmetric-concrete-groups.html#1368" class="Function">equiv-classifying-type-symmetric-Concrete-Group</a> <a id="2335" href="group-theory.symmetric-concrete-groups.html#2220" class="Bound">X</a> <a id="2337" href="group-theory.symmetric-concrete-groups.html#2222" class="Bound">Y</a>
+  <a id="2341" href="group-theory.symmetric-concrete-groups.html#2162" class="Function">equiv-eq-classifying-type-symmetric-Concrete-Group</a> <a id="2392" href="group-theory.symmetric-concrete-groups.html#2392" class="Bound">X</a> <a id="2394" href="group-theory.symmetric-concrete-groups.html#2394" class="Bound">Y</a> <a id="2396" class="Symbol">=</a>
+    <a id="2402" href="foundation-core.equivalences.html#2754" class="Function">map-equiv</a> <a id="2412" class="Symbol">(</a><a id="2413" href="group-theory.symmetric-concrete-groups.html#1780" class="Function">extensionality-classifying-type-symmetric-Concrete-Group</a> <a id="2470" href="group-theory.symmetric-concrete-groups.html#2392" class="Bound">X</a> <a id="2472" href="group-theory.symmetric-concrete-groups.html#2394" class="Bound">Y</a><a id="2473" class="Symbol">)</a>
+
+  <a id="2478" href="group-theory.symmetric-concrete-groups.html#2478" class="Function">refl-equiv-eq-classifying-type-symmetric-Concrete-Group</a> <a id="2534" class="Symbol">:</a>
+    <a id="2540" class="Symbol">(</a><a id="2541" href="group-theory.symmetric-concrete-groups.html#2541" class="Bound">X</a> <a id="2543" class="Symbol">:</a> <a id="2545" href="group-theory.symmetric-concrete-groups.html#775" class="Function">classifying-type-symmetric-Concrete-Group</a> <a id="2587" href="group-theory.symmetric-concrete-groups.html#1346" class="Bound">A</a><a id="2588" class="Symbol">)</a> <a id="2590" class="Symbol">→</a>
+    <a id="2596" href="group-theory.symmetric-concrete-groups.html#2162" class="Function">equiv-eq-classifying-type-symmetric-Concrete-Group</a> <a id="2647" href="group-theory.symmetric-concrete-groups.html#2541" class="Bound">X</a> <a id="2649" href="group-theory.symmetric-concrete-groups.html#2541" class="Bound">X</a> <a id="2651" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a> <a id="2656" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2658" href="foundation-core.equivalences.html#3922" class="Function">id-equiv</a>
+  <a id="2669" href="group-theory.symmetric-concrete-groups.html#2478" class="Function">refl-equiv-eq-classifying-type-symmetric-Concrete-Group</a> <a id="2725" href="group-theory.symmetric-concrete-groups.html#2725" class="Bound">X</a> <a id="2727" class="Symbol">=</a> <a id="2729" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+
+  <a id="2737" href="group-theory.symmetric-concrete-groups.html#2737" class="Function">preserves-mul-equiv-eq-classifying-type-symmetric-Concrete-Group</a> <a id="2802" class="Symbol">:</a>
+    <a id="2808" class="Symbol">(</a><a id="2809" href="group-theory.symmetric-concrete-groups.html#2809" class="Bound">X</a> <a id="2811" href="group-theory.symmetric-concrete-groups.html#2811" class="Bound">Y</a> <a id="2813" href="group-theory.symmetric-concrete-groups.html#2813" class="Bound">Z</a> <a id="2815" class="Symbol">:</a> <a id="2817" href="group-theory.symmetric-concrete-groups.html#775" class="Function">classifying-type-symmetric-Concrete-Group</a> <a id="2859" href="group-theory.symmetric-concrete-groups.html#1346" class="Bound">A</a><a id="2860" class="Symbol">)</a>
+    <a id="2866" class="Symbol">(</a><a id="2867" href="group-theory.symmetric-concrete-groups.html#2867" class="Bound">q</a> <a id="2869" class="Symbol">:</a> <a id="2871" href="group-theory.symmetric-concrete-groups.html#2811" class="Bound">Y</a> <a id="2873" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2875" href="group-theory.symmetric-concrete-groups.html#2813" class="Bound">Z</a><a id="2876" class="Symbol">)</a> <a id="2878" class="Symbol">(</a><a id="2879" href="group-theory.symmetric-concrete-groups.html#2879" class="Bound">p</a> <a id="2881" class="Symbol">:</a> <a id="2883" href="group-theory.symmetric-concrete-groups.html#2809" class="Bound">X</a> <a id="2885" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2887" href="group-theory.symmetric-concrete-groups.html#2811" class="Bound">Y</a><a id="2888" class="Symbol">)</a> <a id="2890" class="Symbol">→</a>
+    <a id="2896" href="group-theory.symmetric-concrete-groups.html#2162" class="Function">equiv-eq-classifying-type-symmetric-Concrete-Group</a> <a id="2947" href="group-theory.symmetric-concrete-groups.html#2809" class="Bound">X</a> <a id="2949" href="group-theory.symmetric-concrete-groups.html#2813" class="Bound">Z</a> <a id="2951" class="Symbol">(</a><a id="2952" href="group-theory.symmetric-concrete-groups.html#2879" class="Bound">p</a> <a id="2954" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a> <a id="2956" href="group-theory.symmetric-concrete-groups.html#2867" class="Bound">q</a><a id="2957" class="Symbol">)</a> <a id="2959" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+    <a id="2965" class="Symbol">(</a> <a id="2967" class="Symbol">(</a> <a id="2969" href="group-theory.symmetric-concrete-groups.html#2162" class="Function">equiv-eq-classifying-type-symmetric-Concrete-Group</a> <a id="3020" href="group-theory.symmetric-concrete-groups.html#2811" class="Bound">Y</a> <a id="3022" href="group-theory.symmetric-concrete-groups.html#2813" class="Bound">Z</a> <a id="3024" href="group-theory.symmetric-concrete-groups.html#2867" class="Bound">q</a><a id="3025" class="Symbol">)</a> <a id="3027" href="foundation-core.equivalences.html#13321" class="Function Operator">∘e</a>
+      <a id="3036" class="Symbol">(</a> <a id="3038" href="group-theory.symmetric-concrete-groups.html#2162" class="Function">equiv-eq-classifying-type-symmetric-Concrete-Group</a> <a id="3089" href="group-theory.symmetric-concrete-groups.html#2809" class="Bound">X</a> <a id="3091" href="group-theory.symmetric-concrete-groups.html#2811" class="Bound">Y</a> <a id="3093" href="group-theory.symmetric-concrete-groups.html#2879" class="Bound">p</a><a id="3094" class="Symbol">))</a>
+  <a id="3099" href="group-theory.symmetric-concrete-groups.html#2737" class="Function">preserves-mul-equiv-eq-classifying-type-symmetric-Concrete-Group</a>
+    <a id="3168" href="group-theory.symmetric-concrete-groups.html#3168" class="Bound">X</a> <a id="3170" class="DottedPattern Symbol">.</a><a id="3171" href="group-theory.symmetric-concrete-groups.html#3168" class="DottedPattern Bound">X</a> <a id="3173" href="group-theory.symmetric-concrete-groups.html#3173" class="Bound">Z</a> <a id="3175" href="group-theory.symmetric-concrete-groups.html#3175" class="Bound">q</a> <a id="3177" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a> <a id="3182" class="Symbol">=</a>
+    <a id="3188" href="foundation-core.identity-types.html#6356" class="Function">inv</a>
+      <a id="3198" class="Symbol">(</a> <a id="3200" href="foundation.equivalences.html#14459" class="Function">right-unit-law-equiv</a>
+        <a id="3229" class="Symbol">(</a> <a id="3231" href="group-theory.symmetric-concrete-groups.html#2162" class="Function">equiv-eq-classifying-type-symmetric-Concrete-Group</a> <a id="3282" href="group-theory.symmetric-concrete-groups.html#3168" class="Bound">X</a> <a id="3284" href="group-theory.symmetric-concrete-groups.html#3173" class="Bound">Z</a> <a id="3286" href="group-theory.symmetric-concrete-groups.html#3175" class="Bound">q</a><a id="3287" class="Symbol">))</a>
+</pre>
+<h3 id="equivalent-sets-have-isomorphic-symmetric-concrete-groups">Equivalent sets have isomorphic symmetric concrete groups</h3>
+<p>This remains to be shown.
+<a href="https://github.com/UniMath/agda-unimath/issues/737">#737</a></p>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

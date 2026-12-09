@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convolution of sequences in rings</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="convolution-of-sequences-in-rings">Convolution of sequences in rings</h1>
+<pre class="Agda"><a id="46" class="Keyword">module</a> <a id="53" href="ring-theory.convolution-sequences-rings.html" class="Module">ring-theory.convolution-sequences-rings</a> <a id="93" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="149" class="Keyword">open</a> <a id="154" class="Keyword">import</a> <a id="161" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="193" class="Keyword">open</a> <a id="198" class="Keyword">import</a> <a id="205" href="foundation.unital-binary-operations.html" class="Module">foundation.unital-binary-operations</a>
+<a id="241" class="Keyword">open</a> <a id="246" class="Keyword">import</a> <a id="253" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="281" class="Keyword">open</a> <a id="286" class="Keyword">import</a> <a id="293" href="group-theory.abelian-groups.html" class="Module">group-theory.abelian-groups</a>
+<a id="321" class="Keyword">open</a> <a id="326" class="Keyword">import</a> <a id="333" href="group-theory.semigroups.html" class="Module">group-theory.semigroups</a>
+
+<a id="358" class="Keyword">open</a> <a id="363" class="Keyword">import</a> <a id="370" href="ring-theory.convolution-sequences-semirings.html" class="Module">ring-theory.convolution-sequences-semirings</a>
+<a id="414" class="Keyword">open</a> <a id="419" class="Keyword">import</a> <a id="426" href="ring-theory.rings.html" class="Module">ring-theory.rings</a>
+<a id="444" class="Keyword">open</a> <a id="449" class="Keyword">import</a> <a id="456" href="ring-theory.semirings.html" class="Module">ring-theory.semirings</a>
+<a id="478" class="Keyword">open</a> <a id="483" class="Keyword">import</a> <a id="490" href="ring-theory.sequences-rings.html" class="Module">ring-theory.sequences-rings</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The
+<strong>convolution product</strong>
+of two <a href="ring-theory.sequences-rings.html">sequences</a> <code>aₙ</code> and <code>bₙ</code> in a
+<a href="ring-theory.rings.html">ring</a> is the sequence <code>c = a ⋆ b</code> defined by:</p>
+<pre><code class="language-text">  cₙ = ∑_{0 ≤ i ≤ n} aᵢ bₙ₋ᵢ
+</code></pre>
+<p>With pointwise addition, this forms the
+<strong>convolution ring</strong>
+of sequences in a ring.</p>
+<h2 id="definition">Definition</h2>
+<h3 id="the-ring-of-sequences-in-a-ring-under-convolution">The ring of sequences in a ring under convolution</h3>
+<pre class="Agda"><a id="1114" class="Keyword">module</a> <a id="1121" href="ring-theory.convolution-sequences-rings.html#1121" class="Module">_</a>
+  <a id="1125" class="Symbol">{</a><a id="1126" href="ring-theory.convolution-sequences-rings.html#1126" class="Bound">l</a> <a id="1128" class="Symbol">:</a> <a id="1130" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1135" class="Symbol">}</a> <a id="1137" class="Symbol">(</a><a id="1138" href="ring-theory.convolution-sequences-rings.html#1138" class="Bound">R</a> <a id="1140" class="Symbol">:</a> <a id="1142" href="ring-theory.rings.html#2303" class="Function">Ring</a> <a id="1147" href="ring-theory.convolution-sequences-rings.html#1126" class="Bound">l</a><a id="1148" class="Symbol">)</a>
+  <a id="1152" class="Keyword">where</a>
+
+  <a id="1161" href="ring-theory.convolution-sequences-rings.html#1161" class="Function">mul-convolution-sequence-Ring</a> <a id="1191" class="Symbol">:</a>
+    <a id="1197" href="ring-theory.sequences-rings.html#1058" class="Function">type-sequence-Ring</a> <a id="1216" href="ring-theory.convolution-sequences-rings.html#1138" class="Bound">R</a> <a id="1218" class="Symbol">→</a>
+    <a id="1224" href="ring-theory.sequences-rings.html#1058" class="Function">type-sequence-Ring</a> <a id="1243" href="ring-theory.convolution-sequences-rings.html#1138" class="Bound">R</a> <a id="1245" class="Symbol">→</a>
+    <a id="1251" href="ring-theory.sequences-rings.html#1058" class="Function">type-sequence-Ring</a> <a id="1270" href="ring-theory.convolution-sequences-rings.html#1138" class="Bound">R</a>
+  <a id="1274" href="ring-theory.convolution-sequences-rings.html#1161" class="Function">mul-convolution-sequence-Ring</a> <a id="1304" class="Symbol">=</a>
+    <a id="1310" href="ring-theory.convolution-sequences-semirings.html#2061" class="Function">mul-convolution-sequence-Semiring</a> <a id="1344" class="Symbol">(</a><a id="1345" href="ring-theory.rings.html#14151" class="Function">semiring-Ring</a> <a id="1359" href="ring-theory.convolution-sequences-rings.html#1138" class="Bound">R</a><a id="1360" class="Symbol">)</a>
+
+  <a id="1365" href="ring-theory.convolution-sequences-rings.html#1365" class="Function">has-associative-mul-convolution-sequence-Ring</a> <a id="1411" class="Symbol">:</a>
+    <a id="1417" href="group-theory.semigroups.html#614" class="Function">has-associative-mul</a> <a id="1437" class="Symbol">(</a><a id="1438" href="ring-theory.sequences-rings.html#1058" class="Function">type-sequence-Ring</a> <a id="1457" href="ring-theory.convolution-sequences-rings.html#1138" class="Bound">R</a><a id="1458" class="Symbol">)</a>
+  <a id="1462" href="ring-theory.convolution-sequences-rings.html#1365" class="Function">has-associative-mul-convolution-sequence-Ring</a> <a id="1508" class="Symbol">=</a>
+    <a id="1514" href="ring-theory.convolution-sequences-semirings.html#14226" class="Function">has-associative-mul-convolution-sequence-Semiring</a> <a id="1564" class="Symbol">(</a><a id="1565" href="ring-theory.rings.html#14151" class="Function">semiring-Ring</a> <a id="1579" href="ring-theory.convolution-sequences-rings.html#1138" class="Bound">R</a><a id="1580" class="Symbol">)</a>
+
+  <a id="1585" href="ring-theory.convolution-sequences-rings.html#1585" class="Function">is-unital-mul-convolution-sequence-Ring</a> <a id="1625" class="Symbol">:</a>
+    <a id="1631" href="foundation.unital-binary-operations.html#1953" class="Function">is-unital</a> <a id="1641" href="ring-theory.convolution-sequences-rings.html#1161" class="Function">mul-convolution-sequence-Ring</a>
+  <a id="1673" href="ring-theory.convolution-sequences-rings.html#1585" class="Function">is-unital-mul-convolution-sequence-Ring</a> <a id="1713" class="Symbol">=</a>
+    <a id="1719" href="ring-theory.convolution-sequences-semirings.html#14485" class="Function">is-unital-mul-convolution-sequence-Semiring</a> <a id="1763" class="Symbol">(</a><a id="1764" href="ring-theory.rings.html#14151" class="Function">semiring-Ring</a> <a id="1778" href="ring-theory.convolution-sequences-rings.html#1138" class="Bound">R</a><a id="1779" class="Symbol">)</a>
+
+  <a id="1784" href="ring-theory.convolution-sequences-rings.html#1784" class="Function">convolution-sequence-Ring</a> <a id="1810" class="Symbol">:</a> <a id="1812" href="ring-theory.rings.html#2303" class="Function">Ring</a> <a id="1817" href="ring-theory.convolution-sequences-rings.html#1126" class="Bound">l</a>
+  <a id="1821" href="ring-theory.convolution-sequences-rings.html#1784" class="Function">convolution-sequence-Ring</a> <a id="1847" class="Symbol">=</a>
+    <a id="1853" class="Symbol">(</a> <a id="1855" href="ring-theory.sequences-rings.html#1134" class="Function">ab-sequence-Ring</a> <a id="1872" href="ring-theory.convolution-sequences-rings.html#1138" class="Bound">R</a> <a id="1874" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="1882" href="ring-theory.convolution-sequences-rings.html#1365" class="Function">has-associative-mul-convolution-sequence-Ring</a> <a id="1928" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="1936" href="ring-theory.convolution-sequences-rings.html#1585" class="Function">is-unital-mul-convolution-sequence-Ring</a> <a id="1976" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="1984" href="ring-theory.convolution-sequences-semirings.html#12818" class="Function">left-distributive-convolution-add-sequence-Semiring</a> <a id="2036" class="Symbol">(</a><a id="2037" href="ring-theory.rings.html#14151" class="Function">semiring-Ring</a> <a id="2051" href="ring-theory.convolution-sequences-rings.html#1138" class="Bound">R</a><a id="2052" class="Symbol">)</a> <a id="2054" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="2062" href="ring-theory.convolution-sequences-semirings.html#13701" class="Function">right-distributive-convolution-add-sequence-Semiring</a> <a id="2115" class="Symbol">(</a><a id="2116" href="ring-theory.rings.html#14151" class="Function">semiring-Ring</a> <a id="2130" href="ring-theory.convolution-sequences-rings.html#1138" class="Bound">R</a><a id="2131" class="Symbol">))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

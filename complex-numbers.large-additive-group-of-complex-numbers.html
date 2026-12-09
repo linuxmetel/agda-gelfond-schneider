@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The large additive group of complex numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-large-additive-group-of-complex-numbers">The large additive group of complex numbers</h1>
+<pre class="Agda"><a id="56" class="Keyword">module</a> <a id="63" href="complex-numbers.large-additive-group-of-complex-numbers.html" class="Module">complex-numbers.large-additive-group-of-complex-numbers</a> <a id="119" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="175" class="Keyword">open</a> <a id="180" class="Keyword">import</a> <a id="187" href="complex-numbers.addition-complex-numbers.html" class="Module">complex-numbers.addition-complex-numbers</a>
+<a id="228" class="Keyword">open</a> <a id="233" class="Keyword">import</a> <a id="240" href="complex-numbers.complex-numbers.html" class="Module">complex-numbers.complex-numbers</a>
+<a id="272" class="Keyword">open</a> <a id="277" class="Keyword">import</a> <a id="284" href="complex-numbers.raising-universe-levels-complex-numbers.html" class="Module">complex-numbers.raising-universe-levels-complex-numbers</a>
+<a id="340" class="Keyword">open</a> <a id="345" class="Keyword">import</a> <a id="352" href="complex-numbers.similarity-complex-numbers.html" class="Module">complex-numbers.similarity-complex-numbers</a>
+
+<a id="396" class="Keyword">open</a> <a id="401" class="Keyword">import</a> <a id="408" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="440" class="Keyword">open</a> <a id="445" class="Keyword">import</a> <a id="452" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="478" class="Keyword">open</a> <a id="483" class="Keyword">import</a> <a id="490" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="516" class="Keyword">open</a> <a id="521" class="Keyword">import</a> <a id="528" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="556" class="Keyword">open</a> <a id="561" class="Keyword">import</a> <a id="568" href="group-theory.abelian-groups.html" class="Module">group-theory.abelian-groups</a>
+<a id="596" class="Keyword">open</a> <a id="601" class="Keyword">import</a> <a id="608" href="group-theory.homomorphisms-abelian-groups.html" class="Module">group-theory.homomorphisms-abelian-groups</a>
+<a id="650" class="Keyword">open</a> <a id="655" class="Keyword">import</a> <a id="662" href="group-theory.large-abelian-groups.html" class="Module">group-theory.large-abelian-groups</a>
+<a id="696" class="Keyword">open</a> <a id="701" class="Keyword">import</a> <a id="708" href="group-theory.large-commutative-monoids.html" class="Module">group-theory.large-commutative-monoids</a>
+<a id="747" class="Keyword">open</a> <a id="752" class="Keyword">import</a> <a id="759" href="group-theory.large-groups.html" class="Module">group-theory.large-groups</a>
+<a id="785" class="Keyword">open</a> <a id="790" class="Keyword">import</a> <a id="797" href="group-theory.large-monoids.html" class="Module">group-theory.large-monoids</a>
+<a id="824" class="Keyword">open</a> <a id="829" class="Keyword">import</a> <a id="836" href="group-theory.large-semigroups.html" class="Module">group-theory.large-semigroups</a>
+
+<a id="867" class="Keyword">open</a> <a id="872" class="Keyword">import</a> <a id="879" href="real-numbers.large-additive-group-of-real-numbers.html" class="Module">real-numbers.large-additive-group-of-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The type of <a href="complex-numbers.complex-numbers.html">complex numbers</a> equipped with
+<a href="complex-numbers.addition-complex-numbers.html">addition</a> is a
+<a href="group-theory.large-abelian-groups.html">large abelian group</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="large-semigroup-add-ℂ"></a><a id="1181" href="complex-numbers.large-additive-group-of-complex-numbers.html#1181" class="Function">large-semigroup-add-ℂ</a> <a id="1203" class="Symbol">:</a> <a id="1205" href="group-theory.large-semigroups.html#1285" class="Record">Large-Semigroup</a> <a id="1221" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1226" class="Symbol">(</a><a id="1227" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="1230" class="Symbol">)</a>
+<a id="1232" href="complex-numbers.large-additive-group-of-complex-numbers.html#1181" class="Function">large-semigroup-add-ℂ</a> <a id="1254" class="Symbol">=</a>
+  <a id="1258" href="group-theory.large-semigroups.html#1382" class="InductiveConstructor">make-Large-Semigroup</a>
+    <a id="1283" class="Symbol">(</a> <a id="1285" href="complex-numbers.raising-universe-levels-complex-numbers.html#1844" class="Function">cumulative-large-set-ℂ</a><a id="1307" class="Symbol">)</a>
+    <a id="1313" class="Symbol">(</a> <a id="1315" href="complex-numbers.addition-complex-numbers.html#3071" class="Function">sim-preserving-binary-operator-add-ℂ</a><a id="1351" class="Symbol">)</a>
+    <a id="1357" class="Symbol">(</a> <a id="1359" href="complex-numbers.addition-complex-numbers.html#1764" class="Function">associative-add-ℂ</a><a id="1376" class="Symbol">)</a>
+
+<a id="large-monoid-add-ℂ"></a><a id="1379" href="complex-numbers.large-additive-group-of-complex-numbers.html#1379" class="Function">large-monoid-add-ℂ</a> <a id="1398" class="Symbol">:</a> <a id="1400" href="group-theory.large-monoids.html#1557" class="Record">Large-Monoid</a> <a id="1413" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1418" class="Symbol">(</a><a id="1419" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="1422" class="Symbol">)</a>
+<a id="1424" href="complex-numbers.large-additive-group-of-complex-numbers.html#1379" class="Function">large-monoid-add-ℂ</a> <a id="1443" class="Symbol">=</a>
+  <a id="1447" href="group-theory.large-monoids.html#1648" class="InductiveConstructor">make-Large-Monoid</a>
+    <a id="1469" class="Symbol">(</a> <a id="1471" href="complex-numbers.large-additive-group-of-complex-numbers.html#1181" class="Function">large-semigroup-add-ℂ</a><a id="1492" class="Symbol">)</a>
+    <a id="1498" class="Symbol">(</a> <a id="1500" href="complex-numbers.complex-numbers.html#2234" class="Function">zero-ℂ</a><a id="1506" class="Symbol">)</a>
+    <a id="1512" class="Symbol">(</a> <a id="1514" href="complex-numbers.addition-complex-numbers.html#2016" class="Function">left-unit-law-add-ℂ</a><a id="1533" class="Symbol">)</a>
+    <a id="1539" class="Symbol">(</a> <a id="1541" href="complex-numbers.addition-complex-numbers.html#2170" class="Function">right-unit-law-add-ℂ</a><a id="1561" class="Symbol">)</a>
+
+<a id="large-commutative-monoid-add-ℂ"></a><a id="1564" href="complex-numbers.large-additive-group-of-complex-numbers.html#1564" class="Function">large-commutative-monoid-add-ℂ</a> <a id="1595" class="Symbol">:</a> <a id="1597" href="group-theory.large-commutative-monoids.html#1132" class="Record">Large-Commutative-Monoid</a> <a id="1622" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1627" class="Symbol">(</a><a id="1628" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="1631" class="Symbol">)</a>
+<a id="1633" href="complex-numbers.large-additive-group-of-complex-numbers.html#1564" class="Function">large-commutative-monoid-add-ℂ</a> <a id="1664" class="Symbol">=</a>
+  <a id="1668" href="group-theory.large-commutative-monoids.html#1238" class="InductiveConstructor">make-Large-Commutative-Monoid</a>
+    <a id="1702" class="Symbol">(</a> <a id="1704" href="complex-numbers.large-additive-group-of-complex-numbers.html#1379" class="Function">large-monoid-add-ℂ</a><a id="1722" class="Symbol">)</a>
+    <a id="1728" class="Symbol">(</a> <a id="1730" href="complex-numbers.addition-complex-numbers.html#1556" class="Function">commutative-add-ℂ</a><a id="1747" class="Symbol">)</a>
+
+<a id="large-group-add-ℂ"></a><a id="1750" href="complex-numbers.large-additive-group-of-complex-numbers.html#1750" class="Function">large-group-add-ℂ</a> <a id="1768" class="Symbol">:</a> <a id="1770" href="group-theory.large-groups.html#1263" class="Record">Large-Group</a> <a id="1782" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1787" class="Symbol">(</a><a id="1788" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="1791" class="Symbol">)</a>
+<a id="1793" href="complex-numbers.large-additive-group-of-complex-numbers.html#1750" class="Function">large-group-add-ℂ</a> <a id="1811" class="Symbol">=</a>
+  <a id="1815" href="group-theory.large-groups.html#1353" class="InductiveConstructor">make-Large-Group</a>
+    <a id="1836" class="Symbol">(</a> <a id="1838" href="complex-numbers.large-additive-group-of-complex-numbers.html#1379" class="Function">large-monoid-add-ℂ</a><a id="1856" class="Symbol">)</a>
+    <a id="1862" class="Symbol">(</a> <a id="1864" href="complex-numbers.complex-numbers.html#2604" class="Function">neg-ℂ</a><a id="1869" class="Symbol">)</a>
+    <a id="1875" class="Symbol">(</a> <a id="1877" class="Symbol">λ</a> <a id="1879" href="complex-numbers.large-additive-group-of-complex-numbers.html#1879" class="Bound">_</a> <a id="1881" href="complex-numbers.large-additive-group-of-complex-numbers.html#1881" class="Bound">_</a> <a id="1883" class="Symbol">→</a> <a id="1885" href="complex-numbers.similarity-complex-numbers.html#3774" class="Function">preserves-sim-neg-ℂ</a><a id="1904" class="Symbol">)</a>
+    <a id="1910" class="Symbol">(</a> <a id="1912" class="Symbol">λ</a> <a id="1914" href="complex-numbers.large-additive-group-of-complex-numbers.html#1914" class="Bound">x</a> <a id="1916" class="Symbol">→</a>
+      <a id="1924" href="complex-numbers.similarity-complex-numbers.html#2303" class="Function">eq-sim-ℂ</a>
+        <a id="1941" class="Symbol">(</a> <a id="1943" href="complex-numbers.similarity-complex-numbers.html#1965" class="Function">transitive-sim-ℂ</a>
+          <a id="1970" class="Symbol">(</a> <a id="1972" href="complex-numbers.complex-numbers.html#2604" class="Function">neg-ℂ</a> <a id="1978" href="complex-numbers.large-additive-group-of-complex-numbers.html#1914" class="Bound">x</a> <a id="1980" href="complex-numbers.addition-complex-numbers.html#1293" class="Function Operator">+ℂ</a> <a id="1983" href="complex-numbers.large-additive-group-of-complex-numbers.html#1914" class="Bound">x</a><a id="1984" class="Symbol">)</a>
+          <a id="1996" class="Symbol">(</a> <a id="1998" href="complex-numbers.complex-numbers.html#2234" class="Function">zero-ℂ</a><a id="2004" class="Symbol">)</a>
+          <a id="2016" class="Symbol">(</a> <a id="2018" href="complex-numbers.raising-universe-levels-complex-numbers.html#1071" class="Function">raise-ℂ</a> <a id="2026" class="Symbol">_</a> <a id="2028" href="complex-numbers.complex-numbers.html#2234" class="Function">zero-ℂ</a><a id="2034" class="Symbol">)</a>
+          <a id="2046" class="Symbol">(</a> <a id="2048" href="complex-numbers.raising-universe-levels-complex-numbers.html#1287" class="Function">sim-raise-ℂ</a> <a id="2060" class="Symbol">_</a> <a id="2062" href="complex-numbers.complex-numbers.html#2234" class="Function">zero-ℂ</a><a id="2068" class="Symbol">)</a>
+          <a id="2080" class="Symbol">(</a> <a id="2082" href="complex-numbers.addition-complex-numbers.html#2379" class="Function">left-inverse-law-add-ℂ</a> <a id="2105" href="complex-numbers.large-additive-group-of-complex-numbers.html#1914" class="Bound">x</a><a id="2106" class="Symbol">)))</a>
+    <a id="2114" class="Symbol">(</a> <a id="2116" class="Symbol">λ</a> <a id="2118" href="complex-numbers.large-additive-group-of-complex-numbers.html#2118" class="Bound">x</a> <a id="2120" class="Symbol">→</a>
+      <a id="2128" href="complex-numbers.similarity-complex-numbers.html#2303" class="Function">eq-sim-ℂ</a>
+        <a id="2145" class="Symbol">(</a> <a id="2147" href="complex-numbers.similarity-complex-numbers.html#1965" class="Function">transitive-sim-ℂ</a>
+          <a id="2174" class="Symbol">(</a> <a id="2176" href="complex-numbers.large-additive-group-of-complex-numbers.html#2118" class="Bound">x</a> <a id="2178" href="complex-numbers.addition-complex-numbers.html#1293" class="Function Operator">+ℂ</a> <a id="2181" href="complex-numbers.complex-numbers.html#2604" class="Function">neg-ℂ</a> <a id="2187" href="complex-numbers.large-additive-group-of-complex-numbers.html#2118" class="Bound">x</a><a id="2188" class="Symbol">)</a>
+          <a id="2200" class="Symbol">(</a> <a id="2202" href="complex-numbers.complex-numbers.html#2234" class="Function">zero-ℂ</a><a id="2208" class="Symbol">)</a>
+          <a id="2220" class="Symbol">(</a> <a id="2222" href="complex-numbers.raising-universe-levels-complex-numbers.html#1071" class="Function">raise-ℂ</a> <a id="2230" class="Symbol">_</a> <a id="2232" href="complex-numbers.complex-numbers.html#2234" class="Function">zero-ℂ</a><a id="2238" class="Symbol">)</a>
+          <a id="2250" class="Symbol">(</a> <a id="2252" href="complex-numbers.raising-universe-levels-complex-numbers.html#1287" class="Function">sim-raise-ℂ</a> <a id="2264" class="Symbol">_</a> <a id="2266" href="complex-numbers.complex-numbers.html#2234" class="Function">zero-ℂ</a><a id="2272" class="Symbol">)</a>
+          <a id="2284" class="Symbol">(</a> <a id="2286" href="complex-numbers.addition-complex-numbers.html#2553" class="Function">right-inverse-law-add-ℂ</a> <a id="2310" href="complex-numbers.large-additive-group-of-complex-numbers.html#2118" class="Bound">x</a><a id="2311" class="Symbol">)))</a>
+
+<a id="large-ab-add-ℂ"></a><a id="2316" href="complex-numbers.large-additive-group-of-complex-numbers.html#2316" class="Function">large-ab-add-ℂ</a> <a id="2331" class="Symbol">:</a> <a id="2333" href="group-theory.large-abelian-groups.html#1023" class="Record">Large-Ab</a> <a id="2342" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="2347" class="Symbol">(</a><a id="2348" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="2351" class="Symbol">)</a>
+<a id="2353" href="complex-numbers.large-additive-group-of-complex-numbers.html#2316" class="Function">large-ab-add-ℂ</a> <a id="2368" class="Symbol">=</a>
+  <a id="2372" href="group-theory.large-abelian-groups.html#1111" class="InductiveConstructor">make-Large-Ab</a>
+    <a id="2390" class="Symbol">(</a> <a id="2392" href="complex-numbers.large-additive-group-of-complex-numbers.html#1750" class="Function">large-group-add-ℂ</a><a id="2409" class="Symbol">)</a>
+    <a id="2415" class="Symbol">(</a> <a id="2417" href="complex-numbers.addition-complex-numbers.html#1556" class="Function">commutative-add-ℂ</a><a id="2434" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-abelian-group-of-complex-numbers-at-a-universe-level">The abelian group of complex numbers at a universe level</h3>
+<pre class="Agda"><a id="ab-add-ℂ"></a><a id="2526" href="complex-numbers.large-additive-group-of-complex-numbers.html#2526" class="Function">ab-add-ℂ</a> <a id="2535" class="Symbol">:</a> <a id="2537" class="Symbol">(</a><a id="2538" href="complex-numbers.large-additive-group-of-complex-numbers.html#2538" class="Bound">l</a> <a id="2540" class="Symbol">:</a> <a id="2542" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2547" class="Symbol">)</a> <a id="2549" class="Symbol">→</a> <a id="2551" href="group-theory.abelian-groups.html#2585" class="Function">Ab</a> <a id="2554" class="Symbol">(</a><a id="2555" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="2560" href="complex-numbers.large-additive-group-of-complex-numbers.html#2538" class="Bound">l</a><a id="2561" class="Symbol">)</a>
+<a id="2563" href="complex-numbers.large-additive-group-of-complex-numbers.html#2526" class="Function">ab-add-ℂ</a> <a id="2572" class="Symbol">=</a> <a id="2574" href="group-theory.large-abelian-groups.html#12084" class="Function">ab-Large-Ab</a> <a id="2586" href="complex-numbers.large-additive-group-of-complex-numbers.html#2316" class="Function">large-ab-add-ℂ</a>
+</pre>
+<h3 id="the-canonical-abelian-group-homomorphism-from-the-additive-group-of-ℝ-to-the-additive-group-of-ℂ">The canonical abelian group homomorphism from the additive group of <a href="real-numbers.dedekind-real-numbers.html#ℝ"><code>ℝ</code></a> to the additive group of <a href="complex-numbers.complex-numbers.html#ℂ"><code>ℂ</code></a></h3>
+<pre class="Agda"><a id="hom-add-ab-complex-ℝ"></a><a id="2720" href="complex-numbers.large-additive-group-of-complex-numbers.html#2720" class="Function">hom-add-ab-complex-ℝ</a> <a id="2741" class="Symbol">:</a> <a id="2743" class="Symbol">(</a><a id="2744" href="complex-numbers.large-additive-group-of-complex-numbers.html#2744" class="Bound">l</a> <a id="2746" class="Symbol">:</a> <a id="2748" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2753" class="Symbol">)</a> <a id="2755" class="Symbol">→</a> <a id="2757" href="group-theory.homomorphisms-abelian-groups.html#1887" class="Function">hom-Ab</a> <a id="2764" class="Symbol">(</a><a id="2765" href="real-numbers.large-additive-group-of-real-numbers.html#2264" class="Function">ab-add-ℝ</a> <a id="2774" href="complex-numbers.large-additive-group-of-complex-numbers.html#2744" class="Bound">l</a><a id="2775" class="Symbol">)</a> <a id="2777" class="Symbol">(</a><a id="2778" href="complex-numbers.large-additive-group-of-complex-numbers.html#2526" class="Function">ab-add-ℂ</a> <a id="2787" href="complex-numbers.large-additive-group-of-complex-numbers.html#2744" class="Bound">l</a><a id="2788" class="Symbol">)</a>
+<a id="2790" href="complex-numbers.large-additive-group-of-complex-numbers.html#2720" class="Function">hom-add-ab-complex-ℝ</a> <a id="2811" href="complex-numbers.large-additive-group-of-complex-numbers.html#2811" class="Bound">l</a> <a id="2813" class="Symbol">=</a> <a id="2815" class="Symbol">(</a><a id="2816" href="complex-numbers.complex-numbers.html#1573" class="Function">complex-ℝ</a> <a id="2826" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2828" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="2832" class="Symbol">(</a><a id="2833" href="complex-numbers.addition-complex-numbers.html#4981" class="Function">add-complex-ℝ</a> <a id="2847" class="Symbol">_</a> <a id="2849" class="Symbol">_))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

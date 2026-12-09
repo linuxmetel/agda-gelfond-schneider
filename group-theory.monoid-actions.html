@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monoid actions</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="monoid-actions">Monoid actions</h1>
+<pre class="Agda"><a id="27" class="Keyword">module</a> <a id="34" href="group-theory.monoid-actions.html" class="Module">group-theory.monoid-actions</a> <a id="62" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="118" class="Keyword">open</a> <a id="123" class="Keyword">import</a> <a id="130" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="177" class="Keyword">open</a> <a id="182" class="Keyword">import</a> <a id="189" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="221" class="Keyword">open</a> <a id="226" class="Keyword">import</a> <a id="233" href="foundation.endomorphisms.html" class="Module">foundation.endomorphisms</a>
+<a id="258" class="Keyword">open</a> <a id="263" class="Keyword">import</a> <a id="270" href="foundation.function-extensionality-axiom.html" class="Module">foundation.function-extensionality-axiom</a>
+<a id="311" class="Keyword">open</a> <a id="316" class="Keyword">import</a> <a id="323" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="349" class="Keyword">open</a> <a id="354" class="Keyword">import</a> <a id="361" href="foundation.sets.html" class="Module">foundation.sets</a>
+<a id="377" class="Keyword">open</a> <a id="382" class="Keyword">import</a> <a id="389" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="417" class="Keyword">open</a> <a id="422" class="Keyword">import</a> <a id="429" href="group-theory.homomorphisms-monoids.html" class="Module">group-theory.homomorphisms-monoids</a>
+<a id="464" class="Keyword">open</a> <a id="469" class="Keyword">import</a> <a id="476" href="group-theory.monoids.html" class="Module">group-theory.monoids</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>monoid action</strong> of a <a href="group-theory.monoids.html">monoid</a> <code>M</code> on a
+<a href="foundation-core.sets.html">set</a> <code>X</code> is a
+<a href="group-theory.homomorphisms-monoids.html">monoid homomorphism</a> from <code>M</code> into the
+monoid of <a href="foundation.endomorphisms.html">endomorphisms</a> <code>X → X</code>. The fact that
+monoid homomorphisms preserve the monoid operation and the unit implies that a
+monoid action <code>μ</code> of <code>M</code> on <code>X</code> satisfies the following laws:</p>
+<pre><code class="language-text">  μ mn x ＝ μ m (μ n x)
+   μ 1 x ＝ x.
+</code></pre>
+<h2 id="definition">Definition</h2>
+<h3 id="monoid-actions_1">Monoid actions</h3>
+<pre class="Agda"><a id="action-Monoid"></a><a id="1023" href="group-theory.monoid-actions.html#1023" class="Function">action-Monoid</a> <a id="1037" class="Symbol">:</a> <a id="1039" class="Symbol">{</a><a id="1040" href="group-theory.monoid-actions.html#1040" class="Bound">l1</a> <a id="1043" class="Symbol">:</a> <a id="1045" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1050" class="Symbol">}</a> <a id="1052" class="Symbol">(</a><a id="1053" href="group-theory.monoid-actions.html#1053" class="Bound">l</a> <a id="1055" class="Symbol">:</a> <a id="1057" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1062" class="Symbol">)</a> <a id="1064" class="Symbol">(</a><a id="1065" href="group-theory.monoid-actions.html#1065" class="Bound">M</a> <a id="1067" class="Symbol">:</a> <a id="1069" href="group-theory.monoids.html#890" class="Function">Monoid</a> <a id="1076" href="group-theory.monoid-actions.html#1040" class="Bound">l1</a><a id="1078" class="Symbol">)</a> <a id="1080" class="Symbol">→</a> <a id="1082" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1085" class="Symbol">(</a><a id="1086" href="group-theory.monoid-actions.html#1040" class="Bound">l1</a> <a id="1089" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1091" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1096" href="group-theory.monoid-actions.html#1053" class="Bound">l</a><a id="1097" class="Symbol">)</a>
+<a id="1099" href="group-theory.monoid-actions.html#1023" class="Function">action-Monoid</a> <a id="1113" href="group-theory.monoid-actions.html#1113" class="Bound">l</a> <a id="1115" href="group-theory.monoid-actions.html#1115" class="Bound">M</a> <a id="1117" class="Symbol">=</a> <a id="1119" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1121" class="Symbol">(</a><a id="1122" href="foundation-core.sets.html#883" class="Function">Set</a> <a id="1126" href="group-theory.monoid-actions.html#1113" class="Bound">l</a><a id="1127" class="Symbol">)</a> <a id="1129" class="Symbol">(λ</a> <a id="1132" href="group-theory.monoid-actions.html#1132" class="Bound">X</a> <a id="1134" class="Symbol">→</a> <a id="1136" href="group-theory.homomorphisms-monoids.html#2419" class="Function">hom-Monoid</a> <a id="1147" href="group-theory.monoid-actions.html#1115" class="Bound">M</a> <a id="1149" class="Symbol">(</a><a id="1150" href="foundation.endomorphisms.html#1404" class="Function">endo-Monoid</a> <a id="1162" href="group-theory.monoid-actions.html#1132" class="Bound">X</a><a id="1163" class="Symbol">))</a>
+
+<a id="1167" class="Keyword">module</a> <a id="1174" href="group-theory.monoid-actions.html#1174" class="Module">_</a>
+  <a id="1178" class="Symbol">{</a><a id="1179" href="group-theory.monoid-actions.html#1179" class="Bound">l1</a> <a id="1182" href="group-theory.monoid-actions.html#1182" class="Bound">l2</a> <a id="1185" class="Symbol">:</a> <a id="1187" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1192" class="Symbol">}</a> <a id="1194" class="Symbol">(</a><a id="1195" href="group-theory.monoid-actions.html#1195" class="Bound">M</a> <a id="1197" class="Symbol">:</a> <a id="1199" href="group-theory.monoids.html#890" class="Function">Monoid</a> <a id="1206" href="group-theory.monoid-actions.html#1179" class="Bound">l1</a><a id="1208" class="Symbol">)</a> <a id="1210" class="Symbol">(</a><a id="1211" href="group-theory.monoid-actions.html#1211" class="Bound">X</a> <a id="1213" class="Symbol">:</a> <a id="1215" href="group-theory.monoid-actions.html#1023" class="Function">action-Monoid</a> <a id="1229" href="group-theory.monoid-actions.html#1182" class="Bound">l2</a> <a id="1232" href="group-theory.monoid-actions.html#1195" class="Bound">M</a><a id="1233" class="Symbol">)</a>
+  <a id="1237" class="Keyword">where</a>
+
+  <a id="1246" href="group-theory.monoid-actions.html#1246" class="Function">set-action-Monoid</a> <a id="1264" class="Symbol">:</a> <a id="1266" href="foundation-core.sets.html#883" class="Function">Set</a> <a id="1270" href="group-theory.monoid-actions.html#1182" class="Bound">l2</a>
+  <a id="1275" href="group-theory.monoid-actions.html#1246" class="Function">set-action-Monoid</a> <a id="1293" class="Symbol">=</a> <a id="1295" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1299" href="group-theory.monoid-actions.html#1211" class="Bound">X</a>
+
+  <a id="1304" href="group-theory.monoid-actions.html#1304" class="Function">type-action-Monoid</a> <a id="1323" class="Symbol">:</a> <a id="1325" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1328" href="group-theory.monoid-actions.html#1182" class="Bound">l2</a>
+  <a id="1333" href="group-theory.monoid-actions.html#1304" class="Function">type-action-Monoid</a> <a id="1352" class="Symbol">=</a> <a id="1354" href="foundation-core.sets.html#986" class="Function">type-Set</a> <a id="1363" href="group-theory.monoid-actions.html#1246" class="Function">set-action-Monoid</a>
+
+  <a id="1384" href="group-theory.monoid-actions.html#1384" class="Function">is-set-type-action-Monoid</a> <a id="1410" class="Symbol">:</a> <a id="1412" href="foundation-core.sets.html#808" class="Function">is-set</a> <a id="1419" href="group-theory.monoid-actions.html#1304" class="Function">type-action-Monoid</a>
+  <a id="1440" href="group-theory.monoid-actions.html#1384" class="Function">is-set-type-action-Monoid</a> <a id="1466" class="Symbol">=</a> <a id="1468" href="foundation-core.sets.html#1037" class="Function">is-set-type-Set</a> <a id="1484" href="group-theory.monoid-actions.html#1246" class="Function">set-action-Monoid</a>
+
+  <a id="1505" href="group-theory.monoid-actions.html#1505" class="Function">mul-hom-monoid-action-Monoid</a> <a id="1534" class="Symbol">:</a> <a id="1536" href="group-theory.homomorphisms-monoids.html#2419" class="Function">hom-Monoid</a> <a id="1547" href="group-theory.monoid-actions.html#1195" class="Bound">M</a> <a id="1549" class="Symbol">(</a><a id="1550" href="foundation.endomorphisms.html#1404" class="Function">endo-Monoid</a> <a id="1562" href="group-theory.monoid-actions.html#1246" class="Function">set-action-Monoid</a><a id="1579" class="Symbol">)</a>
+  <a id="1583" href="group-theory.monoid-actions.html#1505" class="Function">mul-hom-monoid-action-Monoid</a> <a id="1612" class="Symbol">=</a> <a id="1614" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1618" href="group-theory.monoid-actions.html#1211" class="Bound">X</a>
+
+  <a id="1623" href="group-theory.monoid-actions.html#1623" class="Function">mul-action-Monoid</a> <a id="1641" class="Symbol">:</a> <a id="1643" href="group-theory.monoids.html#1171" class="Function">type-Monoid</a> <a id="1655" href="group-theory.monoid-actions.html#1195" class="Bound">M</a> <a id="1657" class="Symbol">→</a> <a id="1659" href="group-theory.monoid-actions.html#1304" class="Function">type-action-Monoid</a> <a id="1678" class="Symbol">→</a> <a id="1680" href="group-theory.monoid-actions.html#1304" class="Function">type-action-Monoid</a>
+  <a id="1701" href="group-theory.monoid-actions.html#1623" class="Function">mul-action-Monoid</a> <a id="1719" class="Symbol">=</a>
+    <a id="1725" href="group-theory.homomorphisms-monoids.html#2701" class="Function">map-hom-Monoid</a> <a id="1740" href="group-theory.monoid-actions.html#1195" class="Bound">M</a>
+      <a id="1748" class="Symbol">(</a> <a id="1750" href="foundation.endomorphisms.html#1404" class="Function">endo-Monoid</a> <a id="1762" href="group-theory.monoid-actions.html#1246" class="Function">set-action-Monoid</a><a id="1779" class="Symbol">)</a>
+      <a id="1787" class="Symbol">(</a> <a id="1789" href="group-theory.monoid-actions.html#1505" class="Function">mul-hom-monoid-action-Monoid</a><a id="1817" class="Symbol">)</a>
+
+  <a id="1822" href="group-theory.monoid-actions.html#1822" class="Function">ap-mul-action-Monoid</a> <a id="1843" class="Symbol">:</a>
+    <a id="1849" class="Symbol">{</a><a id="1850" href="group-theory.monoid-actions.html#1850" class="Bound">m</a> <a id="1852" class="Symbol">:</a> <a id="1854" href="group-theory.monoids.html#1171" class="Function">type-Monoid</a> <a id="1866" href="group-theory.monoid-actions.html#1195" class="Bound">M</a><a id="1867" class="Symbol">}</a> <a id="1869" class="Symbol">{</a><a id="1870" href="group-theory.monoid-actions.html#1870" class="Bound">x</a> <a id="1872" href="group-theory.monoid-actions.html#1872" class="Bound">y</a> <a id="1874" class="Symbol">:</a> <a id="1876" href="group-theory.monoid-actions.html#1304" class="Function">type-action-Monoid</a><a id="1894" class="Symbol">}</a> <a id="1896" class="Symbol">→</a>
+    <a id="1902" href="group-theory.monoid-actions.html#1870" class="Bound">x</a> <a id="1904" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1906" href="group-theory.monoid-actions.html#1872" class="Bound">y</a> <a id="1908" class="Symbol">→</a> <a id="1910" href="group-theory.monoid-actions.html#1623" class="Function">mul-action-Monoid</a> <a id="1928" href="group-theory.monoid-actions.html#1850" class="Bound">m</a> <a id="1930" href="group-theory.monoid-actions.html#1870" class="Bound">x</a> <a id="1932" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1934" href="group-theory.monoid-actions.html#1623" class="Function">mul-action-Monoid</a> <a id="1952" href="group-theory.monoid-actions.html#1850" class="Bound">m</a> <a id="1954" href="group-theory.monoid-actions.html#1872" class="Bound">y</a>
+  <a id="1958" href="group-theory.monoid-actions.html#1822" class="Function">ap-mul-action-Monoid</a> <a id="1979" class="Symbol">{</a><a id="1980" href="group-theory.monoid-actions.html#1980" class="Bound">m</a><a id="1981" class="Symbol">}</a> <a id="1983" class="Symbol">=</a> <a id="1985" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="1988" class="Symbol">(</a><a id="1989" href="group-theory.monoid-actions.html#1623" class="Function">mul-action-Monoid</a> <a id="2007" href="group-theory.monoid-actions.html#1980" class="Bound">m</a><a id="2008" class="Symbol">)</a>
+
+  <a id="2013" href="group-theory.monoid-actions.html#2013" class="Function">ap-mul-action-Monoid&#39;</a> <a id="2035" class="Symbol">:</a>
+    <a id="2041" class="Symbol">{</a><a id="2042" href="group-theory.monoid-actions.html#2042" class="Bound">m</a> <a id="2044" href="group-theory.monoid-actions.html#2044" class="Bound">n</a> <a id="2046" class="Symbol">:</a> <a id="2048" href="group-theory.monoids.html#1171" class="Function">type-Monoid</a> <a id="2060" href="group-theory.monoid-actions.html#1195" class="Bound">M</a><a id="2061" class="Symbol">}</a> <a id="2063" class="Symbol">(</a><a id="2064" href="group-theory.monoid-actions.html#2064" class="Bound">p</a> <a id="2066" class="Symbol">:</a> <a id="2068" href="group-theory.monoid-actions.html#2042" class="Bound">m</a> <a id="2070" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2072" href="group-theory.monoid-actions.html#2044" class="Bound">n</a><a id="2073" class="Symbol">)</a> <a id="2075" class="Symbol">{</a><a id="2076" href="group-theory.monoid-actions.html#2076" class="Bound">x</a> <a id="2078" class="Symbol">:</a> <a id="2080" href="group-theory.monoid-actions.html#1304" class="Function">type-action-Monoid</a><a id="2098" class="Symbol">}</a> <a id="2100" class="Symbol">→</a>
+    <a id="2106" href="group-theory.monoid-actions.html#1623" class="Function">mul-action-Monoid</a> <a id="2124" href="group-theory.monoid-actions.html#2042" class="Bound">m</a> <a id="2126" href="group-theory.monoid-actions.html#2076" class="Bound">x</a> <a id="2128" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2130" href="group-theory.monoid-actions.html#1623" class="Function">mul-action-Monoid</a> <a id="2148" href="group-theory.monoid-actions.html#2044" class="Bound">n</a> <a id="2150" href="group-theory.monoid-actions.html#2076" class="Bound">x</a>
+  <a id="2154" href="group-theory.monoid-actions.html#2013" class="Function">ap-mul-action-Monoid&#39;</a> <a id="2176" href="group-theory.monoid-actions.html#2176" class="Bound">p</a> <a id="2178" class="Symbol">{</a><a id="2179" href="group-theory.monoid-actions.html#2179" class="Bound">x</a><a id="2180" class="Symbol">}</a> <a id="2182" class="Symbol">=</a> <a id="2184" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="2187" class="Symbol">(λ</a> <a id="2190" href="group-theory.monoid-actions.html#2190" class="Bound">t</a> <a id="2192" class="Symbol">→</a> <a id="2194" href="group-theory.monoid-actions.html#1623" class="Function">mul-action-Monoid</a> <a id="2212" href="group-theory.monoid-actions.html#2190" class="Bound">t</a> <a id="2214" href="group-theory.monoid-actions.html#2179" class="Bound">x</a><a id="2215" class="Symbol">)</a> <a id="2217" href="group-theory.monoid-actions.html#2176" class="Bound">p</a>
+
+  <a id="2222" href="group-theory.monoid-actions.html#2222" class="Function">associative-mul-action-Monoid</a> <a id="2252" class="Symbol">:</a>
+    <a id="2258" class="Symbol">(</a><a id="2259" href="group-theory.monoid-actions.html#2259" class="Bound">x</a> <a id="2261" href="group-theory.monoid-actions.html#2261" class="Bound">y</a> <a id="2263" class="Symbol">:</a> <a id="2265" href="group-theory.monoids.html#1171" class="Function">type-Monoid</a> <a id="2277" href="group-theory.monoid-actions.html#1195" class="Bound">M</a><a id="2278" class="Symbol">)</a> <a id="2280" class="Symbol">(</a><a id="2281" href="group-theory.monoid-actions.html#2281" class="Bound">z</a> <a id="2283" class="Symbol">:</a> <a id="2285" href="group-theory.monoid-actions.html#1304" class="Function">type-action-Monoid</a><a id="2303" class="Symbol">)</a> <a id="2305" class="Symbol">→</a>
+    <a id="2311" href="group-theory.monoid-actions.html#1623" class="Function">mul-action-Monoid</a> <a id="2329" class="Symbol">(</a><a id="2330" href="group-theory.monoids.html#1414" class="Function">mul-Monoid</a> <a id="2341" href="group-theory.monoid-actions.html#1195" class="Bound">M</a> <a id="2343" href="group-theory.monoid-actions.html#2259" class="Bound">x</a> <a id="2345" href="group-theory.monoid-actions.html#2261" class="Bound">y</a><a id="2346" class="Symbol">)</a> <a id="2348" href="group-theory.monoid-actions.html#2281" class="Bound">z</a> <a id="2350" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+    <a id="2356" href="group-theory.monoid-actions.html#1623" class="Function">mul-action-Monoid</a> <a id="2374" href="group-theory.monoid-actions.html#2259" class="Bound">x</a> <a id="2376" class="Symbol">(</a><a id="2377" href="group-theory.monoid-actions.html#1623" class="Function">mul-action-Monoid</a> <a id="2395" href="group-theory.monoid-actions.html#2261" class="Bound">y</a> <a id="2397" href="group-theory.monoid-actions.html#2281" class="Bound">z</a><a id="2398" class="Symbol">)</a>
+  <a id="2402" href="group-theory.monoid-actions.html#2222" class="Function">associative-mul-action-Monoid</a> <a id="2432" href="group-theory.monoid-actions.html#2432" class="Bound">x</a> <a id="2434" href="group-theory.monoid-actions.html#2434" class="Bound">y</a> <a id="2436" class="Symbol">=</a>
+    <a id="2442" href="foundation.function-extensionality-axiom.html#1623" class="Function">htpy-eq</a>
+      <a id="2456" class="Symbol">(</a> <a id="2458" href="group-theory.homomorphisms-monoids.html#2882" class="Function">preserves-mul-hom-Monoid</a> <a id="2483" href="group-theory.monoid-actions.html#1195" class="Bound">M</a>
+        <a id="2493" class="Symbol">(</a> <a id="2495" href="foundation.endomorphisms.html#1404" class="Function">endo-Monoid</a> <a id="2507" href="group-theory.monoid-actions.html#1246" class="Function">set-action-Monoid</a><a id="2524" class="Symbol">)</a>
+        <a id="2534" class="Symbol">(</a> <a id="2536" href="group-theory.monoid-actions.html#1505" class="Function">mul-hom-monoid-action-Monoid</a><a id="2564" class="Symbol">))</a>
+
+  <a id="2570" href="group-theory.monoid-actions.html#2570" class="Function">unit-law-mul-action-Monoid</a> <a id="2597" class="Symbol">:</a>
+    <a id="2603" class="Symbol">(</a><a id="2604" href="group-theory.monoid-actions.html#2604" class="Bound">x</a> <a id="2606" class="Symbol">:</a> <a id="2608" href="group-theory.monoid-actions.html#1304" class="Function">type-action-Monoid</a><a id="2626" class="Symbol">)</a> <a id="2628" class="Symbol">→</a> <a id="2630" href="group-theory.monoid-actions.html#1623" class="Function">mul-action-Monoid</a> <a id="2648" class="Symbol">(</a><a id="2649" href="group-theory.monoids.html#2027" class="Function">unit-Monoid</a> <a id="2661" href="group-theory.monoid-actions.html#1195" class="Bound">M</a><a id="2662" class="Symbol">)</a> <a id="2664" href="group-theory.monoid-actions.html#2604" class="Bound">x</a> <a id="2666" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2668" href="group-theory.monoid-actions.html#2604" class="Bound">x</a>
+  <a id="2672" href="group-theory.monoid-actions.html#2570" class="Function">unit-law-mul-action-Monoid</a> <a id="2699" class="Symbol">=</a>
+    <a id="2705" href="foundation.function-extensionality-axiom.html#1623" class="Function">htpy-eq</a>
+      <a id="2719" class="Symbol">(</a> <a id="2721" href="group-theory.homomorphisms-monoids.html#3171" class="Function">preserves-unit-hom-Monoid</a> <a id="2747" href="group-theory.monoid-actions.html#1195" class="Bound">M</a>
+        <a id="2757" class="Symbol">(</a> <a id="2759" href="foundation.endomorphisms.html#1404" class="Function">endo-Monoid</a> <a id="2771" href="group-theory.monoid-actions.html#1246" class="Function">set-action-Monoid</a><a id="2788" class="Symbol">)</a>
+        <a id="2798" class="Symbol">(</a> <a id="2800" href="group-theory.monoid-actions.html#1505" class="Function">mul-hom-monoid-action-Monoid</a><a id="2828" class="Symbol">))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

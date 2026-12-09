@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sums of finite sequences of elements in real Banach spaces</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="sums-of-finite-sequences-of-elements-in-real-banach-spaces">Sums of finite sequences of elements in real Banach spaces</h1>
+<pre class="Agda"><a id="71" class="Keyword">module</a> <a id="78" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html" class="Module">functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces</a> <a id="154" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="210" class="Keyword">open</a> <a id="215" class="Keyword">import</a> <a id="222" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="264" class="Keyword">open</a> <a id="269" class="Keyword">import</a> <a id="276" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="302" class="Keyword">open</a> <a id="307" class="Keyword">import</a> <a id="314" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="342" class="Keyword">open</a> <a id="347" class="Keyword">import</a> <a id="354" href="functional-analysis.real-banach-spaces.html" class="Module">functional-analysis.real-banach-spaces</a>
+
+<a id="394" class="Keyword">open</a> <a id="399" class="Keyword">import</a> <a id="406" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html" class="Module">linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces</a>
+
+<a id="485" class="Keyword">open</a> <a id="490" class="Keyword">import</a> <a id="497" href="lists.finite-sequences.html" class="Module">lists.finite-sequences</a>
+
+<a id="521" class="Keyword">open</a> <a id="526" class="Keyword">import</a> <a id="533" href="real-numbers.inequality-real-numbers.html" class="Module">real-numbers.inequality-real-numbers</a>
+<a id="570" class="Keyword">open</a> <a id="575" class="Keyword">import</a> <a id="582" href="real-numbers.sums-of-finite-sequences-of-real-numbers.html" class="Module">real-numbers.sums-of-finite-sequences-of-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The
+<strong>sum</strong>
+of a <a href="lists.finite-sequences.html">finite sequence</a> of elements of a
+<a href="functional-analysis.real-banach-spaces.html">real Banach space</a> is the
+<a href="group-theory.sums-of-finite-sequences-of-elements-abelian-groups.html">sum of the sequence</a>
+in the <a href="group-theory.abelian-groups.html">abelian group</a> of the space under
+addition.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="sum-fin-sequence-type-ℝ-Banach-Space"></a><a id="1136" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1136" class="Function">sum-fin-sequence-type-ℝ-Banach-Space</a> <a id="1173" class="Symbol">:</a>
+  <a id="1177" class="Symbol">{</a><a id="1178" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1178" class="Bound">l1</a> <a id="1181" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1181" class="Bound">l2</a> <a id="1184" class="Symbol">:</a> <a id="1186" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1191" class="Symbol">}</a> <a id="1193" class="Symbol">(</a><a id="1194" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1194" class="Bound">V</a> <a id="1196" class="Symbol">:</a> <a id="1198" href="functional-analysis.real-banach-spaces.html#1801" class="Function">ℝ-Banach-Space</a> <a id="1213" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1178" class="Bound">l1</a> <a id="1216" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1181" class="Bound">l2</a><a id="1218" class="Symbol">)</a> <a id="1220" class="Symbol">→</a>
+  <a id="1224" class="Symbol">(</a><a id="1225" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1225" class="Bound">n</a> <a id="1227" class="Symbol">:</a> <a id="1229" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="1230" class="Symbol">)</a> <a id="1232" class="Symbol">→</a> <a id="1234" href="lists.finite-sequences.html#1340" class="Function">fin-sequence</a> <a id="1247" class="Symbol">(</a><a id="1248" href="functional-analysis.real-banach-spaces.html#2285" class="Function">type-ℝ-Banach-Space</a> <a id="1268" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1194" class="Bound">V</a><a id="1269" class="Symbol">)</a> <a id="1271" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1225" class="Bound">n</a> <a id="1273" class="Symbol">→</a> <a id="1275" href="functional-analysis.real-banach-spaces.html#2285" class="Function">type-ℝ-Banach-Space</a> <a id="1295" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1194" class="Bound">V</a>
+<a id="1297" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1136" class="Function">sum-fin-sequence-type-ℝ-Banach-Space</a> <a id="1334" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1334" class="Bound">V</a> <a id="1336" class="Symbol">=</a>
+  <a id="1340" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#1492" class="Function">sum-fin-sequence-type-Normed-ℝ-Vector-Space</a>
+    <a id="1388" class="Symbol">(</a> <a id="1390" href="functional-analysis.real-banach-spaces.html#2014" class="Function">normed-vector-space-ℝ-Banach-Space</a> <a id="1425" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1334" class="Bound">V</a><a id="1426" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-norm-of-the-sum-of-a-finite-sequence-is-at-most-the-sum-of-the-norms-of-the-terms-of-the-sequence">The norm of the sum of a finite sequence is at most the sum of the norms of the terms of the sequence</h3>
+<pre class="Agda"><a id="1563" class="Keyword">module</a> <a id="1570" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1570" class="Module">_</a>
+  <a id="1574" class="Symbol">{</a><a id="1575" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1575" class="Bound">l1</a> <a id="1578" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1578" class="Bound">l2</a> <a id="1581" class="Symbol">:</a> <a id="1583" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1588" class="Symbol">}</a>
+  <a id="1592" class="Symbol">(</a><a id="1593" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1593" class="Bound">V</a> <a id="1595" class="Symbol">:</a> <a id="1597" href="functional-analysis.real-banach-spaces.html#1801" class="Function">ℝ-Banach-Space</a> <a id="1612" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1575" class="Bound">l1</a> <a id="1615" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1578" class="Bound">l2</a><a id="1617" class="Symbol">)</a>
+  <a id="1621" class="Keyword">where</a>
+
+  <a id="1630" class="Keyword">abstract</a>
+    <a id="1643" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1643" class="Function">triangle-inequality-norm-sum-fin-sequence-type-ℝ-Banach-Space</a> <a id="1705" class="Symbol">:</a>
+      <a id="1713" class="Symbol">(</a><a id="1714" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1714" class="Bound">n</a> <a id="1716" class="Symbol">:</a> <a id="1718" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="1719" class="Symbol">)</a> <a id="1721" class="Symbol">(</a><a id="1722" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1722" class="Bound">σ</a> <a id="1724" class="Symbol">:</a> <a id="1726" href="lists.finite-sequences.html#1340" class="Function">fin-sequence</a> <a id="1739" class="Symbol">(</a><a id="1740" href="functional-analysis.real-banach-spaces.html#2285" class="Function">type-ℝ-Banach-Space</a> <a id="1760" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1593" class="Bound">V</a><a id="1761" class="Symbol">)</a> <a id="1763" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1714" class="Bound">n</a><a id="1764" class="Symbol">)</a> <a id="1766" class="Symbol">→</a>
+      <a id="1774" href="real-numbers.inequality-real-numbers.html#2789" class="Function">leq-ℝ</a>
+        <a id="1788" class="Symbol">(</a> <a id="1790" href="functional-analysis.real-banach-spaces.html#2928" class="Function">map-norm-ℝ-Banach-Space</a> <a id="1814" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1593" class="Bound">V</a>
+          <a id="1826" class="Symbol">(</a> <a id="1828" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1136" class="Function">sum-fin-sequence-type-ℝ-Banach-Space</a> <a id="1865" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1593" class="Bound">V</a> <a id="1867" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1714" class="Bound">n</a> <a id="1869" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1722" class="Bound">σ</a><a id="1870" class="Symbol">))</a>
+        <a id="1881" class="Symbol">(</a> <a id="1883" href="real-numbers.sums-of-finite-sequences-of-real-numbers.html#1642" class="Function">sum-fin-sequence-ℝ</a> <a id="1902" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1714" class="Bound">n</a> <a id="1904" class="Symbol">(</a><a id="1905" href="functional-analysis.real-banach-spaces.html#2928" class="Function">map-norm-ℝ-Banach-Space</a> <a id="1929" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1593" class="Bound">V</a> <a id="1931" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="1933" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1722" class="Bound">σ</a><a id="1934" class="Symbol">))</a>
+    <a id="1941" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1643" class="Function">triangle-inequality-norm-sum-fin-sequence-type-ℝ-Banach-Space</a> <a id="2003" class="Symbol">=</a>
+      <a id="2011" href="linear-algebra.sums-of-finite-sequences-of-elements-normed-real-vector-spaces.html#2005" class="Function">triangle-inequality-norm-sum-fin-sequence-type-Normed-ℝ-Vector-Space</a>
+        <a id="2088" class="Symbol">(</a> <a id="2090" href="functional-analysis.real-banach-spaces.html#2014" class="Function">normed-vector-space-ℝ-Banach-Space</a> <a id="2125" href="functional-analysis.sums-of-finite-sequences-of-elements-real-banach-spaces.html#1593" class="Bound">V</a><a id="2126" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

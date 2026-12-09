@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local commutative rings</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="local-commutative-rings">Local commutative rings</h1>
+<pre class="Agda"><a id="36" class="Keyword">module</a> <a id="43" href="commutative-algebra.local-commutative-rings.html" class="Module">commutative-algebra.local-commutative-rings</a> <a id="87" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="143" class="Keyword">open</a> <a id="148" class="Keyword">import</a> <a id="155" href="commutative-algebra.commutative-rings.html" class="Module">commutative-algebra.commutative-rings</a>
+
+<a id="194" class="Keyword">open</a> <a id="199" class="Keyword">import</a> <a id="206" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="238" class="Keyword">open</a> <a id="243" class="Keyword">import</a> <a id="250" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="293" class="Keyword">open</a> <a id="298" class="Keyword">import</a> <a id="305" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="329" class="Keyword">open</a> <a id="334" class="Keyword">import</a> <a id="341" href="foundation.sets.html" class="Module">foundation.sets</a>
+<a id="357" class="Keyword">open</a> <a id="362" class="Keyword">import</a> <a id="369" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="397" class="Keyword">open</a> <a id="402" class="Keyword">import</a> <a id="409" href="ring-theory.local-rings.html" class="Module">ring-theory.local-rings</a>
+<a id="433" class="Keyword">open</a> <a id="438" class="Keyword">import</a> <a id="445" href="ring-theory.rings.html" class="Module">ring-theory.rings</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>local commutative ring</strong> is a
+<a href="commutative-algebra.commutative-rings.html">commutative ring</a> that is
+<a href="ring-theory.local-rings.html">local</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="is-local-prop-Commutative-Ring"></a><a id="692" href="commutative-algebra.local-commutative-rings.html#692" class="Function">is-local-prop-Commutative-Ring</a> <a id="723" class="Symbol">:</a>
+  <a id="727" class="Symbol">{</a><a id="728" href="commutative-algebra.local-commutative-rings.html#728" class="Bound">l</a> <a id="730" class="Symbol">:</a> <a id="732" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="737" class="Symbol">}</a> <a id="739" class="Symbol">(</a><a id="740" href="commutative-algebra.local-commutative-rings.html#740" class="Bound">A</a> <a id="742" class="Symbol">:</a> <a id="744" href="commutative-algebra.commutative-rings.html#2155" class="Function">Commutative-Ring</a> <a id="761" href="commutative-algebra.local-commutative-rings.html#728" class="Bound">l</a><a id="762" class="Symbol">)</a> <a id="764" class="Symbol">→</a> <a id="766" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="771" href="commutative-algebra.local-commutative-rings.html#728" class="Bound">l</a>
+<a id="773" href="commutative-algebra.local-commutative-rings.html#692" class="Function">is-local-prop-Commutative-Ring</a> <a id="804" href="commutative-algebra.local-commutative-rings.html#804" class="Bound">A</a> <a id="806" class="Symbol">=</a> <a id="808" href="ring-theory.local-rings.html#989" class="Function">is-local-prop-Ring</a> <a id="827" class="Symbol">(</a><a id="828" href="commutative-algebra.commutative-rings.html#2315" class="Function">ring-Commutative-Ring</a> <a id="850" href="commutative-algebra.local-commutative-rings.html#804" class="Bound">A</a><a id="851" class="Symbol">)</a>
+
+<a id="is-local-Commutative-Ring"></a><a id="854" href="commutative-algebra.local-commutative-rings.html#854" class="Function">is-local-Commutative-Ring</a> <a id="880" class="Symbol">:</a> <a id="882" class="Symbol">{</a><a id="883" href="commutative-algebra.local-commutative-rings.html#883" class="Bound">l</a> <a id="885" class="Symbol">:</a> <a id="887" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="892" class="Symbol">}</a> <a id="894" class="Symbol">→</a> <a id="896" href="commutative-algebra.commutative-rings.html#2155" class="Function">Commutative-Ring</a> <a id="913" href="commutative-algebra.local-commutative-rings.html#883" class="Bound">l</a> <a id="915" class="Symbol">→</a> <a id="917" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="920" href="commutative-algebra.local-commutative-rings.html#883" class="Bound">l</a>
+<a id="922" href="commutative-algebra.local-commutative-rings.html#854" class="Function">is-local-Commutative-Ring</a> <a id="948" href="commutative-algebra.local-commutative-rings.html#948" class="Bound">A</a> <a id="950" class="Symbol">=</a> <a id="952" href="ring-theory.local-rings.html#1385" class="Function">is-local-Ring</a> <a id="966" class="Symbol">(</a><a id="967" href="commutative-algebra.commutative-rings.html#2315" class="Function">ring-Commutative-Ring</a> <a id="989" href="commutative-algebra.local-commutative-rings.html#948" class="Bound">A</a><a id="990" class="Symbol">)</a>
+
+<a id="is-prop-is-local-Commutative-Ring"></a><a id="993" href="commutative-algebra.local-commutative-rings.html#993" class="Function">is-prop-is-local-Commutative-Ring</a> <a id="1027" class="Symbol">:</a>
+  <a id="1031" class="Symbol">{</a><a id="1032" href="commutative-algebra.local-commutative-rings.html#1032" class="Bound">l</a> <a id="1034" class="Symbol">:</a> <a id="1036" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1041" class="Symbol">}</a> <a id="1043" class="Symbol">(</a><a id="1044" href="commutative-algebra.local-commutative-rings.html#1044" class="Bound">A</a> <a id="1046" class="Symbol">:</a> <a id="1048" href="commutative-algebra.commutative-rings.html#2155" class="Function">Commutative-Ring</a> <a id="1065" href="commutative-algebra.local-commutative-rings.html#1032" class="Bound">l</a><a id="1066" class="Symbol">)</a> <a id="1068" class="Symbol">→</a> <a id="1070" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1078" class="Symbol">(</a><a id="1079" href="commutative-algebra.local-commutative-rings.html#854" class="Function">is-local-Commutative-Ring</a> <a id="1105" href="commutative-algebra.local-commutative-rings.html#1044" class="Bound">A</a><a id="1106" class="Symbol">)</a>
+<a id="1108" href="commutative-algebra.local-commutative-rings.html#993" class="Function">is-prop-is-local-Commutative-Ring</a> <a id="1142" href="commutative-algebra.local-commutative-rings.html#1142" class="Bound">A</a> <a id="1144" class="Symbol">=</a>
+  <a id="1148" href="ring-theory.local-rings.html#1481" class="Function">is-prop-is-local-Ring</a> <a id="1170" class="Symbol">(</a><a id="1171" href="commutative-algebra.commutative-rings.html#2315" class="Function">ring-Commutative-Ring</a> <a id="1193" href="commutative-algebra.local-commutative-rings.html#1142" class="Bound">A</a><a id="1194" class="Symbol">)</a>
+
+<a id="Local-Commutative-Ring"></a><a id="1197" href="commutative-algebra.local-commutative-rings.html#1197" class="Function">Local-Commutative-Ring</a> <a id="1220" class="Symbol">:</a> <a id="1222" class="Symbol">(</a><a id="1223" href="commutative-algebra.local-commutative-rings.html#1223" class="Bound">l</a> <a id="1225" class="Symbol">:</a> <a id="1227" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1232" class="Symbol">)</a> <a id="1234" class="Symbol">→</a> <a id="1236" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1239" class="Symbol">(</a><a id="1240" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1245" href="commutative-algebra.local-commutative-rings.html#1223" class="Bound">l</a><a id="1246" class="Symbol">)</a>
+<a id="1248" href="commutative-algebra.local-commutative-rings.html#1197" class="Function">Local-Commutative-Ring</a> <a id="1271" href="commutative-algebra.local-commutative-rings.html#1271" class="Bound">l</a> <a id="1273" class="Symbol">=</a> <a id="1275" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1277" class="Symbol">(</a><a id="1278" href="commutative-algebra.commutative-rings.html#2155" class="Function">Commutative-Ring</a> <a id="1295" href="commutative-algebra.local-commutative-rings.html#1271" class="Bound">l</a><a id="1296" class="Symbol">)</a> <a id="1298" href="commutative-algebra.local-commutative-rings.html#854" class="Function">is-local-Commutative-Ring</a>
+
+<a id="1325" class="Keyword">module</a> <a id="1332" href="commutative-algebra.local-commutative-rings.html#1332" class="Module">_</a>
+  <a id="1336" class="Symbol">{</a><a id="1337" href="commutative-algebra.local-commutative-rings.html#1337" class="Bound">l</a> <a id="1339" class="Symbol">:</a> <a id="1341" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1346" class="Symbol">}</a> <a id="1348" class="Symbol">(</a><a id="1349" href="commutative-algebra.local-commutative-rings.html#1349" class="Bound">A</a> <a id="1351" class="Symbol">:</a> <a id="1353" href="commutative-algebra.local-commutative-rings.html#1197" class="Function">Local-Commutative-Ring</a> <a id="1376" href="commutative-algebra.local-commutative-rings.html#1337" class="Bound">l</a><a id="1377" class="Symbol">)</a>
+  <a id="1381" class="Keyword">where</a>
+
+  <a id="1390" href="commutative-algebra.local-commutative-rings.html#1390" class="Function">commutative-ring-Local-Commutative-Ring</a> <a id="1430" class="Symbol">:</a> <a id="1432" href="commutative-algebra.commutative-rings.html#2155" class="Function">Commutative-Ring</a> <a id="1449" href="commutative-algebra.local-commutative-rings.html#1337" class="Bound">l</a>
+  <a id="1453" href="commutative-algebra.local-commutative-rings.html#1390" class="Function">commutative-ring-Local-Commutative-Ring</a> <a id="1493" class="Symbol">=</a> <a id="1495" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1499" href="commutative-algebra.local-commutative-rings.html#1349" class="Bound">A</a>
+
+  <a id="1504" href="commutative-algebra.local-commutative-rings.html#1504" class="Function">ring-Local-Commutative-Ring</a> <a id="1532" class="Symbol">:</a> <a id="1534" href="ring-theory.rings.html#2303" class="Function">Ring</a> <a id="1539" href="commutative-algebra.local-commutative-rings.html#1337" class="Bound">l</a>
+  <a id="1543" href="commutative-algebra.local-commutative-rings.html#1504" class="Function">ring-Local-Commutative-Ring</a> <a id="1571" class="Symbol">=</a>
+    <a id="1577" href="commutative-algebra.commutative-rings.html#2315" class="Function">ring-Commutative-Ring</a> <a id="1599" href="commutative-algebra.local-commutative-rings.html#1390" class="Function">commutative-ring-Local-Commutative-Ring</a>
+
+  <a id="1642" href="commutative-algebra.local-commutative-rings.html#1642" class="Function">set-Local-Commutative-Ring</a> <a id="1669" class="Symbol">:</a> <a id="1671" href="foundation-core.sets.html#883" class="Function">Set</a> <a id="1675" href="commutative-algebra.local-commutative-rings.html#1337" class="Bound">l</a>
+  <a id="1679" href="commutative-algebra.local-commutative-rings.html#1642" class="Function">set-Local-Commutative-Ring</a> <a id="1706" class="Symbol">=</a> <a id="1708" href="ring-theory.rings.html#2803" class="Function">set-Ring</a> <a id="1717" href="commutative-algebra.local-commutative-rings.html#1504" class="Function">ring-Local-Commutative-Ring</a>
+
+  <a id="1748" href="commutative-algebra.local-commutative-rings.html#1748" class="Function">type-Local-Commutative-Ring</a> <a id="1776" class="Symbol">:</a> <a id="1778" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1781" href="commutative-algebra.local-commutative-rings.html#1337" class="Bound">l</a>
+  <a id="1785" href="commutative-algebra.local-commutative-rings.html#1748" class="Function">type-Local-Commutative-Ring</a> <a id="1813" class="Symbol">=</a>
+    <a id="1819" href="ring-theory.rings.html#2851" class="Function">type-Ring</a> <a id="1829" href="commutative-algebra.local-commutative-rings.html#1504" class="Function">ring-Local-Commutative-Ring</a>
+
+  <a id="1860" href="commutative-algebra.local-commutative-rings.html#1860" class="Function">is-local-commutative-ring-Local-Commutative-Ring</a> <a id="1909" class="Symbol">:</a>
+    <a id="1915" href="commutative-algebra.local-commutative-rings.html#854" class="Function">is-local-Commutative-Ring</a> <a id="1941" href="commutative-algebra.local-commutative-rings.html#1390" class="Function">commutative-ring-Local-Commutative-Ring</a>
+  <a id="1983" href="commutative-algebra.local-commutative-rings.html#1860" class="Function">is-local-commutative-ring-Local-Commutative-Ring</a> <a id="2032" class="Symbol">=</a> <a id="2034" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2038" href="commutative-algebra.local-commutative-rings.html#1349" class="Bound">A</a>
+
+  <a id="2043" href="commutative-algebra.local-commutative-rings.html#2043" class="Function">zero-Local-Commutative-Ring</a> <a id="2071" class="Symbol">:</a> <a id="2073" href="commutative-algebra.local-commutative-rings.html#1748" class="Function">type-Local-Commutative-Ring</a>
+  <a id="2103" href="commutative-algebra.local-commutative-rings.html#2043" class="Function">zero-Local-Commutative-Ring</a> <a id="2131" class="Symbol">=</a> <a id="2133" href="ring-theory.rings.html#7859" class="Function">zero-Ring</a> <a id="2143" href="commutative-algebra.local-commutative-rings.html#1504" class="Function">ring-Local-Commutative-Ring</a>
+
+  <a id="2174" href="commutative-algebra.local-commutative-rings.html#2174" class="Function">is-zero-prop-Local-Commutative-Ring</a> <a id="2210" class="Symbol">:</a> <a id="2212" href="commutative-algebra.local-commutative-rings.html#1748" class="Function">type-Local-Commutative-Ring</a> <a id="2240" class="Symbol">→</a> <a id="2242" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="2247" href="commutative-algebra.local-commutative-rings.html#1337" class="Bound">l</a>
+  <a id="2251" href="commutative-algebra.local-commutative-rings.html#2174" class="Function">is-zero-prop-Local-Commutative-Ring</a> <a id="2287" class="Symbol">=</a>
+    <a id="2293" href="ring-theory.rings.html#8071" class="Function">is-zero-ring-Prop</a> <a id="2311" href="commutative-algebra.local-commutative-rings.html#1504" class="Function">ring-Local-Commutative-Ring</a>
+
+  <a id="2342" href="commutative-algebra.local-commutative-rings.html#2342" class="Function">one-Local-Commutative-Ring</a> <a id="2369" class="Symbol">:</a> <a id="2371" href="commutative-algebra.local-commutative-rings.html#1748" class="Function">type-Local-Commutative-Ring</a>
+  <a id="2401" href="commutative-algebra.local-commutative-rings.html#2342" class="Function">one-Local-Commutative-Ring</a> <a id="2428" class="Symbol">=</a> <a id="2430" href="ring-theory.rings.html#12366" class="Function">one-Ring</a> <a id="2439" href="commutative-algebra.local-commutative-rings.html#1504" class="Function">ring-Local-Commutative-Ring</a>
+
+  <a id="2470" href="commutative-algebra.local-commutative-rings.html#2470" class="Function">add-Local-Commutative-Ring</a> <a id="2497" class="Symbol">:</a>
+    <a id="2503" href="commutative-algebra.local-commutative-rings.html#1748" class="Function">type-Local-Commutative-Ring</a> <a id="2531" class="Symbol">→</a> <a id="2533" href="commutative-algebra.local-commutative-rings.html#1748" class="Function">type-Local-Commutative-Ring</a> <a id="2561" class="Symbol">→</a>
+    <a id="2567" href="commutative-algebra.local-commutative-rings.html#1748" class="Function">type-Local-Commutative-Ring</a>
+  <a id="2597" href="commutative-algebra.local-commutative-rings.html#2470" class="Function">add-Local-Commutative-Ring</a> <a id="2624" class="Symbol">=</a> <a id="2626" href="ring-theory.rings.html#3196" class="Function">add-Ring</a> <a id="2635" href="commutative-algebra.local-commutative-rings.html#1504" class="Function">ring-Local-Commutative-Ring</a>
+
+  <a id="2666" href="commutative-algebra.local-commutative-rings.html#2666" class="Function">mul-Local-Commutative-Ring</a> <a id="2693" class="Symbol">:</a>
+    <a id="2699" href="commutative-algebra.local-commutative-rings.html#1748" class="Function">type-Local-Commutative-Ring</a> <a id="2727" class="Symbol">→</a> <a id="2729" href="commutative-algebra.local-commutative-rings.html#1748" class="Function">type-Local-Commutative-Ring</a> <a id="2757" class="Symbol">→</a>
+    <a id="2763" href="commutative-algebra.local-commutative-rings.html#1748" class="Function">type-Local-Commutative-Ring</a>
+  <a id="2793" href="commutative-algebra.local-commutative-rings.html#2666" class="Function">mul-Local-Commutative-Ring</a> <a id="2820" class="Symbol">=</a> <a id="2822" href="ring-theory.rings.html#10970" class="Function">mul-Ring</a> <a id="2831" href="commutative-algebra.local-commutative-rings.html#1504" class="Function">ring-Local-Commutative-Ring</a>
+
+  <a id="2862" href="commutative-algebra.local-commutative-rings.html#2862" class="Function">neg-Local-Commutative-Ring</a> <a id="2889" class="Symbol">:</a>
+    <a id="2895" href="commutative-algebra.local-commutative-rings.html#1748" class="Function">type-Local-Commutative-Ring</a> <a id="2923" class="Symbol">→</a> <a id="2925" href="commutative-algebra.local-commutative-rings.html#1748" class="Function">type-Local-Commutative-Ring</a>
+  <a id="2955" href="commutative-algebra.local-commutative-rings.html#2862" class="Function">neg-Local-Commutative-Ring</a> <a id="2982" class="Symbol">=</a> <a id="2984" href="ring-theory.rings.html#8795" class="Function">neg-Ring</a> <a id="2993" href="commutative-algebra.local-commutative-rings.html#1504" class="Function">ring-Local-Commutative-Ring</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="commutative-algebra.heyting-fields.html">Heyting fields</a>, a local commutative
+  ring with stronger constraints on invertibility</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

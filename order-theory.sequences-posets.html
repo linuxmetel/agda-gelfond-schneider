@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sequences in partially ordered sets</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="sequences-in-partially-ordered-sets">Sequences in partially ordered sets</h1>
+<pre class="Agda"><a id="48" class="Keyword">module</a> <a id="55" href="order-theory.sequences-posets.html" class="Module">order-theory.sequences-posets</a> <a id="85" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="141" class="Keyword">open</a> <a id="146" class="Keyword">import</a> <a id="153" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="195" class="Keyword">open</a> <a id="200" class="Keyword">import</a> <a id="207" href="foundation.binary-relations.html" class="Module">foundation.binary-relations</a>
+<a id="235" class="Keyword">open</a> <a id="240" class="Keyword">import</a> <a id="247" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="279" class="Keyword">open</a> <a id="284" class="Keyword">import</a> <a id="291" href="foundation.function-extensionality.html" class="Module">foundation.function-extensionality</a>
+<a id="326" class="Keyword">open</a> <a id="331" class="Keyword">import</a> <a id="338" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="364" class="Keyword">open</a> <a id="369" class="Keyword">import</a> <a id="376" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="400" class="Keyword">open</a> <a id="405" class="Keyword">import</a> <a id="412" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="440" class="Keyword">open</a> <a id="445" class="Keyword">import</a> <a id="452" href="lists.sequences.html" class="Module">lists.sequences</a>
+
+<a id="469" class="Keyword">open</a> <a id="474" class="Keyword">import</a> <a id="481" href="order-theory.posets.html" class="Module">order-theory.posets</a>
+<a id="501" class="Keyword">open</a> <a id="506" class="Keyword">import</a> <a id="513" href="order-theory.sequences-preorders.html" class="Module">order-theory.sequences-preorders</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>sequence</strong>
+in a <a href="order-theory.posets.html">poset</a> is a <a href="lists.sequences.html">sequence</a> in its
+underlying type.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="sequences-in-partially-ordered-sets_1">Sequences in partially ordered sets</h3>
+<pre class="Agda"><a id="814" class="Keyword">module</a> <a id="821" href="order-theory.sequences-posets.html#821" class="Module">_</a>
+  <a id="825" class="Symbol">{</a><a id="826" href="order-theory.sequences-posets.html#826" class="Bound">l1</a> <a id="829" href="order-theory.sequences-posets.html#829" class="Bound">l2</a> <a id="832" class="Symbol">:</a> <a id="834" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="839" class="Symbol">}</a> <a id="841" class="Symbol">(</a><a id="842" href="order-theory.sequences-posets.html#842" class="Bound">P</a> <a id="844" class="Symbol">:</a> <a id="846" href="order-theory.posets.html#1170" class="Function">Poset</a> <a id="852" href="order-theory.sequences-posets.html#826" class="Bound">l1</a> <a id="855" href="order-theory.sequences-posets.html#829" class="Bound">l2</a><a id="857" class="Symbol">)</a>
+  <a id="861" class="Keyword">where</a>
+
+  <a id="870" href="order-theory.sequences-posets.html#870" class="Function">sequence-type-Poset</a> <a id="890" class="Symbol">:</a> <a id="892" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="895" href="order-theory.sequences-posets.html#826" class="Bound">l1</a>
+  <a id="900" href="order-theory.sequences-posets.html#870" class="Function">sequence-type-Poset</a> <a id="920" class="Symbol">=</a> <a id="922" href="order-theory.sequences-preorders.html#875" class="Function">sequence-type-Preorder</a> <a id="945" class="Symbol">(</a><a id="946" href="order-theory.posets.html#1343" class="Function">preorder-Poset</a> <a id="961" href="order-theory.sequences-posets.html#842" class="Bound">P</a><a id="962" class="Symbol">)</a>
+</pre>
+<h3 id="pointwise-comparison-on-sequences-in-partially-ordered-sets">Pointwise comparison on sequences in partially ordered sets</h3>
+<pre class="Agda"><a id="1042" class="Keyword">module</a> <a id="1049" href="order-theory.sequences-posets.html#1049" class="Module">_</a>
+  <a id="1053" class="Symbol">{</a><a id="1054" href="order-theory.sequences-posets.html#1054" class="Bound">l1</a> <a id="1057" href="order-theory.sequences-posets.html#1057" class="Bound">l2</a> <a id="1060" class="Symbol">:</a> <a id="1062" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1067" class="Symbol">}</a> <a id="1069" class="Symbol">(</a><a id="1070" href="order-theory.sequences-posets.html#1070" class="Bound">P</a> <a id="1072" class="Symbol">:</a> <a id="1074" href="order-theory.posets.html#1170" class="Function">Poset</a> <a id="1080" href="order-theory.sequences-posets.html#1054" class="Bound">l1</a> <a id="1083" href="order-theory.sequences-posets.html#1057" class="Bound">l2</a><a id="1085" class="Symbol">)</a>
+  <a id="1089" class="Keyword">where</a>
+
+  <a id="1098" href="order-theory.sequences-posets.html#1098" class="Function">leq-value-prop-sequence-Poset</a> <a id="1128" class="Symbol">:</a>
+    <a id="1134" class="Symbol">(</a><a id="1135" href="order-theory.sequences-posets.html#1135" class="Bound">u</a> <a id="1137" href="order-theory.sequences-posets.html#1137" class="Bound">v</a> <a id="1139" class="Symbol">:</a> <a id="1141" href="order-theory.sequences-posets.html#870" class="Function">sequence-type-Poset</a> <a id="1161" href="order-theory.sequences-posets.html#1070" class="Bound">P</a><a id="1162" class="Symbol">)</a> <a id="1164" class="Symbol">→</a> <a id="1166" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="1168" class="Symbol">→</a> <a id="1170" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1175" href="order-theory.sequences-posets.html#1057" class="Bound">l2</a>
+  <a id="1180" href="order-theory.sequences-posets.html#1098" class="Function">leq-value-prop-sequence-Poset</a> <a id="1210" class="Symbol">=</a>
+    <a id="1216" href="order-theory.sequences-preorders.html#1117" class="Function">leq-value-prop-sequence-Preorder</a> <a id="1249" class="Symbol">(</a><a id="1250" href="order-theory.posets.html#1343" class="Function">preorder-Poset</a> <a id="1265" href="order-theory.sequences-posets.html#1070" class="Bound">P</a><a id="1266" class="Symbol">)</a>
+
+  <a id="1271" href="order-theory.sequences-posets.html#1271" class="Function">leq-value-sequence-Poset</a> <a id="1296" class="Symbol">:</a>
+    <a id="1302" class="Symbol">(</a><a id="1303" href="order-theory.sequences-posets.html#1303" class="Bound">u</a> <a id="1305" href="order-theory.sequences-posets.html#1305" class="Bound">v</a> <a id="1307" class="Symbol">:</a> <a id="1309" href="order-theory.sequences-posets.html#870" class="Function">sequence-type-Poset</a> <a id="1329" href="order-theory.sequences-posets.html#1070" class="Bound">P</a><a id="1330" class="Symbol">)</a> <a id="1332" class="Symbol">→</a> <a id="1334" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="1336" class="Symbol">→</a> <a id="1338" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1341" href="order-theory.sequences-posets.html#1057" class="Bound">l2</a>
+  <a id="1346" href="order-theory.sequences-posets.html#1271" class="Function">leq-value-sequence-Poset</a> <a id="1371" class="Symbol">=</a>
+    <a id="1377" href="order-theory.sequences-preorders.html#1238" class="Function">leq-value-sequence-Preorder</a> <a id="1405" class="Symbol">(</a><a id="1406" href="order-theory.posets.html#1343" class="Function">preorder-Poset</a> <a id="1421" href="order-theory.sequences-posets.html#1070" class="Bound">P</a><a id="1422" class="Symbol">)</a>
+
+  <a id="1427" href="order-theory.sequences-posets.html#1427" class="Function">leq-prop-sequence-Poset</a> <a id="1451" class="Symbol">:</a> <a id="1453" class="Symbol">(</a><a id="1454" href="order-theory.sequences-posets.html#1454" class="Bound">u</a> <a id="1456" href="order-theory.sequences-posets.html#1456" class="Bound">v</a> <a id="1458" class="Symbol">:</a> <a id="1460" href="order-theory.sequences-posets.html#870" class="Function">sequence-type-Poset</a> <a id="1480" href="order-theory.sequences-posets.html#1070" class="Bound">P</a><a id="1481" class="Symbol">)</a> <a id="1483" class="Symbol">→</a> <a id="1485" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1490" href="order-theory.sequences-posets.html#1057" class="Bound">l2</a>
+  <a id="1495" href="order-theory.sequences-posets.html#1427" class="Function">leq-prop-sequence-Poset</a> <a id="1519" class="Symbol">=</a>
+    <a id="1525" href="order-theory.sequences-preorders.html#1358" class="Function">leq-prop-sequence-Preorder</a> <a id="1552" class="Symbol">(</a><a id="1553" href="order-theory.posets.html#1343" class="Function">preorder-Poset</a> <a id="1568" href="order-theory.sequences-posets.html#1070" class="Bound">P</a><a id="1569" class="Symbol">)</a>
+
+  <a id="1574" href="order-theory.sequences-posets.html#1574" class="Function">leq-sequence-Poset</a> <a id="1593" class="Symbol">:</a> <a id="1595" class="Symbol">(</a><a id="1596" href="order-theory.sequences-posets.html#1596" class="Bound">u</a> <a id="1598" href="order-theory.sequences-posets.html#1598" class="Bound">v</a> <a id="1600" class="Symbol">:</a> <a id="1602" href="order-theory.sequences-posets.html#870" class="Function">sequence-type-Poset</a> <a id="1622" href="order-theory.sequences-posets.html#1070" class="Bound">P</a><a id="1623" class="Symbol">)</a> <a id="1625" class="Symbol">→</a> <a id="1627" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1630" href="order-theory.sequences-posets.html#1057" class="Bound">l2</a>
+  <a id="1635" href="order-theory.sequences-posets.html#1574" class="Function">leq-sequence-Poset</a> <a id="1654" class="Symbol">=</a>
+    <a id="1660" href="order-theory.sequences-preorders.html#1471" class="Function">leq-sequence-Preorder</a> <a id="1682" class="Symbol">(</a><a id="1683" href="order-theory.posets.html#1343" class="Function">preorder-Poset</a> <a id="1698" href="order-theory.sequences-posets.html#1070" class="Bound">P</a><a id="1699" class="Symbol">)</a>
+
+  <a id="1704" href="order-theory.sequences-posets.html#1704" class="Function">is-prop-leq-sequence-Poset</a> <a id="1731" class="Symbol">:</a>
+    <a id="1737" class="Symbol">(</a><a id="1738" href="order-theory.sequences-posets.html#1738" class="Bound">u</a> <a id="1740" href="order-theory.sequences-posets.html#1740" class="Bound">v</a> <a id="1742" class="Symbol">:</a> <a id="1744" href="order-theory.sequences-posets.html#870" class="Function">sequence-type-Poset</a> <a id="1764" href="order-theory.sequences-posets.html#1070" class="Bound">P</a><a id="1765" class="Symbol">)</a> <a id="1767" class="Symbol">→</a>
+    <a id="1773" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1781" class="Symbol">(</a><a id="1782" href="order-theory.sequences-posets.html#1574" class="Function">leq-sequence-Poset</a> <a id="1801" href="order-theory.sequences-posets.html#1738" class="Bound">u</a> <a id="1803" href="order-theory.sequences-posets.html#1740" class="Bound">v</a><a id="1804" class="Symbol">)</a>
+  <a id="1808" href="order-theory.sequences-posets.html#1704" class="Function">is-prop-leq-sequence-Poset</a> <a id="1835" class="Symbol">=</a>
+    <a id="1841" href="order-theory.sequences-preorders.html#1567" class="Function">is-prop-leq-sequence-Preorder</a> <a id="1871" class="Symbol">(</a><a id="1872" href="order-theory.posets.html#1343" class="Function">preorder-Poset</a> <a id="1887" href="order-theory.sequences-posets.html#1070" class="Bound">P</a><a id="1888" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-type-of-sequences-in-a-poset-is-a-poset-ordered-by-pointwise-comparison">The type of sequences in a poset is a poset ordered by pointwise comparison</h3>
+<pre class="Agda"><a id="1999" class="Keyword">module</a> <a id="2006" href="order-theory.sequences-posets.html#2006" class="Module">_</a>
+  <a id="2010" class="Symbol">{</a><a id="2011" href="order-theory.sequences-posets.html#2011" class="Bound">l1</a> <a id="2014" href="order-theory.sequences-posets.html#2014" class="Bound">l2</a> <a id="2017" class="Symbol">:</a> <a id="2019" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2024" class="Symbol">}</a> <a id="2026" class="Symbol">(</a><a id="2027" href="order-theory.sequences-posets.html#2027" class="Bound">P</a> <a id="2029" class="Symbol">:</a> <a id="2031" href="order-theory.posets.html#1170" class="Function">Poset</a> <a id="2037" href="order-theory.sequences-posets.html#2011" class="Bound">l1</a> <a id="2040" href="order-theory.sequences-posets.html#2014" class="Bound">l2</a><a id="2042" class="Symbol">)</a>
+  <a id="2046" class="Keyword">where</a>
+
+  <a id="2055" href="order-theory.sequences-posets.html#2055" class="Function">antisymmetric-leq-sequence-Poset</a> <a id="2088" class="Symbol">:</a> <a id="2090" href="foundation.binary-relations.html#6525" class="Function">is-antisymmetric</a> <a id="2107" class="Symbol">(</a><a id="2108" href="order-theory.sequences-posets.html#1574" class="Function">leq-sequence-Poset</a> <a id="2127" href="order-theory.sequences-posets.html#2027" class="Bound">P</a><a id="2128" class="Symbol">)</a>
+  <a id="2132" href="order-theory.sequences-posets.html#2055" class="Function">antisymmetric-leq-sequence-Poset</a> <a id="2165" href="order-theory.sequences-posets.html#2165" class="Bound">u</a> <a id="2167" href="order-theory.sequences-posets.html#2167" class="Bound">v</a> <a id="2169" href="order-theory.sequences-posets.html#2169" class="Bound">I</a> <a id="2171" href="order-theory.sequences-posets.html#2171" class="Bound">J</a> <a id="2173" class="Symbol">=</a>
+    <a id="2179" href="foundation.function-extensionality.html#2346" class="Postulate">eq-htpy</a> <a id="2187" class="Symbol">(λ</a> <a id="2190" href="order-theory.sequences-posets.html#2190" class="Bound">n</a> <a id="2192" class="Symbol">→</a> <a id="2194" href="order-theory.posets.html#3187" class="Function">antisymmetric-leq-Poset</a> <a id="2218" href="order-theory.sequences-posets.html#2027" class="Bound">P</a> <a id="2220" class="Symbol">(</a><a id="2221" href="order-theory.sequences-posets.html#2165" class="Bound">u</a> <a id="2223" href="order-theory.sequences-posets.html#2190" class="Bound">n</a><a id="2224" class="Symbol">)</a> <a id="2226" class="Symbol">(</a><a id="2227" href="order-theory.sequences-posets.html#2167" class="Bound">v</a> <a id="2229" href="order-theory.sequences-posets.html#2190" class="Bound">n</a><a id="2230" class="Symbol">)</a> <a id="2232" class="Symbol">(</a><a id="2233" href="order-theory.sequences-posets.html#2169" class="Bound">I</a> <a id="2235" href="order-theory.sequences-posets.html#2190" class="Bound">n</a><a id="2236" class="Symbol">)</a> <a id="2238" class="Symbol">(</a><a id="2239" href="order-theory.sequences-posets.html#2171" class="Bound">J</a> <a id="2241" href="order-theory.sequences-posets.html#2190" class="Bound">n</a><a id="2242" class="Symbol">))</a>
+
+  <a id="2248" href="order-theory.sequences-posets.html#2248" class="Function">sequence-Poset</a> <a id="2263" class="Symbol">:</a> <a id="2265" href="order-theory.posets.html#1170" class="Function">Poset</a> <a id="2271" href="order-theory.sequences-posets.html#2011" class="Bound">l1</a> <a id="2274" href="order-theory.sequences-posets.html#2014" class="Bound">l2</a>
+  <a id="2279" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2283" href="order-theory.sequences-posets.html#2248" class="Function">sequence-Poset</a> <a id="2298" class="Symbol">=</a> <a id="2300" href="order-theory.sequences-preorders.html#2201" class="Function">sequence-Preorder</a> <a id="2318" class="Symbol">(</a><a id="2319" href="order-theory.posets.html#1343" class="Function">preorder-Poset</a> <a id="2334" href="order-theory.sequences-posets.html#2027" class="Bound">P</a><a id="2335" class="Symbol">)</a>
+  <a id="2339" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2343" href="order-theory.sequences-posets.html#2248" class="Function">sequence-Poset</a> <a id="2358" class="Symbol">=</a> <a id="2360" href="order-theory.sequences-posets.html#2055" class="Function">antisymmetric-leq-sequence-Poset</a>
+
+  <a id="2396" href="order-theory.sequences-posets.html#2396" class="Function">refl-leq-sequence-Poset</a> <a id="2420" class="Symbol">:</a> <a id="2422" href="foundation.binary-relations.html#2457" class="Function">is-reflexive</a> <a id="2435" class="Symbol">(</a><a id="2436" href="order-theory.sequences-posets.html#1574" class="Function">leq-sequence-Poset</a> <a id="2455" href="order-theory.sequences-posets.html#2027" class="Bound">P</a><a id="2456" class="Symbol">)</a>
+  <a id="2460" href="order-theory.sequences-posets.html#2396" class="Function">refl-leq-sequence-Poset</a> <a id="2484" class="Symbol">=</a>
+    <a id="2490" href="order-theory.posets.html#2659" class="Function">refl-leq-Poset</a> <a id="2505" href="order-theory.sequences-posets.html#2248" class="Function">sequence-Poset</a>
+
+  <a id="2523" href="order-theory.sequences-posets.html#2523" class="Function">transitive-leq-sequence-Poset</a> <a id="2553" class="Symbol">:</a> <a id="2555" href="foundation.binary-relations.html#4570" class="Function">is-transitive</a> <a id="2569" class="Symbol">(</a><a id="2570" href="order-theory.sequences-posets.html#1574" class="Function">leq-sequence-Poset</a> <a id="2589" href="order-theory.sequences-posets.html#2027" class="Bound">P</a><a id="2590" class="Symbol">)</a>
+  <a id="2594" href="order-theory.sequences-posets.html#2523" class="Function">transitive-leq-sequence-Poset</a> <a id="2624" class="Symbol">=</a>
+    <a id="2630" href="order-theory.posets.html#2754" class="Function">transitive-leq-Poset</a> <a id="2651" href="order-theory.sequences-posets.html#2248" class="Function">sequence-Poset</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonzero integers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="nonzero-integers">Nonzero integers</h1>
+<pre class="Agda"><a id="29" class="Keyword">module</a> <a id="36" href="elementary-number-theory.nonzero-integers.html" class="Module">elementary-number-theory.nonzero-integers</a> <a id="78" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="134" class="Keyword">open</a> <a id="139" class="Keyword">import</a> <a id="146" href="elementary-number-theory.integers.html" class="Module">elementary-number-theory.integers</a>
+<a id="180" class="Keyword">open</a> <a id="185" class="Keyword">import</a> <a id="192" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="234" class="Keyword">open</a> <a id="239" class="Keyword">import</a> <a id="246" href="foundation.coproduct-types.html" class="Module">foundation.coproduct-types</a>
+<a id="273" class="Keyword">open</a> <a id="278" class="Keyword">import</a> <a id="285" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="317" class="Keyword">open</a> <a id="322" class="Keyword">import</a> <a id="329" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="372" class="Keyword">open</a> <a id="377" class="Keyword">import</a> <a id="384" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="410" class="Keyword">open</a> <a id="415" class="Keyword">import</a> <a id="422" href="foundation.negation.html" class="Module">foundation.negation</a>
+<a id="442" class="Keyword">open</a> <a id="447" class="Keyword">import</a> <a id="454" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="478" class="Keyword">open</a> <a id="483" class="Keyword">import</a> <a id="490" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="510" class="Keyword">open</a> <a id="515" class="Keyword">import</a> <a id="522" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>An <a href="elementary-number-theory.integers.html">integer</a> <code>k</code> is said to be <strong>nonzero</strong>
+if the <a href="foundation.propositions.html">proposition</a></p>
+<pre><code class="language-text">  k ≠ 0
+</code></pre>
+<p>holds.</p>
+<h2 id="definition">Definition</h2>
+<h3 id="the-predicate-of-being-a-nonzero-integer">The predicate of being a nonzero integer</h3>
+<pre class="Agda"><a id="is-nonzero-prop-ℤ"></a><a id="804" href="elementary-number-theory.nonzero-integers.html#804" class="Function">is-nonzero-prop-ℤ</a> <a id="822" class="Symbol">:</a> <a id="824" href="elementary-number-theory.integers.html#1180" class="Function">ℤ</a> <a id="826" class="Symbol">→</a> <a id="828" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="833" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="839" href="elementary-number-theory.nonzero-integers.html#804" class="Function">is-nonzero-prop-ℤ</a> <a id="857" href="elementary-number-theory.nonzero-integers.html#857" class="Bound">k</a> <a id="859" class="Symbol">=</a> <a id="861" href="foundation.negation.html#952" class="Function">neg-type-Prop</a> <a id="875" class="Symbol">(</a><a id="876" href="elementary-number-theory.nonzero-integers.html#857" class="Bound">k</a> <a id="878" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="880" href="elementary-number-theory.integers.html#1496" class="Function">zero-ℤ</a><a id="886" class="Symbol">)</a>
+
+<a id="is-nonzero-ℤ"></a><a id="889" href="elementary-number-theory.nonzero-integers.html#889" class="Function">is-nonzero-ℤ</a> <a id="902" class="Symbol">:</a> <a id="904" href="elementary-number-theory.integers.html#1180" class="Function">ℤ</a> <a id="906" class="Symbol">→</a> <a id="908" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="911" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="917" href="elementary-number-theory.nonzero-integers.html#889" class="Function">is-nonzero-ℤ</a> <a id="930" href="elementary-number-theory.nonzero-integers.html#930" class="Bound">k</a> <a id="932" class="Symbol">=</a> <a id="934" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="944" class="Symbol">(</a><a id="945" href="elementary-number-theory.nonzero-integers.html#804" class="Function">is-nonzero-prop-ℤ</a> <a id="963" href="elementary-number-theory.nonzero-integers.html#930" class="Bound">k</a><a id="964" class="Symbol">)</a>
+
+<a id="is-prop-is-nonzero-ℤ"></a><a id="967" href="elementary-number-theory.nonzero-integers.html#967" class="Function">is-prop-is-nonzero-ℤ</a> <a id="988" class="Symbol">:</a> <a id="990" class="Symbol">(</a><a id="991" href="elementary-number-theory.nonzero-integers.html#991" class="Bound">k</a> <a id="993" class="Symbol">:</a> <a id="995" href="elementary-number-theory.integers.html#1180" class="Function">ℤ</a><a id="996" class="Symbol">)</a> <a id="998" class="Symbol">→</a> <a id="1000" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1008" class="Symbol">(</a><a id="1009" href="elementary-number-theory.nonzero-integers.html#889" class="Function">is-nonzero-ℤ</a> <a id="1022" href="elementary-number-theory.nonzero-integers.html#991" class="Bound">k</a><a id="1023" class="Symbol">)</a>
+<a id="1025" href="elementary-number-theory.nonzero-integers.html#967" class="Function">is-prop-is-nonzero-ℤ</a> <a id="1046" href="elementary-number-theory.nonzero-integers.html#1046" class="Bound">k</a> <a id="1048" class="Symbol">=</a> <a id="1050" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="1068" class="Symbol">(</a><a id="1069" href="elementary-number-theory.nonzero-integers.html#804" class="Function">is-nonzero-prop-ℤ</a> <a id="1087" href="elementary-number-theory.nonzero-integers.html#1046" class="Bound">k</a><a id="1088" class="Symbol">)</a>
+</pre>
+<h3 id="the-nonzero-integers">The nonzero integers</h3>
+<pre class="Agda"><a id="nonzero-ℤ"></a><a id="1129" href="elementary-number-theory.nonzero-integers.html#1129" class="Function">nonzero-ℤ</a> <a id="1139" class="Symbol">:</a> <a id="1141" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1144" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="1150" href="elementary-number-theory.nonzero-integers.html#1129" class="Function">nonzero-ℤ</a> <a id="1160" class="Symbol">=</a> <a id="1162" href="foundation-core.subtypes.html#1831" class="Function">type-subtype</a> <a id="1175" href="elementary-number-theory.nonzero-integers.html#804" class="Function">is-nonzero-prop-ℤ</a>
+
+<a id="1194" class="Keyword">module</a> <a id="1201" href="elementary-number-theory.nonzero-integers.html#1201" class="Module">_</a>
+  <a id="1205" class="Symbol">(</a><a id="1206" href="elementary-number-theory.nonzero-integers.html#1206" class="Bound">k</a> <a id="1208" class="Symbol">:</a> <a id="1210" href="elementary-number-theory.nonzero-integers.html#1129" class="Function">nonzero-ℤ</a><a id="1219" class="Symbol">)</a>
+  <a id="1223" class="Keyword">where</a>
+
+  <a id="1232" href="elementary-number-theory.nonzero-integers.html#1232" class="Function">int-nonzero-ℤ</a> <a id="1246" class="Symbol">:</a> <a id="1248" href="elementary-number-theory.integers.html#1180" class="Function">ℤ</a>
+  <a id="1252" href="elementary-number-theory.nonzero-integers.html#1232" class="Function">int-nonzero-ℤ</a> <a id="1266" class="Symbol">=</a> <a id="1268" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1272" href="elementary-number-theory.nonzero-integers.html#1206" class="Bound">k</a>
+
+  <a id="1277" href="elementary-number-theory.nonzero-integers.html#1277" class="Function">is-nonzero-nonzero-ℤ</a> <a id="1298" class="Symbol">:</a> <a id="1300" href="elementary-number-theory.nonzero-integers.html#889" class="Function">is-nonzero-ℤ</a> <a id="1313" href="elementary-number-theory.nonzero-integers.html#1232" class="Function">int-nonzero-ℤ</a>
+  <a id="1329" href="elementary-number-theory.nonzero-integers.html#1277" class="Function">is-nonzero-nonzero-ℤ</a> <a id="1350" class="Symbol">=</a> <a id="1352" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1356" href="elementary-number-theory.nonzero-integers.html#1206" class="Bound">k</a>
+</pre>
+<h3 id="the-nonzero-integer-1">The nonzero integer <code>1</code></h3>
+<pre class="Agda"><a id="is-nonzero-one-ℤ"></a><a id="1400" href="elementary-number-theory.nonzero-integers.html#1400" class="Function">is-nonzero-one-ℤ</a> <a id="1417" class="Symbol">:</a> <a id="1419" href="elementary-number-theory.nonzero-integers.html#889" class="Function">is-nonzero-ℤ</a> <a id="1432" href="elementary-number-theory.integers.html#1779" class="Function">one-ℤ</a>
+<a id="1438" href="elementary-number-theory.nonzero-integers.html#1400" class="Function">is-nonzero-one-ℤ</a> <a id="1455" class="Symbol">()</a>
+
+<a id="one-nonzero-ℤ"></a><a id="1459" href="elementary-number-theory.nonzero-integers.html#1459" class="Function">one-nonzero-ℤ</a> <a id="1473" class="Symbol">:</a> <a id="1475" href="elementary-number-theory.nonzero-integers.html#1129" class="Function">nonzero-ℤ</a>
+<a id="1485" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1489" href="elementary-number-theory.nonzero-integers.html#1459" class="Function">one-nonzero-ℤ</a> <a id="1503" class="Symbol">=</a> <a id="1505" href="elementary-number-theory.integers.html#1779" class="Function">one-ℤ</a>
+<a id="1511" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1515" href="elementary-number-theory.nonzero-integers.html#1459" class="Function">one-nonzero-ℤ</a> <a id="1529" class="Symbol">=</a> <a id="1531" href="elementary-number-theory.nonzero-integers.html#1400" class="Function">is-nonzero-one-ℤ</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-integer-image-of-a-nonzero-natural-number-is-nonzero">The integer image of a nonzero natural number is nonzero</h3>
+<pre class="Agda"><a id="is-nonzero-int-ℕ"></a><a id="1638" href="elementary-number-theory.nonzero-integers.html#1638" class="Function">is-nonzero-int-ℕ</a> <a id="1655" class="Symbol">:</a> <a id="1657" class="Symbol">(</a><a id="1658" href="elementary-number-theory.nonzero-integers.html#1658" class="Bound">n</a> <a id="1660" class="Symbol">:</a> <a id="1662" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="1663" class="Symbol">)</a> <a id="1665" class="Symbol">→</a> <a id="1667" href="elementary-number-theory.natural-numbers.html#1482" class="Function">is-nonzero-ℕ</a> <a id="1680" href="elementary-number-theory.nonzero-integers.html#1658" class="Bound">n</a> <a id="1682" class="Symbol">→</a> <a id="1684" href="elementary-number-theory.nonzero-integers.html#889" class="Function">is-nonzero-ℤ</a> <a id="1697" class="Symbol">(</a><a id="1698" href="elementary-number-theory.integers.html#1914" class="Function">int-ℕ</a> <a id="1704" href="elementary-number-theory.nonzero-integers.html#1658" class="Bound">n</a><a id="1705" class="Symbol">)</a>
+<a id="1707" href="elementary-number-theory.nonzero-integers.html#1638" class="Function">is-nonzero-int-ℕ</a> <a id="1724" href="elementary-number-theory.natural-numbers.html#846" class="InductiveConstructor">zero-ℕ</a> <a id="1731" href="elementary-number-theory.nonzero-integers.html#1731" class="Bound">H</a> <a id="1733" href="elementary-number-theory.nonzero-integers.html#1733" class="Bound">p</a> <a id="1735" class="Symbol">=</a> <a id="1737" href="elementary-number-theory.nonzero-integers.html#1731" class="Bound">H</a> <a id="1739" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+</pre>
+<h3 id="the-negative-of-a-nonzero-integer-is-nonzero">The negative of a nonzero integer is nonzero</h3>
+<pre class="Agda"><a id="is-nonzero-neg-nonzero-ℤ"></a><a id="1807" href="elementary-number-theory.nonzero-integers.html#1807" class="Function">is-nonzero-neg-nonzero-ℤ</a> <a id="1832" class="Symbol">:</a> <a id="1834" class="Symbol">(</a><a id="1835" href="elementary-number-theory.nonzero-integers.html#1835" class="Bound">x</a> <a id="1837" class="Symbol">:</a> <a id="1839" href="elementary-number-theory.integers.html#1180" class="Function">ℤ</a><a id="1840" class="Symbol">)</a> <a id="1842" class="Symbol">→</a> <a id="1844" href="elementary-number-theory.nonzero-integers.html#889" class="Function">is-nonzero-ℤ</a> <a id="1857" href="elementary-number-theory.nonzero-integers.html#1835" class="Bound">x</a> <a id="1859" class="Symbol">→</a> <a id="1861" href="elementary-number-theory.nonzero-integers.html#889" class="Function">is-nonzero-ℤ</a> <a id="1874" class="Symbol">(</a><a id="1875" href="elementary-number-theory.integers.html#3144" class="Function">neg-ℤ</a> <a id="1881" href="elementary-number-theory.nonzero-integers.html#1835" class="Bound">x</a><a id="1882" class="Symbol">)</a>
+<a id="1884" href="elementary-number-theory.nonzero-integers.html#1807" class="Function">is-nonzero-neg-nonzero-ℤ</a> <a id="1909" href="elementary-number-theory.nonzero-integers.html#1909" class="Bound">x</a> <a id="1911" href="elementary-number-theory.nonzero-integers.html#1911" class="Bound">H</a> <a id="1913" href="elementary-number-theory.nonzero-integers.html#1913" class="Bound">K</a> <a id="1915" class="Symbol">=</a> <a id="1917" href="elementary-number-theory.nonzero-integers.html#1911" class="Bound">H</a> <a id="1919" class="Symbol">(</a><a id="1920" href="elementary-number-theory.integers.html#6799" class="Function">is-zero-is-zero-neg-ℤ</a> <a id="1942" href="elementary-number-theory.nonzero-integers.html#1909" class="Bound">x</a> <a id="1944" href="elementary-number-theory.nonzero-integers.html#1913" class="Bound">K</a><a id="1945" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central elements of semirings</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="central-elements-of-semirings">Central elements of semirings</h1>
+<pre class="Agda"><a id="42" class="Keyword">module</a> <a id="49" href="group-theory.central-elements-semigroups.html" class="Module">group-theory.central-elements-semigroups</a> <a id="90" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="146" class="Keyword">open</a> <a id="151" class="Keyword">import</a> <a id="158" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="205" class="Keyword">open</a> <a id="210" class="Keyword">import</a> <a id="217" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="260" class="Keyword">open</a> <a id="265" class="Keyword">import</a> <a id="272" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="298" class="Keyword">open</a> <a id="303" class="Keyword">import</a> <a id="310" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="334" class="Keyword">open</a> <a id="339" class="Keyword">import</a> <a id="346" href="foundation.sets.html" class="Module">foundation.sets</a>
+<a id="362" class="Keyword">open</a> <a id="367" class="Keyword">import</a> <a id="374" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="402" class="Keyword">open</a> <a id="407" class="Keyword">import</a> <a id="414" href="group-theory.semigroups.html" class="Module">group-theory.semigroups</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>An element <code>x</code> of a semigroup <code>G</code> is said to be central if <code>xy ＝ yx</code> for every
+<code>y : G</code>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="576" class="Keyword">module</a> <a id="583" href="group-theory.central-elements-semigroups.html#583" class="Module">_</a>
+  <a id="587" class="Symbol">{</a><a id="588" href="group-theory.central-elements-semigroups.html#588" class="Bound">l</a> <a id="590" class="Symbol">:</a> <a id="592" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="597" class="Symbol">}</a> <a id="599" class="Symbol">(</a><a id="600" href="group-theory.central-elements-semigroups.html#600" class="Bound">G</a> <a id="602" class="Symbol">:</a> <a id="604" href="group-theory.semigroups.html#878" class="Function">Semigroup</a> <a id="614" href="group-theory.central-elements-semigroups.html#588" class="Bound">l</a><a id="615" class="Symbol">)</a>
+  <a id="619" class="Keyword">where</a>
+
+  <a id="628" href="group-theory.central-elements-semigroups.html#628" class="Function">is-central-element-prop-Semigroup</a> <a id="662" class="Symbol">:</a> <a id="664" href="group-theory.semigroups.html#1068" class="Function">type-Semigroup</a> <a id="679" href="group-theory.central-elements-semigroups.html#600" class="Bound">G</a> <a id="681" class="Symbol">→</a> <a id="683" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="688" href="group-theory.central-elements-semigroups.html#588" class="Bound">l</a>
+  <a id="692" href="group-theory.central-elements-semigroups.html#628" class="Function">is-central-element-prop-Semigroup</a> <a id="726" href="group-theory.central-elements-semigroups.html#726" class="Bound">x</a> <a id="728" class="Symbol">=</a>
+    <a id="734" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a>
+      <a id="747" class="Symbol">(</a> <a id="749" href="group-theory.semigroups.html#1068" class="Function">type-Semigroup</a> <a id="764" href="group-theory.central-elements-semigroups.html#600" class="Bound">G</a><a id="765" class="Symbol">)</a>
+      <a id="773" class="Symbol">(</a> <a id="775" class="Symbol">λ</a> <a id="777" href="group-theory.central-elements-semigroups.html#777" class="Bound">y</a> <a id="779" class="Symbol">→</a>
+        <a id="789" href="foundation-core.sets.html#1102" class="Function">Id-Prop</a>
+          <a id="807" class="Symbol">(</a> <a id="809" href="group-theory.semigroups.html#1019" class="Function">set-Semigroup</a> <a id="823" href="group-theory.central-elements-semigroups.html#600" class="Bound">G</a><a id="824" class="Symbol">)</a>
+          <a id="836" class="Symbol">(</a> <a id="838" href="group-theory.semigroups.html#1350" class="Function">mul-Semigroup</a> <a id="852" href="group-theory.central-elements-semigroups.html#600" class="Bound">G</a> <a id="854" href="group-theory.central-elements-semigroups.html#726" class="Bound">x</a> <a id="856" href="group-theory.central-elements-semigroups.html#777" class="Bound">y</a><a id="857" class="Symbol">)</a>
+          <a id="869" class="Symbol">(</a> <a id="871" href="group-theory.semigroups.html#1350" class="Function">mul-Semigroup</a> <a id="885" href="group-theory.central-elements-semigroups.html#600" class="Bound">G</a> <a id="887" href="group-theory.central-elements-semigroups.html#777" class="Bound">y</a> <a id="889" href="group-theory.central-elements-semigroups.html#726" class="Bound">x</a><a id="890" class="Symbol">))</a>
+
+  <a id="896" href="group-theory.central-elements-semigroups.html#896" class="Function">is-central-element-Semigroup</a> <a id="925" class="Symbol">:</a> <a id="927" href="group-theory.semigroups.html#1068" class="Function">type-Semigroup</a> <a id="942" href="group-theory.central-elements-semigroups.html#600" class="Bound">G</a> <a id="944" class="Symbol">→</a> <a id="946" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="949" href="group-theory.central-elements-semigroups.html#588" class="Bound">l</a>
+  <a id="953" href="group-theory.central-elements-semigroups.html#896" class="Function">is-central-element-Semigroup</a> <a id="982" href="group-theory.central-elements-semigroups.html#982" class="Bound">x</a> <a id="984" class="Symbol">=</a>
+    <a id="990" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1000" class="Symbol">(</a><a id="1001" href="group-theory.central-elements-semigroups.html#628" class="Function">is-central-element-prop-Semigroup</a> <a id="1035" href="group-theory.central-elements-semigroups.html#982" class="Bound">x</a><a id="1036" class="Symbol">)</a>
+
+  <a id="1041" href="group-theory.central-elements-semigroups.html#1041" class="Function">is-prop-is-central-element-Semigroup</a> <a id="1078" class="Symbol">:</a>
+    <a id="1084" class="Symbol">(</a><a id="1085" href="group-theory.central-elements-semigroups.html#1085" class="Bound">x</a> <a id="1087" class="Symbol">:</a> <a id="1089" href="group-theory.semigroups.html#1068" class="Function">type-Semigroup</a> <a id="1104" href="group-theory.central-elements-semigroups.html#600" class="Bound">G</a><a id="1105" class="Symbol">)</a> <a id="1107" class="Symbol">→</a> <a id="1109" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1117" class="Symbol">(</a><a id="1118" href="group-theory.central-elements-semigroups.html#896" class="Function">is-central-element-Semigroup</a> <a id="1147" href="group-theory.central-elements-semigroups.html#1085" class="Bound">x</a><a id="1148" class="Symbol">)</a>
+  <a id="1152" href="group-theory.central-elements-semigroups.html#1041" class="Function">is-prop-is-central-element-Semigroup</a> <a id="1189" href="group-theory.central-elements-semigroups.html#1189" class="Bound">x</a> <a id="1191" class="Symbol">=</a>
+    <a id="1197" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="1215" class="Symbol">(</a><a id="1216" href="group-theory.central-elements-semigroups.html#628" class="Function">is-central-element-prop-Semigroup</a> <a id="1250" href="group-theory.central-elements-semigroups.html#1189" class="Bound">x</a><a id="1251" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-product-of-two-central-elements-is-central">The product of two central elements is central</h3>
+<pre class="Agda"><a id="1333" class="Keyword">module</a> <a id="1340" href="group-theory.central-elements-semigroups.html#1340" class="Module">_</a>
+  <a id="1344" class="Symbol">{</a><a id="1345" href="group-theory.central-elements-semigroups.html#1345" class="Bound">l</a> <a id="1347" class="Symbol">:</a> <a id="1349" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1354" class="Symbol">}</a> <a id="1356" class="Symbol">(</a><a id="1357" href="group-theory.central-elements-semigroups.html#1357" class="Bound">G</a> <a id="1359" class="Symbol">:</a> <a id="1361" href="group-theory.semigroups.html#878" class="Function">Semigroup</a> <a id="1371" href="group-theory.central-elements-semigroups.html#1345" class="Bound">l</a><a id="1372" class="Symbol">)</a>
+  <a id="1376" class="Keyword">where</a>
+
+  <a id="1385" class="Keyword">abstract</a>
+    <a id="1398" href="group-theory.central-elements-semigroups.html#1398" class="Function">is-central-element-mul-Semigroup</a> <a id="1431" class="Symbol">:</a>
+      <a id="1439" class="Symbol">(</a><a id="1440" href="group-theory.central-elements-semigroups.html#1440" class="Bound">x</a> <a id="1442" href="group-theory.central-elements-semigroups.html#1442" class="Bound">y</a> <a id="1444" class="Symbol">:</a> <a id="1446" href="group-theory.semigroups.html#1068" class="Function">type-Semigroup</a> <a id="1461" href="group-theory.central-elements-semigroups.html#1357" class="Bound">G</a><a id="1462" class="Symbol">)</a> <a id="1464" class="Symbol">→</a>
+      <a id="1472" href="group-theory.central-elements-semigroups.html#896" class="Function">is-central-element-Semigroup</a> <a id="1501" href="group-theory.central-elements-semigroups.html#1357" class="Bound">G</a> <a id="1503" href="group-theory.central-elements-semigroups.html#1440" class="Bound">x</a> <a id="1505" class="Symbol">→</a> <a id="1507" href="group-theory.central-elements-semigroups.html#896" class="Function">is-central-element-Semigroup</a> <a id="1536" href="group-theory.central-elements-semigroups.html#1357" class="Bound">G</a> <a id="1538" href="group-theory.central-elements-semigroups.html#1442" class="Bound">y</a> <a id="1540" class="Symbol">→</a>
+      <a id="1548" href="group-theory.central-elements-semigroups.html#896" class="Function">is-central-element-Semigroup</a> <a id="1577" href="group-theory.central-elements-semigroups.html#1357" class="Bound">G</a> <a id="1579" class="Symbol">(</a><a id="1580" href="group-theory.semigroups.html#1350" class="Function">mul-Semigroup</a> <a id="1594" href="group-theory.central-elements-semigroups.html#1357" class="Bound">G</a> <a id="1596" href="group-theory.central-elements-semigroups.html#1440" class="Bound">x</a> <a id="1598" href="group-theory.central-elements-semigroups.html#1442" class="Bound">y</a><a id="1599" class="Symbol">)</a>
+    <a id="1605" href="group-theory.central-elements-semigroups.html#1398" class="Function">is-central-element-mul-Semigroup</a> <a id="1638" href="group-theory.central-elements-semigroups.html#1638" class="Bound">x</a> <a id="1640" href="group-theory.central-elements-semigroups.html#1640" class="Bound">y</a> <a id="1642" href="group-theory.central-elements-semigroups.html#1642" class="Bound">H</a> <a id="1644" href="group-theory.central-elements-semigroups.html#1644" class="Bound">K</a> <a id="1646" href="group-theory.central-elements-semigroups.html#1646" class="Bound">z</a> <a id="1648" class="Symbol">=</a>
+      <a id="1656" class="Symbol">(</a> <a id="1658" href="group-theory.semigroups.html#1752" class="Function">associative-mul-Semigroup</a> <a id="1684" href="group-theory.central-elements-semigroups.html#1357" class="Bound">G</a> <a id="1686" href="group-theory.central-elements-semigroups.html#1638" class="Bound">x</a> <a id="1688" href="group-theory.central-elements-semigroups.html#1640" class="Bound">y</a> <a id="1690" href="group-theory.central-elements-semigroups.html#1646" class="Bound">z</a><a id="1691" class="Symbol">)</a> <a id="1693" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+      <a id="1701" class="Symbol">(</a> <a id="1703" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="1706" class="Symbol">(</a><a id="1707" href="group-theory.semigroups.html#1350" class="Function">mul-Semigroup</a> <a id="1721" href="group-theory.central-elements-semigroups.html#1357" class="Bound">G</a> <a id="1723" href="group-theory.central-elements-semigroups.html#1638" class="Bound">x</a><a id="1724" class="Symbol">)</a> <a id="1726" class="Symbol">(</a><a id="1727" href="group-theory.central-elements-semigroups.html#1644" class="Bound">K</a> <a id="1729" href="group-theory.central-elements-semigroups.html#1646" class="Bound">z</a><a id="1730" class="Symbol">))</a> <a id="1733" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+      <a id="1741" class="Symbol">(</a> <a id="1743" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="1747" class="Symbol">(</a><a id="1748" href="group-theory.semigroups.html#1752" class="Function">associative-mul-Semigroup</a> <a id="1774" href="group-theory.central-elements-semigroups.html#1357" class="Bound">G</a> <a id="1776" href="group-theory.central-elements-semigroups.html#1638" class="Bound">x</a> <a id="1778" href="group-theory.central-elements-semigroups.html#1646" class="Bound">z</a> <a id="1780" href="group-theory.central-elements-semigroups.html#1640" class="Bound">y</a><a id="1781" class="Symbol">))</a> <a id="1784" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+      <a id="1792" class="Symbol">(</a> <a id="1794" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="1797" class="Symbol">(</a><a id="1798" href="group-theory.semigroups.html#1470" class="Function">mul-Semigroup&#39;</a> <a id="1813" href="group-theory.central-elements-semigroups.html#1357" class="Bound">G</a> <a id="1815" href="group-theory.central-elements-semigroups.html#1640" class="Bound">y</a><a id="1816" class="Symbol">)</a> <a id="1818" class="Symbol">(</a><a id="1819" href="group-theory.central-elements-semigroups.html#1642" class="Bound">H</a> <a id="1821" href="group-theory.central-elements-semigroups.html#1646" class="Bound">z</a><a id="1822" class="Symbol">))</a> <a id="1825" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+      <a id="1833" class="Symbol">(</a> <a id="1835" href="group-theory.semigroups.html#1752" class="Function">associative-mul-Semigroup</a> <a id="1861" href="group-theory.central-elements-semigroups.html#1357" class="Bound">G</a> <a id="1863" href="group-theory.central-elements-semigroups.html#1646" class="Bound">z</a> <a id="1865" href="group-theory.central-elements-semigroups.html#1638" class="Bound">x</a> <a id="1867" href="group-theory.central-elements-semigroups.html#1640" class="Bound">y</a><a id="1868" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

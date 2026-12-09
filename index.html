@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gelfond–Schneider の定理の構成的形式化</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="gelfondschneider-の定理の構成的形式化">Gelfond–Schneider の定理の構成的形式化</h1>
+<p>Gelfond–Schneider の定理を，Agda と <a href="https://unimath.github.io/agda-unimath/">agda-unimath</a> を使って構成的に形式化したものである．
+基礎の体系はホモトピー型理論（HoTT，univalent foundations）で，排中律も選択公理も仮定していない．</p>
+<ul>
+<li><a href="outline.html">証明のアウトライン</a>：数学としての証明の流れと，各段階を形式化したモジュール．</li>
+<li><a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>：<a href="GelfondSchneider.Theorem.html#gelfond-schneider"><code>gelfond-schneider</code></a></li>
+<li><a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>：<a href="GelfondSchneider.StrongTheorem.html#gelfond-schneider-strong"><code>gelfond-schneider-strong</code></a></li>
+<li><a href="structure.html">全体の構造</a>：定義の設計，モジュールの構成，証明の詳しい流れ．</li>
+<li><a href="GelfondSchneider.html">全モジュールの索引</a></li>
+</ul>
+<h2 id="1-何を証明するか">1. 何を証明するか</h2>
+<blockquote>
+<p>$E$ を複素指数函数とし，$\lambda, \beta \in \mathbb{C}$ とする．
+$\lambda \ne 0$，$E(\lambda)$ と $\beta$ が代数的数で，$\beta$ が有理数でないなら，$E(\beta\lambda)$ は超越数である．</p>
+</blockquote>
+<p>$\alpha = E(\lambda)$ とおけば $\alpha^\beta = E(\beta\lambda)$ なので，これは「$\alpha \ne 0, 1$ と $\beta \notin \mathbb{Q}$ が代数的なら $\alpha^\beta$ は超越数」の言い換えである．
+対数 $\lambda$ を与える形で述べるので，複素対数の分枝を選ぶ必要がない．</p>
+<p>構成的な数学では，「$0$ でない」と「$0$ から離れている」，「超越的」の否定形と肯定形が区別される．
+そこで，強さの異なる二つの形を証明している．</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>仮定</th>
+<th>結論</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="GelfondSchneider.Theorem.html"><code>gelfond-schneider</code></a></td>
+<td>$\neg(\lambda = 0)$，$E(\lambda)$ と $\beta$ は代数的，$\neg(\beta \in \mathbb{Q})$</td>
+<td>$f \in \mathbb{Z}[x]$ について $f(E(\beta\lambda)) = 0 \Rightarrow f = 0$</td>
+</tr>
+<tr>
+<td><a href="GelfondSchneider.StrongTheorem.html"><code>gelfond-schneider-strong</code></a></td>
+<td>$\lambda \mathrel{\#} 0$，$E(\lambda)$ と $\beta$ は代数的，すべての $q \in \mathbb{Q}$ で $\beta \mathrel{\#} q$</td>
+<td>$f \in \mathbb{Z}[x]$ について $f \ne 0 \Rightarrow f(E(\beta\lambda)) \mathrel{\#} 0$</td>
+</tr>
+</tbody>
+</table>
+<p>ここで $\#$ はアパートネス（離れていること）で，複素数では「実部か虚部が正の距離だけ離れている」ことである．
+肯定形の結論は $\lvert f(E(\beta\lambda))\rvert &gt; 0$ を意味し，$f(E(\beta\lambda))$ が $0$ でないことを有限の精度の計算で確かめられる．
+否定形の結論から肯定形の結論を導くには Markov の原理が要るので，肯定形は否定形の系としては得られない．
+肯定形では $\lvert f(E(\beta\lambda))\rvert$ を下から抑える量的な議論をしている（<a href="outline.html">アウトライン</a> の §3）．</p>
+<p>Agda での主張は次のとおり（<code>λ'</code> が $\lambda$）．</p>
+<pre><code class="language-agda">gelfond-schneider :
+  (E : ℂ lzero → ℂ lzero) → is-exponential-function-ℂ E →
+  (λ' β : ℂ lzero) →
+  ¬ (λ' ＝ zero-ℂ) →
+  is-algebraic-ℂ (E λ') →
+  is-algebraic-ℂ β →
+  ¬ (is-rational-ℂ β) →
+  is-transcendental-ℂ (E (mul-ℂ β λ'))
+
+gelfond-schneider-strong :
+  (E : ℂ lzero → ℂ lzero) → is-exponential-function-ℂ E →
+  (λ' β : ℂ lzero) →
+  is-nonzero-ℂ λ' →
+  is-algebraic-ℂ (E λ') →
+  is-algebraic-ℂ β →
+  ((q : ℚ) → type-Prop (apart-prop-ℂ β (complex-ℝ (real-ℚ q)))) →
+  is-strongly-transcendental-ℂ (E (mul-ℂ β λ'))
+</code></pre>
+<p>主張を読むのに必要な定義は次の三つのモジュールにある．</p>
+<ul>
+<li><a href="GelfondSchneider.Polynomials.Multivariate.html"><code>Polynomials.Multivariate</code></a>：整数係数の多変数多項式 $\mathbb{Z}[x_1, \ldots, x_n]$ と，可換環の点での値．</li>
+<li>
+<p><a href="GelfondSchneider.Transcendence.Definitions.html"><code>Transcendence.Definitions</code></a>：代数的数（$\exists f.\ f \ne 0 \wedge f(z) = 0$），
+  超越数（$\forall f.\ f(z) = 0 \to f = 0$），肯定形の超越数（$\forall f.\ f \ne 0 \to f(z) \mathrel{\#} 0$），有理数であること．
+  一般の Heyting field の上で定義し，$\mathbb{C}$ はその特殊な場合とする．</p>
+</li>
+<li>
+<p><a href="GelfondSchneider.Analysis.Exponential.Definitions.html"><code>Analysis.Exponential.Definitions</code></a>：複素指数函数．
+  agda-unimath には複素指数函数がまだないので，「$E(z)$ は部分和 $\sum_{k&lt;n} z^k/k!$ の極限」という性質 <a href="GelfondSchneider.Analysis.Exponential.Definitions.html#is-exponential-function-ℂ"><code>is-exponential-function-ℂ</code></a> で指定する．
+  この性質をもつ函数がただ一つ存在することも証明してある（§3）．</p>
+</li>
+</ul>
+<h2 id="2-基礎の体系">2. 基礎の体系</h2>
+<p>ホモトピー型理論（HoTT，univalent foundations）の上の構成的数学として形式化している．排中律と選択公理は仮定しない．
+数の体系は agda-unimath のものを使う．</p>
+<ul>
+<li>
+<p><strong>実数</strong> $\mathbb{R}$ は，HoTT Book（<em>Homotopy Type Theory: Univalent Foundations of Mathematics</em>，2013）§11.2 の Dedekind 実数である
+  （<a href="real-numbers.dedekind-real-numbers.html"><code>real-numbers.dedekind-real-numbers</code></a>）．
+  実数は有理数の下切断 $L$ と上切断 $U$ の組で，$L$ と $U$ はそれぞれ空でなく開いていて（rounded），互いに素で，
+  位置づけられている（$q &lt; r$ なら $q \in L$ か $r \in U$）．
+  肯定形の主定理では，この位置づけを使って $\lvert f(\gamma)\rvert &gt; 0$ を取り出している．</p>
+</li>
+<li>
+<p><strong>複素数</strong> $\mathbb{C}$ は実数の組 $\mathbb{R} \times \mathbb{R}$ である
+  （<a href="complex-numbers.complex-numbers.html"><code>complex-numbers.complex-numbers</code></a>）．
+  実数の型は宇宙レベルを引数にとるので，最小の宇宙のもの（<code>ℂ lzero</code>）を使う．</p>
+</li>
+<li>
+<p>$\mathbb{C}$ は <strong>Heyting field</strong>（<a href="complex-numbers.field-of-complex-numbers.html"><code>heyting-field-ℂ</code></a>）である．
+  $0$ から離れた元は可逆で，可逆でない元は $0$ である．代数的数・超越数は一般の Heyting field の上で定義している．</p>
+</li>
+<li>
+<p><strong>整数係数の多項式</strong>は，agda-unimath の可換環上の一変数多項式環を繰り返して $\mathbb{Z}[x_1, \ldots, x_n]$ とし，
+  点での値は $n$ についての帰納法で定義している（<a href="GelfondSchneider.Polynomials.Multivariate.html"><code>Polynomials.Multivariate</code></a>）．</p>
+</li>
+</ul>
+<h2 id="3-主張が意図どおりであること">3. 主張が意図どおりであること</h2>
+<p>証明が正しくても，主張に使った定義が意図とずれていれば意味がない．
+そこで，主張に使う定義が意図どおりであることを，独立に書いた定義との同値性などの定理として確かめている．</p>
+<ul>
+<li><a href="GelfondSchneider.Transcendence.Complex.html"><code>Transcendence.Complex</code></a></li>
+<li><a href="GelfondSchneider.Transcendence.Complex.html#is-transcendental-iff-naive-ℂ"><code>is-transcendental-iff-naive-ℂ</code></a>：超越数の定義は，多項式を係数の有限列 $c_0, \ldots, c_d$ として $\sum_k c_k z^k$ を直接計算する素朴な定義
+    「$c \ne 0 \Rightarrow \sum_k c_k z^k \ne 0$」と同値である．</li>
+<li><a href="GelfondSchneider.Transcendence.Complex.html#apart-heyting-field-iff-apart-ℂ"><code>apart-heyting-field-iff-apart-ℂ</code></a>：Heyting field としてのアパートネス（差が可逆）は，agda-unimath の $\mathbb{C}$ のアパートネス（実部か虚部が離れている）と同値である．</li>
+<li><a href="GelfondSchneider.Transcendence.Complex.html#is-transcendental-real-iff-complex"><code>is-transcendental-real-iff-complex</code></a>：実数の超越性は $\mathbb{R} \hookrightarrow \mathbb{C}$ で変わらない．</li>
+<li>
+<p><a href="GelfondSchneider.Transcendence.Basic.html"><code>Transcendence.Basic</code></a>，<a href="GelfondSchneider.Transcendence.Homomorphisms.html"><code>Transcendence.Homomorphisms</code></a>：
+  独立と「従属でない」の同値，肯定形から否定形が出ること，Heyting field の準同型で代数的独立性が保たれ，反映されること．</p>
+</li>
+<li>
+<p><a href="GelfondSchneider.Analysis.Exponential.html"><code>Analysis.Exponential</code></a>：
+  指数函数の特徴づけを満たす函数の存在（<a href="GelfondSchneider.Analysis.Exponential.Existence.html#exists-exponential-function-ℂ"><code>exists-exponential-function-ℂ</code></a>）と一意性（<a href="GelfondSchneider.Analysis.Exponential.Uniqueness.html#unique-exponential-function-ℂ"><code>unique-exponential-function-ℂ</code></a>），加法公式．
+  これで，主定理の仮定 <code>is-exponential-function-ℂ E</code> が空虚でなく，$E$ が $\exp$ そのものであることが分かる．</p>
+</li>
+</ul>
+<h2 id="4-証明の検査">4. 証明の検査</h2>
+<p>証明については，Agda に受理されること（4.1）と，余計な公理を使っていないこと（4.2）を確かめる．</p>
+<h3 id="41-型検査make-check">4.1 型検査（<code>make check</code>）</h3>
+<p><code>agda src/GelfondSchneider.lagda.md</code> で，すべてのモジュールを型検査する．
+Agda のバッチモードは，次のどれかがあると失敗する．</p>
+<ul>
+<li>埋まっていない穴（<code>{! !}</code>）や，解けていないメタ変数．</li>
+<li>停止性検査を通らない再帰，正値性検査を通らないデータ型，網羅されていないパターン照合．</li>
+<li>宇宙レベルの不整合．</li>
+</ul>
+<p>これらの検査を切るプラグマ（<code>TERMINATING</code> など）やオプション（<code>--type-in-type</code> など）を使っていないことは，次の 4.2 で確かめる．</p>
+<h3 id="42-公理の検査make-axioms">4.2 公理の検査（<code>make axioms</code>）</h3>
+<p>Agda（<code>--without-K</code>）の型理論は univalence などの HoTT の公理を含まないので，
+agda-unimath はそれらを Agda の <code>postulate</code>（証明なしに型の元があると宣言するもの）として置いている．
+一方，非構成的な原理を持ち込めるのも，<code>postulate</code> か，型検査の一部を切るプラグマだけである．
+そこで，主定理がどの <code>postulate</code> に依存しているかを調べる．</p>
+<p><code>tools/check-axioms.py</code> が，Agda の HTML 出力を読んで次の二段階の検査をする．
+HTML 出力には，型検査されたすべてのモジュール（このプロジェクトの 107 個と，agda-unimath の 1232 個）が含まれ，名前の各出現に定義へのリンクが付いている．</p>
+<ol>
+<li><strong>読み込まれるモジュール全体</strong>：import で推移的に読み込まれるモジュールを全部調べる．</li>
+<li>postulate と primitive をすべて列挙する．</li>
+<li>型検査を弱めるプラグマ（<code>TERMINATING</code>，<code>NON_TERMINATING</code>，<code>NO_POSITIVITY_CHECK</code>，<code>NO_UNIVERSE_CHECK</code>，<code>INJECTIVE</code>，<code>REWRITE</code> など）や，
+     矛盾を導きうるオプション（<code>--type-in-type</code>，<code>--with-K</code>，<code>--rewriting</code> など）があれば失敗する．</li>
+<li>このプロジェクトのモジュールに postulate があるか，<code>--lossy-unification</code> 以外の <code>OPTIONS</code> があれば失敗する．</li>
+<li><strong>主定理から実際にたどれる定義</strong>：二つの主定理の定義から出発し，型と本体に現れる名前のリンクを推移的にたどる．
+   たどり着いた postulate と primitive が，許可した一覧（函数外延性・univalence・切り詰めの存在）の外にあれば失敗する．
+   あわせて，たどり着いた定義の中に <a href="foundation-core.law-of-excluded-middle.html#LEM"><code>LEM</code></a>，<code>WLPO</code>，<code>LPO</code>，Markov の原理，選択公理などの名前があれば報告する．</li>
+</ol>
+<p>現在の結果は次のとおりである．</p>
+<ul>
+<li>
+<p>読み込まれるモジュール全体には，HoTT の公理（函数外延性，univalence，切り詰め，replacement，pushout，円周）の postulate と，
+  primitive の <a href="reflection.erasing-equality.html#primEraseEquality"><code>primEraseEquality</code></a> がある．これらは agda-unimath のものである．</p>
+</li>
+<li>
+<p>主定理からたどれる postulate は，函数外延性（<code>eq-htpy</code> など），univalence（<code>eq-equiv</code> など），切り詰めの存在（<a href="foundation.truncations.html#type-trunc"><code>type-trunc</code></a> など）だけである．
+  <a href="reflection.erasing-equality.html#primEraseEquality"><code>primEraseEquality</code></a>，replacement，pushout，円周には依存していない．</p>
+</li>
+<li>
+<p>主定理からたどれる定義の中に，排中律・WLPO・LPO・Markov の原理・選択公理を仮定とする補題はない．
+  名前で引っかかるのは，決定可能な命題についての二重否定除去（<a href="foundation.decidable-types.html#double-negation-elim-is-decidable"><code>double-negation-elim-is-decidable</code></a>），
+  実数の $\le$ についての二重否定除去（<code>double-negation-elim-leq-ℝ</code>），有限集合の上の選択（<code>finite-choice</code>）だけで，どれも構成的に証明された補題である．</p>
+</li>
+</ul>
+<p><strong>排中律を使っていないことの根拠</strong>：非構成的な原理を持ち込めるのは <code>postulate</code> と，型検査を切るプラグマだけである．
+後者は 1 の検査で使われていないことを確かめ，前者は 2 の検査で HoTT の公理だけであることを確かめている．
+そして，主定理の型は排中律などを仮定として取っていない．したがって，主定理の証明は排中律を使っていない．</p>
+<p><strong>検査の限界</strong>：2 の検査は，HTML のリンクを宣言の単位でたどるものである．
+単一化で埋まった暗黙の引数のように，ソースに文字として現れない依存はリンクにならない．
+1 の検査は読み込まれるもの全部を調べるので，この点についても安全側にある．
+2 の検査は，1 で見つかった postulate のうちどれに主定理が実際に依存しているかを絞り込むためのものである．</p>
+<h2 id="5-使っている-agda-のオプション">5. 使っている Agda のオプション</h2>
+<p>ライブラリの設定（<code>GelfondSchneider.agda-lib</code>）のオプションは，agda-unimath のものと同じである．
+agda-unimath のモジュールとオプションをそろえないと，それらを import できない．</p>
+<table>
+<thead>
+<tr>
+<th>オプション</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--without-K</code></td>
+<td>パターン照合で公理 K（等式の証明の一意性）を使わない．univalence と両立させるために必要で，HoTT の上の形式化の前提である．</td>
+</tr>
+<tr>
+<td><code>--exact-split</code></td>
+<td>関数の各節が定義的等式として成り立つことを要求する．証明の内容には影響しない書き方の制約である．</td>
+</tr>
+<tr>
+<td><code>--no-import-sorts</code></td>
+<td><a href="foundation-core.sets.html#Set"><code>Set</code></a> などの名前を暗黙に import しない．agda-unimath は宇宙を <code>UU</code> と書く．</td>
+</tr>
+<tr>
+<td><code>--auto-inline</code></td>
+<td>単純な定義を自動的にインライン展開の対象にする．性能のためのもので，何が証明できるかには影響しない．</td>
+</tr>
+<tr>
+<td><code>--no-require-unique-meta-solutions</code></td>
+<td>単一化で，メタ変数の解が一意でなくても一つを採用する．採用した解を入れた項がそのまま型検査されるので，健全性には影響しない．</td>
+</tr>
+<tr>
+<td><code>-WnoWithoutKFlagPrimEraseEquality</code></td>
+<td><code>--without-K</code> のもとで <a href="reflection.erasing-equality.html#primEraseEquality"><code>primEraseEquality</code></a> を使うときの警告を出さない．この primitive は univalence と組み合わせると不整合を起こしうるため，Agda が警告する．agda-unimath が pushout の計算規則などに使っている．主定理がこれに依存していないことは 4.2 で確かめている．</td>
+</tr>
+<tr>
+<td><code>--no-postfix-projections</code></td>
+<td>射影を後置で表示しない．表示だけのオプションである．</td>
+</tr>
+</tbody>
+</table>
+<p>このほか，11 個のモジュールがファイルの先頭で <code>--lossy-unification</code> を指定している（解析の評価の部分．agda-unimath でも多くのモジュールが使っている）．
+これは単一化を速くするための，完全でない発見的方法である．型検査が失敗する場合が増えることはあるが，見つけた解は正しい解なので，健全性には影響しない．</p>
+<h2 id="6-証明の概要">6. 証明の概要</h2>
+<p>Waldschmidt, <em>Transcendence Methods</em> §2.1 の Gelfond の方法（補助函数と外挿）に従う．
+ただし，複素解析（周回積分，零点の位数）は使わず，冪級数の係数の重み付き $\ell^1$ ノルムによる評価で置き換えている．
+また，代数的数の共役や特性多項式は使わず，Siegel の補題から作った多項式で Liouville 型の不等式を示している．</p>
+<p>詳しくは <a href="outline.html">証明のアウトライン</a> と <a href="structure.html">全体の構造</a> にある．</p>
+<h2 id="7-使い方">7. 使い方</h2>
+<p>必要なもの：</p>
+<ul>
+<li>Agda 2.9.0</li>
+<li>agda-unimath（<code>~/.agda/libraries</code> に <code>agda-unimath</code> として登録しておく）</li>
+<li>Python 3（<code>make axioms</code> と <code>make html</code>），<a href="https://python-markdown.github.io/">Python-Markdown</a>（<code>make html</code> のみ）</li>
+</ul>
+<pre><code class="language-sh">make check    # すべてのモジュールを型検査する
+make axioms   # 主定理が依存する公理を調べる（4.2）
+make html     # docs/ にブラウザで読める HTML を作る
+make doc-commit   # docs/ を doc ブランチにコミットする
+make clean    # _build/ と docs/ を消す
+</code></pre>
+<p>最初の型検査には時間がかかる．<code>make axioms</code> と <code>make html</code> は，Agda の HTML 出力（<code>_build/html</code>）を共有する．</p>
+<p><code>make html</code> の出力 <code>docs/</code> は main ブランチでは管理せず，<code>doc</code> ブランチに置いて GitHub Pages で公開している．
+<code>docs/index.html</code> はこの README を，<code>docs/outline.html</code> はアウトラインを HTML にしたものである．
+<code>make doc-commit</code> は，<code>docs/</code> の中身を <code>doc</code> ブランチの新しいコミットにする（作業ツリーは切り替えない）．</p>
+<h2 id="8-参考文献">8. 参考文献</h2>
+<ul>
+<li>
+<p>M. Waldschmidt, <em>Transcendence Methods</em>, Queen's Papers in Pure and Applied Mathematics 52（1979），
+  <a href="https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/QueensPaper52.pdf">https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/QueensPaper52.pdf</a></p>
+</li>
+<li>
+<p>agda-unimath, <a href="https://unimath.github.io/agda-unimath/">https://unimath.github.io/agda-unimath/</a></p>
+</li>
+</ul>
+<p>各モジュールの末尾の「参考文献」節に，そのモジュールの定義と補題がどの文献のどこに依っているかを書いている．
+文献の一覧は <a href="structure.html">全体の構造</a> の §6 にある．
+agda-unimath の補題を参照するときは，型検査に使った版のページ（HTML 版のドキュメントに含まれる）にリンクしている．</p>
+<h2 id="9-ライセンス">9. ライセンス</h2>
+<p>このプロジェクトは MIT License で提供する（<a href="licenses.html#license-this-project">LICENSE</a>）．
+HTML 版のドキュメントには agda-unimath と Agda の成果物（どちらも MIT License）から生成したページが含まれる．
+その表示は <a href="licenses.html">ライセンスと第三者の成果物の表示</a> にある．</p>
+<footer>Gelfond–Schneider の定理の構成的形式化．<a href="licenses.html#license-this-project">MIT License</a>．第三者の成果物については <a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

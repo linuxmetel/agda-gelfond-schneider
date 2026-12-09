@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Addition on nonnegative rational numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="addition-on-nonnegative-rational-numbers">Addition on nonnegative rational numbers</h1>
+<pre class="Agda"><a id="53" class="Keyword">module</a> <a id="60" href="elementary-number-theory.addition-nonnegative-rational-numbers.html" class="Module">elementary-number-theory.addition-nonnegative-rational-numbers</a> <a id="123" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="179" class="Keyword">open</a> <a id="184" class="Keyword">import</a> <a id="191" href="elementary-number-theory.addition-rational-numbers.html" class="Module">elementary-number-theory.addition-rational-numbers</a>
+<a id="242" class="Keyword">open</a> <a id="247" class="Keyword">import</a> <a id="254" href="elementary-number-theory.inequality-rational-numbers.html" class="Module">elementary-number-theory.inequality-rational-numbers</a>
+<a id="307" class="Keyword">open</a> <a id="312" class="Keyword">import</a> <a id="319" href="elementary-number-theory.nonnegative-integer-fractions.html" class="Module">elementary-number-theory.nonnegative-integer-fractions</a>
+<a id="374" class="Keyword">open</a> <a id="379" class="Keyword">import</a> <a id="386" href="elementary-number-theory.nonnegative-rational-numbers.html" class="Module">elementary-number-theory.nonnegative-rational-numbers</a>
+<a id="440" class="Keyword">open</a> <a id="445" class="Keyword">import</a> <a id="452" href="elementary-number-theory.rational-numbers.html" class="Module">elementary-number-theory.rational-numbers</a>
+
+<a id="495" class="Keyword">open</a> <a id="500" class="Keyword">import</a> <a id="507" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="539" class="Keyword">open</a> <a id="544" class="Keyword">import</a> <a id="551" href="foundation.transport-along-identifications.html" class="Module">foundation.transport-along-identifications</a>
+
+<a id="595" class="Keyword">open</a> <a id="600" class="Keyword">import</a> <a id="607" href="order-theory.inflationary-maps-posets.html" class="Module">order-theory.inflationary-maps-posets</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The
+<strong>sum</strong>
+of two
+<a href="elementary-number-theory.nonnegative-rational-numbers.html">nonnegative rational numbers</a>
+is their <a href="elementary-number-theory.addition-rational-numbers.html">sum</a> as
+<a href="elementary-number-theory.rational-numbers.html">rational numbers</a>, and is itself
+nonnegative.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="1046" class="Keyword">opaque</a>
+  <a id="1055" class="Keyword">unfolding</a> <a id="1065" href="elementary-number-theory.addition-rational-numbers.html#1244" class="Function">add-ℚ</a> <a id="1071" href="elementary-number-theory.nonnegative-rational-numbers.html#2177" class="Function">is-nonnegative-ℚ</a>
+
+  <a id="is-nonnegative-add-ℚ"></a><a id="1091" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1091" class="Function">is-nonnegative-add-ℚ</a> <a id="1112" class="Symbol">:</a>
+    <a id="1118" class="Symbol">{</a><a id="1119" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1119" class="Bound">p</a> <a id="1121" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1121" class="Bound">q</a> <a id="1123" class="Symbol">:</a> <a id="1125" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a><a id="1126" class="Symbol">}</a> <a id="1128" class="Symbol">→</a> <a id="1130" href="elementary-number-theory.nonnegative-rational-numbers.html#2177" class="Function">is-nonnegative-ℚ</a> <a id="1147" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1119" class="Bound">p</a> <a id="1149" class="Symbol">→</a> <a id="1151" href="elementary-number-theory.nonnegative-rational-numbers.html#2177" class="Function">is-nonnegative-ℚ</a> <a id="1168" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1121" class="Bound">q</a> <a id="1170" class="Symbol">→</a>
+    <a id="1176" href="elementary-number-theory.nonnegative-rational-numbers.html#2177" class="Function">is-nonnegative-ℚ</a> <a id="1193" class="Symbol">(</a><a id="1194" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1119" class="Bound">p</a> <a id="1196" href="elementary-number-theory.addition-rational-numbers.html#1388" class="Function Operator">+ℚ</a> <a id="1199" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1121" class="Bound">q</a><a id="1200" class="Symbol">)</a>
+  <a id="1204" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1091" class="Function">is-nonnegative-add-ℚ</a> <a id="1225" class="Symbol">{</a><a id="1226" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1226" class="Bound">p</a><a id="1227" class="Symbol">}</a> <a id="1229" class="Symbol">{</a><a id="1230" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1230" class="Bound">q</a><a id="1231" class="Symbol">}</a> <a id="1233" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1233" class="Bound">nonneg-p</a> <a id="1242" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1242" class="Bound">nonneg-q</a> <a id="1251" class="Symbol">=</a>
+    <a id="1257" href="elementary-number-theory.nonnegative-rational-numbers.html#5006" class="Function">is-nonnegative-rational-fraction-ℤ</a>
+      <a id="1298" class="Symbol">(</a> <a id="1300" href="elementary-number-theory.nonnegative-integer-fractions.html#2877" class="Function">is-nonnegative-add-fraction-ℤ</a>
+        <a id="1338" class="Symbol">{</a> <a id="1340" href="elementary-number-theory.rational-numbers.html#2555" class="Function">fraction-ℚ</a> <a id="1351" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1226" class="Bound">p</a><a id="1352" class="Symbol">}</a>
+        <a id="1362" class="Symbol">{</a> <a id="1364" href="elementary-number-theory.rational-numbers.html#2555" class="Function">fraction-ℚ</a> <a id="1375" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1230" class="Bound">q</a><a id="1376" class="Symbol">}</a>
+        <a id="1386" class="Symbol">(</a> <a id="1388" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1233" class="Bound">nonneg-p</a><a id="1396" class="Symbol">)</a>
+        <a id="1406" class="Symbol">(</a> <a id="1408" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1242" class="Bound">nonneg-q</a><a id="1416" class="Symbol">))</a>
+
+<a id="add-ℚ⁰⁺"></a><a id="1420" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1420" class="Function">add-ℚ⁰⁺</a> <a id="1428" class="Symbol">:</a> <a id="1430" href="elementary-number-theory.nonnegative-rational-numbers.html#2682" class="Function">ℚ⁰⁺</a> <a id="1434" class="Symbol">→</a> <a id="1436" href="elementary-number-theory.nonnegative-rational-numbers.html#2682" class="Function">ℚ⁰⁺</a> <a id="1440" class="Symbol">→</a> <a id="1442" href="elementary-number-theory.nonnegative-rational-numbers.html#2682" class="Function">ℚ⁰⁺</a>
+<a id="1446" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1420" class="Function">add-ℚ⁰⁺</a> <a id="1454" class="Symbol">(</a><a id="1455" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1455" class="Bound">p</a> <a id="1457" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1459" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1459" class="Bound">nonneg-p</a><a id="1467" class="Symbol">)</a> <a id="1469" class="Symbol">(</a><a id="1470" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1470" class="Bound">q</a> <a id="1472" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1474" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1474" class="Bound">nonneg-q</a><a id="1482" class="Symbol">)</a> <a id="1484" class="Symbol">=</a>
+  <a id="1488" class="Symbol">(</a> <a id="1490" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1455" class="Bound">p</a> <a id="1492" href="elementary-number-theory.addition-rational-numbers.html#1388" class="Function Operator">+ℚ</a> <a id="1495" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1470" class="Bound">q</a> <a id="1497" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1499" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1091" class="Function">is-nonnegative-add-ℚ</a> <a id="1520" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1459" class="Bound">nonneg-p</a> <a id="1529" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1474" class="Bound">nonneg-q</a><a id="1537" class="Symbol">)</a>
+
+<a id="1540" class="Keyword">infixl</a> <a id="1547" class="Number">35</a> <a id="1550" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1557" class="Function Operator">_+ℚ⁰⁺_</a>
+<a id="_+ℚ⁰⁺_"></a><a id="1557" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1557" class="Function Operator">_+ℚ⁰⁺_</a> <a id="1564" class="Symbol">:</a> <a id="1566" href="elementary-number-theory.nonnegative-rational-numbers.html#2682" class="Function">ℚ⁰⁺</a> <a id="1570" class="Symbol">→</a> <a id="1572" href="elementary-number-theory.nonnegative-rational-numbers.html#2682" class="Function">ℚ⁰⁺</a> <a id="1576" class="Symbol">→</a> <a id="1578" href="elementary-number-theory.nonnegative-rational-numbers.html#2682" class="Function">ℚ⁰⁺</a>
+<a id="1582" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1557" class="Function Operator">_+ℚ⁰⁺_</a> <a id="1589" class="Symbol">=</a> <a id="1591" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1420" class="Function">add-ℚ⁰⁺</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="addition-of-a-nonnegative-rational-number-is-an-increasing-map">Addition of a nonnegative rational number is an increasing map</h3>
+<pre class="Agda"><a id="1695" class="Keyword">abstract</a>
+  <a id="is-inflationary-map-left-add-rational-ℚ⁰⁺"></a><a id="1706" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1706" class="Function">is-inflationary-map-left-add-rational-ℚ⁰⁺</a> <a id="1748" class="Symbol">:</a>
+    <a id="1754" class="Symbol">(</a><a id="1755" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1755" class="Bound">p</a> <a id="1757" class="Symbol">:</a> <a id="1759" href="elementary-number-theory.nonnegative-rational-numbers.html#2682" class="Function">ℚ⁰⁺</a><a id="1762" class="Symbol">)</a> <a id="1764" class="Symbol">→</a> <a id="1766" href="order-theory.inflationary-maps-posets.html#1436" class="Function">is-inflationary-map-Poset</a> <a id="1792" href="elementary-number-theory.inequality-rational-numbers.html#5547" class="Function">ℚ-Poset</a> <a id="1800" class="Symbol">(</a><a id="1801" href="elementary-number-theory.nonnegative-rational-numbers.html#2760" class="Function">rational-ℚ⁰⁺</a> <a id="1814" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1755" class="Bound">p</a> <a id="1816" href="elementary-number-theory.addition-rational-numbers.html#1388" class="Function Operator">+ℚ_</a><a id="1819" class="Symbol">)</a>
+  <a id="1823" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1706" class="Function">is-inflationary-map-left-add-rational-ℚ⁰⁺</a> <a id="1865" class="Symbol">(</a><a id="1866" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1866" class="Bound">p</a> <a id="1868" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1870" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1870" class="Bound">nonneg-p</a><a id="1878" class="Symbol">)</a> <a id="1880" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1880" class="Bound">q</a> <a id="1882" class="Symbol">=</a>
+    <a id="1888" href="foundation-core.transport-along-identifications.html#908" class="Function">tr</a>
+      <a id="1897" class="Symbol">(</a> <a id="1899" class="Symbol">λ</a> <a id="1901" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1901" class="Bound">r</a> <a id="1903" class="Symbol">→</a> <a id="1905" href="elementary-number-theory.inequality-rational-numbers.html#3021" class="Function">leq-ℚ</a> <a id="1911" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1901" class="Bound">r</a> <a id="1913" class="Symbol">(</a><a id="1914" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1866" class="Bound">p</a> <a id="1916" href="elementary-number-theory.addition-rational-numbers.html#1388" class="Function Operator">+ℚ</a> <a id="1919" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1880" class="Bound">q</a><a id="1920" class="Symbol">))</a>
+      <a id="1929" class="Symbol">(</a> <a id="1931" href="elementary-number-theory.addition-rational-numbers.html#1726" class="Function">left-unit-law-add-ℚ</a> <a id="1951" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1880" class="Bound">q</a><a id="1952" class="Symbol">)</a>
+      <a id="1960" class="Symbol">(</a> <a id="1962" href="elementary-number-theory.inequality-rational-numbers.html#11951" class="Function">preserves-leq-left-add-ℚ</a>
+        <a id="1995" class="Symbol">(</a> <a id="1997" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1880" class="Bound">q</a><a id="1998" class="Symbol">)</a>
+        <a id="2008" class="Symbol">(</a> <a id="2010" href="elementary-number-theory.rational-numbers.html#3714" class="Function">zero-ℚ</a><a id="2016" class="Symbol">)</a>
+        <a id="2026" class="Symbol">(</a> <a id="2028" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1866" class="Bound">p</a><a id="2029" class="Symbol">)</a>
+        <a id="2039" class="Symbol">(</a> <a id="2041" href="elementary-number-theory.nonnegative-rational-numbers.html#5424" class="Function">leq-zero-is-nonnegative-ℚ</a> <a id="2067" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1870" class="Bound">nonneg-p</a><a id="2075" class="Symbol">))</a>
+
+  <a id="is-inflationary-map-right-add-rational-ℚ⁰⁺"></a><a id="2081" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#2081" class="Function">is-inflationary-map-right-add-rational-ℚ⁰⁺</a> <a id="2124" class="Symbol">:</a>
+    <a id="2130" class="Symbol">(</a><a id="2131" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#2131" class="Bound">p</a> <a id="2133" class="Symbol">:</a> <a id="2135" href="elementary-number-theory.nonnegative-rational-numbers.html#2682" class="Function">ℚ⁰⁺</a><a id="2138" class="Symbol">)</a> <a id="2140" class="Symbol">→</a> <a id="2142" href="order-theory.inflationary-maps-posets.html#1436" class="Function">is-inflationary-map-Poset</a> <a id="2168" href="elementary-number-theory.inequality-rational-numbers.html#5547" class="Function">ℚ-Poset</a> <a id="2176" class="Symbol">(</a><a id="2177" href="elementary-number-theory.addition-rational-numbers.html#1388" class="Function Operator">_+ℚ</a> <a id="2181" href="elementary-number-theory.nonnegative-rational-numbers.html#2760" class="Function">rational-ℚ⁰⁺</a> <a id="2194" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#2131" class="Bound">p</a><a id="2195" class="Symbol">)</a>
+  <a id="2199" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#2081" class="Function">is-inflationary-map-right-add-rational-ℚ⁰⁺</a> <a id="2242" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#2242" class="Bound">p</a> <a id="2244" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#2244" class="Bound">q</a> <a id="2246" class="Symbol">=</a>
+    <a id="2252" href="foundation-core.transport-along-identifications.html#908" class="Function">tr</a>
+      <a id="2261" class="Symbol">(</a> <a id="2263" href="elementary-number-theory.inequality-rational-numbers.html#3021" class="Function">leq-ℚ</a> <a id="2269" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#2244" class="Bound">q</a><a id="2270" class="Symbol">)</a>
+      <a id="2278" class="Symbol">(</a> <a id="2280" href="elementary-number-theory.addition-rational-numbers.html#3351" class="Function">commutative-add-ℚ</a> <a id="2298" class="Symbol">(</a><a id="2299" href="elementary-number-theory.nonnegative-rational-numbers.html#2760" class="Function">rational-ℚ⁰⁺</a> <a id="2312" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#2242" class="Bound">p</a><a id="2313" class="Symbol">)</a> <a id="2315" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#2244" class="Bound">q</a><a id="2316" class="Symbol">)</a>
+      <a id="2324" class="Symbol">(</a> <a id="2326" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#1706" class="Function">is-inflationary-map-left-add-rational-ℚ⁰⁺</a> <a id="2368" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#2242" class="Bound">p</a> <a id="2370" href="elementary-number-theory.addition-nonnegative-rational-numbers.html#2244" class="Bound">q</a><a id="2371" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

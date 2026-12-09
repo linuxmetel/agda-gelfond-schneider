@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>座標系の存在</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="座標系の存在">座標系の存在</h1>
+<h2 id="方針">方針</h2>
+<p>数を一つずつ加える（$k$ についての帰納法）．</p>
+<ol>
+<li>
+<p><strong>一つの数</strong>（<code>Coordinates.Leading</code>，<code>Coordinates.Reduction</code>）：$f \ne 0$ から主係数の位置 $D$ と
+   主係数 $a = f_D \ne 0$ を取り出す．等号が決定可能（ℤ の等号の決定可能性）で，
+   「$D$ が主係数の位置である」は命題なので，多項式の次数の上界の ∃ を外せる．
+   $z = a x$ はモニックな関係 $z^{D+1} = \sum_{n \le D} r_n z^n$（$r_n \in \mathbb{Z}$）を満たす
+   （$D = 0$ でもよい．そのとき $z = 0$）．
+   生成元 $1, z, \dots, z^D$，構造定数は $z^{j+l}$ を関係で簡約した係数，$1$ の座標は $(1, 0, \dots, 0)$，
+   分母は $c = \lvert a \rvert$，分子は $\pm z$ の座標．</p>
+</li>
+<li>
+<p><strong>テンソル積</strong>（<code>Coordinates.Tensor</code>）：$x_1, \dots, x_k$ の座標系 $S$ と $x_{k+1}$ の座標系 $T$ から，
+   生成元 $e_i f_j$ の座標系を作る．構造定数・$1$ の座標・分子は $S$ と $T$ のもののテンソル．</p>
+</li>
+<li>
+<p>$k = 0$ は生成元 $1$ だけの座標系（<a href="GelfondSchneider.Gelfond.Coordinates.Tensor.html#base-coordinate-system-ℂ"><code>base-coordinate-system-ℂ</code></a>）．</p>
+</li>
+</ol>
+<p>生成元は基底である必要はない（値への写像だけを使う）．最終的な生成元は
+$\prod_i z_i^{n_i}$（$n_i \le D_i$）で，$d = \prod_i (D_i + 1)$．</p>
+<pre class="Agda"><a id="780" class="Keyword">module</a> <a id="787" href="GelfondSchneider.Gelfond.Coordinates.html" class="Module">GelfondSchneider.Gelfond.Coordinates</a> <a id="824" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="880" class="Keyword">open</a> <a id="885" class="Keyword">import</a> <a id="892" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+<a id="919" class="Keyword">open</a> <a id="924" class="Keyword">import</a> <a id="931" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="957" class="Keyword">open</a> <a id="962" class="Keyword">import</a> <a id="969" href="foundation.coproduct-types.html" class="Module">foundation.coproduct-types</a>
+<a id="996" class="Keyword">open</a> <a id="1001" class="Keyword">import</a> <a id="1008" href="foundation.unit-type.html" class="Module">foundation.unit-type</a>
+
+<a id="1030" class="Keyword">open</a> <a id="1035" class="Keyword">import</a> <a id="1042" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="1084" class="Keyword">open</a> <a id="1089" class="Keyword">import</a> <a id="1096" href="univalent-combinatorics.standard-finite-types.html" class="Module">univalent-combinatorics.standard-finite-types</a>
+
+<a id="1143" class="Keyword">open</a> <a id="1148" class="Keyword">import</a> <a id="1155" href="complex-numbers.complex-numbers.html" class="Module">complex-numbers.complex-numbers</a>
+
+<a id="1188" class="Keyword">open</a> <a id="1193" class="Keyword">import</a> <a id="1200" href="GelfondSchneider.Polynomials.Multivariate.html" class="Module">GelfondSchneider.Polynomials.Multivariate</a>
+<a id="1242" class="Keyword">open</a> <a id="1247" class="Keyword">import</a> <a id="1254" href="GelfondSchneider.Gelfond.Definitions.html" class="Module">GelfondSchneider.Gelfond.Definitions</a>
+<a id="1291" class="Keyword">open</a> <a id="1296" class="Keyword">import</a> <a id="1303" href="GelfondSchneider.Gelfond.Coordinates.Tensor.html" class="Module">GelfondSchneider.Gelfond.Coordinates.Tensor</a>
+<a id="1347" class="Keyword">open</a> <a id="1352" class="Keyword">import</a> <a id="1359" href="GelfondSchneider.Gelfond.Coordinates.Leading.html" class="Module">GelfondSchneider.Gelfond.Coordinates.Leading</a>
+</pre>
+
+
+</details>
+
+<h2 id="座標系の存在_1">座標系の存在</h2>
+<p>$0$ でない整数係数多項式 $f_i$ の根 $x_i$ の有限個の族には，座標系がある．
+$\Sigma$ 型（構成的）で述べる．</p>
+<p>$f_i$ の主係数を $a_i$ とすると $a_i x_i$ はモニックな整数係数多項式の根である．
+$e$ として単項式 $\prod_i (a_i x_i)^{n_i}$（$n_i &lt; \deg f_i$）を取れば，構造定数はモニック多項式での簡約で計算できる．
+$c_i = \lvert a_i \rvert$，$g_i$ は $a_i x_i$（の符号を直したもの）の座標である．
+$f_i \ne 0$ で等号が決定可能なので，次数と主係数は構成的に取り出せる（次数は一意なので ∃ を外せる）．</p>
+<pre class="Agda"><a id="1767" class="Keyword">opaque</a>
+  <a id="exists-coordinate-system-ℂ"></a><a id="1776" href="GelfondSchneider.Gelfond.Coordinates.html#1776" class="Function">exists-coordinate-system-ℂ</a> <a id="1803" class="Symbol">:</a>
+    <a id="1809" class="Symbol">(</a><a id="1810" href="GelfondSchneider.Gelfond.Coordinates.html#1810" class="Bound">k</a> <a id="1812" class="Symbol">:</a> <a id="1814" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="1815" class="Symbol">)</a> <a id="1817" class="Symbol">(</a><a id="1818" href="GelfondSchneider.Gelfond.Coordinates.html#1818" class="Bound">x</a> <a id="1820" class="Symbol">:</a> <a id="1822" href="univalent-combinatorics.standard-finite-types.html#2581" class="Function">Fin</a> <a id="1826" href="GelfondSchneider.Gelfond.Coordinates.html#1810" class="Bound">k</a> <a id="1828" class="Symbol">→</a> <a id="1830" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="1832" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="1837" class="Symbol">)</a> <a id="1839" class="Symbol">(</a><a id="1840" href="GelfondSchneider.Gelfond.Coordinates.html#1840" class="Bound">f</a> <a id="1842" class="Symbol">:</a> <a id="1844" href="univalent-combinatorics.standard-finite-types.html#2581" class="Function">Fin</a> <a id="1848" href="GelfondSchneider.Gelfond.Coordinates.html#1810" class="Bound">k</a> <a id="1850" class="Symbol">→</a> <a id="1852" href="GelfondSchneider.Polynomials.Multivariate.html#1481" class="Function">integer-polynomial</a> <a id="1871" class="Number">1</a><a id="1872" class="Symbol">)</a> <a id="1874" class="Symbol">→</a>
+    <a id="1880" class="Symbol">((</a><a id="1882" href="GelfondSchneider.Gelfond.Coordinates.html#1882" class="Bound">i</a> <a id="1884" class="Symbol">:</a> <a id="1886" href="univalent-combinatorics.standard-finite-types.html#2581" class="Function">Fin</a> <a id="1890" href="GelfondSchneider.Gelfond.Coordinates.html#1810" class="Bound">k</a><a id="1891" class="Symbol">)</a> <a id="1893" class="Symbol">→</a> <a id="1895" href="GelfondSchneider.Gelfond.Definitions.html#3983" class="Function">is-nonzero-integer-polynomial-one-variable</a> <a id="1938" class="Symbol">(</a><a id="1939" href="GelfondSchneider.Gelfond.Coordinates.html#1840" class="Bound">f</a> <a id="1941" href="GelfondSchneider.Gelfond.Coordinates.html#1882" class="Bound">i</a><a id="1942" class="Symbol">))</a> <a id="1945" class="Symbol">→</a>
+    <a id="1951" class="Symbol">((</a><a id="1953" href="GelfondSchneider.Gelfond.Coordinates.html#1953" class="Bound">i</a> <a id="1955" class="Symbol">:</a> <a id="1957" href="univalent-combinatorics.standard-finite-types.html#2581" class="Function">Fin</a> <a id="1961" href="GelfondSchneider.Gelfond.Coordinates.html#1810" class="Bound">k</a><a id="1962" class="Symbol">)</a> <a id="1964" class="Symbol">→</a> <a id="1966" href="GelfondSchneider.Gelfond.Definitions.html#4192" class="Function">is-root-integer-polynomial-ℂ</a> <a id="1995" class="Symbol">(</a><a id="1996" href="GelfondSchneider.Gelfond.Coordinates.html#1840" class="Bound">f</a> <a id="1998" href="GelfondSchneider.Gelfond.Coordinates.html#1953" class="Bound">i</a><a id="1999" class="Symbol">)</a> <a id="2001" class="Symbol">(</a><a id="2002" href="GelfondSchneider.Gelfond.Coordinates.html#1818" class="Bound">x</a> <a id="2004" href="GelfondSchneider.Gelfond.Coordinates.html#1953" class="Bound">i</a><a id="2005" class="Symbol">))</a> <a id="2008" class="Symbol">→</a>
+    <a id="2014" href="GelfondSchneider.Gelfond.Definitions.html#4890" class="Record">coordinate-system-ℂ</a> <a id="2034" href="GelfondSchneider.Gelfond.Coordinates.html#1810" class="Bound">k</a> <a id="2036" href="GelfondSchneider.Gelfond.Coordinates.html#1818" class="Bound">x</a>
+  <a id="2040" href="GelfondSchneider.Gelfond.Coordinates.html#1776" class="Function">exists-coordinate-system-ℂ</a> <a id="2067" href="elementary-number-theory.natural-numbers.html#846" class="InductiveConstructor">zero-ℕ</a> <a id="2074" href="GelfondSchneider.Gelfond.Coordinates.html#2074" class="Bound">x</a> <a id="2076" href="GelfondSchneider.Gelfond.Coordinates.html#2076" class="Bound">f</a> <a id="2078" href="GelfondSchneider.Gelfond.Coordinates.html#2078" class="Bound">nz</a> <a id="2081" href="GelfondSchneider.Gelfond.Coordinates.html#2081" class="Bound">root</a> <a id="2086" class="Symbol">=</a>
+    <a id="2092" href="GelfondSchneider.Gelfond.Coordinates.Tensor.html#9645" class="Function">base-coordinate-system-ℂ</a> <a id="2117" href="GelfondSchneider.Gelfond.Coordinates.html#2074" class="Bound">x</a>
+  <a id="2121" href="GelfondSchneider.Gelfond.Coordinates.html#1776" class="Function">exists-coordinate-system-ℂ</a> <a id="2148" class="Symbol">(</a><a id="2149" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="2156" href="GelfondSchneider.Gelfond.Coordinates.html#2156" class="Bound">k</a><a id="2157" class="Symbol">)</a> <a id="2159" href="GelfondSchneider.Gelfond.Coordinates.html#2159" class="Bound">x</a> <a id="2161" href="GelfondSchneider.Gelfond.Coordinates.html#2161" class="Bound">f</a> <a id="2163" href="GelfondSchneider.Gelfond.Coordinates.html#2163" class="Bound">nz</a> <a id="2166" href="GelfondSchneider.Gelfond.Coordinates.html#2166" class="Bound">root</a> <a id="2171" class="Symbol">=</a>
+    <a id="2177" href="GelfondSchneider.Gelfond.Coordinates.Tensor.html#8279" class="Function">tensor-coordinate-system-ℂ</a> <a id="2204" href="GelfondSchneider.Gelfond.Coordinates.html#2159" class="Bound">x</a>
+      <a id="2212" class="Symbol">(</a> <a id="2214" href="GelfondSchneider.Gelfond.Coordinates.html#1776" class="Function">exists-coordinate-system-ℂ</a> <a id="2241" href="GelfondSchneider.Gelfond.Coordinates.html#2156" class="Bound">k</a>
+        <a id="2251" class="Symbol">(</a> <a id="2253" href="GelfondSchneider.Gelfond.Coordinates.html#2159" class="Bound">x</a> <a id="2255" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="2257" href="foundation-core.coproduct-types.html#458" class="InductiveConstructor">inl</a><a id="2260" class="Symbol">)</a>
+        <a id="2270" class="Symbol">(</a> <a id="2272" href="GelfondSchneider.Gelfond.Coordinates.html#2161" class="Bound">f</a> <a id="2274" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="2276" href="foundation-core.coproduct-types.html#458" class="InductiveConstructor">inl</a><a id="2279" class="Symbol">)</a>
+        <a id="2289" class="Symbol">(</a> <a id="2291" href="GelfondSchneider.Gelfond.Coordinates.html#2163" class="Bound">nz</a> <a id="2294" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="2296" href="foundation-core.coproduct-types.html#458" class="InductiveConstructor">inl</a><a id="2299" class="Symbol">)</a>
+        <a id="2309" class="Symbol">(</a> <a id="2311" href="GelfondSchneider.Gelfond.Coordinates.html#2166" class="Bound">root</a> <a id="2316" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="2318" href="foundation-core.coproduct-types.html#458" class="InductiveConstructor">inl</a><a id="2321" class="Symbol">))</a>
+      <a id="2330" class="Symbol">(</a> <a id="2332" href="GelfondSchneider.Gelfond.Coordinates.Leading.html#14926" class="Function">single-coordinate-system-root-ℂ</a>
+        <a id="2372" class="Symbol">(</a> <a id="2374" href="GelfondSchneider.Gelfond.Coordinates.html#2159" class="Bound">x</a> <a id="2376" class="Symbol">(</a><a id="2377" href="foundation-core.coproduct-types.html#476" class="InductiveConstructor">inr</a> <a id="2381" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a><a id="2385" class="Symbol">))</a>
+        <a id="2396" class="Symbol">(</a> <a id="2398" href="GelfondSchneider.Gelfond.Coordinates.html#2161" class="Bound">f</a> <a id="2400" class="Symbol">(</a><a id="2401" href="foundation-core.coproduct-types.html#476" class="InductiveConstructor">inr</a> <a id="2405" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a><a id="2409" class="Symbol">))</a>
+        <a id="2420" class="Symbol">(</a> <a id="2422" href="GelfondSchneider.Gelfond.Coordinates.html#2163" class="Bound">nz</a> <a id="2425" class="Symbol">(</a><a id="2426" href="foundation-core.coproduct-types.html#476" class="InductiveConstructor">inr</a> <a id="2430" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a><a id="2434" class="Symbol">))</a>
+        <a id="2445" class="Symbol">(</a> <a id="2447" href="GelfondSchneider.Gelfond.Coordinates.html#2166" class="Bound">root</a> <a id="2452" class="Symbol">(</a><a id="2453" href="foundation-core.coproduct-types.html#476" class="InductiveConstructor">inr</a> <a id="2457" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a><a id="2461" class="Symbol">)))</a>
+</pre>
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>主係数を掛けてモニックにし，単項式を張る集合とする構成は，このプロジェクトでの構成（STRUCTURE.md §4.1）．</li>
+<li>数を一つずつ加える帰納法とテンソル積による組み立ては自前の構成で，特定の文献には依っていない．</li>
+<li>補助モジュール（<code>Coordinates/Basics</code>，<code>Coordinates/Reduction</code>，<code>Coordinates/Leading</code>，<code>Coordinates/Tensor</code>）の出典は，
+  それぞれのファイルの参考文献の節に書いた．</li>
+</ul>
+<footer>Gelfond–Schneider の定理の構成的形式化．<a href="licenses.html#license-this-project">MIT License</a>．第三者の成果物については <a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

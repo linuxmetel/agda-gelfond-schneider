@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The field of real numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-field-of-real-numbers">The field of real numbers</h1>
+<pre class="Agda"><a id="38" class="Keyword">module</a> <a id="45" href="real-numbers.field-of-real-numbers.html" class="Module">real-numbers.field-of-real-numbers</a> <a id="80" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="136" class="Keyword">open</a> <a id="141" class="Keyword">import</a> <a id="148" href="commutative-algebra.heyting-fields.html" class="Module">commutative-algebra.heyting-fields</a>
+<a id="183" class="Keyword">open</a> <a id="188" class="Keyword">import</a> <a id="195" href="commutative-algebra.invertible-elements-commutative-rings.html" class="Module">commutative-algebra.invertible-elements-commutative-rings</a>
+<a id="253" class="Keyword">open</a> <a id="258" class="Keyword">import</a> <a id="265" href="commutative-algebra.trivial-commutative-rings.html" class="Module">commutative-algebra.trivial-commutative-rings</a>
+
+<a id="312" class="Keyword">open</a> <a id="317" class="Keyword">import</a> <a id="324" href="elementary-number-theory.rational-numbers.html" class="Module">elementary-number-theory.rational-numbers</a>
+
+<a id="367" class="Keyword">open</a> <a id="372" class="Keyword">import</a> <a id="379" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="411" class="Keyword">open</a> <a id="416" class="Keyword">import</a> <a id="423" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="449" class="Keyword">open</a> <a id="454" class="Keyword">import</a> <a id="461" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="487" class="Keyword">open</a> <a id="492" class="Keyword">import</a> <a id="499" href="foundation.logical-equivalences.html" class="Module">foundation.logical-equivalences</a>
+<a id="531" class="Keyword">open</a> <a id="536" class="Keyword">import</a> <a id="543" href="foundation.negated-equality.html" class="Module">foundation.negated-equality</a>
+<a id="571" class="Keyword">open</a> <a id="576" class="Keyword">import</a> <a id="583" href="foundation.negation.html" class="Module">foundation.negation</a>
+<a id="603" class="Keyword">open</a> <a id="608" class="Keyword">import</a> <a id="615" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="643" class="Keyword">open</a> <a id="648" class="Keyword">import</a> <a id="655" href="real-numbers.apartness-real-numbers.html" class="Module">real-numbers.apartness-real-numbers</a>
+<a id="691" class="Keyword">open</a> <a id="696" class="Keyword">import</a> <a id="703" href="real-numbers.dedekind-real-numbers.html" class="Module">real-numbers.dedekind-real-numbers</a>
+<a id="738" class="Keyword">open</a> <a id="743" class="Keyword">import</a> <a id="750" href="real-numbers.difference-real-numbers.html" class="Module">real-numbers.difference-real-numbers</a>
+<a id="787" class="Keyword">open</a> <a id="792" class="Keyword">import</a> <a id="799" href="real-numbers.large-ring-of-real-numbers.html" class="Module">real-numbers.large-ring-of-real-numbers</a>
+<a id="839" class="Keyword">open</a> <a id="844" class="Keyword">import</a> <a id="851" href="real-numbers.local-ring-of-real-numbers.html" class="Module">real-numbers.local-ring-of-real-numbers</a>
+<a id="891" class="Keyword">open</a> <a id="896" class="Keyword">import</a> <a id="903" href="real-numbers.multiplication-nonzero-real-numbers.html" class="Module">real-numbers.multiplication-nonzero-real-numbers</a>
+<a id="952" class="Keyword">open</a> <a id="957" class="Keyword">import</a> <a id="964" href="real-numbers.multiplicative-inverses-nonzero-real-numbers.html" class="Module">real-numbers.multiplicative-inverses-nonzero-real-numbers</a>
+<a id="1022" class="Keyword">open</a> <a id="1027" class="Keyword">import</a> <a id="1034" href="real-numbers.raising-universe-levels-real-numbers.html" class="Module">real-numbers.raising-universe-levels-real-numbers</a>
+<a id="1084" class="Keyword">open</a> <a id="1089" class="Keyword">import</a> <a id="1096" href="real-numbers.rational-real-numbers.html" class="Module">real-numbers.rational-real-numbers</a>
+<a id="1131" class="Keyword">open</a> <a id="1136" class="Keyword">import</a> <a id="1143" href="real-numbers.similarity-real-numbers.html" class="Module">real-numbers.similarity-real-numbers</a>
+<a id="1180" class="Keyword">open</a> <a id="1185" class="Keyword">import</a> <a id="1192" href="real-numbers.zero-real-numbers.html" class="Module">real-numbers.zero-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The <a href="real-numbers.dedekind-real-numbers.html">real numbers</a> form a
+<a href="commutative-algebra.heyting-fields.html">Heyting field</a> at each
+<a href="foundation.universe-levels.html">universe level</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="1450" class="Keyword">abstract</a>
+  <a id="eq-zero-is-not-invertible-ℝ"></a><a id="1461" href="real-numbers.field-of-real-numbers.html#1461" class="Function">eq-zero-is-not-invertible-ℝ</a> <a id="1489" class="Symbol">:</a>
+    <a id="1495" class="Symbol">(</a><a id="1496" href="real-numbers.field-of-real-numbers.html#1496" class="Bound">l</a> <a id="1498" class="Symbol">:</a> <a id="1500" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1505" class="Symbol">)</a> <a id="1507" class="Symbol">(</a><a id="1508" href="real-numbers.field-of-real-numbers.html#1508" class="Bound">x</a> <a id="1510" class="Symbol">:</a> <a id="1512" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="1514" href="real-numbers.field-of-real-numbers.html#1496" class="Bound">l</a><a id="1515" class="Symbol">)</a> <a id="1517" class="Symbol">→</a>
+    <a id="1523" href="foundation-core.negation.html#645" class="Function Operator">¬</a> <a id="1525" href="commutative-algebra.invertible-elements-commutative-rings.html#4125" class="Function">is-invertible-element-Commutative-Ring</a> <a id="1564" class="Symbol">(</a><a id="1565" href="real-numbers.large-ring-of-real-numbers.html#1707" class="Function">commutative-ring-ℝ</a> <a id="1584" href="real-numbers.field-of-real-numbers.html#1496" class="Bound">l</a><a id="1585" class="Symbol">)</a> <a id="1587" href="real-numbers.field-of-real-numbers.html#1508" class="Bound">x</a> <a id="1589" class="Symbol">→</a>
+    <a id="1595" href="real-numbers.field-of-real-numbers.html#1508" class="Bound">x</a> <a id="1597" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1599" href="real-numbers.raising-universe-levels-real-numbers.html#2789" class="Function">raise-ℝ</a> <a id="1607" href="real-numbers.field-of-real-numbers.html#1496" class="Bound">l</a> <a id="1609" href="real-numbers.rational-real-numbers.html#2896" class="Function">zero-ℝ</a>
+  <a id="1618" href="real-numbers.field-of-real-numbers.html#1461" class="Function">eq-zero-is-not-invertible-ℝ</a> <a id="1646" href="real-numbers.field-of-real-numbers.html#1646" class="Bound">l</a> <a id="1648" href="real-numbers.field-of-real-numbers.html#1648" class="Bound">x</a> <a id="1650" href="real-numbers.field-of-real-numbers.html#1650" class="Bound">¬inv-x</a> <a id="1657" class="Symbol">=</a>
+    <a id="1663" href="real-numbers.similarity-real-numbers.html#3878" class="Function">eq-sim-ℝ</a>
+      <a id="1678" class="Symbol">(</a> <a id="1680" href="real-numbers.apartness-real-numbers.html#4763" class="Function">sim-nonapart-ℝ</a> <a id="1695" class="Symbol">_</a> <a id="1697" class="Symbol">_</a>
+        <a id="1707" class="Symbol">(</a> <a id="1709" class="Symbol">λ</a> <a id="1711" href="real-numbers.field-of-real-numbers.html#1711" class="Bound">x#raise-l-zero</a> <a id="1726" class="Symbol">→</a>
+          <a id="1738" href="real-numbers.field-of-real-numbers.html#1650" class="Bound">¬inv-x</a>
+            <a id="1757" class="Symbol">(</a> <a id="1759" href="real-numbers.multiplicative-inverses-nonzero-real-numbers.html#4820" class="Function">is-invertible-is-nonzero-ℝ</a>
+              <a id="1800" class="Symbol">(</a> <a id="1802" href="real-numbers.field-of-real-numbers.html#1648" class="Bound">x</a><a id="1803" class="Symbol">)</a>
+              <a id="1819" class="Symbol">(</a> <a id="1821" href="real-numbers.apartness-real-numbers.html#6785" class="Function">apart-right-sim-ℝ</a>
+                <a id="1855" class="Symbol">(</a> <a id="1857" href="real-numbers.field-of-real-numbers.html#1648" class="Bound">x</a><a id="1858" class="Symbol">)</a>
+                <a id="1876" class="Symbol">(</a> <a id="1878" href="real-numbers.raising-universe-levels-real-numbers.html#2789" class="Function">raise-ℝ</a> <a id="1886" href="real-numbers.field-of-real-numbers.html#1646" class="Bound">l</a> <a id="1888" href="real-numbers.rational-real-numbers.html#2896" class="Function">zero-ℝ</a><a id="1894" class="Symbol">)</a>
+                <a id="1912" class="Symbol">(</a> <a id="1914" href="real-numbers.rational-real-numbers.html#2896" class="Function">zero-ℝ</a><a id="1920" class="Symbol">)</a>
+                <a id="1938" class="Symbol">(</a> <a id="1940" href="real-numbers.raising-universe-levels-real-numbers.html#3245" class="Function">sim-raise-ℝ&#39;</a> <a id="1953" href="real-numbers.field-of-real-numbers.html#1646" class="Bound">l</a> <a id="1955" href="real-numbers.rational-real-numbers.html#2896" class="Function">zero-ℝ</a><a id="1961" class="Symbol">)</a>
+                <a id="1979" class="Symbol">(</a> <a id="1981" href="real-numbers.field-of-real-numbers.html#1711" class="Bound">x#raise-l-zero</a><a id="1995" class="Symbol">)))))</a>
+
+  <a id="is-zero-is-not-invertible-ℝ"></a><a id="2004" href="real-numbers.field-of-real-numbers.html#2004" class="Function">is-zero-is-not-invertible-ℝ</a> <a id="2032" class="Symbol">:</a>
+    <a id="2038" class="Symbol">(</a><a id="2039" href="real-numbers.field-of-real-numbers.html#2039" class="Bound">l</a> <a id="2041" class="Symbol">:</a> <a id="2043" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2048" class="Symbol">)</a> <a id="2050" class="Symbol">(</a><a id="2051" href="real-numbers.field-of-real-numbers.html#2051" class="Bound">x</a> <a id="2053" class="Symbol">:</a> <a id="2055" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="2057" href="real-numbers.field-of-real-numbers.html#2039" class="Bound">l</a><a id="2058" class="Symbol">)</a> <a id="2060" class="Symbol">→</a>
+    <a id="2066" href="foundation-core.negation.html#645" class="Function Operator">¬</a> <a id="2068" href="commutative-algebra.invertible-elements-commutative-rings.html#4125" class="Function">is-invertible-element-Commutative-Ring</a> <a id="2107" class="Symbol">(</a><a id="2108" href="real-numbers.large-ring-of-real-numbers.html#1707" class="Function">commutative-ring-ℝ</a> <a id="2127" href="real-numbers.field-of-real-numbers.html#2039" class="Bound">l</a><a id="2128" class="Symbol">)</a> <a id="2130" href="real-numbers.field-of-real-numbers.html#2051" class="Bound">x</a> <a id="2132" class="Symbol">→</a>
+    <a id="2138" href="real-numbers.zero-real-numbers.html#943" class="Function">is-zero-ℝ</a> <a id="2148" href="real-numbers.field-of-real-numbers.html#2051" class="Bound">x</a>
+  <a id="2152" href="real-numbers.field-of-real-numbers.html#2004" class="Function">is-zero-is-not-invertible-ℝ</a> <a id="2180" href="real-numbers.field-of-real-numbers.html#2180" class="Bound">l</a> <a id="2182" href="real-numbers.field-of-real-numbers.html#2182" class="Bound">x</a> <a id="2184" href="real-numbers.field-of-real-numbers.html#2184" class="Bound">H</a> <a id="2186" class="Symbol">=</a>
+    <a id="2192" href="real-numbers.zero-real-numbers.html#1556" class="Function">is-zero-eq-raise-zero-ℝ</a> <a id="2216" class="Symbol">(</a><a id="2217" href="real-numbers.field-of-real-numbers.html#1461" class="Function">eq-zero-is-not-invertible-ℝ</a> <a id="2245" href="real-numbers.field-of-real-numbers.html#2180" class="Bound">l</a> <a id="2247" href="real-numbers.field-of-real-numbers.html#2182" class="Bound">x</a> <a id="2249" href="real-numbers.field-of-real-numbers.html#2184" class="Bound">H</a><a id="2250" class="Symbol">)</a>
+
+  <a id="is-heyting-field-local-commutative-ring-ℝ"></a><a id="2255" href="real-numbers.field-of-real-numbers.html#2255" class="Function">is-heyting-field-local-commutative-ring-ℝ</a> <a id="2297" class="Symbol">:</a>
+    <a id="2303" class="Symbol">(</a><a id="2304" href="real-numbers.field-of-real-numbers.html#2304" class="Bound">l</a> <a id="2306" class="Symbol">:</a> <a id="2308" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2313" class="Symbol">)</a> <a id="2315" class="Symbol">→</a>
+    <a id="2321" href="commutative-algebra.heyting-fields.html#2810" class="Function">is-heyting-field-Local-Commutative-Ring</a> <a id="2361" class="Symbol">(</a><a id="2362" href="real-numbers.local-ring-of-real-numbers.html#1324" class="Function">local-commutative-ring-ℝ</a> <a id="2387" href="real-numbers.field-of-real-numbers.html#2304" class="Bound">l</a><a id="2388" class="Symbol">)</a>
+  <a id="2392" href="real-numbers.field-of-real-numbers.html#2255" class="Function">is-heyting-field-local-commutative-ring-ℝ</a> <a id="2434" href="real-numbers.field-of-real-numbers.html#2434" class="Bound">l</a> <a id="2436" class="Symbol">=</a>
+    <a id="2442" class="Symbol">(</a> <a id="2444" href="real-numbers.rational-real-numbers.html#10160" class="Function">neq-raise-zero-one-ℝ</a> <a id="2465" href="real-numbers.field-of-real-numbers.html#2434" class="Bound">l</a> <a id="2467" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="2475" href="real-numbers.field-of-real-numbers.html#1461" class="Function">eq-zero-is-not-invertible-ℝ</a> <a id="2503" href="real-numbers.field-of-real-numbers.html#2434" class="Bound">l</a><a id="2504" class="Symbol">)</a>
+
+<a id="heyting-field-ℝ"></a><a id="2507" href="real-numbers.field-of-real-numbers.html#2507" class="Function">heyting-field-ℝ</a> <a id="2523" class="Symbol">:</a> <a id="2525" class="Symbol">(</a><a id="2526" href="real-numbers.field-of-real-numbers.html#2526" class="Bound">l</a> <a id="2528" class="Symbol">:</a> <a id="2530" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2535" class="Symbol">)</a> <a id="2537" class="Symbol">→</a> <a id="2539" href="commutative-algebra.heyting-fields.html#3006" class="Function">Heyting-Field</a> <a id="2553" class="Symbol">(</a><a id="2554" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="2559" href="real-numbers.field-of-real-numbers.html#2526" class="Bound">l</a><a id="2560" class="Symbol">)</a>
+<a id="2562" href="real-numbers.field-of-real-numbers.html#2507" class="Function">heyting-field-ℝ</a> <a id="2578" href="real-numbers.field-of-real-numbers.html#2578" class="Bound">l</a> <a id="2580" class="Symbol">=</a>
+  <a id="2584" class="Symbol">(</a> <a id="2586" href="real-numbers.local-ring-of-real-numbers.html#1324" class="Function">local-commutative-ring-ℝ</a> <a id="2611" href="real-numbers.field-of-real-numbers.html#2578" class="Bound">l</a> <a id="2613" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="2619" href="real-numbers.field-of-real-numbers.html#2255" class="Function">is-heyting-field-local-commutative-ring-ℝ</a> <a id="2661" href="real-numbers.field-of-real-numbers.html#2578" class="Bound">l</a><a id="2662" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-apartness-relation-of-the-heyting-field-of-real-numbers-agrees-with-the-apartness-relation-of-the-real-numbers">The apartness relation of the Heyting field of real numbers agrees with the apartness relation of the real numbers</h3>
+<pre class="Agda"><a id="apart-iff-apart-heyting-field-ℝ"></a><a id="2812" href="real-numbers.field-of-real-numbers.html#2812" class="Function">apart-iff-apart-heyting-field-ℝ</a> <a id="2844" class="Symbol">:</a>
+  <a id="2848" class="Symbol">{</a><a id="2849" href="real-numbers.field-of-real-numbers.html#2849" class="Bound">l</a> <a id="2851" class="Symbol">:</a> <a id="2853" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2858" class="Symbol">}</a> <a id="2860" class="Symbol">(</a><a id="2861" href="real-numbers.field-of-real-numbers.html#2861" class="Bound">x</a> <a id="2863" href="real-numbers.field-of-real-numbers.html#2863" class="Bound">y</a> <a id="2865" class="Symbol">:</a> <a id="2867" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="2869" href="real-numbers.field-of-real-numbers.html#2849" class="Bound">l</a><a id="2870" class="Symbol">)</a> <a id="2872" class="Symbol">→</a>
+  <a id="2876" class="Symbol">(</a><a id="2877" href="real-numbers.apartness-real-numbers.html#2340" class="Function">apart-ℝ</a> <a id="2885" href="real-numbers.field-of-real-numbers.html#2861" class="Bound">x</a> <a id="2887" href="real-numbers.field-of-real-numbers.html#2863" class="Bound">y</a><a id="2888" class="Symbol">)</a> <a id="2890" href="foundation-core.logical-equivalences.html#1498" class="Function Operator">↔</a> <a id="2892" class="Symbol">(</a><a id="2893" href="commutative-algebra.heyting-fields.html#9588" class="Function">apart-Heyting-Field</a> <a id="2913" class="Symbol">(</a><a id="2914" href="real-numbers.field-of-real-numbers.html#2507" class="Function">heyting-field-ℝ</a> <a id="2930" href="real-numbers.field-of-real-numbers.html#2849" class="Bound">l</a><a id="2931" class="Symbol">)</a> <a id="2933" href="real-numbers.field-of-real-numbers.html#2861" class="Bound">x</a> <a id="2935" href="real-numbers.field-of-real-numbers.html#2863" class="Bound">y</a><a id="2936" class="Symbol">)</a>
+<a id="2938" href="real-numbers.field-of-real-numbers.html#2812" class="Function">apart-iff-apart-heyting-field-ℝ</a> <a id="2970" href="real-numbers.field-of-real-numbers.html#2970" class="Bound">x</a> <a id="2972" href="real-numbers.field-of-real-numbers.html#2972" class="Bound">y</a> <a id="2974" class="Symbol">=</a>
+  <a id="2978" class="Symbol">(</a> <a id="2980" href="foundation-core.logical-equivalences.html#2171" class="Function">inv-iff</a> <a id="2988" class="Symbol">(</a><a id="2989" href="real-numbers.multiplication-nonzero-real-numbers.html#4790" class="Function">is-invertible-iff-is-nonzero-ℝ</a> <a id="3020" class="Symbol">(</a><a id="3021" href="real-numbers.field-of-real-numbers.html#2970" class="Bound">x</a> <a id="3023" href="real-numbers.difference-real-numbers.html#1191" class="Function Operator">-ℝ</a> <a id="3026" href="real-numbers.field-of-real-numbers.html#2972" class="Bound">y</a><a id="3027" class="Symbol">)))</a> <a id="3031" href="foundation-core.logical-equivalences.html#1941" class="Function Operator">∘iff</a>
+  <a id="3038" class="Symbol">(</a> <a id="3040" href="real-numbers.apartness-real-numbers.html#8380" class="Function">apart-iff-is-nonzero-diff-ℝ</a> <a id="3068" href="real-numbers.field-of-real-numbers.html#2970" class="Bound">x</a> <a id="3070" href="real-numbers.field-of-real-numbers.html#2972" class="Bound">y</a><a id="3071" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

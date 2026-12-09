@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pointed families of types</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="pointed-families-of-types">Pointed families of types</h1>
+<pre class="Agda"><a id="38" class="Keyword">module</a> <a id="45" href="structured-types.pointed-families-of-types.html" class="Module">structured-types.pointed-families-of-types</a> <a id="88" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="144" class="Keyword">open</a> <a id="149" class="Keyword">import</a> <a id="156" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="188" class="Keyword">open</a> <a id="193" class="Keyword">import</a> <a id="200" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="228" class="Keyword">open</a> <a id="233" class="Keyword">import</a> <a id="240" href="structured-types.pointed-types.html" class="Module">structured-types.pointed-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A
+<strong>pointed family of types</strong>
+over a <a href="structured-types.pointed-types.html">pointed type</a> <code>A</code> is a family of
+types <code>B</code> over the underlying type of <code>A</code> <a href="foundation.structure.html">equipped</a>
+with a base point over the base point of <code>A</code>.</p>
+<p>Note that a pointed family of types should not be confused with a family of
+pointed types over <code>A</code>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="Pointed-Fam"></a><a id="717" href="structured-types.pointed-families-of-types.html#717" class="Function">Pointed-Fam</a> <a id="729" class="Symbol">:</a>
+  <a id="733" class="Symbol">{</a><a id="734" href="structured-types.pointed-families-of-types.html#734" class="Bound">l1</a> <a id="737" class="Symbol">:</a> <a id="739" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="744" class="Symbol">}</a> <a id="746" class="Symbol">(</a><a id="747" href="structured-types.pointed-families-of-types.html#747" class="Bound">l</a> <a id="749" class="Symbol">:</a> <a id="751" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="756" class="Symbol">)</a> <a id="758" class="Symbol">(</a><a id="759" href="structured-types.pointed-families-of-types.html#759" class="Bound">A</a> <a id="761" class="Symbol">:</a> <a id="763" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="776" href="structured-types.pointed-families-of-types.html#734" class="Bound">l1</a><a id="778" class="Symbol">)</a> <a id="780" class="Symbol">→</a> <a id="782" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="785" class="Symbol">(</a><a id="786" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="791" href="structured-types.pointed-families-of-types.html#747" class="Bound">l</a> <a id="793" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="795" href="structured-types.pointed-families-of-types.html#734" class="Bound">l1</a><a id="797" class="Symbol">)</a>
+<a id="799" href="structured-types.pointed-families-of-types.html#717" class="Function">Pointed-Fam</a> <a id="811" href="structured-types.pointed-families-of-types.html#811" class="Bound">l</a> <a id="813" href="structured-types.pointed-families-of-types.html#813" class="Bound">A</a> <a id="815" class="Symbol">=</a>
+  <a id="819" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="821" class="Symbol">(</a><a id="822" href="structured-types.pointed-types.html#577" class="Function">type-Pointed-Type</a> <a id="840" href="structured-types.pointed-families-of-types.html#813" class="Bound">A</a> <a id="842" class="Symbol">→</a> <a id="844" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="847" href="structured-types.pointed-families-of-types.html#811" class="Bound">l</a><a id="848" class="Symbol">)</a> <a id="850" class="Symbol">(λ</a> <a id="853" href="structured-types.pointed-families-of-types.html#853" class="Bound">P</a> <a id="855" class="Symbol">→</a> <a id="857" href="structured-types.pointed-families-of-types.html#853" class="Bound">P</a> <a id="859" class="Symbol">(</a><a id="860" href="structured-types.pointed-types.html#633" class="Function">point-Pointed-Type</a> <a id="879" href="structured-types.pointed-families-of-types.html#813" class="Bound">A</a><a id="880" class="Symbol">))</a>
+
+<a id="884" class="Keyword">module</a> <a id="891" href="structured-types.pointed-families-of-types.html#891" class="Module">_</a>
+  <a id="895" class="Symbol">{</a><a id="896" href="structured-types.pointed-families-of-types.html#896" class="Bound">l1</a> <a id="899" href="structured-types.pointed-families-of-types.html#899" class="Bound">l2</a> <a id="902" class="Symbol">:</a> <a id="904" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="909" class="Symbol">}</a> <a id="911" class="Symbol">(</a><a id="912" href="structured-types.pointed-families-of-types.html#912" class="Bound">A</a> <a id="914" class="Symbol">:</a> <a id="916" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="929" href="structured-types.pointed-families-of-types.html#896" class="Bound">l1</a><a id="931" class="Symbol">)</a> <a id="933" class="Symbol">(</a><a id="934" href="structured-types.pointed-families-of-types.html#934" class="Bound">B</a> <a id="936" class="Symbol">:</a> <a id="938" href="structured-types.pointed-families-of-types.html#717" class="Function">Pointed-Fam</a> <a id="950" href="structured-types.pointed-families-of-types.html#899" class="Bound">l2</a> <a id="953" href="structured-types.pointed-families-of-types.html#912" class="Bound">A</a><a id="954" class="Symbol">)</a>
+  <a id="958" class="Keyword">where</a>
+
+  <a id="967" href="structured-types.pointed-families-of-types.html#967" class="Function">fam-Pointed-Fam</a> <a id="983" class="Symbol">:</a> <a id="985" href="structured-types.pointed-types.html#577" class="Function">type-Pointed-Type</a> <a id="1003" href="structured-types.pointed-families-of-types.html#912" class="Bound">A</a> <a id="1005" class="Symbol">→</a> <a id="1007" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1010" href="structured-types.pointed-families-of-types.html#899" class="Bound">l2</a>
+  <a id="1015" href="structured-types.pointed-families-of-types.html#967" class="Function">fam-Pointed-Fam</a> <a id="1031" class="Symbol">=</a> <a id="1033" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1037" href="structured-types.pointed-families-of-types.html#934" class="Bound">B</a>
+
+  <a id="1042" href="structured-types.pointed-families-of-types.html#1042" class="Function">point-Pointed-Fam</a> <a id="1060" class="Symbol">:</a> <a id="1062" href="structured-types.pointed-families-of-types.html#967" class="Function">fam-Pointed-Fam</a> <a id="1078" class="Symbol">(</a><a id="1079" href="structured-types.pointed-types.html#633" class="Function">point-Pointed-Type</a> <a id="1098" href="structured-types.pointed-families-of-types.html#912" class="Bound">A</a><a id="1099" class="Symbol">)</a>
+  <a id="1103" href="structured-types.pointed-families-of-types.html#1042" class="Function">point-Pointed-Fam</a> <a id="1121" class="Symbol">=</a> <a id="1123" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1127" href="structured-types.pointed-families-of-types.html#934" class="Bound">B</a>
+</pre>
+<h2 id="examples">Examples</h2>
+<h3 id="the-constant-pointed-family">The constant pointed family</h3>
+<pre class="Agda"><a id="1188" class="Keyword">module</a> <a id="1195" href="structured-types.pointed-families-of-types.html#1195" class="Module">_</a>
+  <a id="1199" class="Symbol">{</a><a id="1200" href="structured-types.pointed-families-of-types.html#1200" class="Bound">l1</a> <a id="1203" href="structured-types.pointed-families-of-types.html#1203" class="Bound">l2</a> <a id="1206" class="Symbol">:</a> <a id="1208" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1213" class="Symbol">}</a>
+  <a id="1217" class="Keyword">where</a>
+
+  <a id="1226" href="structured-types.pointed-families-of-types.html#1226" class="Function">constant-Pointed-Fam</a> <a id="1247" class="Symbol">:</a>
+    <a id="1253" class="Symbol">(</a><a id="1254" href="structured-types.pointed-families-of-types.html#1254" class="Bound">A</a> <a id="1256" class="Symbol">:</a> <a id="1258" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="1271" href="structured-types.pointed-families-of-types.html#1200" class="Bound">l1</a><a id="1273" class="Symbol">)</a> <a id="1275" class="Symbol">→</a> <a id="1277" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="1290" href="structured-types.pointed-families-of-types.html#1203" class="Bound">l2</a> <a id="1293" class="Symbol">→</a> <a id="1295" href="structured-types.pointed-families-of-types.html#717" class="Function">Pointed-Fam</a> <a id="1307" href="structured-types.pointed-families-of-types.html#1203" class="Bound">l2</a> <a id="1310" href="structured-types.pointed-families-of-types.html#1254" class="Bound">A</a>
+  <a id="1314" href="structured-types.pointed-families-of-types.html#1226" class="Function">constant-Pointed-Fam</a> <a id="1335" href="structured-types.pointed-families-of-types.html#1335" class="Bound">A</a> <a id="1337" href="structured-types.pointed-families-of-types.html#1337" class="Bound">B</a> <a id="1339" class="Symbol">=</a>
+    <a id="1345" href="foundation.dependent-pair-types.html#664" class="InductiveConstructor">pair</a> <a id="1350" class="Symbol">(λ</a> <a id="1353" href="structured-types.pointed-families-of-types.html#1353" class="Bound">_</a> <a id="1355" class="Symbol">→</a> <a id="1357" href="structured-types.pointed-types.html#577" class="Function">type-Pointed-Type</a> <a id="1375" href="structured-types.pointed-families-of-types.html#1337" class="Bound">B</a><a id="1376" class="Symbol">)</a> <a id="1378" class="Symbol">(</a><a id="1379" href="structured-types.pointed-types.html#633" class="Function">point-Pointed-Type</a> <a id="1398" href="structured-types.pointed-families-of-types.html#1337" class="Bound">B</a><a id="1399" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

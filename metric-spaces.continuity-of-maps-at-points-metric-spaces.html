@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuity of maps at points in metric spaces</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="continuity-of-maps-at-points-in-metric-spaces">Continuity of maps at points in metric spaces</h1>
+<pre class="Agda"><a id="58" class="Keyword">module</a> <a id="65" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html" class="Module">metric-spaces.continuity-of-maps-at-points-metric-spaces</a> <a id="122" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="178" class="Keyword">open</a> <a id="183" class="Keyword">import</a> <a id="190" href="elementary-number-theory.positive-rational-numbers.html" class="Module">elementary-number-theory.positive-rational-numbers</a>
+
+<a id="242" class="Keyword">open</a> <a id="247" class="Keyword">import</a> <a id="254" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="286" class="Keyword">open</a> <a id="291" class="Keyword">import</a> <a id="298" href="foundation.existential-quantification.html" class="Module">foundation.existential-quantification</a>
+<a id="336" class="Keyword">open</a> <a id="341" class="Keyword">import</a> <a id="348" href="foundation.inhabited-subtypes.html" class="Module">foundation.inhabited-subtypes</a>
+<a id="378" class="Keyword">open</a> <a id="383" class="Keyword">import</a> <a id="390" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="427" class="Keyword">open</a> <a id="432" class="Keyword">import</a> <a id="439" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="463" class="Keyword">open</a> <a id="468" class="Keyword">import</a> <a id="475" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="495" class="Keyword">open</a> <a id="500" class="Keyword">import</a> <a id="507" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="535" class="Keyword">open</a> <a id="540" class="Keyword">import</a> <a id="547" href="metric-spaces.limits-of-maps-metric-spaces.html" class="Module">metric-spaces.limits-of-maps-metric-spaces</a>
+<a id="590" class="Keyword">open</a> <a id="595" class="Keyword">import</a> <a id="602" href="metric-spaces.maps-metric-spaces.html" class="Module">metric-spaces.maps-metric-spaces</a>
+<a id="635" class="Keyword">open</a> <a id="640" class="Keyword">import</a> <a id="647" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <a href="metric-spaces.maps-metric-spaces.html">map</a> <code>f</code> between
+<a href="metric-spaces.metric-spaces.html">metric spaces</a> <code>X</code> and <code>Y</code> is
+<strong>continuous</strong>
+at a point <code>x</code> if <code>f x</code> is the
+<a href="metric-spaces.limits-of-maps-metric-spaces.html">limit</a> of <code>f</code> at <code>x</code>. I.e.,
+there <a href="foundation.existential-quantification.html">exists</a> a function
+<code>m : ℚ⁺ → ℚ⁺</code> such that whenever <code>x'</code> is in an <code>m ε</code>-neighborhood of <code>x</code>, <code>f x'</code>
+is in an <code>ε</code>-neighborhood of <code>f x</code>. In this case, <code>m</code> is called a
+<strong>modulus of continuity</strong>
+of <code>f</code> at <code>x</code>.</p>
+<h2 id="definitions">Definitions</h2>
+<pre class="Agda"><a id="1498" class="Keyword">module</a> <a id="1505" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1505" class="Module">_</a>
+  <a id="1509" class="Symbol">{</a><a id="1510" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1510" class="Bound">l1</a> <a id="1513" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1513" class="Bound">l2</a> <a id="1516" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1516" class="Bound">l3</a> <a id="1519" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1519" class="Bound">l4</a> <a id="1522" class="Symbol">:</a> <a id="1524" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1529" class="Symbol">}</a>
+  <a id="1533" class="Symbol">(</a><a id="1534" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1534" class="Bound">X</a> <a id="1536" class="Symbol">:</a> <a id="1538" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1551" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1510" class="Bound">l1</a> <a id="1554" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1513" class="Bound">l2</a><a id="1556" class="Symbol">)</a>
+  <a id="1560" class="Symbol">(</a><a id="1561" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1561" class="Bound">Y</a> <a id="1563" class="Symbol">:</a> <a id="1565" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1578" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1516" class="Bound">l3</a> <a id="1581" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1519" class="Bound">l4</a><a id="1583" class="Symbol">)</a>
+  <a id="1587" class="Symbol">(</a><a id="1588" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1588" class="Bound">f</a> <a id="1590" class="Symbol">:</a> <a id="1592" href="metric-spaces.maps-metric-spaces.html#859" class="Function">map-Metric-Space</a> <a id="1609" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1534" class="Bound">X</a> <a id="1611" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1561" class="Bound">Y</a><a id="1612" class="Symbol">)</a>
+  <a id="1616" class="Symbol">(</a><a id="1617" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1617" class="Bound">x</a> <a id="1619" class="Symbol">:</a> <a id="1621" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="1639" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1534" class="Bound">X</a><a id="1640" class="Symbol">)</a>
+  <a id="1644" class="Keyword">where</a>
+
+  <a id="1653" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1653" class="Function">is-continuous-at-point-prop-map-Metric-Space</a> <a id="1698" class="Symbol">:</a> <a id="1700" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1705" class="Symbol">(</a><a id="1706" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1510" class="Bound">l1</a> <a id="1709" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1711" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1513" class="Bound">l2</a> <a id="1714" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1716" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1519" class="Bound">l4</a><a id="1718" class="Symbol">)</a>
+  <a id="1722" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1653" class="Function">is-continuous-at-point-prop-map-Metric-Space</a> <a id="1767" class="Symbol">=</a>
+    <a id="1773" href="metric-spaces.limits-of-maps-metric-spaces.html#2071" class="Function">is-point-limit-prop-map-Metric-Space</a> <a id="1810" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1534" class="Bound">X</a> <a id="1812" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1561" class="Bound">Y</a> <a id="1814" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1588" class="Bound">f</a> <a id="1816" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1617" class="Bound">x</a> <a id="1818" class="Symbol">(</a><a id="1819" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1588" class="Bound">f</a> <a id="1821" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1617" class="Bound">x</a><a id="1822" class="Symbol">)</a>
+
+  <a id="1827" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1827" class="Function">is-continuous-at-point-map-Metric-Space</a> <a id="1867" class="Symbol">:</a> <a id="1869" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1872" class="Symbol">(</a><a id="1873" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1510" class="Bound">l1</a> <a id="1876" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1878" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1513" class="Bound">l2</a> <a id="1881" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1883" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1519" class="Bound">l4</a><a id="1885" class="Symbol">)</a>
+  <a id="1889" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1827" class="Function">is-continuous-at-point-map-Metric-Space</a> <a id="1929" class="Symbol">=</a>
+    <a id="1935" href="metric-spaces.limits-of-maps-metric-spaces.html#2258" class="Function">is-point-limit-map-Metric-Space</a> <a id="1967" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1534" class="Bound">X</a> <a id="1969" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1561" class="Bound">Y</a> <a id="1971" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1588" class="Bound">f</a> <a id="1973" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1617" class="Bound">x</a> <a id="1975" class="Symbol">(</a><a id="1976" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1588" class="Bound">f</a> <a id="1978" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1617" class="Bound">x</a><a id="1979" class="Symbol">)</a>
+
+  <a id="1984" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1984" class="Function">is-modulus-of-continuity-at-point-prop-map-Metric-Space</a> <a id="2040" class="Symbol">:</a>
+    <a id="2046" class="Symbol">(</a><a id="2047" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a> <a id="2050" class="Symbol">→</a> <a id="2052" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a><a id="2054" class="Symbol">)</a> <a id="2056" class="Symbol">→</a> <a id="2058" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="2063" class="Symbol">(</a><a id="2064" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1510" class="Bound">l1</a> <a id="2067" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2069" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1513" class="Bound">l2</a> <a id="2072" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2074" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1519" class="Bound">l4</a><a id="2076" class="Symbol">)</a>
+  <a id="2080" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1984" class="Function">is-modulus-of-continuity-at-point-prop-map-Metric-Space</a> <a id="2136" class="Symbol">=</a>
+    <a id="2142" href="metric-spaces.limits-of-maps-metric-spaces.html#1519" class="Function">is-modulus-of-point-limit-prop-map-Metric-Space</a> <a id="2190" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1534" class="Bound">X</a> <a id="2192" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1561" class="Bound">Y</a> <a id="2194" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1588" class="Bound">f</a> <a id="2196" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1617" class="Bound">x</a> <a id="2198" class="Symbol">(</a><a id="2199" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1588" class="Bound">f</a> <a id="2201" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1617" class="Bound">x</a><a id="2202" class="Symbol">)</a>
+
+  <a id="2207" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#2207" class="Function">is-modulus-of-continuity-at-point-map-Metric-Space</a> <a id="2258" class="Symbol">:</a>
+    <a id="2264" class="Symbol">(</a><a id="2265" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a> <a id="2268" class="Symbol">→</a> <a id="2270" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a><a id="2272" class="Symbol">)</a> <a id="2274" class="Symbol">→</a> <a id="2276" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2279" class="Symbol">(</a><a id="2280" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1510" class="Bound">l1</a> <a id="2283" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2285" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1513" class="Bound">l2</a> <a id="2288" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2290" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1519" class="Bound">l4</a><a id="2292" class="Symbol">)</a>
+  <a id="2296" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#2207" class="Function">is-modulus-of-continuity-at-point-map-Metric-Space</a> <a id="2347" class="Symbol">=</a>
+    <a id="2353" href="metric-spaces.limits-of-maps-metric-spaces.html#1874" class="Function">is-modulus-of-point-limit-map-Metric-Space</a> <a id="2396" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1534" class="Bound">X</a> <a id="2398" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1561" class="Bound">Y</a> <a id="2400" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1588" class="Bound">f</a> <a id="2402" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1617" class="Bound">x</a> <a id="2404" class="Symbol">(</a><a id="2405" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1588" class="Bound">f</a> <a id="2407" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1617" class="Bound">x</a><a id="2408" class="Symbol">)</a>
+
+  <a id="2413" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#2413" class="Function">modulus-of-continuity-at-point-map-Metric-Space</a> <a id="2461" class="Symbol">:</a> <a id="2463" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2466" class="Symbol">(</a><a id="2467" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1510" class="Bound">l1</a> <a id="2470" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2472" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1513" class="Bound">l2</a> <a id="2475" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2477" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1519" class="Bound">l4</a><a id="2479" class="Symbol">)</a>
+  <a id="2483" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#2413" class="Function">modulus-of-continuity-at-point-map-Metric-Space</a> <a id="2531" class="Symbol">=</a>
+    <a id="2537" href="foundation-core.subtypes.html#1831" class="Function">type-subtype</a>
+      <a id="2556" href="metric-spaces.continuity-of-maps-at-points-metric-spaces.html#1984" class="Function">is-modulus-of-continuity-at-point-prop-map-Metric-Space</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

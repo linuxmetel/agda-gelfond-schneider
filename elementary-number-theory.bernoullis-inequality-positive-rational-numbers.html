@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bernoulli&#x27;s inequality on the positive rational numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="bernoullis-inequality-on-the-positive-rational-numbers">Bernoulli's inequality on the positive rational numbers</h1>
+<pre class="Agda"><a id="68" class="Symbol">{-#</a> <a id="72" class="Keyword">OPTIONS</a> <a id="80" class="Pragma">--lossy-unification</a> <a id="100" class="Symbol">#-}</a>
+
+<a id="105" class="Keyword">module</a> <a id="112" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html" class="Module">elementary-number-theory.bernoullis-inequality-positive-rational-numbers</a> <a id="185" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="241" class="Keyword">open</a> <a id="246" class="Keyword">import</a> <a id="253" href="elementary-number-theory.addition-positive-rational-numbers.html" class="Module">elementary-number-theory.addition-positive-rational-numbers</a>
+<a id="313" class="Keyword">open</a> <a id="318" class="Keyword">import</a> <a id="325" href="elementary-number-theory.arithmetic-sequences-positive-rational-numbers.html" class="Module">elementary-number-theory.arithmetic-sequences-positive-rational-numbers</a>
+<a id="397" class="Keyword">open</a> <a id="402" class="Keyword">import</a> <a id="409" href="elementary-number-theory.geometric-sequences-positive-rational-numbers.html" class="Module">elementary-number-theory.geometric-sequences-positive-rational-numbers</a>
+<a id="480" class="Keyword">open</a> <a id="485" class="Keyword">import</a> <a id="492" href="elementary-number-theory.inequality-positive-rational-numbers.html" class="Module">elementary-number-theory.inequality-positive-rational-numbers</a>
+<a id="554" class="Keyword">open</a> <a id="559" class="Keyword">import</a> <a id="566" href="elementary-number-theory.inequality-rational-numbers.html" class="Module">elementary-number-theory.inequality-rational-numbers</a>
+<a id="619" class="Keyword">open</a> <a id="624" class="Keyword">import</a> <a id="631" href="elementary-number-theory.multiplication-positive-rational-numbers.html" class="Module">elementary-number-theory.multiplication-positive-rational-numbers</a>
+<a id="697" class="Keyword">open</a> <a id="702" class="Keyword">import</a> <a id="709" href="elementary-number-theory.multiplication-rational-numbers.html" class="Module">elementary-number-theory.multiplication-rational-numbers</a>
+<a id="766" class="Keyword">open</a> <a id="771" class="Keyword">import</a> <a id="778" href="elementary-number-theory.multiplicative-group-of-positive-rational-numbers.html" class="Module">elementary-number-theory.multiplicative-group-of-positive-rational-numbers</a>
+<a id="853" class="Keyword">open</a> <a id="858" class="Keyword">import</a> <a id="865" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+<a id="906" class="Keyword">open</a> <a id="911" class="Keyword">import</a> <a id="918" href="elementary-number-theory.positive-rational-numbers.html" class="Module">elementary-number-theory.positive-rational-numbers</a>
+<a id="969" class="Keyword">open</a> <a id="974" class="Keyword">import</a> <a id="981" href="elementary-number-theory.rational-numbers.html" class="Module">elementary-number-theory.rational-numbers</a>
+<a id="1023" class="Keyword">open</a> <a id="1028" class="Keyword">import</a> <a id="1035" href="elementary-number-theory.strict-inequality-rational-numbers.html" class="Module">elementary-number-theory.strict-inequality-rational-numbers</a>
+
+<a id="1096" class="Keyword">open</a> <a id="1101" class="Keyword">import</a> <a id="1108" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="1155" class="Keyword">open</a> <a id="1160" class="Keyword">import</a> <a id="1167" href="foundation.binary-transport.html" class="Module">foundation.binary-transport</a>
+<a id="1195" class="Keyword">open</a> <a id="1200" class="Keyword">import</a> <a id="1207" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="1239" class="Keyword">open</a> <a id="1244" class="Keyword">import</a> <a id="1251" href="foundation.function-extensionality.html" class="Module">foundation.function-extensionality</a>
+<a id="1286" class="Keyword">open</a> <a id="1291" class="Keyword">import</a> <a id="1298" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="1324" class="Keyword">open</a> <a id="1329" class="Keyword">import</a> <a id="1336" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="1362" class="Keyword">open</a> <a id="1367" class="Keyword">import</a> <a id="1374" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="1411" class="Keyword">open</a> <a id="1416" class="Keyword">import</a> <a id="1423" href="foundation.transport-along-identifications.html" class="Module">foundation.transport-along-identifications</a>
+<a id="1466" class="Keyword">open</a> <a id="1471" class="Keyword">import</a> <a id="1478" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="1506" class="Keyword">open</a> <a id="1511" class="Keyword">import</a> <a id="1518" href="group-theory.groups.html" class="Module">group-theory.groups</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p><strong>Bernoulli's inequality</strong>
+on the
+<a href="elementary-number-theory.positive-rational-numbers.html">positive rational numbers</a>
+states that for any <code>h : ℚ⁺</code>, the arithmetic sequence with initial term <code>1</code> and
+common difference <code>h</code> is lesser than or equal to the geometric sequence with
+initial term <code>1</code> and common ratio <code>1 + h</code>:</p>
+<pre><code class="language-text">  ∀ (h : ℚ⁺) (n : ℕ), 1 + n * h ≤ (1 + h)ⁿ
+</code></pre>
+<h2 id="lemma">Lemma</h2>
+<p>The ratio of two consecutive terms of a unitary arithmetic sequence of positive
+rational numbers is bounded:</p>
+<pre><code class="language-text">  ∀ (h : ℚ⁺) (n  : ℕ), 1 + (n + 1)h ≤ (1 + n h)(1 + h)
+</code></pre>
+<pre class="Agda"><a id="2236" class="Keyword">module</a> <a id="2243" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2243" class="Module">_</a>
+  <a id="2247" class="Symbol">(</a><a id="2248" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a> <a id="2250" class="Symbol">:</a> <a id="2252" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a><a id="2254" class="Symbol">)</a>
+  <a id="2258" class="Keyword">where</a>
+
+  <a id="2267" class="Keyword">abstract</a>
+    <a id="2280" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2280" class="Function">bounded-ratio-unitary-arithmetic-sequence-ℚ⁺</a> <a id="2325" class="Symbol">:</a>
+      <a id="2333" class="Symbol">(</a><a id="2334" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2334" class="Bound">n</a> <a id="2336" class="Symbol">:</a> <a id="2338" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="2339" class="Symbol">)</a> <a id="2341" class="Symbol">→</a>
+      <a id="2349" href="elementary-number-theory.inequality-positive-rational-numbers.html#1632" class="Function">leq-ℚ⁺</a>
+        <a id="2364" class="Symbol">(</a> <a id="2366" href="elementary-number-theory.arithmetic-sequences-positive-rational-numbers.html#4294" class="Function">seq-standard-arithmetic-sequence-ℚ⁺</a> <a id="2402" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="2409" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a> <a id="2411" class="Symbol">(</a><a id="2412" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="2419" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2334" class="Bound">n</a><a id="2420" class="Symbol">))</a>
+        <a id="2431" class="Symbol">(</a> <a id="2433" href="elementary-number-theory.multiplication-positive-rational-numbers.html#3703" class="Function">mul-ℚ⁺</a>
+          <a id="2450" class="Symbol">(</a> <a id="2452" href="elementary-number-theory.arithmetic-sequences-positive-rational-numbers.html#4294" class="Function">seq-standard-arithmetic-sequence-ℚ⁺</a> <a id="2488" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="2495" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a> <a id="2497" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2334" class="Bound">n</a><a id="2498" class="Symbol">)</a>
+          <a id="2510" class="Symbol">(</a> <a id="2512" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="2519" href="elementary-number-theory.addition-positive-rational-numbers.html#3124" class="Function Operator">+ℚ⁺</a> <a id="2523" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a><a id="2524" class="Symbol">))</a>
+    <a id="2531" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2280" class="Function">bounded-ratio-unitary-arithmetic-sequence-ℚ⁺</a> <a id="2576" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2576" class="Bound">n</a> <a id="2578" class="Symbol">=</a>
+      <a id="2586" href="foundation-core.transport-along-identifications.html#950" class="Function">inv-tr</a>
+        <a id="2601" class="Symbol">(</a> <a id="2603" href="elementary-number-theory.inequality-positive-rational-numbers.html#1632" class="Function">leq-ℚ⁺</a>
+          <a id="2620" class="Symbol">(</a> <a id="2622" href="elementary-number-theory.arithmetic-sequences-positive-rational-numbers.html#4294" class="Function">seq-standard-arithmetic-sequence-ℚ⁺</a> <a id="2658" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="2665" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a> <a id="2667" class="Symbol">(</a><a id="2668" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="2675" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2576" class="Bound">n</a><a id="2676" class="Symbol">)))</a>
+        <a id="2688" class="Symbol">(</a> <a id="2690" class="Symbol">(</a> <a id="2692" href="elementary-number-theory.multiplication-positive-rational-numbers.html#6599" class="Function">left-distributive-mul-add-ℚ⁺</a>
+            <a id="2733" class="Symbol">(</a> <a id="2735" href="elementary-number-theory.arithmetic-sequences-positive-rational-numbers.html#4294" class="Function">seq-standard-arithmetic-sequence-ℚ⁺</a> <a id="2771" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="2778" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a> <a id="2780" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2576" class="Bound">n</a><a id="2781" class="Symbol">)</a>
+            <a id="2795" class="Symbol">(</a> <a id="2797" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a><a id="2803" class="Symbol">)</a>
+            <a id="2817" class="Symbol">(</a> <a id="2819" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a><a id="2820" class="Symbol">))</a> <a id="2823" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+          <a id="2835" class="Symbol">(</a> <a id="2837" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a>
+            <a id="2852" class="Symbol">(</a> <a id="2854" class="Symbol">λ</a> <a id="2856" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2856" class="Bound">x</a> <a id="2858" class="Symbol">→</a>
+              <a id="2874" href="elementary-number-theory.addition-positive-rational-numbers.html#2974" class="Function">add-ℚ⁺</a>
+                <a id="2897" class="Symbol">(</a> <a id="2899" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2856" class="Bound">x</a><a id="2900" class="Symbol">)</a>
+                <a id="2918" class="Symbol">(</a> <a id="2920" href="elementary-number-theory.arithmetic-sequences-positive-rational-numbers.html#4294" class="Function">seq-standard-arithmetic-sequence-ℚ⁺</a> <a id="2956" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="2963" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a> <a id="2965" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2576" class="Bound">n</a> <a id="2967" href="elementary-number-theory.multiplication-positive-rational-numbers.html#3795" class="Function Operator">*ℚ⁺</a> <a id="2971" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a><a id="2972" class="Symbol">))</a>
+            <a id="2987" class="Symbol">(</a> <a id="2989" href="elementary-number-theory.multiplication-positive-rational-numbers.html#4662" class="Function">right-unit-law-mul-ℚ⁺</a>
+              <a id="3025" class="Symbol">(</a> <a id="3027" href="elementary-number-theory.arithmetic-sequences-positive-rational-numbers.html#4294" class="Function">seq-standard-arithmetic-sequence-ℚ⁺</a> <a id="3063" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="3070" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a> <a id="3072" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2576" class="Bound">n</a><a id="3073" class="Symbol">))))</a>
+        <a id="3086" class="Symbol">(</a> <a id="3088" href="elementary-number-theory.inequality-rational-numbers.html#12093" class="Function">preserves-leq-right-add-ℚ</a>
+          <a id="3124" class="Symbol">(</a> <a id="3126" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a>
+            <a id="3150" class="Symbol">(</a> <a id="3152" href="elementary-number-theory.arithmetic-sequences-positive-rational-numbers.html#4294" class="Function">seq-standard-arithmetic-sequence-ℚ⁺</a> <a id="3188" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="3195" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a> <a id="3197" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2576" class="Bound">n</a><a id="3198" class="Symbol">))</a>
+          <a id="3211" class="Symbol">(</a> <a id="3213" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a> <a id="3225" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a><a id="3226" class="Symbol">)</a>
+          <a id="3238" class="Symbol">(</a> <a id="3240" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a>
+            <a id="3264" class="Symbol">(</a> <a id="3266" href="elementary-number-theory.multiplication-positive-rational-numbers.html#3703" class="Function">mul-ℚ⁺</a>
+              <a id="3287" class="Symbol">(</a> <a id="3289" href="elementary-number-theory.arithmetic-sequences-positive-rational-numbers.html#4294" class="Function">seq-standard-arithmetic-sequence-ℚ⁺</a> <a id="3325" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="3332" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a> <a id="3334" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2576" class="Bound">n</a><a id="3335" class="Symbol">)</a>
+              <a id="3351" class="Symbol">(</a> <a id="3353" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a><a id="3354" class="Symbol">)))</a>
+          <a id="3368" class="Symbol">(</a> <a id="3370" href="foundation-core.transport-along-identifications.html#908" class="Function">tr</a>
+            <a id="3385" class="Symbol">(</a> <a id="3387" class="Symbol">λ</a> <a id="3389" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#3389" class="Bound">x</a> <a id="3391" class="Symbol">→</a>
+              <a id="3407" href="elementary-number-theory.inequality-rational-numbers.html#3021" class="Function">leq-ℚ</a>
+                <a id="3429" class="Symbol">(</a> <a id="3431" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#3389" class="Bound">x</a><a id="3432" class="Symbol">)</a>
+                <a id="3450" class="Symbol">(</a> <a id="3452" href="elementary-number-theory.multiplication-rational-numbers.html#1893" class="Function">mul-ℚ</a>
+                  <a id="3476" class="Symbol">(</a> <a id="3478" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a>
+                    <a id="3510" class="Symbol">(</a> <a id="3512" href="elementary-number-theory.arithmetic-sequences-positive-rational-numbers.html#4294" class="Function">seq-standard-arithmetic-sequence-ℚ⁺</a> <a id="3548" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="3555" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a> <a id="3557" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2576" class="Bound">n</a><a id="3558" class="Symbol">))</a>
+                  <a id="3579" class="Symbol">(</a> <a id="3581" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a> <a id="3593" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a><a id="3594" class="Symbol">)))</a>
+            <a id="3610" class="Symbol">(</a> <a id="3612" href="elementary-number-theory.multiplication-rational-numbers.html#4162" class="Function">left-unit-law-mul-ℚ</a> <a id="3632" class="Symbol">(</a><a id="3633" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a> <a id="3645" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a><a id="3646" class="Symbol">))</a>
+            <a id="3661" class="Symbol">(</a> <a id="3663" href="elementary-number-theory.multiplication-positive-rational-numbers.html#9197" class="Function">preserves-leq-right-mul-ℚ⁺</a>
+              <a id="3704" class="Symbol">(</a> <a id="3706" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a><a id="3707" class="Symbol">)</a>
+              <a id="3723" class="Symbol">(</a> <a id="3725" href="elementary-number-theory.rational-numbers.html#3868" class="Function">one-ℚ</a><a id="3730" class="Symbol">)</a>
+              <a id="3746" class="Symbol">(</a> <a id="3748" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a>
+                <a id="3776" class="Symbol">(</a> <a id="3778" href="elementary-number-theory.arithmetic-sequences-positive-rational-numbers.html#4294" class="Function">seq-standard-arithmetic-sequence-ℚ⁺</a> <a id="3814" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="3821" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a> <a id="3823" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2576" class="Bound">n</a><a id="3824" class="Symbol">))</a>
+              <a id="3841" class="Symbol">(</a> <a id="3843" href="elementary-number-theory.arithmetic-sequences-positive-rational-numbers.html#8949" class="Function">leq-initial-arithmetic-sequence-ℚ⁺</a>
+                <a id="3894" class="Symbol">(</a> <a id="3896" href="elementary-number-theory.arithmetic-sequences-positive-rational-numbers.html#4134" class="Function">standard-arithmetic-sequence-ℚ⁺</a> <a id="3928" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="3935" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2248" class="Bound">h</a><a id="3936" class="Symbol">)</a>
+                <a id="3954" class="Symbol">(</a> <a id="3956" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2576" class="Bound">n</a><a id="3957" class="Symbol">)))))</a>
+</pre>
+<h2 id="theorem">Theorem</h2>
+<pre><code class="language-text">  ∀ (h : ℚ⁺) (n : ℕ), 1 + n * h ≤ (1 + h)ⁿ
+</code></pre>
+<pre class="Agda"><a id="4044" class="Keyword">module</a> <a id="4051" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4051" class="Module">_</a>
+  <a id="4055" class="Symbol">(</a><a id="4056" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4056" class="Bound">h</a> <a id="4058" class="Symbol">:</a> <a id="4060" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a><a id="4062" class="Symbol">)</a>
+  <a id="4066" class="Keyword">where</a>
+
+  <a id="4075" class="Keyword">abstract</a>
+    <a id="4088" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4088" class="Function">bernoullis-inequality-ℚ⁺</a> <a id="4113" class="Symbol">:</a>
+      <a id="4121" class="Symbol">(</a><a id="4122" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4122" class="Bound">n</a> <a id="4124" class="Symbol">:</a> <a id="4126" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="4127" class="Symbol">)</a> <a id="4129" class="Symbol">→</a>
+      <a id="4137" href="elementary-number-theory.inequality-positive-rational-numbers.html#1632" class="Function">leq-ℚ⁺</a>
+        <a id="4152" class="Symbol">(</a> <a id="4154" href="elementary-number-theory.arithmetic-sequences-positive-rational-numbers.html#4294" class="Function">seq-standard-arithmetic-sequence-ℚ⁺</a> <a id="4190" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="4197" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4056" class="Bound">h</a> <a id="4199" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4122" class="Bound">n</a><a id="4200" class="Symbol">)</a>
+        <a id="4210" class="Symbol">(</a> <a id="4212" href="elementary-number-theory.geometric-sequences-positive-rational-numbers.html#4470" class="Function">seq-standard-geometric-sequence-ℚ⁺</a> <a id="4247" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="4254" class="Symbol">(</a><a id="4255" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="4262" href="elementary-number-theory.addition-positive-rational-numbers.html#3124" class="Function Operator">+ℚ⁺</a> <a id="4266" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4056" class="Bound">h</a><a id="4267" class="Symbol">)</a> <a id="4269" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4122" class="Bound">n</a><a id="4270" class="Symbol">)</a>
+    <a id="4276" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4088" class="Function">bernoullis-inequality-ℚ⁺</a> <a id="4301" href="elementary-number-theory.natural-numbers.html#846" class="InductiveConstructor">zero-ℕ</a> <a id="4308" class="Symbol">=</a> <a id="4310" href="elementary-number-theory.inequality-rational-numbers.html#3877" class="Function">refl-leq-ℚ</a> <a id="4321" href="elementary-number-theory.rational-numbers.html#3868" class="Function">one-ℚ</a>
+    <a id="4331" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4088" class="Function">bernoullis-inequality-ℚ⁺</a> <a id="4356" class="Symbol">(</a><a id="4357" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="4364" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4364" class="Bound">n</a><a id="4365" class="Symbol">)</a> <a id="4367" class="Symbol">=</a>
+      <a id="4375" href="elementary-number-theory.inequality-rational-numbers.html#5182" class="Function">transitive-leq-ℚ</a>
+        <a id="4400" class="Symbol">(</a> <a id="4402" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a>
+          <a id="4424" class="Symbol">(</a> <a id="4426" href="elementary-number-theory.arithmetic-sequences-positive-rational-numbers.html#4294" class="Function">seq-standard-arithmetic-sequence-ℚ⁺</a> <a id="4462" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="4469" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4056" class="Bound">h</a> <a id="4471" class="Symbol">(</a><a id="4472" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="4479" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4364" class="Bound">n</a><a id="4480" class="Symbol">)))</a>
+        <a id="4492" class="Symbol">(</a> <a id="4494" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a>
+          <a id="4516" class="Symbol">(</a> <a id="4518" href="elementary-number-theory.multiplication-positive-rational-numbers.html#3703" class="Function">mul-ℚ⁺</a>
+            <a id="4537" class="Symbol">(</a> <a id="4539" href="elementary-number-theory.arithmetic-sequences-positive-rational-numbers.html#4294" class="Function">seq-standard-arithmetic-sequence-ℚ⁺</a> <a id="4575" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="4582" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4056" class="Bound">h</a> <a id="4584" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4364" class="Bound">n</a><a id="4585" class="Symbol">)</a>
+            <a id="4599" class="Symbol">(</a> <a id="4601" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="4608" href="elementary-number-theory.addition-positive-rational-numbers.html#3124" class="Function Operator">+ℚ⁺</a> <a id="4612" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4056" class="Bound">h</a><a id="4613" class="Symbol">)))</a>
+        <a id="4625" class="Symbol">(</a> <a id="4627" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a>
+          <a id="4649" class="Symbol">(</a> <a id="4651" href="elementary-number-theory.geometric-sequences-positive-rational-numbers.html#4470" class="Function">seq-standard-geometric-sequence-ℚ⁺</a>
+            <a id="4698" class="Symbol">(</a> <a id="4700" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a><a id="4706" class="Symbol">)</a>
+            <a id="4720" class="Symbol">(</a> <a id="4722" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="4729" href="elementary-number-theory.addition-positive-rational-numbers.html#3124" class="Function Operator">+ℚ⁺</a> <a id="4733" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4056" class="Bound">h</a><a id="4734" class="Symbol">)</a>
+            <a id="4748" class="Symbol">(</a> <a id="4750" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="4757" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4364" class="Bound">n</a><a id="4758" class="Symbol">)))</a>
+        <a id="4770" class="Symbol">(</a> <a id="4772" href="elementary-number-theory.multiplication-positive-rational-numbers.html#9197" class="Function">preserves-leq-right-mul-ℚ⁺</a>
+          <a id="4809" class="Symbol">(</a> <a id="4811" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="4818" href="elementary-number-theory.addition-positive-rational-numbers.html#3124" class="Function Operator">+ℚ⁺</a> <a id="4822" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4056" class="Bound">h</a><a id="4823" class="Symbol">)</a>
+          <a id="4835" class="Symbol">(</a> <a id="4837" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a>
+            <a id="4861" class="Symbol">(</a><a id="4862" href="elementary-number-theory.arithmetic-sequences-positive-rational-numbers.html#4294" class="Function">seq-standard-arithmetic-sequence-ℚ⁺</a> <a id="4898" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="4905" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4056" class="Bound">h</a> <a id="4907" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4364" class="Bound">n</a><a id="4908" class="Symbol">))</a>
+          <a id="4921" class="Symbol">(</a> <a id="4923" href="elementary-number-theory.positive-rational-numbers.html#3467" class="Function">rational-ℚ⁺</a>
+            <a id="4947" class="Symbol">(</a> <a id="4949" href="elementary-number-theory.geometric-sequences-positive-rational-numbers.html#4470" class="Function">seq-standard-geometric-sequence-ℚ⁺</a> <a id="4984" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="4991" class="Symbol">(</a><a id="4992" href="elementary-number-theory.positive-rational-numbers.html#5230" class="Function">one-ℚ⁺</a> <a id="4999" href="elementary-number-theory.addition-positive-rational-numbers.html#3124" class="Function Operator">+ℚ⁺</a> <a id="5003" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4056" class="Bound">h</a><a id="5004" class="Symbol">)</a> <a id="5006" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4364" class="Bound">n</a><a id="5007" class="Symbol">))</a>
+          <a id="5020" class="Symbol">(</a> <a id="5022" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4088" class="Function">bernoullis-inequality-ℚ⁺</a> <a id="5047" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4364" class="Bound">n</a><a id="5048" class="Symbol">))</a>
+        <a id="5059" class="Symbol">(</a> <a id="5061" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#2280" class="Function">bounded-ratio-unitary-arithmetic-sequence-ℚ⁺</a> <a id="5106" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4056" class="Bound">h</a> <a id="5108" href="elementary-number-theory.bernoullis-inequality-positive-rational-numbers.html#4364" class="Bound">n</a><a id="5109" class="Symbol">)</a>
+</pre>
+<h2 id="external-links">External links</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Bernoulli%27s_inequality">Bernoulli's inequality</a>
+  at Wikipedia</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

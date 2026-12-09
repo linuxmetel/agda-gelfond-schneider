@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometric sequences in semirings</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="geometric-sequences-in-semirings">Geometric sequences in semirings</h1>
+<pre class="Agda"><a id="45" class="Keyword">module</a> <a id="52" href="ring-theory.geometric-sequences-semirings.html" class="Module">ring-theory.geometric-sequences-semirings</a> <a id="94" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="150" class="Keyword">open</a> <a id="155" class="Keyword">import</a> <a id="162" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="204" class="Keyword">open</a> <a id="209" class="Keyword">import</a> <a id="216" href="foundation.action-on-identifications-binary-functions.html" class="Module">foundation.action-on-identifications-binary-functions</a>
+<a id="270" class="Keyword">open</a> <a id="275" class="Keyword">import</a> <a id="282" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="329" class="Keyword">open</a> <a id="334" class="Keyword">import</a> <a id="341" href="foundation.binary-transport.html" class="Module">foundation.binary-transport</a>
+<a id="369" class="Keyword">open</a> <a id="374" class="Keyword">import</a> <a id="381" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="413" class="Keyword">open</a> <a id="418" class="Keyword">import</a> <a id="425" href="foundation.function-extensionality.html" class="Module">foundation.function-extensionality</a>
+<a id="460" class="Keyword">open</a> <a id="465" class="Keyword">import</a> <a id="472" href="foundation.homotopies.html" class="Module">foundation.homotopies</a>
+<a id="494" class="Keyword">open</a> <a id="499" class="Keyword">import</a> <a id="506" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="532" class="Keyword">open</a> <a id="537" class="Keyword">import</a> <a id="544" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="568" class="Keyword">open</a> <a id="573" class="Keyword">import</a> <a id="580" href="foundation.sets.html" class="Module">foundation.sets</a>
+<a id="596" class="Keyword">open</a> <a id="601" class="Keyword">import</a> <a id="608" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="636" class="Keyword">open</a> <a id="641" class="Keyword">import</a> <a id="648" href="group-theory.arithmetic-sequences-semigroups.html" class="Module">group-theory.arithmetic-sequences-semigroups</a>
+
+<a id="694" class="Keyword">open</a> <a id="699" class="Keyword">import</a> <a id="706" href="lists.sequences.html" class="Module">lists.sequences</a>
+
+<a id="723" class="Keyword">open</a> <a id="728" class="Keyword">import</a> <a id="735" href="ring-theory.powers-of-elements-semirings.html" class="Module">ring-theory.powers-of-elements-semirings</a>
+<a id="776" class="Keyword">open</a> <a id="781" class="Keyword">import</a> <a id="788" href="ring-theory.semirings.html" class="Module">ring-theory.semirings</a>
+</pre>
+
+
+</details>
+
+<h2 id="ideas">Ideas</h2>
+<p>A
+<strong>geometric sequence</strong>
+in a <a href="ring-theory.semirings.html">semiring</a> is an
+<a href="group-theory.arithmetic-sequences-semigroups.html">arithmetic sequence</a> in the
+semiring multiplicative <a href="group-theory.semigroups.html">semigroup</a>.</p>
+<p>These are sequences of the form <code>n ↦ a * rⁿ</code>, for elements <code>a</code>, <code>r</code> in the
+semiring.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="geometric-sequences-in-semirings_1">Geometric sequences in semirings</h3>
+<pre class="Agda"><a id="1277" class="Keyword">module</a> <a id="1284" href="ring-theory.geometric-sequences-semirings.html#1284" class="Module">_</a>
+  <a id="1288" class="Symbol">{</a><a id="1289" href="ring-theory.geometric-sequences-semirings.html#1289" class="Bound">l</a> <a id="1291" class="Symbol">:</a> <a id="1293" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1298" class="Symbol">}</a> <a id="1300" class="Symbol">(</a><a id="1301" href="ring-theory.geometric-sequences-semirings.html#1301" class="Bound">R</a> <a id="1303" class="Symbol">:</a> <a id="1305" href="ring-theory.semirings.html#2586" class="Function">Semiring</a> <a id="1314" href="ring-theory.geometric-sequences-semirings.html#1289" class="Bound">l</a><a id="1315" class="Symbol">)</a>
+  <a id="1319" class="Keyword">where</a>
+
+  <a id="1328" href="ring-theory.geometric-sequences-semirings.html#1328" class="Function">geometric-sequence-Semiring</a> <a id="1356" class="Symbol">:</a> <a id="1358" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1361" href="ring-theory.geometric-sequences-semirings.html#1289" class="Bound">l</a>
+  <a id="1365" href="ring-theory.geometric-sequences-semirings.html#1328" class="Function">geometric-sequence-Semiring</a> <a id="1393" class="Symbol">=</a>
+    <a id="1399" href="group-theory.arithmetic-sequences-semigroups.html#2318" class="Function">arithmetic-sequence-Semigroup</a>
+      <a id="1435" class="Symbol">(</a> <a id="1437" href="ring-theory.semirings.html#7577" class="Function">multiplicative-semigroup-Semiring</a> <a id="1471" href="ring-theory.geometric-sequences-semirings.html#1301" class="Bound">R</a><a id="1472" class="Symbol">)</a>
+
+  <a id="1477" href="ring-theory.geometric-sequences-semirings.html#1477" class="Function">is-geometric-sequence-Semiring</a> <a id="1508" class="Symbol">:</a> <a id="1510" href="lists.sequences.html#865" class="Function">sequence</a> <a id="1519" class="Symbol">(</a><a id="1520" href="ring-theory.semirings.html#3300" class="Function">type-Semiring</a> <a id="1534" href="ring-theory.geometric-sequences-semirings.html#1301" class="Bound">R</a><a id="1535" class="Symbol">)</a> <a id="1537" class="Symbol">→</a> <a id="1539" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1542" href="ring-theory.geometric-sequences-semirings.html#1289" class="Bound">l</a>
+  <a id="1546" href="ring-theory.geometric-sequences-semirings.html#1477" class="Function">is-geometric-sequence-Semiring</a> <a id="1577" class="Symbol">=</a>
+    <a id="1583" href="group-theory.arithmetic-sequences-semigroups.html#2068" class="Function">is-arithmetic-sequence-Semigroup</a>
+      <a id="1622" class="Symbol">(</a> <a id="1624" href="ring-theory.semirings.html#7577" class="Function">multiplicative-semigroup-Semiring</a> <a id="1658" href="ring-theory.geometric-sequences-semirings.html#1301" class="Bound">R</a><a id="1659" class="Symbol">)</a>
+
+<a id="1662" class="Keyword">module</a> <a id="1669" href="ring-theory.geometric-sequences-semirings.html#1669" class="Module">_</a>
+  <a id="1673" class="Symbol">{</a><a id="1674" href="ring-theory.geometric-sequences-semirings.html#1674" class="Bound">l</a> <a id="1676" class="Symbol">:</a> <a id="1678" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1683" class="Symbol">}</a> <a id="1685" class="Symbol">(</a><a id="1686" href="ring-theory.geometric-sequences-semirings.html#1686" class="Bound">R</a> <a id="1688" class="Symbol">:</a> <a id="1690" href="ring-theory.semirings.html#2586" class="Function">Semiring</a> <a id="1699" href="ring-theory.geometric-sequences-semirings.html#1674" class="Bound">l</a><a id="1700" class="Symbol">)</a>
+  <a id="1704" class="Symbol">(</a><a id="1705" href="ring-theory.geometric-sequences-semirings.html#1705" class="Bound">u</a> <a id="1707" class="Symbol">:</a> <a id="1709" href="ring-theory.geometric-sequences-semirings.html#1328" class="Function">geometric-sequence-Semiring</a> <a id="1737" href="ring-theory.geometric-sequences-semirings.html#1686" class="Bound">R</a><a id="1738" class="Symbol">)</a>
+  <a id="1742" class="Keyword">where</a>
+
+  <a id="1751" href="ring-theory.geometric-sequences-semirings.html#1751" class="Function">seq-geometric-sequence-Semiring</a> <a id="1783" class="Symbol">:</a> <a id="1785" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="1787" class="Symbol">→</a> <a id="1789" href="ring-theory.semirings.html#3300" class="Function">type-Semiring</a> <a id="1803" href="ring-theory.geometric-sequences-semirings.html#1686" class="Bound">R</a>
+  <a id="1807" href="ring-theory.geometric-sequences-semirings.html#1751" class="Function">seq-geometric-sequence-Semiring</a> <a id="1839" class="Symbol">=</a>
+    <a id="1845" href="group-theory.arithmetic-sequences-semigroups.html#2546" class="Function">seq-arithmetic-sequence-Semigroup</a>
+      <a id="1885" class="Symbol">(</a> <a id="1887" href="ring-theory.semirings.html#7577" class="Function">multiplicative-semigroup-Semiring</a> <a id="1921" href="ring-theory.geometric-sequences-semirings.html#1686" class="Bound">R</a><a id="1922" class="Symbol">)</a>
+      <a id="1930" class="Symbol">(</a> <a id="1932" href="ring-theory.geometric-sequences-semirings.html#1705" class="Bound">u</a><a id="1933" class="Symbol">)</a>
+
+  <a id="1938" href="ring-theory.geometric-sequences-semirings.html#1938" class="Function">is-geometric-seq-geometric-sequence-Semiring</a> <a id="1983" class="Symbol">:</a>
+    <a id="1989" href="ring-theory.geometric-sequences-semirings.html#1477" class="Function">is-geometric-sequence-Semiring</a>
+      <a id="2026" class="Symbol">(</a> <a id="2028" href="ring-theory.geometric-sequences-semirings.html#1686" class="Bound">R</a><a id="2029" class="Symbol">)</a>
+      <a id="2037" class="Symbol">(</a> <a id="2039" href="ring-theory.geometric-sequences-semirings.html#1751" class="Function">seq-geometric-sequence-Semiring</a><a id="2070" class="Symbol">)</a>
+  <a id="2074" href="ring-theory.geometric-sequences-semirings.html#1938" class="Function">is-geometric-seq-geometric-sequence-Semiring</a> <a id="2119" class="Symbol">=</a>
+    <a id="2125" href="group-theory.arithmetic-sequences-semigroups.html#2650" class="Function">is-arithmetic-seq-arithmetic-sequence-Semigroup</a>
+      <a id="2179" class="Symbol">(</a> <a id="2181" href="ring-theory.semirings.html#7577" class="Function">multiplicative-semigroup-Semiring</a> <a id="2215" href="ring-theory.geometric-sequences-semirings.html#1686" class="Bound">R</a><a id="2216" class="Symbol">)</a>
+      <a id="2224" class="Symbol">(</a> <a id="2226" href="ring-theory.geometric-sequences-semirings.html#1705" class="Bound">u</a><a id="2227" class="Symbol">)</a>
+
+  <a id="2232" href="ring-theory.geometric-sequences-semirings.html#2232" class="Function">common-ratio-geometric-sequence-Semiring</a> <a id="2273" class="Symbol">:</a> <a id="2275" href="ring-theory.semirings.html#3300" class="Function">type-Semiring</a> <a id="2289" href="ring-theory.geometric-sequences-semirings.html#1686" class="Bound">R</a>
+  <a id="2293" href="ring-theory.geometric-sequences-semirings.html#2232" class="Function">common-ratio-geometric-sequence-Semiring</a> <a id="2334" class="Symbol">=</a>
+    <a id="2340" href="group-theory.arithmetic-sequences-semigroups.html#2834" class="Function">common-difference-arithmetic-sequence-Semigroup</a>
+      <a id="2394" class="Symbol">(</a> <a id="2396" href="ring-theory.semirings.html#7577" class="Function">multiplicative-semigroup-Semiring</a> <a id="2430" href="ring-theory.geometric-sequences-semirings.html#1686" class="Bound">R</a><a id="2431" class="Symbol">)</a>
+      <a id="2439" class="Symbol">(</a> <a id="2441" href="ring-theory.geometric-sequences-semirings.html#1705" class="Bound">u</a><a id="2442" class="Symbol">)</a>
+
+  <a id="2447" href="ring-theory.geometric-sequences-semirings.html#2447" class="Function">is-common-ratio-geometric-sequence-Semiring</a> <a id="2491" class="Symbol">:</a>
+    <a id="2497" class="Symbol">(</a> <a id="2499" href="ring-theory.geometric-sequences-semirings.html#2499" class="Bound">n</a> <a id="2501" class="Symbol">:</a> <a id="2503" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="2504" class="Symbol">)</a> <a id="2506" class="Symbol">→</a>
+    <a id="2512" class="Symbol">(</a> <a id="2514" href="ring-theory.geometric-sequences-semirings.html#1751" class="Function">seq-geometric-sequence-Semiring</a> <a id="2546" class="Symbol">(</a><a id="2547" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="2554" href="ring-theory.geometric-sequences-semirings.html#2499" class="Bound">n</a><a id="2555" class="Symbol">))</a> <a id="2558" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+    <a id="2564" class="Symbol">(</a> <a id="2566" href="ring-theory.semirings.html#6973" class="Function">mul-Semiring</a>
+      <a id="2585" class="Symbol">(</a> <a id="2587" href="ring-theory.geometric-sequences-semirings.html#1686" class="Bound">R</a><a id="2588" class="Symbol">)</a>
+      <a id="2596" class="Symbol">(</a> <a id="2598" href="ring-theory.geometric-sequences-semirings.html#1751" class="Function">seq-geometric-sequence-Semiring</a> <a id="2630" href="ring-theory.geometric-sequences-semirings.html#2499" class="Bound">n</a><a id="2631" class="Symbol">)</a>
+      <a id="2639" class="Symbol">(</a> <a id="2641" href="ring-theory.geometric-sequences-semirings.html#2232" class="Function">common-ratio-geometric-sequence-Semiring</a><a id="2681" class="Symbol">))</a>
+  <a id="2686" href="ring-theory.geometric-sequences-semirings.html#2447" class="Function">is-common-ratio-geometric-sequence-Semiring</a> <a id="2730" class="Symbol">=</a>
+    <a id="2736" href="group-theory.arithmetic-sequences-semigroups.html#3012" class="Function">is-common-difference-arithmetic-sequence-Semigroup</a>
+      <a id="2793" class="Symbol">(</a> <a id="2795" href="ring-theory.semirings.html#7577" class="Function">multiplicative-semigroup-Semiring</a> <a id="2829" href="ring-theory.geometric-sequences-semirings.html#1686" class="Bound">R</a><a id="2830" class="Symbol">)</a>
+      <a id="2838" class="Symbol">(</a> <a id="2840" href="ring-theory.geometric-sequences-semirings.html#1705" class="Bound">u</a><a id="2841" class="Symbol">)</a>
+
+  <a id="2846" href="ring-theory.geometric-sequences-semirings.html#2846" class="Function">initial-term-geometric-sequence-Semiring</a> <a id="2887" class="Symbol">:</a> <a id="2889" href="ring-theory.semirings.html#3300" class="Function">type-Semiring</a> <a id="2903" href="ring-theory.geometric-sequences-semirings.html#1686" class="Bound">R</a>
+  <a id="2907" href="ring-theory.geometric-sequences-semirings.html#2846" class="Function">initial-term-geometric-sequence-Semiring</a> <a id="2948" class="Symbol">=</a>
+    <a id="2954" href="group-theory.arithmetic-sequences-semigroups.html#3319" class="Function">initial-term-arithmetic-sequence-Semigroup</a>
+      <a id="3003" class="Symbol">(</a> <a id="3005" href="ring-theory.semirings.html#7577" class="Function">multiplicative-semigroup-Semiring</a> <a id="3039" href="ring-theory.geometric-sequences-semirings.html#1686" class="Bound">R</a><a id="3040" class="Symbol">)</a>
+      <a id="3048" class="Symbol">(</a> <a id="3050" href="ring-theory.geometric-sequences-semirings.html#1705" class="Bound">u</a><a id="3051" class="Symbol">)</a>
+</pre>
+<h3 id="the-standard-geometric-sequences-in-a-semiring">The standard geometric sequences in a semiring</h3>
+<p>The standard geometric sequence with initial term <code>a</code> and common factor <code>r</code> is
+the sequence <code>u</code> defined by:</p>
+<ul>
+<li><code>u₀ = a</code></li>
+<li><code>uₙ₊₁ = uₙ * r</code></li>
+</ul>
+<pre class="Agda"><a id="3257" class="Keyword">module</a> <a id="3264" href="ring-theory.geometric-sequences-semirings.html#3264" class="Module">_</a>
+  <a id="3268" class="Symbol">{</a><a id="3269" href="ring-theory.geometric-sequences-semirings.html#3269" class="Bound">l</a> <a id="3271" class="Symbol">:</a> <a id="3273" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3278" class="Symbol">}</a> <a id="3280" class="Symbol">(</a><a id="3281" href="ring-theory.geometric-sequences-semirings.html#3281" class="Bound">R</a> <a id="3283" class="Symbol">:</a> <a id="3285" href="ring-theory.semirings.html#2586" class="Function">Semiring</a> <a id="3294" href="ring-theory.geometric-sequences-semirings.html#3269" class="Bound">l</a><a id="3295" class="Symbol">)</a> <a id="3297" class="Symbol">(</a><a id="3298" href="ring-theory.geometric-sequences-semirings.html#3298" class="Bound">a</a> <a id="3300" href="ring-theory.geometric-sequences-semirings.html#3300" class="Bound">r</a> <a id="3302" class="Symbol">:</a> <a id="3304" href="ring-theory.semirings.html#3300" class="Function">type-Semiring</a> <a id="3318" href="ring-theory.geometric-sequences-semirings.html#3281" class="Bound">R</a><a id="3319" class="Symbol">)</a>
+  <a id="3323" class="Keyword">where</a>
+
+  <a id="3332" href="ring-theory.geometric-sequences-semirings.html#3332" class="Function">standard-geometric-sequence-Semiring</a> <a id="3369" class="Symbol">:</a> <a id="3371" href="ring-theory.geometric-sequences-semirings.html#1328" class="Function">geometric-sequence-Semiring</a> <a id="3399" href="ring-theory.geometric-sequences-semirings.html#3281" class="Bound">R</a>
+  <a id="3403" href="ring-theory.geometric-sequences-semirings.html#3332" class="Function">standard-geometric-sequence-Semiring</a> <a id="3440" class="Symbol">=</a>
+    <a id="3446" href="group-theory.arithmetic-sequences-semigroups.html#4271" class="Function">standard-arithmetic-sequence-Semigroup</a>
+      <a id="3491" class="Symbol">(</a> <a id="3493" href="ring-theory.semirings.html#7577" class="Function">multiplicative-semigroup-Semiring</a> <a id="3527" href="ring-theory.geometric-sequences-semirings.html#3281" class="Bound">R</a><a id="3528" class="Symbol">)</a>
+      <a id="3536" class="Symbol">(</a> <a id="3538" href="ring-theory.geometric-sequences-semirings.html#3298" class="Bound">a</a><a id="3539" class="Symbol">)</a>
+      <a id="3547" class="Symbol">(</a> <a id="3549" href="ring-theory.geometric-sequences-semirings.html#3300" class="Bound">r</a><a id="3550" class="Symbol">)</a>
+
+  <a id="3555" href="ring-theory.geometric-sequences-semirings.html#3555" class="Function">seq-standard-geometric-sequence-Semiring</a> <a id="3596" class="Symbol">:</a> <a id="3598" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="3600" class="Symbol">→</a> <a id="3602" href="ring-theory.semirings.html#3300" class="Function">type-Semiring</a> <a id="3616" href="ring-theory.geometric-sequences-semirings.html#3281" class="Bound">R</a>
+  <a id="3620" href="ring-theory.geometric-sequences-semirings.html#3555" class="Function">seq-standard-geometric-sequence-Semiring</a> <a id="3661" class="Symbol">=</a>
+    <a id="3667" href="ring-theory.geometric-sequences-semirings.html#1751" class="Function">seq-geometric-sequence-Semiring</a> <a id="3699" href="ring-theory.geometric-sequences-semirings.html#3281" class="Bound">R</a>
+      <a id="3707" href="ring-theory.geometric-sequences-semirings.html#3332" class="Function">standard-geometric-sequence-Semiring</a>
+
+  <a id="3747" href="ring-theory.geometric-sequences-semirings.html#3747" class="Function">is-geometric-standard-geometric-sequence-Semiring</a> <a id="3797" class="Symbol">:</a>
+    <a id="3803" href="group-theory.arithmetic-sequences-semigroups.html#2068" class="Function">is-arithmetic-sequence-Semigroup</a>
+      <a id="3842" class="Symbol">(</a> <a id="3844" href="ring-theory.semirings.html#7577" class="Function">multiplicative-semigroup-Semiring</a> <a id="3878" href="ring-theory.geometric-sequences-semirings.html#3281" class="Bound">R</a><a id="3879" class="Symbol">)</a>
+      <a id="3887" class="Symbol">(</a> <a id="3889" href="ring-theory.geometric-sequences-semirings.html#3555" class="Function">seq-standard-geometric-sequence-Semiring</a><a id="3929" class="Symbol">)</a>
+  <a id="3933" href="ring-theory.geometric-sequences-semirings.html#3747" class="Function">is-geometric-standard-geometric-sequence-Semiring</a> <a id="3983" class="Symbol">=</a>
+    <a id="3989" href="ring-theory.geometric-sequences-semirings.html#1938" class="Function">is-geometric-seq-geometric-sequence-Semiring</a> <a id="4034" href="ring-theory.geometric-sequences-semirings.html#3281" class="Bound">R</a>
+      <a id="4042" href="ring-theory.geometric-sequences-semirings.html#3332" class="Function">standard-geometric-sequence-Semiring</a>
+</pre>
+<h3 id="the-geometric-sequences-n-a-rⁿ">The geometric sequences <code>n ↦ a * rⁿ</code></h3>
+<pre class="Agda"><a id="4134" class="Keyword">module</a> <a id="4141" href="ring-theory.geometric-sequences-semirings.html#4141" class="Module">_</a>
+  <a id="4145" class="Symbol">{</a><a id="4146" href="ring-theory.geometric-sequences-semirings.html#4146" class="Bound">l</a> <a id="4148" class="Symbol">:</a> <a id="4150" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="4155" class="Symbol">}</a> <a id="4157" class="Symbol">(</a><a id="4158" href="ring-theory.geometric-sequences-semirings.html#4158" class="Bound">R</a> <a id="4160" class="Symbol">:</a> <a id="4162" href="ring-theory.semirings.html#2586" class="Function">Semiring</a> <a id="4171" href="ring-theory.geometric-sequences-semirings.html#4146" class="Bound">l</a><a id="4172" class="Symbol">)</a> <a id="4174" class="Symbol">(</a><a id="4175" href="ring-theory.geometric-sequences-semirings.html#4175" class="Bound">a</a> <a id="4177" href="ring-theory.geometric-sequences-semirings.html#4177" class="Bound">r</a> <a id="4179" class="Symbol">:</a> <a id="4181" href="ring-theory.semirings.html#3300" class="Function">type-Semiring</a> <a id="4195" href="ring-theory.geometric-sequences-semirings.html#4158" class="Bound">R</a><a id="4196" class="Symbol">)</a>
+  <a id="4200" class="Keyword">where</a>
+
+  <a id="4209" href="ring-theory.geometric-sequences-semirings.html#4209" class="Function">mul-pow-nat-Semiring</a> <a id="4230" class="Symbol">:</a> <a id="4232" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="4234" class="Symbol">→</a> <a id="4236" href="ring-theory.semirings.html#3300" class="Function">type-Semiring</a> <a id="4250" href="ring-theory.geometric-sequences-semirings.html#4158" class="Bound">R</a>
+  <a id="4254" href="ring-theory.geometric-sequences-semirings.html#4209" class="Function">mul-pow-nat-Semiring</a> <a id="4275" href="ring-theory.geometric-sequences-semirings.html#4275" class="Bound">n</a> <a id="4277" class="Symbol">=</a>
+    <a id="4283" href="ring-theory.semirings.html#6973" class="Function">mul-Semiring</a> <a id="4296" href="ring-theory.geometric-sequences-semirings.html#4158" class="Bound">R</a> <a id="4298" href="ring-theory.geometric-sequences-semirings.html#4175" class="Bound">a</a> <a id="4300" class="Symbol">(</a><a id="4301" href="ring-theory.powers-of-elements-semirings.html#769" class="Function">power-Semiring</a> <a id="4316" href="ring-theory.geometric-sequences-semirings.html#4158" class="Bound">R</a> <a id="4318" href="ring-theory.geometric-sequences-semirings.html#4275" class="Bound">n</a> <a id="4320" href="ring-theory.geometric-sequences-semirings.html#4177" class="Bound">r</a><a id="4321" class="Symbol">)</a>
+
+  <a id="4326" href="ring-theory.geometric-sequences-semirings.html#4326" class="Function">is-common-ratio-mul-pow-nat-Semiring</a> <a id="4363" class="Symbol">:</a>
+    <a id="4369" href="group-theory.arithmetic-sequences-semigroups.html#1890" class="Function">is-common-difference-sequence-Semigroup</a>
+      <a id="4415" class="Symbol">(</a> <a id="4417" href="ring-theory.semirings.html#7577" class="Function">multiplicative-semigroup-Semiring</a> <a id="4451" href="ring-theory.geometric-sequences-semirings.html#4158" class="Bound">R</a><a id="4452" class="Symbol">)</a>
+      <a id="4460" class="Symbol">(</a> <a id="4462" href="ring-theory.geometric-sequences-semirings.html#4209" class="Function">mul-pow-nat-Semiring</a><a id="4482" class="Symbol">)</a>
+      <a id="4490" class="Symbol">(</a> <a id="4492" href="ring-theory.geometric-sequences-semirings.html#4177" class="Bound">r</a><a id="4493" class="Symbol">)</a>
+  <a id="4497" href="ring-theory.geometric-sequences-semirings.html#4326" class="Function">is-common-ratio-mul-pow-nat-Semiring</a> <a id="4534" href="ring-theory.geometric-sequences-semirings.html#4534" class="Bound">n</a> <a id="4536" class="Symbol">=</a>
+    <a id="4542" class="Symbol">(</a> <a id="4544" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a>
+      <a id="4553" class="Symbol">(</a> <a id="4555" href="ring-theory.semirings.html#6973" class="Function">mul-Semiring</a> <a id="4568" href="ring-theory.geometric-sequences-semirings.html#4158" class="Bound">R</a> <a id="4570" href="ring-theory.geometric-sequences-semirings.html#4175" class="Bound">a</a><a id="4571" class="Symbol">)</a>
+      <a id="4579" class="Symbol">(</a> <a id="4581" href="ring-theory.powers-of-elements-semirings.html#1271" class="Function">power-succ-Semiring</a> <a id="4601" href="ring-theory.geometric-sequences-semirings.html#4158" class="Bound">R</a> <a id="4603" href="ring-theory.geometric-sequences-semirings.html#4534" class="Bound">n</a> <a id="4605" href="ring-theory.geometric-sequences-semirings.html#4177" class="Bound">r</a><a id="4606" class="Symbol">))</a> <a id="4609" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+    <a id="4615" class="Symbol">(</a> <a id="4617" href="foundation-core.identity-types.html#6356" class="Function">inv</a>
+      <a id="4627" class="Symbol">(</a> <a id="4629" href="ring-theory.semirings.html#7379" class="Function">associative-mul-Semiring</a>
+        <a id="4662" class="Symbol">(</a> <a id="4664" href="ring-theory.geometric-sequences-semirings.html#4158" class="Bound">R</a><a id="4665" class="Symbol">)</a>
+        <a id="4675" class="Symbol">(</a> <a id="4677" href="ring-theory.geometric-sequences-semirings.html#4175" class="Bound">a</a><a id="4678" class="Symbol">)</a>
+        <a id="4688" class="Symbol">(</a> <a id="4690" href="ring-theory.powers-of-elements-semirings.html#769" class="Function">power-Semiring</a> <a id="4705" href="ring-theory.geometric-sequences-semirings.html#4158" class="Bound">R</a> <a id="4707" href="ring-theory.geometric-sequences-semirings.html#4534" class="Bound">n</a> <a id="4709" href="ring-theory.geometric-sequences-semirings.html#4177" class="Bound">r</a><a id="4710" class="Symbol">)</a>
+        <a id="4720" class="Symbol">(</a> <a id="4722" href="ring-theory.geometric-sequences-semirings.html#4177" class="Bound">r</a><a id="4723" class="Symbol">)))</a>
+
+  <a id="4730" href="ring-theory.geometric-sequences-semirings.html#4730" class="Function">is-geometric-mul-pow-nat-Semiring</a> <a id="4764" class="Symbol">:</a>
+    <a id="4770" href="group-theory.arithmetic-sequences-semigroups.html#2068" class="Function">is-arithmetic-sequence-Semigroup</a>
+      <a id="4809" class="Symbol">(</a> <a id="4811" href="ring-theory.semirings.html#7577" class="Function">multiplicative-semigroup-Semiring</a> <a id="4845" href="ring-theory.geometric-sequences-semirings.html#4158" class="Bound">R</a><a id="4846" class="Symbol">)</a>
+      <a id="4854" class="Symbol">(</a> <a id="4856" href="ring-theory.geometric-sequences-semirings.html#4209" class="Function">mul-pow-nat-Semiring</a><a id="4876" class="Symbol">)</a>
+  <a id="4880" href="ring-theory.geometric-sequences-semirings.html#4730" class="Function">is-geometric-mul-pow-nat-Semiring</a> <a id="4914" class="Symbol">=</a>
+    <a id="4920" class="Symbol">(</a> <a id="4922" href="ring-theory.geometric-sequences-semirings.html#4177" class="Bound">r</a> <a id="4924" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="4926" href="ring-theory.geometric-sequences-semirings.html#4326" class="Function">is-common-ratio-mul-pow-nat-Semiring</a><a id="4962" class="Symbol">)</a>
+
+  <a id="4967" href="ring-theory.geometric-sequences-semirings.html#4967" class="Function">geometric-mul-pow-nat-Semiring</a> <a id="4998" class="Symbol">:</a> <a id="5000" href="ring-theory.geometric-sequences-semirings.html#1328" class="Function">geometric-sequence-Semiring</a> <a id="5028" href="ring-theory.geometric-sequences-semirings.html#4158" class="Bound">R</a>
+  <a id="5032" href="ring-theory.geometric-sequences-semirings.html#4967" class="Function">geometric-mul-pow-nat-Semiring</a> <a id="5063" class="Symbol">=</a>
+    <a id="5069" class="Symbol">(</a> <a id="5071" href="ring-theory.geometric-sequences-semirings.html#4209" class="Function">mul-pow-nat-Semiring</a> <a id="5092" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="5094" href="ring-theory.geometric-sequences-semirings.html#4730" class="Function">is-geometric-mul-pow-nat-Semiring</a><a id="5127" class="Symbol">)</a>
+
+  <a id="5132" href="ring-theory.geometric-sequences-semirings.html#5132" class="Function">initial-term-mul-pow-nat-Semiring</a> <a id="5166" class="Symbol">:</a> <a id="5168" href="ring-theory.semirings.html#3300" class="Function">type-Semiring</a> <a id="5182" href="ring-theory.geometric-sequences-semirings.html#4158" class="Bound">R</a>
+  <a id="5186" href="ring-theory.geometric-sequences-semirings.html#5132" class="Function">initial-term-mul-pow-nat-Semiring</a> <a id="5220" class="Symbol">=</a>
+    <a id="5226" href="ring-theory.geometric-sequences-semirings.html#2846" class="Function">initial-term-geometric-sequence-Semiring</a>
+      <a id="5273" class="Symbol">(</a> <a id="5275" href="ring-theory.geometric-sequences-semirings.html#4158" class="Bound">R</a><a id="5276" class="Symbol">)</a>
+      <a id="5284" class="Symbol">(</a> <a id="5286" href="ring-theory.geometric-sequences-semirings.html#4967" class="Function">geometric-mul-pow-nat-Semiring</a><a id="5316" class="Symbol">)</a>
+
+  <a id="5321" href="ring-theory.geometric-sequences-semirings.html#5321" class="Function">eq-initial-term-mul-pow-nat-Semiring</a> <a id="5358" class="Symbol">:</a>
+    <a id="5364" href="ring-theory.geometric-sequences-semirings.html#5132" class="Function">initial-term-mul-pow-nat-Semiring</a> <a id="5398" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="5400" href="ring-theory.geometric-sequences-semirings.html#4175" class="Bound">a</a>
+  <a id="5404" href="ring-theory.geometric-sequences-semirings.html#5321" class="Function">eq-initial-term-mul-pow-nat-Semiring</a> <a id="5441" class="Symbol">=</a>
+    <a id="5447" href="ring-theory.semirings.html#9738" class="Function">right-unit-law-mul-Semiring</a> <a id="5475" href="ring-theory.geometric-sequences-semirings.html#4158" class="Bound">R</a> <a id="5477" href="ring-theory.geometric-sequences-semirings.html#4175" class="Bound">a</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="any-geometric-sequence-in-a-semiring-is-homotopic-to-a-standard-geometric-sequence">Any geometric sequence in a semiring is homotopic to a standard geometric sequence</h3>
+<pre class="Agda"><a id="5595" class="Keyword">module</a> <a id="5602" href="ring-theory.geometric-sequences-semirings.html#5602" class="Module">_</a>
+  <a id="5606" class="Symbol">{</a><a id="5607" href="ring-theory.geometric-sequences-semirings.html#5607" class="Bound">l</a> <a id="5609" class="Symbol">:</a> <a id="5611" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="5616" class="Symbol">}</a> <a id="5618" class="Symbol">(</a><a id="5619" href="ring-theory.geometric-sequences-semirings.html#5619" class="Bound">R</a> <a id="5621" class="Symbol">:</a> <a id="5623" href="ring-theory.semirings.html#2586" class="Function">Semiring</a> <a id="5632" href="ring-theory.geometric-sequences-semirings.html#5607" class="Bound">l</a><a id="5633" class="Symbol">)</a>
+  <a id="5637" class="Symbol">(</a><a id="5638" href="ring-theory.geometric-sequences-semirings.html#5638" class="Bound">u</a> <a id="5640" class="Symbol">:</a> <a id="5642" href="ring-theory.geometric-sequences-semirings.html#1328" class="Function">geometric-sequence-Semiring</a> <a id="5670" href="ring-theory.geometric-sequences-semirings.html#5619" class="Bound">R</a><a id="5671" class="Symbol">)</a>
+  <a id="5675" class="Keyword">where</a>
+
+  <a id="5684" href="ring-theory.geometric-sequences-semirings.html#5684" class="Function">htpy-seq-standard-geometric-sequence-Semiring</a> <a id="5730" class="Symbol">:</a>
+    <a id="5736" class="Symbol">(</a> <a id="5738" href="ring-theory.geometric-sequences-semirings.html#1751" class="Function">seq-geometric-sequence-Semiring</a> <a id="5770" href="ring-theory.geometric-sequences-semirings.html#5619" class="Bound">R</a>
+      <a id="5778" class="Symbol">(</a> <a id="5780" href="ring-theory.geometric-sequences-semirings.html#3332" class="Function">standard-geometric-sequence-Semiring</a> <a id="5817" href="ring-theory.geometric-sequences-semirings.html#5619" class="Bound">R</a>
+        <a id="5827" class="Symbol">(</a> <a id="5829" href="ring-theory.geometric-sequences-semirings.html#2846" class="Function">initial-term-geometric-sequence-Semiring</a> <a id="5870" href="ring-theory.geometric-sequences-semirings.html#5619" class="Bound">R</a> <a id="5872" href="ring-theory.geometric-sequences-semirings.html#5638" class="Bound">u</a><a id="5873" class="Symbol">)</a>
+        <a id="5883" class="Symbol">(</a> <a id="5885" href="ring-theory.geometric-sequences-semirings.html#2232" class="Function">common-ratio-geometric-sequence-Semiring</a> <a id="5926" href="ring-theory.geometric-sequences-semirings.html#5619" class="Bound">R</a> <a id="5928" href="ring-theory.geometric-sequences-semirings.html#5638" class="Bound">u</a><a id="5929" class="Symbol">)))</a> <a id="5933" href="foundation-core.homotopies.html#2535" class="Function Operator">~</a>
+    <a id="5939" class="Symbol">(</a> <a id="5941" href="ring-theory.geometric-sequences-semirings.html#1751" class="Function">seq-geometric-sequence-Semiring</a> <a id="5973" href="ring-theory.geometric-sequences-semirings.html#5619" class="Bound">R</a> <a id="5975" href="ring-theory.geometric-sequences-semirings.html#5638" class="Bound">u</a><a id="5976" class="Symbol">)</a>
+  <a id="5980" href="ring-theory.geometric-sequences-semirings.html#5684" class="Function">htpy-seq-standard-geometric-sequence-Semiring</a> <a id="6026" class="Symbol">=</a>
+    <a id="6032" href="group-theory.arithmetic-sequences-semigroups.html#5739" class="Function">htpy-seq-standard-arithmetic-sequence-Semigroup</a>
+      <a id="6086" class="Symbol">(</a> <a id="6088" href="ring-theory.semirings.html#7577" class="Function">multiplicative-semigroup-Semiring</a> <a id="6122" href="ring-theory.geometric-sequences-semirings.html#5619" class="Bound">R</a><a id="6123" class="Symbol">)</a>
+      <a id="6131" class="Symbol">(</a> <a id="6133" href="ring-theory.geometric-sequences-semirings.html#5638" class="Bound">u</a><a id="6134" class="Symbol">)</a>
+</pre>
+<h3 id="the-nth-term-of-a-geometric-sequence-with-initial-term-a-and-common-ratio-r-is-a-rⁿ">The nth term of a geometric sequence with initial term <code>a</code> and common ratio <code>r</code> is <code>a * rⁿ</code></h3>
+<pre class="Agda"><a id="6246" class="Keyword">module</a> <a id="6253" href="ring-theory.geometric-sequences-semirings.html#6253" class="Module">_</a>
+  <a id="6257" class="Symbol">{</a><a id="6258" href="ring-theory.geometric-sequences-semirings.html#6258" class="Bound">l</a> <a id="6260" class="Symbol">:</a> <a id="6262" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="6267" class="Symbol">}</a> <a id="6269" class="Symbol">(</a><a id="6270" href="ring-theory.geometric-sequences-semirings.html#6270" class="Bound">R</a> <a id="6272" class="Symbol">:</a> <a id="6274" href="ring-theory.semirings.html#2586" class="Function">Semiring</a> <a id="6283" href="ring-theory.geometric-sequences-semirings.html#6258" class="Bound">l</a><a id="6284" class="Symbol">)</a> <a id="6286" class="Symbol">(</a><a id="6287" href="ring-theory.geometric-sequences-semirings.html#6287" class="Bound">a</a> <a id="6289" href="ring-theory.geometric-sequences-semirings.html#6289" class="Bound">r</a> <a id="6291" class="Symbol">:</a> <a id="6293" href="ring-theory.semirings.html#3300" class="Function">type-Semiring</a> <a id="6307" href="ring-theory.geometric-sequences-semirings.html#6270" class="Bound">R</a><a id="6308" class="Symbol">)</a>
+  <a id="6312" class="Keyword">where</a>
+
+  <a id="6321" href="ring-theory.geometric-sequences-semirings.html#6321" class="Function">htpy-mul-pow-standard-geometric-sequence-Semiring</a> <a id="6371" class="Symbol">:</a>
+    <a id="6377" href="ring-theory.geometric-sequences-semirings.html#4209" class="Function">mul-pow-nat-Semiring</a> <a id="6398" href="ring-theory.geometric-sequences-semirings.html#6270" class="Bound">R</a> <a id="6400" href="ring-theory.geometric-sequences-semirings.html#6287" class="Bound">a</a> <a id="6402" href="ring-theory.geometric-sequences-semirings.html#6289" class="Bound">r</a> <a id="6404" href="foundation-core.homotopies.html#2535" class="Function Operator">~</a> <a id="6406" href="ring-theory.geometric-sequences-semirings.html#3555" class="Function">seq-standard-geometric-sequence-Semiring</a> <a id="6447" href="ring-theory.geometric-sequences-semirings.html#6270" class="Bound">R</a> <a id="6449" href="ring-theory.geometric-sequences-semirings.html#6287" class="Bound">a</a> <a id="6451" href="ring-theory.geometric-sequences-semirings.html#6289" class="Bound">r</a>
+  <a id="6455" href="ring-theory.geometric-sequences-semirings.html#6321" class="Function">htpy-mul-pow-standard-geometric-sequence-Semiring</a> <a id="6505" class="Symbol">=</a>
+    <a id="6511" href="group-theory.arithmetic-sequences-semigroups.html#5004" class="Function">htpy-seq-arithmetic-sequence-Semigroup</a>
+      <a id="6556" class="Symbol">(</a> <a id="6558" href="ring-theory.semirings.html#7577" class="Function">multiplicative-semigroup-Semiring</a> <a id="6592" href="ring-theory.geometric-sequences-semirings.html#6270" class="Bound">R</a><a id="6593" class="Symbol">)</a>
+      <a id="6601" class="Symbol">(</a> <a id="6603" href="ring-theory.geometric-sequences-semirings.html#4967" class="Function">geometric-mul-pow-nat-Semiring</a> <a id="6634" href="ring-theory.geometric-sequences-semirings.html#6270" class="Bound">R</a> <a id="6636" href="ring-theory.geometric-sequences-semirings.html#6287" class="Bound">a</a> <a id="6638" href="ring-theory.geometric-sequences-semirings.html#6289" class="Bound">r</a><a id="6639" class="Symbol">)</a>
+      <a id="6647" class="Symbol">(</a> <a id="6649" href="ring-theory.geometric-sequences-semirings.html#3332" class="Function">standard-geometric-sequence-Semiring</a> <a id="6686" href="ring-theory.geometric-sequences-semirings.html#6270" class="Bound">R</a> <a id="6688" href="ring-theory.geometric-sequences-semirings.html#6287" class="Bound">a</a> <a id="6690" href="ring-theory.geometric-sequences-semirings.html#6289" class="Bound">r</a><a id="6691" class="Symbol">)</a>
+      <a id="6699" class="Symbol">(</a> <a id="6701" href="ring-theory.geometric-sequences-semirings.html#5321" class="Function">eq-initial-term-mul-pow-nat-Semiring</a> <a id="6738" href="ring-theory.geometric-sequences-semirings.html#6270" class="Bound">R</a> <a id="6740" href="ring-theory.geometric-sequences-semirings.html#6287" class="Bound">a</a> <a id="6742" href="ring-theory.geometric-sequences-semirings.html#6289" class="Bound">r</a><a id="6743" class="Symbol">)</a>
+      <a id="6751" class="Symbol">(</a> <a id="6753" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a><a id="6757" class="Symbol">)</a>
+</pre>
+<pre class="Agda"><a id="6772" class="Keyword">module</a> <a id="6779" href="ring-theory.geometric-sequences-semirings.html#6779" class="Module">_</a>
+  <a id="6783" class="Symbol">{</a><a id="6784" href="ring-theory.geometric-sequences-semirings.html#6784" class="Bound">l</a> <a id="6786" class="Symbol">:</a> <a id="6788" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="6793" class="Symbol">}</a> <a id="6795" class="Symbol">(</a><a id="6796" href="ring-theory.geometric-sequences-semirings.html#6796" class="Bound">R</a> <a id="6798" class="Symbol">:</a> <a id="6800" href="ring-theory.semirings.html#2586" class="Function">Semiring</a> <a id="6809" href="ring-theory.geometric-sequences-semirings.html#6784" class="Bound">l</a><a id="6810" class="Symbol">)</a> <a id="6812" class="Symbol">(</a><a id="6813" href="ring-theory.geometric-sequences-semirings.html#6813" class="Bound">u</a> <a id="6815" class="Symbol">:</a> <a id="6817" href="ring-theory.geometric-sequences-semirings.html#1328" class="Function">geometric-sequence-Semiring</a> <a id="6845" href="ring-theory.geometric-sequences-semirings.html#6796" class="Bound">R</a><a id="6846" class="Symbol">)</a>
+  <a id="6850" class="Keyword">where</a>
+
+  <a id="6859" href="ring-theory.geometric-sequences-semirings.html#6859" class="Function">htpy-mul-pow-geometric-sequence-Semiring</a> <a id="6900" class="Symbol">:</a>
+    <a id="6906" href="ring-theory.geometric-sequences-semirings.html#4209" class="Function">mul-pow-nat-Semiring</a>
+      <a id="6933" class="Symbol">(</a> <a id="6935" href="ring-theory.geometric-sequences-semirings.html#6796" class="Bound">R</a><a id="6936" class="Symbol">)</a>
+      <a id="6944" class="Symbol">(</a> <a id="6946" href="ring-theory.geometric-sequences-semirings.html#2846" class="Function">initial-term-geometric-sequence-Semiring</a> <a id="6987" href="ring-theory.geometric-sequences-semirings.html#6796" class="Bound">R</a> <a id="6989" href="ring-theory.geometric-sequences-semirings.html#6813" class="Bound">u</a><a id="6990" class="Symbol">)</a>
+      <a id="6998" class="Symbol">(</a> <a id="7000" href="ring-theory.geometric-sequences-semirings.html#2232" class="Function">common-ratio-geometric-sequence-Semiring</a> <a id="7041" href="ring-theory.geometric-sequences-semirings.html#6796" class="Bound">R</a> <a id="7043" href="ring-theory.geometric-sequences-semirings.html#6813" class="Bound">u</a><a id="7044" class="Symbol">)</a> <a id="7046" href="foundation-core.homotopies.html#2535" class="Function Operator">~</a>
+    <a id="7052" href="ring-theory.geometric-sequences-semirings.html#1751" class="Function">seq-geometric-sequence-Semiring</a> <a id="7084" href="ring-theory.geometric-sequences-semirings.html#6796" class="Bound">R</a> <a id="7086" href="ring-theory.geometric-sequences-semirings.html#6813" class="Bound">u</a>
+  <a id="7090" href="ring-theory.geometric-sequences-semirings.html#6859" class="Function">htpy-mul-pow-geometric-sequence-Semiring</a> <a id="7131" href="ring-theory.geometric-sequences-semirings.html#7131" class="Bound">n</a> <a id="7133" class="Symbol">=</a>
+    <a id="7139" class="Symbol">(</a> <a id="7141" href="ring-theory.geometric-sequences-semirings.html#6321" class="Function">htpy-mul-pow-standard-geometric-sequence-Semiring</a>
+      <a id="7197" class="Symbol">(</a> <a id="7199" href="ring-theory.geometric-sequences-semirings.html#6796" class="Bound">R</a><a id="7200" class="Symbol">)</a>
+      <a id="7208" class="Symbol">(</a> <a id="7210" href="ring-theory.geometric-sequences-semirings.html#2846" class="Function">initial-term-geometric-sequence-Semiring</a> <a id="7251" href="ring-theory.geometric-sequences-semirings.html#6796" class="Bound">R</a> <a id="7253" href="ring-theory.geometric-sequences-semirings.html#6813" class="Bound">u</a><a id="7254" class="Symbol">)</a>
+      <a id="7262" class="Symbol">(</a> <a id="7264" href="ring-theory.geometric-sequences-semirings.html#2232" class="Function">common-ratio-geometric-sequence-Semiring</a> <a id="7305" href="ring-theory.geometric-sequences-semirings.html#6796" class="Bound">R</a> <a id="7307" href="ring-theory.geometric-sequences-semirings.html#6813" class="Bound">u</a><a id="7308" class="Symbol">)</a>
+      <a id="7316" class="Symbol">(</a> <a id="7318" href="ring-theory.geometric-sequences-semirings.html#7131" class="Bound">n</a><a id="7319" class="Symbol">))</a> <a id="7322" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+    <a id="7328" class="Symbol">(</a> <a id="7330" href="group-theory.arithmetic-sequences-semigroups.html#5739" class="Function">htpy-seq-standard-arithmetic-sequence-Semigroup</a>
+      <a id="7384" class="Symbol">(</a> <a id="7386" href="ring-theory.semirings.html#7577" class="Function">multiplicative-semigroup-Semiring</a> <a id="7420" href="ring-theory.geometric-sequences-semirings.html#6796" class="Bound">R</a><a id="7421" class="Symbol">)</a>
+      <a id="7429" class="Symbol">(</a> <a id="7431" href="ring-theory.geometric-sequences-semirings.html#6813" class="Bound">u</a><a id="7432" class="Symbol">)</a>
+      <a id="7440" class="Symbol">(</a> <a id="7442" href="ring-theory.geometric-sequences-semirings.html#7131" class="Bound">n</a><a id="7443" class="Symbol">))</a>
+</pre>
+<h3 id="constant-sequences-are-geometric-with-common-ratio-one">Constant sequences are geometric with common ratio one</h3>
+<pre class="Agda"><a id="7519" class="Keyword">module</a> <a id="7526" href="ring-theory.geometric-sequences-semirings.html#7526" class="Module">_</a>
+  <a id="7530" class="Symbol">{</a><a id="7531" href="ring-theory.geometric-sequences-semirings.html#7531" class="Bound">l</a> <a id="7533" class="Symbol">:</a> <a id="7535" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="7540" class="Symbol">}</a> <a id="7542" class="Symbol">(</a><a id="7543" href="ring-theory.geometric-sequences-semirings.html#7543" class="Bound">R</a> <a id="7545" class="Symbol">:</a> <a id="7547" href="ring-theory.semirings.html#2586" class="Function">Semiring</a> <a id="7556" href="ring-theory.geometric-sequences-semirings.html#7531" class="Bound">l</a><a id="7557" class="Symbol">)</a> <a id="7559" class="Symbol">(</a><a id="7560" href="ring-theory.geometric-sequences-semirings.html#7560" class="Bound">a</a> <a id="7562" class="Symbol">:</a> <a id="7564" href="ring-theory.semirings.html#3300" class="Function">type-Semiring</a> <a id="7578" href="ring-theory.geometric-sequences-semirings.html#7543" class="Bound">R</a><a id="7579" class="Symbol">)</a>
+  <a id="7583" class="Keyword">where</a>
+
+  <a id="7592" href="ring-theory.geometric-sequences-semirings.html#7592" class="Function">one-is-common-ratio-const-sequence-Semiring</a> <a id="7636" class="Symbol">:</a>
+    <a id="7642" href="group-theory.arithmetic-sequences-semigroups.html#1890" class="Function">is-common-difference-sequence-Semigroup</a>
+      <a id="7688" class="Symbol">(</a> <a id="7690" href="ring-theory.semirings.html#7577" class="Function">multiplicative-semigroup-Semiring</a> <a id="7724" href="ring-theory.geometric-sequences-semirings.html#7543" class="Bound">R</a><a id="7725" class="Symbol">)</a>
+      <a id="7733" class="Symbol">(</a> <a id="7735" class="Symbol">λ</a> <a id="7737" href="ring-theory.geometric-sequences-semirings.html#7737" class="Symbol">_</a> <a id="7739" class="Symbol">→</a> <a id="7741" href="ring-theory.geometric-sequences-semirings.html#7560" class="Bound">a</a><a id="7742" class="Symbol">)</a>
+      <a id="7750" class="Symbol">(</a> <a id="7752" href="ring-theory.semirings.html#9459" class="Function">one-Semiring</a> <a id="7765" href="ring-theory.geometric-sequences-semirings.html#7543" class="Bound">R</a><a id="7766" class="Symbol">)</a>
+  <a id="7770" href="ring-theory.geometric-sequences-semirings.html#7592" class="Function">one-is-common-ratio-const-sequence-Semiring</a> <a id="7814" href="ring-theory.geometric-sequences-semirings.html#7814" class="Bound">n</a> <a id="7816" class="Symbol">=</a>
+    <a id="7822" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="7826" class="Symbol">(</a><a id="7827" href="ring-theory.semirings.html#9738" class="Function">right-unit-law-mul-Semiring</a> <a id="7855" href="ring-theory.geometric-sequences-semirings.html#7543" class="Bound">R</a> <a id="7857" href="ring-theory.geometric-sequences-semirings.html#7560" class="Bound">a</a><a id="7858" class="Symbol">)</a>
+
+  <a id="7863" href="ring-theory.geometric-sequences-semirings.html#7863" class="Function">geometric-const-sequence-Semiring</a> <a id="7897" class="Symbol">:</a> <a id="7899" href="ring-theory.geometric-sequences-semirings.html#1328" class="Function">geometric-sequence-Semiring</a> <a id="7927" href="ring-theory.geometric-sequences-semirings.html#7543" class="Bound">R</a>
+  <a id="7931" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="7935" href="ring-theory.geometric-sequences-semirings.html#7863" class="Function">geometric-const-sequence-Semiring</a> <a id="7969" class="Symbol">_</a> <a id="7971" class="Symbol">=</a> <a id="7973" href="ring-theory.geometric-sequences-semirings.html#7560" class="Bound">a</a>
+  <a id="7977" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="7981" href="ring-theory.geometric-sequences-semirings.html#7863" class="Function">geometric-const-sequence-Semiring</a> <a id="8015" class="Symbol">=</a>
+    <a id="8021" class="Symbol">(</a> <a id="8023" href="ring-theory.semirings.html#9459" class="Function">one-Semiring</a> <a id="8036" href="ring-theory.geometric-sequences-semirings.html#7543" class="Bound">R</a> <a id="8038" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="8040" href="ring-theory.geometric-sequences-semirings.html#7592" class="Function">one-is-common-ratio-const-sequence-Semiring</a><a id="8083" class="Symbol">)</a>
+</pre>
+<h3 id="the-tail-of-a-standard-geometric-sequence-is-another-standard-geometric-sequence">The tail of a standard geometric sequence is another standard geometric sequence</h3>
+<pre class="Agda"><a id="8184" class="Keyword">module</a> <a id="8191" href="ring-theory.geometric-sequences-semirings.html#8191" class="Module">_</a>
+  <a id="8195" class="Symbol">{</a><a id="8196" href="ring-theory.geometric-sequences-semirings.html#8196" class="Bound">l</a> <a id="8198" class="Symbol">:</a> <a id="8200" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="8205" class="Symbol">}</a> <a id="8207" class="Symbol">(</a><a id="8208" href="ring-theory.geometric-sequences-semirings.html#8208" class="Bound">R</a> <a id="8210" class="Symbol">:</a> <a id="8212" href="ring-theory.semirings.html#2586" class="Function">Semiring</a> <a id="8221" href="ring-theory.geometric-sequences-semirings.html#8196" class="Bound">l</a><a id="8222" class="Symbol">)</a> <a id="8224" class="Symbol">(</a><a id="8225" href="ring-theory.geometric-sequences-semirings.html#8225" class="Bound">a</a> <a id="8227" href="ring-theory.geometric-sequences-semirings.html#8227" class="Bound">r</a> <a id="8229" class="Symbol">:</a> <a id="8231" href="ring-theory.semirings.html#3300" class="Function">type-Semiring</a> <a id="8245" href="ring-theory.geometric-sequences-semirings.html#8208" class="Bound">R</a><a id="8246" class="Symbol">)</a>
+  <a id="8250" class="Keyword">where</a>
+
+  <a id="8259" class="Keyword">abstract</a>
+    <a id="8272" href="ring-theory.geometric-sequences-semirings.html#8272" class="Function">htpy-tail-standard-geometric-sequence-Semiring</a> <a id="8319" class="Symbol">:</a>
+      <a id="8327" href="lists.sequences.html#985" class="Function">tail-sequence</a>
+        <a id="8349" class="Symbol">(</a> <a id="8351" href="ring-theory.geometric-sequences-semirings.html#3555" class="Function">seq-standard-geometric-sequence-Semiring</a> <a id="8392" href="ring-theory.geometric-sequences-semirings.html#8208" class="Bound">R</a> <a id="8394" href="ring-theory.geometric-sequences-semirings.html#8225" class="Bound">a</a> <a id="8396" href="ring-theory.geometric-sequences-semirings.html#8227" class="Bound">r</a><a id="8397" class="Symbol">)</a> <a id="8399" href="foundation-core.homotopies.html#2535" class="Function Operator">~</a>
+      <a id="8407" href="ring-theory.geometric-sequences-semirings.html#3555" class="Function">seq-standard-geometric-sequence-Semiring</a> <a id="8448" href="ring-theory.geometric-sequences-semirings.html#8208" class="Bound">R</a> <a id="8450" class="Symbol">(</a><a id="8451" href="ring-theory.semirings.html#6973" class="Function">mul-Semiring</a> <a id="8464" href="ring-theory.geometric-sequences-semirings.html#8208" class="Bound">R</a> <a id="8466" href="ring-theory.geometric-sequences-semirings.html#8225" class="Bound">a</a> <a id="8468" href="ring-theory.geometric-sequences-semirings.html#8227" class="Bound">r</a><a id="8469" class="Symbol">)</a> <a id="8471" href="ring-theory.geometric-sequences-semirings.html#8227" class="Bound">r</a>
+    <a id="8477" href="ring-theory.geometric-sequences-semirings.html#8272" class="Function">htpy-tail-standard-geometric-sequence-Semiring</a> <a id="8524" class="Symbol">=</a>
+      <a id="8532" href="group-theory.arithmetic-sequences-semigroups.html#6548" class="Function">htpy-tail-standard-arithmetric-sequence-Semigroup</a>
+        <a id="8590" class="Symbol">(</a> <a id="8592" href="ring-theory.semirings.html#7577" class="Function">multiplicative-semigroup-Semiring</a> <a id="8626" href="ring-theory.geometric-sequences-semirings.html#8208" class="Bound">R</a><a id="8627" class="Symbol">)</a>
+        <a id="8637" class="Symbol">(</a> <a id="8639" href="ring-theory.geometric-sequences-semirings.html#8225" class="Bound">a</a><a id="8640" class="Symbol">)</a>
+        <a id="8650" class="Symbol">(</a> <a id="8652" href="ring-theory.geometric-sequences-semirings.html#8227" class="Bound">r</a><a id="8653" class="Symbol">)</a>
+
+    <a id="8660" href="ring-theory.geometric-sequences-semirings.html#8660" class="Function">eq-tail-standard-geometric-sequence-Semiring</a> <a id="8705" class="Symbol">:</a>
+      <a id="8713" href="lists.sequences.html#985" class="Function">tail-sequence</a>
+        <a id="8735" class="Symbol">(</a> <a id="8737" href="ring-theory.geometric-sequences-semirings.html#3555" class="Function">seq-standard-geometric-sequence-Semiring</a> <a id="8778" href="ring-theory.geometric-sequences-semirings.html#8208" class="Bound">R</a> <a id="8780" href="ring-theory.geometric-sequences-semirings.html#8225" class="Bound">a</a> <a id="8782" href="ring-theory.geometric-sequences-semirings.html#8227" class="Bound">r</a><a id="8783" class="Symbol">)</a> <a id="8785" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+      <a id="8793" href="ring-theory.geometric-sequences-semirings.html#3555" class="Function">seq-standard-geometric-sequence-Semiring</a> <a id="8834" href="ring-theory.geometric-sequences-semirings.html#8208" class="Bound">R</a> <a id="8836" class="Symbol">(</a><a id="8837" href="ring-theory.semirings.html#6973" class="Function">mul-Semiring</a> <a id="8850" href="ring-theory.geometric-sequences-semirings.html#8208" class="Bound">R</a> <a id="8852" href="ring-theory.geometric-sequences-semirings.html#8225" class="Bound">a</a> <a id="8854" href="ring-theory.geometric-sequences-semirings.html#8227" class="Bound">r</a><a id="8855" class="Symbol">)</a> <a id="8857" href="ring-theory.geometric-sequences-semirings.html#8227" class="Bound">r</a>
+    <a id="8863" href="ring-theory.geometric-sequences-semirings.html#8660" class="Function">eq-tail-standard-geometric-sequence-Semiring</a> <a id="8908" class="Symbol">=</a>
+      <a id="8916" href="foundation.function-extensionality.html#2346" class="Postulate">eq-htpy</a> <a id="8924" href="ring-theory.geometric-sequences-semirings.html#8272" class="Function">htpy-tail-standard-geometric-sequence-Semiring</a>
+</pre>
+<h2 id="external-links">External links</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Geometric_progression">Geometric progressions</a>
+  at Wikipedia</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

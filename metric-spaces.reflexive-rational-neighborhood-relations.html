@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflexive rational neighborhood relations</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="reflexive-rational-neighborhood-relations">Reflexive rational neighborhood relations</h1>
+<pre class="Agda"><a id="54" class="Keyword">module</a> <a id="61" href="metric-spaces.reflexive-rational-neighborhood-relations.html" class="Module">metric-spaces.reflexive-rational-neighborhood-relations</a> <a id="117" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="173" class="Keyword">open</a> <a id="178" class="Keyword">import</a> <a id="185" href="elementary-number-theory.positive-rational-numbers.html" class="Module">elementary-number-theory.positive-rational-numbers</a>
+
+<a id="237" class="Keyword">open</a> <a id="242" class="Keyword">import</a> <a id="249" href="foundation.binary-relations.html" class="Module">foundation.binary-relations</a>
+<a id="277" class="Keyword">open</a> <a id="282" class="Keyword">import</a> <a id="289" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="332" class="Keyword">open</a> <a id="337" class="Keyword">import</a> <a id="344" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="370" class="Keyword">open</a> <a id="375" class="Keyword">import</a> <a id="382" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="406" class="Keyword">open</a> <a id="411" class="Keyword">import</a> <a id="418" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="446" class="Keyword">open</a> <a id="451" class="Keyword">import</a> <a id="458" href="metric-spaces.rational-neighborhood-relations.html" class="Module">metric-spaces.rational-neighborhood-relations</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A
+<a href="metric-spaces.rational-neighborhood-relations.html">rational neighborhood relation</a>
+is
+<strong>reflexive</strong>
+if any element is in all neighborhoods of itself, i.e., if all <code>ε</code>-neighborhoods
+are reflexive <a href="foundation.binary-relations.html">binary relations</a>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-property-of-being-a-reflexive-rational-neighborhood-relation">The property of being a reflexive rational neighborhood relation</h3>
+<pre class="Agda"><a id="982" class="Keyword">module</a> <a id="989" href="metric-spaces.reflexive-rational-neighborhood-relations.html#989" class="Module">_</a>
+  <a id="993" class="Symbol">{</a><a id="994" href="metric-spaces.reflexive-rational-neighborhood-relations.html#994" class="Bound">l1</a> <a id="997" href="metric-spaces.reflexive-rational-neighborhood-relations.html#997" class="Bound">l2</a> <a id="1000" class="Symbol">:</a> <a id="1002" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1007" class="Symbol">}</a> <a id="1009" class="Symbol">{</a><a id="1010" href="metric-spaces.reflexive-rational-neighborhood-relations.html#1010" class="Bound">A</a> <a id="1012" class="Symbol">:</a> <a id="1014" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1017" href="metric-spaces.reflexive-rational-neighborhood-relations.html#994" class="Bound">l1</a><a id="1019" class="Symbol">}</a> <a id="1021" class="Symbol">(</a><a id="1022" href="metric-spaces.reflexive-rational-neighborhood-relations.html#1022" class="Bound">B</a> <a id="1024" class="Symbol">:</a> <a id="1026" href="metric-spaces.rational-neighborhood-relations.html#1967" class="Function">Rational-Neighborhood-Relation</a> <a id="1057" href="metric-spaces.reflexive-rational-neighborhood-relations.html#997" class="Bound">l2</a> <a id="1060" href="metric-spaces.reflexive-rational-neighborhood-relations.html#1010" class="Bound">A</a><a id="1061" class="Symbol">)</a>
+  <a id="1065" class="Keyword">where</a>
+
+  <a id="1074" href="metric-spaces.reflexive-rational-neighborhood-relations.html#1074" class="Function">is-reflexive-prop-Rational-Neighborhood-Relation</a> <a id="1123" class="Symbol">:</a> <a id="1125" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1130" class="Symbol">(</a><a id="1131" href="metric-spaces.reflexive-rational-neighborhood-relations.html#994" class="Bound">l1</a> <a id="1134" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1136" href="metric-spaces.reflexive-rational-neighborhood-relations.html#997" class="Bound">l2</a><a id="1138" class="Symbol">)</a>
+  <a id="1142" href="metric-spaces.reflexive-rational-neighborhood-relations.html#1074" class="Function">is-reflexive-prop-Rational-Neighborhood-Relation</a> <a id="1191" class="Symbol">=</a>
+    <a id="1197" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a> <a id="1204" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a> <a id="1207" class="Symbol">(</a><a id="1208" href="foundation.binary-relations.html#3080" class="Function">is-reflexive-prop-Relation-Prop</a> <a id="1240" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="1242" href="metric-spaces.reflexive-rational-neighborhood-relations.html#1022" class="Bound">B</a><a id="1243" class="Symbol">)</a>
+
+  <a id="1248" href="metric-spaces.reflexive-rational-neighborhood-relations.html#1248" class="Function">is-reflexive-Rational-Neighborhood-Relation</a> <a id="1292" class="Symbol">:</a> <a id="1294" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1297" class="Symbol">(</a><a id="1298" href="metric-spaces.reflexive-rational-neighborhood-relations.html#994" class="Bound">l1</a> <a id="1301" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1303" href="metric-spaces.reflexive-rational-neighborhood-relations.html#997" class="Bound">l2</a><a id="1305" class="Symbol">)</a>
+  <a id="1309" href="metric-spaces.reflexive-rational-neighborhood-relations.html#1248" class="Function">is-reflexive-Rational-Neighborhood-Relation</a> <a id="1353" class="Symbol">=</a>
+    <a id="1359" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1369" href="metric-spaces.reflexive-rational-neighborhood-relations.html#1074" class="Function">is-reflexive-prop-Rational-Neighborhood-Relation</a>
+
+  <a id="1421" href="metric-spaces.reflexive-rational-neighborhood-relations.html#1421" class="Function">is-prop-is-reflexive-Rational-Neighborhood-Relation</a> <a id="1473" class="Symbol">:</a>
+    <a id="1479" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1487" href="metric-spaces.reflexive-rational-neighborhood-relations.html#1248" class="Function">is-reflexive-Rational-Neighborhood-Relation</a>
+  <a id="1533" href="metric-spaces.reflexive-rational-neighborhood-relations.html#1421" class="Function">is-prop-is-reflexive-Rational-Neighborhood-Relation</a> <a id="1585" class="Symbol">=</a>
+    <a id="1591" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="1609" href="metric-spaces.reflexive-rational-neighborhood-relations.html#1074" class="Function">is-reflexive-prop-Rational-Neighborhood-Relation</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

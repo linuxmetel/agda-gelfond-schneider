@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suspensions of pointed types</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="suspensions-of-pointed-types">Suspensions of pointed types</h1>
+<pre class="Agda"><a id="41" class="Keyword">module</a> <a id="48" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html" class="Module">synthetic-homotopy-theory.suspensions-of-pointed-types</a> <a id="103" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="159" class="Keyword">open</a> <a id="164" class="Keyword">import</a> <a id="171" href="foundation.constant-maps.html" class="Module">foundation.constant-maps</a>
+<a id="196" class="Keyword">open</a> <a id="201" class="Keyword">import</a> <a id="208" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="240" class="Keyword">open</a> <a id="245" class="Keyword">import</a> <a id="252" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="278" class="Keyword">open</a> <a id="283" class="Keyword">import</a> <a id="290" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="318" class="Keyword">open</a> <a id="323" class="Keyword">import</a> <a id="330" href="structured-types.pointed-types.html" class="Module">structured-types.pointed-types</a>
+
+<a id="362" class="Keyword">open</a> <a id="367" class="Keyword">import</a> <a id="374" href="synthetic-homotopy-theory.loop-spaces.html" class="Module">synthetic-homotopy-theory.loop-spaces</a>
+<a id="412" class="Keyword">open</a> <a id="417" class="Keyword">import</a> <a id="424" href="synthetic-homotopy-theory.suspension-structures.html" class="Module">synthetic-homotopy-theory.suspension-structures</a>
+<a id="472" class="Keyword">open</a> <a id="477" class="Keyword">import</a> <a id="484" href="synthetic-homotopy-theory.suspensions-of-types.html" class="Module">synthetic-homotopy-theory.suspensions-of-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>When <code>X</code> is a pointed type, the suspension of <code>X</code> has nice properties</p>
+<h3 id="the-suspension-of-a-pointed-type">The suspension of a pointed type</h3>
+<pre class="Agda"><a id="suspension-Pointed-Type"></a><a id="674" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#674" class="Function">suspension-Pointed-Type</a> <a id="698" class="Symbol">:</a>
+  <a id="702" class="Symbol">{</a><a id="703" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#703" class="Bound">l</a> <a id="705" class="Symbol">:</a> <a id="707" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="712" class="Symbol">}</a> <a id="714" class="Symbol">→</a> <a id="716" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="729" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#703" class="Bound">l</a> <a id="731" class="Symbol">→</a> <a id="733" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="746" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#703" class="Bound">l</a>
+<a id="748" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="752" class="Symbol">(</a><a id="753" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#674" class="Function">suspension-Pointed-Type</a> <a id="777" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#777" class="Bound">X</a><a id="778" class="Symbol">)</a> <a id="780" class="Symbol">=</a> <a id="782" href="synthetic-homotopy-theory.suspensions-of-types.html#2456" class="Function">suspension</a> <a id="793" class="Symbol">(</a><a id="794" href="structured-types.pointed-types.html#577" class="Function">type-Pointed-Type</a> <a id="812" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#777" class="Bound">X</a><a id="813" class="Symbol">)</a>
+<a id="815" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="819" class="Symbol">(</a><a id="820" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#674" class="Function">suspension-Pointed-Type</a> <a id="844" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#844" class="Bound">X</a><a id="845" class="Symbol">)</a> <a id="847" class="Symbol">=</a> <a id="849" href="synthetic-homotopy-theory.suspensions-of-types.html#2555" class="Function">north-suspension</a>
+</pre>
+<h4 id="suspension-structure-induced-by-a-pointed-type">Suspension structure induced by a pointed type</h4>
+<pre class="Agda"><a id="constant-suspension-structure-Pointed-Type"></a><a id="932" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#932" class="Function">constant-suspension-structure-Pointed-Type</a> <a id="975" class="Symbol">:</a>
+  <a id="979" class="Symbol">{</a><a id="980" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#980" class="Bound">l1</a> <a id="983" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#983" class="Bound">l2</a> <a id="986" class="Symbol">:</a> <a id="988" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="993" class="Symbol">}</a> <a id="995" class="Symbol">(</a><a id="996" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#996" class="Bound">X</a> <a id="998" class="Symbol">:</a> <a id="1000" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1003" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#980" class="Bound">l1</a><a id="1005" class="Symbol">)</a> <a id="1007" class="Symbol">(</a><a id="1008" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1008" class="Bound">Y</a> <a id="1010" class="Symbol">:</a> <a id="1012" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="1025" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#983" class="Bound">l2</a><a id="1027" class="Symbol">)</a> <a id="1029" class="Symbol">→</a>
+  <a id="1033" href="synthetic-homotopy-theory.suspension-structures.html#2301" class="Function">suspension-structure</a> <a id="1054" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#996" class="Bound">X</a> <a id="1056" class="Symbol">(</a><a id="1057" href="structured-types.pointed-types.html#577" class="Function">type-Pointed-Type</a> <a id="1075" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1008" class="Bound">Y</a><a id="1076" class="Symbol">)</a>
+<a id="1078" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1082" class="Symbol">(</a><a id="1083" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#932" class="Function">constant-suspension-structure-Pointed-Type</a> <a id="1126" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1126" class="Bound">X</a> <a id="1128" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1128" class="Bound">Y</a><a id="1129" class="Symbol">)</a> <a id="1131" class="Symbol">=</a>
+  <a id="1135" href="structured-types.pointed-types.html#633" class="Function">point-Pointed-Type</a> <a id="1154" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1128" class="Bound">Y</a>
+<a id="1156" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1160" class="Symbol">(</a><a id="1161" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1165" class="Symbol">(</a><a id="1166" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#932" class="Function">constant-suspension-structure-Pointed-Type</a> <a id="1209" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1209" class="Bound">X</a> <a id="1211" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1211" class="Bound">Y</a><a id="1212" class="Symbol">))</a> <a id="1215" class="Symbol">=</a>
+  <a id="1219" href="structured-types.pointed-types.html#633" class="Function">point-Pointed-Type</a> <a id="1238" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1211" class="Bound">Y</a>
+<a id="1240" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1244" class="Symbol">(</a><a id="1245" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1249" class="Symbol">(</a><a id="1250" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#932" class="Function">constant-suspension-structure-Pointed-Type</a> <a id="1293" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1293" class="Bound">X</a> <a id="1295" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1295" class="Bound">Y</a><a id="1296" class="Symbol">))</a> <a id="1299" class="Symbol">=</a>
+  <a id="1303" href="foundation-core.constant-maps.html#472" class="Function">const</a> <a id="1309" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1293" class="Bound">X</a> <a id="1311" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+</pre>
+<h4 id="suspension-structure-induced-by-a-map-into-a-loop-space">Suspension structure induced by a map into a loop space</h4>
+<p>The following function takes a map <code>X → Ω Y</code> and returns a suspension structure
+on <code>Y</code>.</p>
+<pre class="Agda"><a id="1480" class="Keyword">module</a> <a id="1487" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1487" class="Module">_</a>
+  <a id="1491" class="Symbol">{</a><a id="1492" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1492" class="Bound">l1</a> <a id="1495" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1495" class="Bound">l2</a> <a id="1498" class="Symbol">:</a> <a id="1500" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1505" class="Symbol">}</a> <a id="1507" class="Symbol">(</a><a id="1508" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1508" class="Bound">X</a> <a id="1510" class="Symbol">:</a> <a id="1512" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1515" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1492" class="Bound">l1</a><a id="1517" class="Symbol">)</a> <a id="1519" class="Symbol">(</a><a id="1520" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1520" class="Bound">Y</a> <a id="1522" class="Symbol">:</a> <a id="1524" href="structured-types.pointed-types.html#444" class="Function">Pointed-Type</a> <a id="1537" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1495" class="Bound">l2</a><a id="1539" class="Symbol">)</a>
+  <a id="1543" class="Keyword">where</a>
+  <a id="1551" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1551" class="Function">suspension-structure-map-into-Ω</a> <a id="1583" class="Symbol">:</a>
+    <a id="1589" class="Symbol">(</a><a id="1590" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1508" class="Bound">X</a> <a id="1592" class="Symbol">→</a> <a id="1594" href="synthetic-homotopy-theory.loop-spaces.html#1245" class="Function">type-Ω</a> <a id="1601" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1520" class="Bound">Y</a><a id="1602" class="Symbol">)</a> <a id="1604" class="Symbol">→</a> <a id="1606" href="synthetic-homotopy-theory.suspension-structures.html#2301" class="Function">suspension-structure</a> <a id="1627" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1508" class="Bound">X</a> <a id="1629" class="Symbol">(</a><a id="1630" href="structured-types.pointed-types.html#577" class="Function">type-Pointed-Type</a> <a id="1648" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1520" class="Bound">Y</a><a id="1649" class="Symbol">)</a>
+  <a id="1653" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1657" class="Symbol">(</a><a id="1658" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1551" class="Function">suspension-structure-map-into-Ω</a> <a id="1690" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1690" class="Bound">f</a><a id="1691" class="Symbol">)</a> <a id="1693" class="Symbol">=</a> <a id="1695" href="structured-types.pointed-types.html#633" class="Function">point-Pointed-Type</a> <a id="1714" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1520" class="Bound">Y</a>
+  <a id="1718" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1722" class="Symbol">(</a><a id="1723" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1727" class="Symbol">(</a><a id="1728" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1551" class="Function">suspension-structure-map-into-Ω</a> <a id="1760" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1760" class="Bound">f</a><a id="1761" class="Symbol">))</a> <a id="1764" class="Symbol">=</a> <a id="1766" href="structured-types.pointed-types.html#633" class="Function">point-Pointed-Type</a> <a id="1785" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1520" class="Bound">Y</a>
+  <a id="1789" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1793" class="Symbol">(</a><a id="1794" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1798" class="Symbol">(</a><a id="1799" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1551" class="Function">suspension-structure-map-into-Ω</a> <a id="1831" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1831" class="Bound">f</a><a id="1832" class="Symbol">))</a> <a id="1835" class="Symbol">=</a> <a id="1837" href="synthetic-homotopy-theory.suspensions-of-pointed-types.html#1831" class="Bound">f</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trivial groups</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="trivial-groups">Trivial groups</h1>
+<pre class="Agda"><a id="27" class="Keyword">module</a> <a id="34" href="group-theory.trivial-groups.html" class="Module">group-theory.trivial-groups</a> <a id="62" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="118" class="Keyword">open</a> <a id="123" class="Keyword">import</a> <a id="130" href="foundation.contractible-types.html" class="Module">foundation.contractible-types</a>
+<a id="160" class="Keyword">open</a> <a id="165" class="Keyword">import</a> <a id="172" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="204" class="Keyword">open</a> <a id="209" class="Keyword">import</a> <a id="216" href="foundation.dependent-products-contractible-types.html" class="Module">foundation.dependent-products-contractible-types</a>
+<a id="265" class="Keyword">open</a> <a id="270" class="Keyword">import</a> <a id="277" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="320" class="Keyword">open</a> <a id="325" class="Keyword">import</a> <a id="332" href="foundation.fundamental-theorem-of-identity-types.html" class="Module">foundation.fundamental-theorem-of-identity-types</a>
+<a id="381" class="Keyword">open</a> <a id="386" class="Keyword">import</a> <a id="393" href="foundation.homotopies.html" class="Module">foundation.homotopies</a>
+<a id="415" class="Keyword">open</a> <a id="420" class="Keyword">import</a> <a id="427" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="453" class="Keyword">open</a> <a id="458" class="Keyword">import</a> <a id="465" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="489" class="Keyword">open</a> <a id="494" class="Keyword">import</a> <a id="501" href="foundation.structure-identity-principle.html" class="Module">foundation.structure-identity-principle</a>
+<a id="541" class="Keyword">open</a> <a id="546" class="Keyword">import</a> <a id="553" href="foundation.unit-type.html" class="Module">foundation.unit-type</a>
+<a id="574" class="Keyword">open</a> <a id="579" class="Keyword">import</a> <a id="586" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="614" class="Keyword">open</a> <a id="619" class="Keyword">import</a> <a id="626" href="foundation-core.raising-universe-levels.html" class="Module">foundation-core.raising-universe-levels</a>
+<a id="666" class="Keyword">open</a> <a id="671" class="Keyword">import</a> <a id="678" href="foundation-core.subuniverse-of-contractible-types.html" class="Module">foundation-core.subuniverse-of-contractible-types</a>
+
+<a id="729" class="Keyword">open</a> <a id="734" class="Keyword">import</a> <a id="741" href="group-theory.abelian-groups.html" class="Module">group-theory.abelian-groups</a>
+<a id="769" class="Keyword">open</a> <a id="774" class="Keyword">import</a> <a id="781" href="group-theory.full-subgroups.html" class="Module">group-theory.full-subgroups</a>
+<a id="809" class="Keyword">open</a> <a id="814" class="Keyword">import</a> <a id="821" href="group-theory.groups.html" class="Module">group-theory.groups</a>
+<a id="841" class="Keyword">open</a> <a id="846" class="Keyword">import</a> <a id="853" href="group-theory.subgroups.html" class="Module">group-theory.subgroups</a>
+<a id="876" class="Keyword">open</a> <a id="881" class="Keyword">import</a> <a id="888" href="group-theory.trivial-subgroups.html" class="Module">group-theory.trivial-subgroups</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <a href="group-theory.groups.html">group</a> is said to be <strong>trivial</strong> if its underlying
+type is <a href="foundation-core.contractible-types.html">contractible</a>. In other words, a
+group is trivial if it consists only of the unit element.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-predicate-of-being-a-trivial-group">The predicate of being a trivial group</h3>
+<pre class="Agda"><a id="1231" class="Keyword">module</a> <a id="1238" href="group-theory.trivial-groups.html#1238" class="Module">_</a>
+  <a id="1242" class="Symbol">{</a><a id="1243" href="group-theory.trivial-groups.html#1243" class="Bound">l1</a> <a id="1246" class="Symbol">:</a> <a id="1248" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1253" class="Symbol">}</a> <a id="1255" class="Symbol">(</a><a id="1256" href="group-theory.trivial-groups.html#1256" class="Bound">G</a> <a id="1258" class="Symbol">:</a> <a id="1260" href="group-theory.groups.html#2391" class="Function">Group</a> <a id="1266" href="group-theory.trivial-groups.html#1243" class="Bound">l1</a><a id="1268" class="Symbol">)</a>
+  <a id="1272" class="Keyword">where</a>
+
+  <a id="1281" href="group-theory.trivial-groups.html#1281" class="Function">is-trivial-prop-Group</a> <a id="1303" class="Symbol">:</a> <a id="1305" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1310" href="group-theory.trivial-groups.html#1243" class="Bound">l1</a>
+  <a id="1315" href="group-theory.trivial-groups.html#1281" class="Function">is-trivial-prop-Group</a> <a id="1337" class="Symbol">=</a> <a id="1339" href="foundation-core.subuniverse-of-contractible-types.html#1141" class="Function">is-contr-Prop</a> <a id="1353" class="Symbol">(</a><a id="1354" href="group-theory.groups.html#2635" class="Function">type-Group</a> <a id="1365" href="group-theory.trivial-groups.html#1256" class="Bound">G</a><a id="1366" class="Symbol">)</a>
+
+  <a id="1371" href="group-theory.trivial-groups.html#1371" class="Function">is-trivial-Group</a> <a id="1388" class="Symbol">:</a> <a id="1390" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1393" href="group-theory.trivial-groups.html#1243" class="Bound">l1</a>
+  <a id="1398" href="group-theory.trivial-groups.html#1371" class="Function">is-trivial-Group</a> <a id="1415" class="Symbol">=</a> <a id="1417" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1427" href="group-theory.trivial-groups.html#1281" class="Function">is-trivial-prop-Group</a>
+</pre>
+<h3 id="the-type-of-trivial-groups">The type of trivial groups</h3>
+<pre class="Agda"><a id="Trivial-Group"></a><a id="1494" href="group-theory.trivial-groups.html#1494" class="Function">Trivial-Group</a> <a id="1508" class="Symbol">:</a> <a id="1510" class="Symbol">(</a><a id="1511" href="group-theory.trivial-groups.html#1511" class="Bound">l</a> <a id="1513" class="Symbol">:</a> <a id="1515" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1520" class="Symbol">)</a> <a id="1522" class="Symbol">→</a> <a id="1524" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1527" class="Symbol">(</a><a id="1528" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1533" href="group-theory.trivial-groups.html#1511" class="Bound">l</a><a id="1534" class="Symbol">)</a>
+<a id="1536" href="group-theory.trivial-groups.html#1494" class="Function">Trivial-Group</a> <a id="1550" href="group-theory.trivial-groups.html#1550" class="Bound">l</a> <a id="1552" class="Symbol">=</a> <a id="1554" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1556" class="Symbol">(</a><a id="1557" href="group-theory.groups.html#2391" class="Function">Group</a> <a id="1563" href="group-theory.trivial-groups.html#1550" class="Bound">l</a><a id="1564" class="Symbol">)</a> <a id="1566" href="group-theory.trivial-groups.html#1371" class="Function">is-trivial-Group</a>
+</pre>
+<h3 id="the-trivial-group">The trivial group</h3>
+<pre class="Agda"><a id="trivial-Group"></a><a id="1619" href="group-theory.trivial-groups.html#1619" class="Function">trivial-Group</a> <a id="1633" class="Symbol">:</a> <a id="1635" href="group-theory.groups.html#2391" class="Function">Group</a> <a id="1641" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="1647" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1651" class="Symbol">(</a><a id="1652" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1656" href="group-theory.trivial-groups.html#1619" class="Function">trivial-Group</a><a id="1669" class="Symbol">)</a> <a id="1671" class="Symbol">=</a> <a id="1673" href="foundation.unit-type.html#2855" class="Function">unit-Set</a>
+<a id="1682" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1686" class="Symbol">(</a><a id="1687" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1691" class="Symbol">(</a><a id="1692" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1696" href="group-theory.trivial-groups.html#1619" class="Function">trivial-Group</a><a id="1709" class="Symbol">))</a> <a id="1712" href="group-theory.trivial-groups.html#1712" class="Bound">x</a> <a id="1714" href="group-theory.trivial-groups.html#1714" class="Bound">y</a> <a id="1716" class="Symbol">=</a> <a id="1718" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a>
+<a id="1723" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1727" class="Symbol">(</a><a id="1728" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1732" class="Symbol">(</a><a id="1733" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1737" href="group-theory.trivial-groups.html#1619" class="Function">trivial-Group</a><a id="1750" class="Symbol">))</a> <a id="1753" href="group-theory.trivial-groups.html#1753" class="Bound">x</a> <a id="1755" href="group-theory.trivial-groups.html#1755" class="Bound">y</a> <a id="1757" href="group-theory.trivial-groups.html#1757" class="Bound">z</a> <a id="1759" class="Symbol">=</a> <a id="1761" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+<a id="1766" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1770" class="Symbol">(</a><a id="1771" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1775" href="group-theory.trivial-groups.html#1619" class="Function">trivial-Group</a><a id="1788" class="Symbol">)</a> <a id="1790" class="Symbol">=</a> <a id="1792" class="Symbol">(</a><a id="1793" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a> <a id="1798" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1800" class="Symbol">(</a><a id="1801" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a> <a id="1811" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1813" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a><a id="1822" class="Symbol">))</a>
+<a id="1825" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1829" class="Symbol">(</a><a id="1830" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1834" href="group-theory.trivial-groups.html#1619" class="Function">trivial-Group</a><a id="1847" class="Symbol">)</a> <a id="1849" class="Symbol">=</a> <a id="1851" class="Symbol">((λ</a> <a id="1855" href="group-theory.trivial-groups.html#1855" class="Bound">x</a> <a id="1857" class="Symbol">→</a> <a id="1859" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a><a id="1863" class="Symbol">)</a> <a id="1865" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1867" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a> <a id="1877" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1879" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a><a id="1888" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-type-of-subgroups-of-a-trivial-group-is-contractible">The type of subgroups of a trivial group is contractible</h3>
+<pre class="Agda"><a id="1980" class="Keyword">module</a> <a id="1987" href="group-theory.trivial-groups.html#1987" class="Module">_</a>
+  <a id="1991" class="Symbol">{</a><a id="1992" href="group-theory.trivial-groups.html#1992" class="Bound">l1</a> <a id="1995" class="Symbol">:</a> <a id="1997" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2002" class="Symbol">}</a> <a id="2004" class="Symbol">(</a><a id="2005" href="group-theory.trivial-groups.html#2005" class="Bound">G</a> <a id="2007" class="Symbol">:</a> <a id="2009" href="group-theory.groups.html#2391" class="Function">Group</a> <a id="2015" href="group-theory.trivial-groups.html#1992" class="Bound">l1</a><a id="2017" class="Symbol">)</a>
+  <a id="2021" class="Keyword">where</a>
+
+  <a id="2030" class="Keyword">abstract</a>
+    <a id="2043" href="group-theory.trivial-groups.html#2043" class="Function">is-contr-subgroup-is-trivial-Group</a> <a id="2078" class="Symbol">:</a>
+      <a id="2086" href="group-theory.trivial-groups.html#1371" class="Function">is-trivial-Group</a> <a id="2103" href="group-theory.trivial-groups.html#2005" class="Bound">G</a> <a id="2105" class="Symbol">→</a> <a id="2107" href="foundation-core.contractible-types.html#866" class="Function">is-contr</a> <a id="2116" class="Symbol">(</a><a id="2117" href="group-theory.subgroups.html#3969" class="Function">Subgroup</a> <a id="2126" href="group-theory.trivial-groups.html#1992" class="Bound">l1</a> <a id="2129" href="group-theory.trivial-groups.html#2005" class="Bound">G</a><a id="2130" class="Symbol">)</a>
+    <a id="2136" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2140" class="Symbol">(</a><a id="2141" href="group-theory.trivial-groups.html#2043" class="Function">is-contr-subgroup-is-trivial-Group</a> <a id="2176" href="group-theory.trivial-groups.html#2176" class="Bound">H</a><a id="2177" class="Symbol">)</a> <a id="2179" class="Symbol">=</a>
+      <a id="2187" href="group-theory.trivial-subgroups.html#562" class="Function">trivial-Subgroup</a> <a id="2204" href="group-theory.trivial-groups.html#2005" class="Bound">G</a>
+    <a id="2210" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2214" class="Symbol">(</a><a id="2215" href="group-theory.trivial-groups.html#2043" class="Function">is-contr-subgroup-is-trivial-Group</a> <a id="2250" href="group-theory.trivial-groups.html#2250" class="Bound">H</a><a id="2251" class="Symbol">)</a> <a id="2253" href="group-theory.trivial-groups.html#2253" class="Bound">K</a> <a id="2255" class="Symbol">=</a>
+      <a id="2263" href="group-theory.subgroups.html#13490" class="Function">eq-has-same-elements-Subgroup</a> <a id="2293" href="group-theory.trivial-groups.html#2005" class="Bound">G</a>
+        <a id="2303" class="Symbol">(</a> <a id="2305" href="group-theory.trivial-subgroups.html#562" class="Function">trivial-Subgroup</a> <a id="2322" href="group-theory.trivial-groups.html#2005" class="Bound">G</a><a id="2323" class="Symbol">)</a>
+        <a id="2333" class="Symbol">(</a> <a id="2335" href="group-theory.trivial-groups.html#2253" class="Bound">K</a><a id="2336" class="Symbol">)</a>
+        <a id="2346" class="Symbol">(</a> <a id="2348" class="Symbol">λ</a> <a id="2350" href="group-theory.trivial-groups.html#2350" class="Bound">x</a> <a id="2352" class="Symbol">→</a>
+          <a id="2364" class="Symbol">(</a> <a id="2366" class="Symbol">λ</a> <a id="2368" class="Keyword">where</a> <a id="2374" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a> <a id="2379" class="Symbol">→</a> <a id="2381" href="group-theory.subgroups.html#5595" class="Function">contains-unit-Subgroup</a> <a id="2404" href="group-theory.trivial-groups.html#2005" class="Bound">G</a> <a id="2406" href="group-theory.trivial-groups.html#2253" class="Bound">K</a><a id="2407" class="Symbol">)</a> <a id="2409" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+          <a id="2421" class="Symbol">(</a> <a id="2423" class="Symbol">λ</a> <a id="2425" href="group-theory.trivial-groups.html#2425" class="Bound">_</a> <a id="2427" class="Symbol">→</a>
+            <a id="2441" href="group-theory.subgroups.html#4820" class="Function">is-closed-under-eq-Subgroup</a> <a id="2469" href="group-theory.trivial-groups.html#2005" class="Bound">G</a>
+              <a id="2485" class="Symbol">(</a> <a id="2487" href="group-theory.trivial-subgroups.html#562" class="Function">trivial-Subgroup</a> <a id="2504" href="group-theory.trivial-groups.html#2005" class="Bound">G</a><a id="2505" class="Symbol">)</a>
+              <a id="2521" class="Symbol">(</a> <a id="2523" href="group-theory.subgroups.html#5595" class="Function">contains-unit-Subgroup</a> <a id="2546" href="group-theory.trivial-groups.html#2005" class="Bound">G</a> <a id="2548" class="Symbol">(</a><a id="2549" href="group-theory.trivial-subgroups.html#562" class="Function">trivial-Subgroup</a> <a id="2566" href="group-theory.trivial-groups.html#2005" class="Bound">G</a><a id="2567" class="Symbol">))</a>
+              <a id="2584" class="Symbol">(</a> <a id="2586" href="foundation-core.contractible-types.html#1169" class="Function">eq-is-contr</a> <a id="2598" href="group-theory.trivial-groups.html#2250" class="Bound">H</a><a id="2599" class="Symbol">)))</a>
+</pre>
+<h3 id="the-trivial-group-is-abelian">The trivial group is abelian</h3>
+<pre class="Agda"><a id="is-abelian-trivial-Group"></a><a id="2650" href="group-theory.trivial-groups.html#2650" class="Function">is-abelian-trivial-Group</a> <a id="2675" class="Symbol">:</a> <a id="2677" href="group-theory.abelian-groups.html#2273" class="Function">is-abelian-Group</a> <a id="2694" href="group-theory.trivial-groups.html#1619" class="Function">trivial-Group</a>
+<a id="2708" href="group-theory.trivial-groups.html#2650" class="Function">is-abelian-trivial-Group</a> <a id="2733" href="group-theory.trivial-groups.html#2733" class="Bound">x</a> <a id="2735" href="group-theory.trivial-groups.html#2735" class="Bound">y</a> <a id="2737" class="Symbol">=</a> <a id="2739" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+
+<a id="trivial-Ab"></a><a id="2745" href="group-theory.trivial-groups.html#2745" class="Function">trivial-Ab</a> <a id="2756" class="Symbol">:</a> <a id="2758" href="group-theory.abelian-groups.html#2585" class="Function">Ab</a> <a id="2761" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="2767" href="group-theory.trivial-groups.html#2745" class="Function">trivial-Ab</a> <a id="2778" class="Symbol">=</a> <a id="2780" class="Symbol">(</a><a id="2781" href="group-theory.trivial-groups.html#1619" class="Function">trivial-Group</a> <a id="2795" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2797" href="group-theory.trivial-groups.html#2650" class="Function">is-abelian-trivial-Group</a><a id="2821" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

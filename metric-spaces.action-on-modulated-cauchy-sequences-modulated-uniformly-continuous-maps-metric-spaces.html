@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The action on modulated Cauchy sequences of modulated uniformly continuous maps between metric spaces</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-action-on-modulated-cauchy-sequences-of-modulated-uniformly-continuous-maps-between-metric-spaces">The action on modulated Cauchy sequences of modulated uniformly continuous maps between metric spaces</h1>
+<pre class="Agda"><a id="114" class="Keyword">module</a> <a id="121" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html" class="Module">metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces</a> <a id="222" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="278" class="Keyword">open</a> <a id="283" class="Keyword">import</a> <a id="290" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="322" class="Keyword">open</a> <a id="327" class="Keyword">import</a> <a id="334" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="362" class="Keyword">open</a> <a id="367" class="Keyword">import</a> <a id="374" href="lists.sequences.html" class="Module">lists.sequences</a>
+
+<a id="391" class="Keyword">open</a> <a id="396" class="Keyword">import</a> <a id="403" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+<a id="431" class="Keyword">open</a> <a id="436" class="Keyword">import</a> <a id="443" href="metric-spaces.modulated-cauchy-sequences-metric-spaces.html" class="Module">metric-spaces.modulated-cauchy-sequences-metric-spaces</a>
+<a id="498" class="Keyword">open</a> <a id="503" class="Keyword">import</a> <a id="510" href="metric-spaces.modulated-uniformly-continuous-maps-metric-spaces.html" class="Module">metric-spaces.modulated-uniformly-continuous-maps-metric-spaces</a>
+<a id="574" class="Keyword">open</a> <a id="579" class="Keyword">import</a> <a id="586" href="metric-spaces.sequences-metric-spaces.html" class="Module">metric-spaces.sequences-metric-spaces</a>
+<a id="624" class="Keyword">open</a> <a id="629" class="Keyword">import</a> <a id="636" href="metric-spaces.short-maps-metric-spaces.html" class="Module">metric-spaces.short-maps-metric-spaces</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The composition of a
+<a href="metric-spaces.modulated-uniformly-continuous-maps-metric-spaces.html">modulated uniformly continuous map</a>
+between <a href="metric-spaces.metric-spaces.html">metric spaces</a> and a
+<a href="metric-spaces.modulated-cauchy-sequences-metric-spaces.html">modulated Cauchy sequence</a>
+is a modulated Cauchy sequence.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="modulated-uniformly-continuous-maps-between-metric-spaces-preserve-modulated-cauchy-sequences">Modulated uniformly continuous maps between metric spaces preserve modulated Cauchy sequences</h3>
+<pre class="Agda"><a id="1131" class="Keyword">module</a> <a id="1138" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1138" class="Module">_</a>
+  <a id="1142" class="Symbol">{</a><a id="1143" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1143" class="Bound">l1</a> <a id="1146" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1146" class="Bound">l2</a> <a id="1149" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1149" class="Bound">l1&#39;</a> <a id="1153" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1153" class="Bound">l2&#39;</a> <a id="1157" class="Symbol">:</a> <a id="1159" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1164" class="Symbol">}</a>
+  <a id="1168" class="Symbol">(</a><a id="1169" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1169" class="Bound">A</a> <a id="1171" class="Symbol">:</a> <a id="1173" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1186" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1143" class="Bound">l1</a> <a id="1189" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1146" class="Bound">l2</a><a id="1191" class="Symbol">)</a> <a id="1193" class="Symbol">(</a><a id="1194" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1194" class="Bound">B</a> <a id="1196" class="Symbol">:</a> <a id="1198" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1211" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1149" class="Bound">l1&#39;</a> <a id="1215" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1153" class="Bound">l2&#39;</a><a id="1218" class="Symbol">)</a>
+  <a id="1222" class="Symbol">(</a><a id="1223" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1223" class="Bound">f</a> <a id="1225" class="Symbol">:</a> <a id="1227" href="metric-spaces.modulated-uniformly-continuous-maps-metric-spaces.html#3008" class="Function">modulated-ucont-map-Metric-Space</a> <a id="1260" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1169" class="Bound">A</a> <a id="1262" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1194" class="Bound">B</a><a id="1263" class="Symbol">)</a>
+  <a id="1267" class="Symbol">(</a><a id="1268" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1268" class="Bound">u</a> <a id="1270" class="Symbol">:</a> <a id="1272" href="metric-spaces.modulated-cauchy-sequences-metric-spaces.html#3150" class="Function">modulated-cauchy-sequence-Metric-Space</a> <a id="1311" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1169" class="Bound">A</a><a id="1312" class="Symbol">)</a>
+  <a id="1316" class="Keyword">where</a>
+
+  <a id="1325" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1325" class="Function">sequence-map-modulated-cauchy-sequence-modulated-ucont-map-Metric-Space</a> <a id="1397" class="Symbol">:</a>
+    <a id="1403" href="metric-spaces.sequences-metric-spaces.html#567" class="Function">sequence-type-Metric-Space</a> <a id="1430" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1194" class="Bound">B</a>
+  <a id="1434" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1325" class="Function">sequence-map-modulated-cauchy-sequence-modulated-ucont-map-Metric-Space</a> <a id="1506" class="Symbol">=</a>
+    <a id="1512" href="lists.sequences.html#1140" class="Function">map-sequence</a>
+      <a id="1531" class="Symbol">(</a> <a id="1533" href="metric-spaces.modulated-uniformly-continuous-maps-metric-spaces.html#3196" class="Function">map-modulated-ucont-map-Metric-Space</a> <a id="1570" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1169" class="Bound">A</a> <a id="1572" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1194" class="Bound">B</a> <a id="1574" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1223" class="Bound">f</a><a id="1575" class="Symbol">)</a>
+      <a id="1583" class="Symbol">(</a> <a id="1585" href="metric-spaces.modulated-cauchy-sequences-metric-spaces.html#3545" class="Function">sequence-modulated-cauchy-sequence-Metric-Space</a> <a id="1633" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1169" class="Bound">A</a> <a id="1635" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1268" class="Bound">u</a><a id="1636" class="Symbol">)</a>
+
+  <a id="1641" class="Keyword">abstract</a>
+    <a id="1654" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1654" class="Function">cauchy-modulus-map-modulated-cauchy-sequence-modulated-ucont-map-Metric-Space</a> <a id="1732" class="Symbol">:</a>
+      <a id="1740" href="metric-spaces.modulated-cauchy-sequences-metric-spaces.html#2937" class="Function">cauchy-modulus-sequence-Metric-Space</a> <a id="1777" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1194" class="Bound">B</a>
+        <a id="1787" class="Symbol">(</a> <a id="1789" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1325" class="Function">sequence-map-modulated-cauchy-sequence-modulated-ucont-map-Metric-Space</a><a id="1860" class="Symbol">)</a>
+    <a id="1866" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1654" class="Function">cauchy-modulus-map-modulated-cauchy-sequence-modulated-ucont-map-Metric-Space</a>
+      <a id="1950" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1950" class="Bound">ε</a> <a id="1952" class="Symbol">=</a>
+      <a id="1960" class="Keyword">let</a>
+        <a id="1972" class="Symbol">(</a><a id="1973" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1973" class="Bound">map-f</a> <a id="1979" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1981" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1981" class="Bound">μf</a> <a id="1984" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1986" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1986" class="Bound">is-mod-μf</a><a id="1995" class="Symbol">)</a> <a id="1997" class="Symbol">=</a> <a id="1999" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1223" class="Bound">f</a>
+        <a id="2009" class="Symbol">(</a><a id="2010" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2010" class="Bound">seq-u</a> <a id="2016" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2018" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2018" class="Bound">μu</a><a id="2020" class="Symbol">)</a> <a id="2022" class="Symbol">=</a> <a id="2024" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1268" class="Bound">u</a>
+        <a id="2034" class="Symbol">(</a><a id="2035" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2035" class="Bound">N</a> <a id="2037" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2039" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2039" class="Bound">H</a><a id="2040" class="Symbol">)</a> <a id="2042" class="Symbol">=</a> <a id="2044" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2018" class="Bound">μu</a> <a id="2047" class="Symbol">(</a><a id="2048" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1981" class="Bound">μf</a> <a id="2051" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1950" class="Bound">ε</a><a id="2052" class="Symbol">)</a>
+      <a id="2060" class="Keyword">in</a>
+        <a id="2071" class="Symbol">(</a> <a id="2073" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2035" class="Bound">N</a> <a id="2075" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+          <a id="2087" class="Symbol">λ</a> <a id="2089" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2089" class="Bound">n</a> <a id="2091" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2091" class="Bound">k</a> <a id="2093" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2093" class="Bound">N≤n</a> <a id="2097" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2097" class="Bound">N≤k</a> <a id="2101" class="Symbol">→</a> <a id="2103" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1986" class="Bound">is-mod-μf</a> <a id="2113" class="Symbol">(</a><a id="2114" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2010" class="Bound">seq-u</a> <a id="2120" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2089" class="Bound">n</a><a id="2121" class="Symbol">)</a> <a id="2123" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1950" class="Bound">ε</a> <a id="2125" class="Symbol">(</a><a id="2126" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2010" class="Bound">seq-u</a> <a id="2132" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2091" class="Bound">k</a><a id="2133" class="Symbol">)</a> <a id="2135" class="Symbol">(</a><a id="2136" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2039" class="Bound">H</a> <a id="2138" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2089" class="Bound">n</a> <a id="2140" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2091" class="Bound">k</a> <a id="2142" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2093" class="Bound">N≤n</a> <a id="2146" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2097" class="Bound">N≤k</a><a id="2149" class="Symbol">))</a>
+
+  <a id="2155" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2155" class="Function">map-modulated-cauchy-sequence-modulated-ucont-map-Metric-Space</a> <a id="2218" class="Symbol">:</a>
+    <a id="2224" href="metric-spaces.modulated-cauchy-sequences-metric-spaces.html#3150" class="Function">modulated-cauchy-sequence-Metric-Space</a> <a id="2263" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1194" class="Bound">B</a>
+  <a id="2267" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#2155" class="Function">map-modulated-cauchy-sequence-modulated-ucont-map-Metric-Space</a> <a id="2330" class="Symbol">=</a>
+    <a id="2336" class="Symbol">(</a> <a id="2338" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1325" class="Function">sequence-map-modulated-cauchy-sequence-modulated-ucont-map-Metric-Space</a> <a id="2410" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="2418" href="metric-spaces.action-on-modulated-cauchy-sequences-modulated-uniformly-continuous-maps-metric-spaces.html#1654" class="Function">cauchy-modulus-map-modulated-cauchy-sequence-modulated-ucont-map-Metric-Space</a><a id="2495" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

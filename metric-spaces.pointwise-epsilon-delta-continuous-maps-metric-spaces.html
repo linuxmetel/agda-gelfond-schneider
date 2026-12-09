@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pointwise ε-δ continuous maps between metric spaces</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="pointwise-ε-δ-continuous-maps-between-metric-spaces">Pointwise ε-δ continuous maps between metric spaces</h1>
+<pre class="Agda"><a id="64" class="Keyword">module</a> <a id="71" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html" class="Module">metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces</a> <a id="139" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="195" class="Keyword">open</a> <a id="200" class="Keyword">import</a> <a id="207" href="foundation.axiom-of-countable-choice.html" class="Module">foundation.axiom-of-countable-choice</a>
+<a id="244" class="Keyword">open</a> <a id="249" class="Keyword">import</a> <a id="256" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="299" class="Keyword">open</a> <a id="304" class="Keyword">import</a> <a id="311" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="335" class="Keyword">open</a> <a id="340" class="Keyword">import</a> <a id="347" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="375" class="Keyword">open</a> <a id="380" class="Keyword">import</a> <a id="387" href="metric-spaces.epsilon-delta-limits-of-maps-metric-spaces.html" class="Module">metric-spaces.epsilon-delta-limits-of-maps-metric-spaces</a>
+<a id="444" class="Keyword">open</a> <a id="449" class="Keyword">import</a> <a id="456" href="metric-spaces.maps-metric-spaces.html" class="Module">metric-spaces.maps-metric-spaces</a>
+<a id="489" class="Keyword">open</a> <a id="494" class="Keyword">import</a> <a id="501" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+<a id="529" class="Keyword">open</a> <a id="534" class="Keyword">import</a> <a id="541" href="metric-spaces.pointwise-continuous-maps-metric-spaces.html" class="Module">metric-spaces.pointwise-continuous-maps-metric-spaces</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>An
+<strong>pointwise ε-δ continuous map</strong>
+from a <a href="metric-spaces.metric-spaces.html">metric space</a> <code>X</code> to a metric space <code>Y</code>
+is a map <code>f : X → Y</code> such that for every <code>x : X</code>, the
+<a href="metric-spaces.epsilon-delta-limits-of-maps-metric-spaces.html">ε-δ limit</a> of <code>f</code>
+as it approaches <code>x</code> is <code>f x</code>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="1019" class="Keyword">module</a> <a id="1026" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1026" class="Module">_</a>
+  <a id="1030" class="Symbol">{</a><a id="1031" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1031" class="Bound">l1</a> <a id="1034" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1034" class="Bound">l2</a> <a id="1037" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1037" class="Bound">l3</a> <a id="1040" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1040" class="Bound">l4</a> <a id="1043" class="Symbol">:</a> <a id="1045" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1050" class="Symbol">}</a>
+  <a id="1054" class="Symbol">(</a><a id="1055" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1055" class="Bound">X</a> <a id="1057" class="Symbol">:</a> <a id="1059" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1072" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1031" class="Bound">l1</a> <a id="1075" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1034" class="Bound">l2</a><a id="1077" class="Symbol">)</a>
+  <a id="1081" class="Symbol">(</a><a id="1082" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1082" class="Bound">Y</a> <a id="1084" class="Symbol">:</a> <a id="1086" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1099" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1037" class="Bound">l3</a> <a id="1102" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1040" class="Bound">l4</a><a id="1104" class="Symbol">)</a>
+  <a id="1108" class="Symbol">(</a><a id="1109" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1109" class="Bound">f</a> <a id="1111" class="Symbol">:</a> <a id="1113" href="metric-spaces.maps-metric-spaces.html#859" class="Function">map-Metric-Space</a> <a id="1130" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1055" class="Bound">X</a> <a id="1132" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1082" class="Bound">Y</a><a id="1133" class="Symbol">)</a>
+  <a id="1137" class="Keyword">where</a>
+
+  <a id="1146" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1146" class="Function">is-pointwise-ε-δ-continuous-prop-map-Metric-Space</a> <a id="1196" class="Symbol">:</a>
+    <a id="1202" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1207" class="Symbol">(</a><a id="1208" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1031" class="Bound">l1</a> <a id="1211" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1213" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1034" class="Bound">l2</a> <a id="1216" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1218" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1040" class="Bound">l4</a><a id="1220" class="Symbol">)</a>
+  <a id="1224" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1146" class="Function">is-pointwise-ε-δ-continuous-prop-map-Metric-Space</a> <a id="1274" class="Symbol">=</a>
+    <a id="1280" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a>
+      <a id="1293" class="Symbol">(</a> <a id="1295" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="1313" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1055" class="Bound">X</a><a id="1314" class="Symbol">)</a>
+      <a id="1322" class="Symbol">(</a> <a id="1324" class="Symbol">λ</a> <a id="1326" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1326" class="Bound">x</a> <a id="1328" class="Symbol">→</a> <a id="1330" href="metric-spaces.epsilon-delta-limits-of-maps-metric-spaces.html#1863" class="Function">is-ε-δ-limit-prop-map-Metric-Space</a> <a id="1365" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1055" class="Bound">X</a> <a id="1367" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1082" class="Bound">Y</a> <a id="1369" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1109" class="Bound">f</a> <a id="1371" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1326" class="Bound">x</a> <a id="1373" class="Symbol">(</a><a id="1374" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1109" class="Bound">f</a> <a id="1376" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1326" class="Bound">x</a><a id="1377" class="Symbol">))</a>
+
+  <a id="1383" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1383" class="Function">is-pointwise-ε-δ-continuous-map-Metric-Space</a> <a id="1428" class="Symbol">:</a> <a id="1430" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1433" class="Symbol">(</a><a id="1434" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1031" class="Bound">l1</a> <a id="1437" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1439" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1034" class="Bound">l2</a> <a id="1442" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1444" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1040" class="Bound">l4</a><a id="1446" class="Symbol">)</a>
+  <a id="1450" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1383" class="Function">is-pointwise-ε-δ-continuous-map-Metric-Space</a> <a id="1495" class="Symbol">=</a>
+    <a id="1501" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1511" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1146" class="Function">is-pointwise-ε-δ-continuous-prop-map-Metric-Space</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="pointwise-continuous-maps-are-pointwise-ε-δ-continuous">Pointwise continuous maps are pointwise ε-δ continuous</h3>
+<pre class="Agda"><a id="1649" class="Keyword">module</a> <a id="1656" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1656" class="Module">_</a>
+  <a id="1660" class="Symbol">{</a><a id="1661" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1661" class="Bound">l1</a> <a id="1664" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1664" class="Bound">l2</a> <a id="1667" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1667" class="Bound">l3</a> <a id="1670" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1670" class="Bound">l4</a> <a id="1673" class="Symbol">:</a> <a id="1675" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1680" class="Symbol">}</a>
+  <a id="1684" class="Symbol">(</a><a id="1685" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1685" class="Bound">X</a> <a id="1687" class="Symbol">:</a> <a id="1689" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1702" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1661" class="Bound">l1</a> <a id="1705" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1664" class="Bound">l2</a><a id="1707" class="Symbol">)</a>
+  <a id="1711" class="Symbol">(</a><a id="1712" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1712" class="Bound">Y</a> <a id="1714" class="Symbol">:</a> <a id="1716" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1729" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1667" class="Bound">l3</a> <a id="1732" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1670" class="Bound">l4</a><a id="1734" class="Symbol">)</a>
+  <a id="1738" class="Symbol">(</a><a id="1739" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1739" class="Bound">f</a> <a id="1741" class="Symbol">:</a> <a id="1743" href="metric-spaces.pointwise-continuous-maps-metric-spaces.html#2092" class="Function">pointwise-continuous-map-Metric-Space</a> <a id="1781" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1685" class="Bound">X</a> <a id="1783" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1712" class="Bound">Y</a><a id="1784" class="Symbol">)</a>
+  <a id="1788" class="Keyword">where</a>
+
+  <a id="1797" class="Keyword">abstract</a>
+    <a id="1810" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1810" class="Function">is-pointwise-ε-δ-continuous-map-pointwise-continuous-map-Metric-Space</a> <a id="1880" class="Symbol">:</a>
+      <a id="1888" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1383" class="Function">is-pointwise-ε-δ-continuous-map-Metric-Space</a>
+        <a id="1941" class="Symbol">(</a> <a id="1943" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1685" class="Bound">X</a><a id="1944" class="Symbol">)</a>
+        <a id="1954" class="Symbol">(</a> <a id="1956" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1712" class="Bound">Y</a><a id="1957" class="Symbol">)</a>
+        <a id="1967" class="Symbol">(</a> <a id="1969" href="metric-spaces.pointwise-continuous-maps-metric-spaces.html#2485" class="Function">map-pointwise-continuous-map-Metric-Space</a> <a id="2011" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1685" class="Bound">X</a> <a id="2013" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1712" class="Bound">Y</a> <a id="2015" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1739" class="Bound">f</a><a id="2016" class="Symbol">)</a>
+    <a id="2022" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1810" class="Function">is-pointwise-ε-δ-continuous-map-pointwise-continuous-map-Metric-Space</a>
+      <a id="2098" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2098" class="Bound">x</a> <a id="2100" class="Symbol">=</a>
+      <a id="2108" href="metric-spaces.epsilon-delta-limits-of-maps-metric-spaces.html#2617" class="Function">is-ε-δ-limit-is-limit-map-Metric-Space</a>
+        <a id="2155" class="Symbol">(</a> <a id="2157" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1685" class="Bound">X</a><a id="2158" class="Symbol">)</a>
+        <a id="2168" class="Symbol">(</a> <a id="2170" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1712" class="Bound">Y</a><a id="2171" class="Symbol">)</a>
+        <a id="2181" class="Symbol">(</a> <a id="2183" href="metric-spaces.pointwise-continuous-maps-metric-spaces.html#2485" class="Function">map-pointwise-continuous-map-Metric-Space</a> <a id="2225" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1685" class="Bound">X</a> <a id="2227" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1712" class="Bound">Y</a> <a id="2229" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1739" class="Bound">f</a><a id="2230" class="Symbol">)</a>
+        <a id="2240" class="Symbol">(</a> <a id="2242" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2098" class="Bound">x</a><a id="2243" class="Symbol">)</a>
+        <a id="2253" class="Symbol">(</a> <a id="2255" href="metric-spaces.pointwise-continuous-maps-metric-spaces.html#2485" class="Function">map-pointwise-continuous-map-Metric-Space</a> <a id="2297" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1685" class="Bound">X</a> <a id="2299" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1712" class="Bound">Y</a> <a id="2301" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1739" class="Bound">f</a> <a id="2303" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2098" class="Bound">x</a><a id="2304" class="Symbol">)</a>
+        <a id="2314" class="Symbol">(</a> <a id="2316" href="metric-spaces.pointwise-continuous-maps-metric-spaces.html#2605" class="Function">is-pointwise-continuous-map-pointwise-continuous-map-Metric-Space</a>
+          <a id="2392" class="Symbol">(</a> <a id="2394" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1685" class="Bound">X</a><a id="2395" class="Symbol">)</a>
+          <a id="2407" class="Symbol">(</a> <a id="2409" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1712" class="Bound">Y</a><a id="2410" class="Symbol">)</a>
+          <a id="2422" class="Symbol">(</a> <a id="2424" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1739" class="Bound">f</a><a id="2425" class="Symbol">)</a>
+          <a id="2437" class="Symbol">(</a> <a id="2439" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2098" class="Bound">x</a><a id="2440" class="Symbol">))</a>
+</pre>
+<h3 id="assuming-countable-choice-pointwise-ε-δ-continuous-maps-are-pointwise-continuous">Assuming countable choice, pointwise ε-δ continuous maps are pointwise continuous</h3>
+<pre class="Agda"><a id="2543" class="Keyword">module</a> <a id="2550" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2550" class="Module">_</a>
+  <a id="2554" class="Symbol">{</a><a id="2555" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2555" class="Bound">l1</a> <a id="2558" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2558" class="Bound">l2</a> <a id="2561" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2561" class="Bound">l3</a> <a id="2564" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2564" class="Bound">l4</a> <a id="2567" class="Symbol">:</a> <a id="2569" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2574" class="Symbol">}</a>
+  <a id="2578" class="Symbol">(</a><a id="2579" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2579" class="Bound">acω</a> <a id="2583" class="Symbol">:</a> <a id="2585" href="foundation.axiom-of-countable-choice.html#1745" class="Function">level-ACℕ</a> <a id="2595" class="Symbol">(</a><a id="2596" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2555" class="Bound">l1</a> <a id="2599" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2601" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2558" class="Bound">l2</a> <a id="2604" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2606" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2564" class="Bound">l4</a><a id="2608" class="Symbol">))</a>
+  <a id="2613" class="Symbol">(</a><a id="2614" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2614" class="Bound">X</a> <a id="2616" class="Symbol">:</a> <a id="2618" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="2631" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2555" class="Bound">l1</a> <a id="2634" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2558" class="Bound">l2</a><a id="2636" class="Symbol">)</a>
+  <a id="2640" class="Symbol">(</a><a id="2641" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2641" class="Bound">Y</a> <a id="2643" class="Symbol">:</a> <a id="2645" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="2658" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2561" class="Bound">l3</a> <a id="2661" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2564" class="Bound">l4</a><a id="2663" class="Symbol">)</a>
+  <a id="2667" class="Symbol">(</a><a id="2668" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2668" class="Bound">f</a> <a id="2670" class="Symbol">:</a> <a id="2672" href="metric-spaces.maps-metric-spaces.html#859" class="Function">map-Metric-Space</a> <a id="2689" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2614" class="Bound">X</a> <a id="2691" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2641" class="Bound">Y</a><a id="2692" class="Symbol">)</a>
+  <a id="2696" class="Keyword">where</a>
+
+  <a id="2705" class="Keyword">abstract</a>
+    <a id="2718" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2718" class="Function">is-pointwise-continuous-is-pointwise-ε-δ-continuous-map-ACℕ-Metric-Space</a> <a id="2791" class="Symbol">:</a>
+      <a id="2799" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#1383" class="Function">is-pointwise-ε-δ-continuous-map-Metric-Space</a> <a id="2844" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2614" class="Bound">X</a> <a id="2846" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2641" class="Bound">Y</a> <a id="2848" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2668" class="Bound">f</a> <a id="2850" class="Symbol">→</a>
+      <a id="2858" href="metric-spaces.pointwise-continuous-maps-metric-spaces.html#1925" class="Function">is-pointwise-continuous-map-Metric-Space</a> <a id="2899" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2614" class="Bound">X</a> <a id="2901" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2641" class="Bound">Y</a> <a id="2903" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2668" class="Bound">f</a>
+    <a id="2909" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2718" class="Function">is-pointwise-continuous-is-pointwise-ε-δ-continuous-map-ACℕ-Metric-Space</a>
+      <a id="2988" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2988" class="Bound">H</a> <a id="2990" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2990" class="Bound">x</a> <a id="2992" class="Symbol">=</a>
+      <a id="3000" href="metric-spaces.epsilon-delta-limits-of-maps-metric-spaces.html#3164" class="Function">is-limit-is-ε-δ-limit-map-ACℕ-Metric-Space</a>
+        <a id="3051" class="Symbol">(</a> <a id="3053" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2579" class="Bound">acω</a><a id="3056" class="Symbol">)</a>
+        <a id="3066" class="Symbol">(</a> <a id="3068" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2614" class="Bound">X</a><a id="3069" class="Symbol">)</a>
+        <a id="3079" class="Symbol">(</a> <a id="3081" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2641" class="Bound">Y</a><a id="3082" class="Symbol">)</a>
+        <a id="3092" class="Symbol">(</a> <a id="3094" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2668" class="Bound">f</a><a id="3095" class="Symbol">)</a>
+        <a id="3105" class="Symbol">(</a> <a id="3107" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2990" class="Bound">x</a><a id="3108" class="Symbol">)</a>
+        <a id="3118" class="Symbol">(</a> <a id="3120" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2668" class="Bound">f</a> <a id="3122" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2990" class="Bound">x</a><a id="3123" class="Symbol">)</a>
+        <a id="3133" class="Symbol">(</a> <a id="3135" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2988" class="Bound">H</a> <a id="3137" href="metric-spaces.pointwise-epsilon-delta-continuous-maps-metric-spaces.html#2990" class="Bound">x</a><a id="3138" class="Symbol">)</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="metric-spaces.pointwise-continuous-maps-metric-spaces.html">Pointwise continuous maps between metric spaces</a></li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

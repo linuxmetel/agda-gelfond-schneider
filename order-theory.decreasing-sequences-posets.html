@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decreasing sequences in posets</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="decreasing-sequences-in-posets">Decreasing sequences in posets</h1>
+<pre class="Agda"><a id="43" class="Keyword">module</a> <a id="50" href="order-theory.decreasing-sequences-posets.html" class="Module">order-theory.decreasing-sequences-posets</a> <a id="91" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="147" class="Keyword">open</a> <a id="152" class="Keyword">import</a> <a id="159" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="201" class="Keyword">open</a> <a id="206" class="Keyword">import</a> <a id="213" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="237" class="Keyword">open</a> <a id="242" class="Keyword">import</a> <a id="249" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="277" class="Keyword">open</a> <a id="282" class="Keyword">import</a> <a id="289" href="order-theory.increasing-sequences-posets.html" class="Module">order-theory.increasing-sequences-posets</a>
+<a id="330" class="Keyword">open</a> <a id="335" class="Keyword">import</a> <a id="342" href="order-theory.opposite-posets.html" class="Module">order-theory.opposite-posets</a>
+<a id="371" class="Keyword">open</a> <a id="376" class="Keyword">import</a> <a id="383" href="order-theory.posets.html" class="Module">order-theory.posets</a>
+<a id="403" class="Keyword">open</a> <a id="408" class="Keyword">import</a> <a id="415" href="order-theory.sequences-posets.html" class="Module">order-theory.sequences-posets</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <a href="order-theory.sequences-posets.html">sequence</a> in a
+<a href="order-theory.posets.html">poset</a> is
+<strong>decreasing</strong>
+if it is <a href="order-theory.increasing-sequences-posets.html">increasing</a> in the
+<a href="order-theory.opposite-posets.html">opposite poset</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="804" class="Keyword">module</a> <a id="811" href="order-theory.decreasing-sequences-posets.html#811" class="Module">_</a>
+  <a id="815" class="Symbol">{</a><a id="816" href="order-theory.decreasing-sequences-posets.html#816" class="Bound">l1</a> <a id="819" href="order-theory.decreasing-sequences-posets.html#819" class="Bound">l2</a> <a id="822" class="Symbol">:</a> <a id="824" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="829" class="Symbol">}</a>
+  <a id="833" class="Symbol">(</a><a id="834" href="order-theory.decreasing-sequences-posets.html#834" class="Bound">P</a> <a id="836" class="Symbol">:</a> <a id="838" href="order-theory.posets.html#1170" class="Function">Poset</a> <a id="844" href="order-theory.decreasing-sequences-posets.html#816" class="Bound">l1</a> <a id="847" href="order-theory.decreasing-sequences-posets.html#819" class="Bound">l2</a><a id="849" class="Symbol">)</a>
+  <a id="853" class="Keyword">where</a>
+
+  <a id="862" href="order-theory.decreasing-sequences-posets.html#862" class="Function">is-decreasing-prop-sequence-Poset</a> <a id="896" class="Symbol">:</a> <a id="898" href="order-theory.sequences-posets.html#870" class="Function">sequence-type-Poset</a> <a id="918" href="order-theory.decreasing-sequences-posets.html#834" class="Bound">P</a> <a id="920" class="Symbol">→</a> <a id="922" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="927" href="order-theory.decreasing-sequences-posets.html#819" class="Bound">l2</a>
+  <a id="932" href="order-theory.decreasing-sequences-posets.html#862" class="Function">is-decreasing-prop-sequence-Poset</a> <a id="966" class="Symbol">=</a>
+    <a id="972" href="order-theory.increasing-sequences-posets.html#1477" class="Function">is-increasing-prop-sequence-Poset</a> <a id="1006" class="Symbol">(</a><a id="1007" href="order-theory.opposite-posets.html#1979" class="Function">opposite-Poset</a> <a id="1022" href="order-theory.decreasing-sequences-posets.html#834" class="Bound">P</a><a id="1023" class="Symbol">)</a>
+
+  <a id="1028" href="order-theory.decreasing-sequences-posets.html#1028" class="Function">is-decreasing-sequence-Poset</a> <a id="1057" class="Symbol">:</a> <a id="1059" href="order-theory.sequences-posets.html#870" class="Function">sequence-type-Poset</a> <a id="1079" href="order-theory.decreasing-sequences-posets.html#834" class="Bound">P</a> <a id="1081" class="Symbol">→</a> <a id="1083" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1086" href="order-theory.decreasing-sequences-posets.html#819" class="Bound">l2</a>
+  <a id="1091" href="order-theory.decreasing-sequences-posets.html#1028" class="Function">is-decreasing-sequence-Poset</a> <a id="1120" href="order-theory.decreasing-sequences-posets.html#1120" class="Bound">u</a> <a id="1122" class="Symbol">=</a>
+    <a id="1128" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1138" class="Symbol">(</a><a id="1139" href="order-theory.decreasing-sequences-posets.html#862" class="Function">is-decreasing-prop-sequence-Poset</a> <a id="1173" href="order-theory.decreasing-sequences-posets.html#1120" class="Bound">u</a><a id="1174" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="a-sequence-u-in-a-poset-is-decreasing-if-and-only-if-uₙ₁-uₙ-for-all-n-ℕ">A sequence <code>u</code> in a poset is decreasing if and only if <code>uₙ₊₁ ≤ uₙ</code> for all <code>n : ℕ</code></h3>
+<pre class="Agda"><a id="1292" class="Keyword">module</a> <a id="1299" href="order-theory.decreasing-sequences-posets.html#1299" class="Module">_</a>
+  <a id="1303" class="Symbol">{</a><a id="1304" href="order-theory.decreasing-sequences-posets.html#1304" class="Bound">l1</a> <a id="1307" href="order-theory.decreasing-sequences-posets.html#1307" class="Bound">l2</a> <a id="1310" class="Symbol">:</a> <a id="1312" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1317" class="Symbol">}</a> <a id="1319" class="Symbol">(</a><a id="1320" href="order-theory.decreasing-sequences-posets.html#1320" class="Bound">P</a> <a id="1322" class="Symbol">:</a> <a id="1324" href="order-theory.posets.html#1170" class="Function">Poset</a> <a id="1330" href="order-theory.decreasing-sequences-posets.html#1304" class="Bound">l1</a> <a id="1333" href="order-theory.decreasing-sequences-posets.html#1307" class="Bound">l2</a><a id="1335" class="Symbol">)</a> <a id="1337" class="Symbol">(</a><a id="1338" href="order-theory.decreasing-sequences-posets.html#1338" class="Bound">u</a> <a id="1340" class="Symbol">:</a> <a id="1342" href="order-theory.sequences-posets.html#870" class="Function">sequence-type-Poset</a> <a id="1362" href="order-theory.decreasing-sequences-posets.html#1320" class="Bound">P</a><a id="1363" class="Symbol">)</a>
+  <a id="1367" class="Keyword">where</a>
+
+  <a id="1376" class="Keyword">abstract</a>
+    <a id="1389" href="order-theory.decreasing-sequences-posets.html#1389" class="Function">is-decreasing-leq-succ-sequence-Poset</a> <a id="1427" class="Symbol">:</a>
+      <a id="1435" class="Symbol">((</a><a id="1437" href="order-theory.decreasing-sequences-posets.html#1437" class="Bound">n</a> <a id="1439" class="Symbol">:</a> <a id="1441" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="1442" class="Symbol">)</a> <a id="1444" class="Symbol">→</a> <a id="1446" href="order-theory.posets.html#1570" class="Function">leq-Poset</a> <a id="1456" href="order-theory.decreasing-sequences-posets.html#1320" class="Bound">P</a> <a id="1458" class="Symbol">(</a><a id="1459" href="order-theory.decreasing-sequences-posets.html#1338" class="Bound">u</a> <a id="1461" class="Symbol">(</a><a id="1462" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="1469" href="order-theory.decreasing-sequences-posets.html#1437" class="Bound">n</a><a id="1470" class="Symbol">))</a> <a id="1473" class="Symbol">(</a><a id="1474" href="order-theory.decreasing-sequences-posets.html#1338" class="Bound">u</a> <a id="1476" href="order-theory.decreasing-sequences-posets.html#1437" class="Bound">n</a><a id="1477" class="Symbol">))</a> <a id="1480" class="Symbol">→</a>
+      <a id="1488" href="order-theory.decreasing-sequences-posets.html#1028" class="Function">is-decreasing-sequence-Poset</a> <a id="1517" href="order-theory.decreasing-sequences-posets.html#1320" class="Bound">P</a> <a id="1519" href="order-theory.decreasing-sequences-posets.html#1338" class="Bound">u</a>
+    <a id="1525" href="order-theory.decreasing-sequences-posets.html#1389" class="Function">is-decreasing-leq-succ-sequence-Poset</a> <a id="1563" class="Symbol">=</a>
+      <a id="1571" href="order-theory.increasing-sequences-posets.html#4138" class="Function">is-increasing-leq-succ-sequence-Poset</a> <a id="1609" class="Symbol">(</a><a id="1610" href="order-theory.opposite-posets.html#1979" class="Function">opposite-Poset</a> <a id="1625" href="order-theory.decreasing-sequences-posets.html#1320" class="Bound">P</a><a id="1626" class="Symbol">)</a> <a id="1628" href="order-theory.decreasing-sequences-posets.html#1338" class="Bound">u</a>
+
+    <a id="1635" href="order-theory.decreasing-sequences-posets.html#1635" class="Function">leq-succ-is-decreasing-sequence-Poset</a> <a id="1673" class="Symbol">:</a>
+      <a id="1681" href="order-theory.decreasing-sequences-posets.html#1028" class="Function">is-decreasing-sequence-Poset</a> <a id="1710" href="order-theory.decreasing-sequences-posets.html#1320" class="Bound">P</a> <a id="1712" href="order-theory.decreasing-sequences-posets.html#1338" class="Bound">u</a> <a id="1714" class="Symbol">→</a>
+      <a id="1722" class="Symbol">((</a><a id="1724" href="order-theory.decreasing-sequences-posets.html#1724" class="Bound">n</a> <a id="1726" class="Symbol">:</a> <a id="1728" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="1729" class="Symbol">)</a> <a id="1731" class="Symbol">→</a> <a id="1733" href="order-theory.posets.html#1570" class="Function">leq-Poset</a> <a id="1743" href="order-theory.decreasing-sequences-posets.html#1320" class="Bound">P</a> <a id="1745" class="Symbol">(</a><a id="1746" href="order-theory.decreasing-sequences-posets.html#1338" class="Bound">u</a> <a id="1748" class="Symbol">(</a><a id="1749" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="1756" href="order-theory.decreasing-sequences-posets.html#1724" class="Bound">n</a><a id="1757" class="Symbol">))</a> <a id="1760" class="Symbol">(</a><a id="1761" href="order-theory.decreasing-sequences-posets.html#1338" class="Bound">u</a> <a id="1763" href="order-theory.decreasing-sequences-posets.html#1724" class="Bound">n</a><a id="1764" class="Symbol">))</a>
+    <a id="1771" href="order-theory.decreasing-sequences-posets.html#1635" class="Function">leq-succ-is-decreasing-sequence-Poset</a> <a id="1809" class="Symbol">=</a>
+      <a id="1817" href="order-theory.increasing-sequences-posets.html#4357" class="Function">leq-succ-is-increasing-sequence-Poset</a> <a id="1855" class="Symbol">(</a><a id="1856" href="order-theory.opposite-posets.html#1979" class="Function">opposite-Poset</a> <a id="1871" href="order-theory.decreasing-sequences-posets.html#1320" class="Bound">P</a><a id="1872" class="Symbol">)</a> <a id="1874" href="order-theory.decreasing-sequences-posets.html#1338" class="Bound">u</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

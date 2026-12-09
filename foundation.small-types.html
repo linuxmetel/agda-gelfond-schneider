@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small types</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="small-types">Small types</h1>
+<pre class="Agda"><a id="24" class="Keyword">module</a> <a id="31" href="foundation.small-types.html" class="Module">foundation.small-types</a> <a id="54" class="Keyword">where</a>
+
+<a id="61" class="Keyword">open</a> <a id="66" class="Keyword">import</a> <a id="73" href="foundation-core.small-types.html" class="Module">foundation-core.small-types</a> <a id="101" class="Keyword">public</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="158" class="Keyword">open</a> <a id="163" class="Keyword">import</a> <a id="170" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="202" class="Keyword">open</a> <a id="207" class="Keyword">import</a> <a id="214" href="foundation.images.html" class="Module">foundation.images</a>
+<a id="232" class="Keyword">open</a> <a id="237" class="Keyword">import</a> <a id="244" href="foundation.locally-small-types.html" class="Module">foundation.locally-small-types</a>
+<a id="275" class="Keyword">open</a> <a id="280" class="Keyword">import</a> <a id="287" href="foundation.replacement.html" class="Module">foundation.replacement</a>
+<a id="310" class="Keyword">open</a> <a id="315" class="Keyword">import</a> <a id="322" href="foundation.surjective-maps.html" class="Module">foundation.surjective-maps</a>
+<a id="349" class="Keyword">open</a> <a id="354" class="Keyword">import</a> <a id="361" href="foundation.uniqueness-image.html" class="Module">foundation.uniqueness-image</a>
+<a id="389" class="Keyword">open</a> <a id="394" class="Keyword">import</a> <a id="401" href="foundation.universal-property-image.html" class="Module">foundation.universal-property-image</a>
+<a id="437" class="Keyword">open</a> <a id="442" class="Keyword">import</a> <a id="449" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="477" class="Keyword">open</a> <a id="482" class="Keyword">import</a> <a id="489" href="foundation-core.embeddings.html" class="Module">foundation-core.embeddings</a>
+<a id="516" class="Keyword">open</a> <a id="521" class="Keyword">import</a> <a id="528" href="foundation-core.homotopies.html" class="Module">foundation-core.homotopies</a>
+</pre>
+
+
+</details>
+
+<h2 id="properties">Properties</h2>
+<h3 id="if-f-is-a-surjective-map-from-a-small-type-into-a-locally-small-type-then-replacement-implies-that-the-codomain-is-small">If <code>f</code> is a surjective map from a small type into a locally small type, then replacement implies that the codomain is small</h3>
+<pre class="Agda"><a id="is-small-is-surjective"></a><a id="724" href="foundation.small-types.html#724" class="Function">is-small-is-surjective</a> <a id="747" class="Symbol">:</a>
+  <a id="751" class="Symbol">{</a><a id="752" href="foundation.small-types.html#752" class="Bound">l1</a> <a id="755" href="foundation.small-types.html#755" class="Bound">l2</a> <a id="758" href="foundation.small-types.html#758" class="Bound">l3</a> <a id="761" class="Symbol">:</a> <a id="763" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="768" class="Symbol">}</a> <a id="770" class="Symbol">{</a><a id="771" href="foundation.small-types.html#771" class="Bound">A</a> <a id="773" class="Symbol">:</a> <a id="775" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="778" href="foundation.small-types.html#752" class="Bound">l1</a><a id="780" class="Symbol">}</a> <a id="782" class="Symbol">{</a><a id="783" href="foundation.small-types.html#783" class="Bound">B</a> <a id="785" class="Symbol">:</a> <a id="787" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="790" href="foundation.small-types.html#755" class="Bound">l2</a><a id="792" class="Symbol">}</a> <a id="794" class="Symbol">{</a><a id="795" href="foundation.small-types.html#795" class="Bound">f</a> <a id="797" class="Symbol">:</a> <a id="799" href="foundation.small-types.html#771" class="Bound">A</a> <a id="801" class="Symbol">→</a> <a id="803" href="foundation.small-types.html#783" class="Bound">B</a><a id="804" class="Symbol">}</a> <a id="806" class="Symbol">→</a>
+  <a id="810" href="foundation.surjective-maps.html#3103" class="Function">is-surjective</a> <a id="824" href="foundation.small-types.html#795" class="Bound">f</a> <a id="826" class="Symbol">→</a> <a id="828" href="foundation-core.small-types.html#1611" class="Function">is-small</a> <a id="837" href="foundation.small-types.html#758" class="Bound">l3</a> <a id="840" href="foundation.small-types.html#771" class="Bound">A</a> <a id="842" class="Symbol">→</a> <a id="844" href="foundation.locally-small-types.html#1432" class="Function">is-locally-small</a> <a id="861" href="foundation.small-types.html#758" class="Bound">l3</a> <a id="864" href="foundation.small-types.html#783" class="Bound">B</a> <a id="866" class="Symbol">→</a>
+  <a id="870" href="foundation-core.small-types.html#1611" class="Function">is-small</a> <a id="879" href="foundation.small-types.html#758" class="Bound">l3</a> <a id="882" href="foundation.small-types.html#783" class="Bound">B</a>
+<a id="884" href="foundation.small-types.html#724" class="Function">is-small-is-surjective</a> <a id="907" class="Symbol">{</a><a id="908" class="Argument">f</a> <a id="910" class="Symbol">=</a> <a id="912" href="foundation.small-types.html#912" class="Bound">f</a><a id="913" class="Symbol">}</a> <a id="915" href="foundation.small-types.html#915" class="Bound">H</a> <a id="917" href="foundation.small-types.html#917" class="Bound">K</a> <a id="919" href="foundation.small-types.html#919" class="Bound">L</a> <a id="921" class="Symbol">=</a>
+  <a id="925" href="foundation-core.small-types.html#5112" class="Function">is-small-equiv&#39;</a>
+    <a id="945" class="Symbol">(</a> <a id="947" href="foundation.images.html#1771" class="Function">im</a> <a id="950" href="foundation.small-types.html#912" class="Bound">f</a><a id="951" class="Symbol">)</a>
+    <a id="957" class="Symbol">(</a> <a id="959" href="foundation.uniqueness-image.html#8123" class="Function">equiv-equiv-slice-uniqueness-im</a> <a id="991" href="foundation.small-types.html#912" class="Bound">f</a> <a id="993" href="foundation-core.embeddings.html#2776" class="Function">id-emb</a>
+      <a id="1006" class="Symbol">(</a> <a id="1008" href="foundation.small-types.html#912" class="Bound">f</a> <a id="1010" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1012" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a><a id="1021" class="Symbol">)</a>
+      <a id="1029" class="Symbol">(</a> <a id="1031" href="foundation.universal-property-image.html#11080" class="Function">is-image-is-surjective</a> <a id="1054" href="foundation.small-types.html#912" class="Bound">f</a> <a id="1056" href="foundation-core.embeddings.html#2776" class="Function">id-emb</a> <a id="1063" class="Symbol">(</a><a id="1064" href="foundation.small-types.html#912" class="Bound">f</a> <a id="1066" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1068" href="foundation-core.homotopies.html#2724" class="Function">refl-htpy</a><a id="1077" class="Symbol">)</a> <a id="1079" href="foundation.small-types.html#915" class="Bound">H</a><a id="1080" class="Symbol">))</a>
+    <a id="1087" class="Symbol">(</a> <a id="1089" href="foundation.replacement.html#1103" class="Postulate">replacement</a> <a id="1101" href="foundation.small-types.html#912" class="Bound">f</a> <a id="1103" href="foundation.small-types.html#917" class="Bound">K</a> <a id="1105" href="foundation.small-types.html#919" class="Bound">L</a><a id="1106" class="Symbol">)</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="foundation.small-maps.html">Small maps</a></li>
+<li>The <code>is-essentially-in-subuniverse</code> predicate in
+  <a href="foundation.subuniverses.html"><code>foundation.subuniverses</code></a></li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

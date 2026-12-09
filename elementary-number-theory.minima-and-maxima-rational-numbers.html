@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minima and maxima on the rational numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="minima-and-maxima-on-the-rational-numbers">Minima and maxima on the rational numbers</h1>
+<pre class="Agda"><a id="54" class="Keyword">module</a> <a id="61" href="elementary-number-theory.minima-and-maxima-rational-numbers.html" class="Module">elementary-number-theory.minima-and-maxima-rational-numbers</a> <a id="121" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="177" class="Keyword">open</a> <a id="182" class="Keyword">import</a> <a id="189" href="elementary-number-theory.inequality-rational-numbers.html" class="Module">elementary-number-theory.inequality-rational-numbers</a>
+<a id="242" class="Keyword">open</a> <a id="247" class="Keyword">import</a> <a id="254" href="elementary-number-theory.maximum-rational-numbers.html" class="Module">elementary-number-theory.maximum-rational-numbers</a>
+<a id="304" class="Keyword">open</a> <a id="309" class="Keyword">import</a> <a id="316" href="elementary-number-theory.minimum-rational-numbers.html" class="Module">elementary-number-theory.minimum-rational-numbers</a>
+<a id="366" class="Keyword">open</a> <a id="371" class="Keyword">import</a> <a id="378" href="elementary-number-theory.rational-numbers.html" class="Module">elementary-number-theory.rational-numbers</a>
+
+<a id="421" class="Keyword">open</a> <a id="426" class="Keyword">import</a> <a id="433" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="480" class="Keyword">open</a> <a id="485" class="Keyword">import</a> <a id="492" href="foundation.coproduct-types.html" class="Module">foundation.coproduct-types</a>
+<a id="519" class="Keyword">open</a> <a id="524" class="Keyword">import</a> <a id="531" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>On this page, we outline basic relations between
+<a href="elementary-number-theory.minimum-rational-numbers.html">minima</a> and
+<a href="elementary-number-theory.maximum-rational-numbers.html">maxima</a> of
+<a href="elementary-number-theory.rational-numbers.html">rational numbers</a>.</p>
+<h2 id="lemmas">Lemmas</h2>
+<h3 id="the-negation-of-the-minimum-of-rational-numbers-is-the-maximum-of-the-negations">The negation of the minimum of rational numbers is the maximum of the negations</h3>
+<pre class="Agda"><a id="936" class="Keyword">module</a> <a id="943" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#943" class="Module">_</a>
+  <a id="947" class="Symbol">(</a><a id="948" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#948" class="Bound">p</a> <a id="950" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#950" class="Bound">q</a> <a id="952" class="Symbol">:</a> <a id="954" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a><a id="955" class="Symbol">)</a>
+  <a id="959" class="Keyword">where</a>
+
+  <a id="968" class="Keyword">abstract</a>
+    <a id="981" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#981" class="Function">neg-min-ℚ</a> <a id="991" class="Symbol">:</a> <a id="993" href="elementary-number-theory.rational-numbers.html#4065" class="Function">neg-ℚ</a> <a id="999" class="Symbol">(</a><a id="1000" href="elementary-number-theory.minimum-rational-numbers.html#1217" class="Function">min-ℚ</a> <a id="1006" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#948" class="Bound">p</a> <a id="1008" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#950" class="Bound">q</a><a id="1009" class="Symbol">)</a> <a id="1011" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1013" href="elementary-number-theory.maximum-rational-numbers.html#1261" class="Function">max-ℚ</a> <a id="1019" class="Symbol">(</a><a id="1020" href="elementary-number-theory.rational-numbers.html#4065" class="Function">neg-ℚ</a> <a id="1026" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#948" class="Bound">p</a><a id="1027" class="Symbol">)</a> <a id="1029" class="Symbol">(</a><a id="1030" href="elementary-number-theory.rational-numbers.html#4065" class="Function">neg-ℚ</a> <a id="1036" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#950" class="Bound">q</a><a id="1037" class="Symbol">)</a>
+    <a id="1043" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#981" class="Function">neg-min-ℚ</a> <a id="1053" class="Symbol">=</a>
+      <a id="1061" href="foundation-core.coproduct-types.html#837" class="Function">rec-coproduct</a>
+        <a id="1083" class="Symbol">(</a> <a id="1085" class="Symbol">λ</a> <a id="1087" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1087" class="Bound">p≤q</a> <a id="1091" class="Symbol">→</a>
+          <a id="1103" class="Symbol">(</a> <a id="1105" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="1108" href="elementary-number-theory.rational-numbers.html#4065" class="Function">neg-ℚ</a> <a id="1114" class="Symbol">(</a><a id="1115" href="elementary-number-theory.minimum-rational-numbers.html#2472" class="Function">left-leq-right-min-ℚ</a> <a id="1136" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#948" class="Bound">p</a> <a id="1138" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#950" class="Bound">q</a> <a id="1140" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1087" class="Bound">p≤q</a><a id="1143" class="Symbol">))</a> <a id="1146" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+          <a id="1158" class="Symbol">(</a> <a id="1160" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="1164" class="Symbol">(</a><a id="1165" href="elementary-number-theory.maximum-rational-numbers.html#2675" class="Function">right-leq-left-max-ℚ</a> <a id="1186" class="Symbol">_</a> <a id="1188" class="Symbol">_</a> <a id="1190" class="Symbol">(</a><a id="1191" href="elementary-number-theory.inequality-rational-numbers.html#13306" class="Function">neg-leq-ℚ</a> <a id="1201" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1087" class="Bound">p≤q</a><a id="1204" class="Symbol">))))</a>
+        <a id="1217" class="Symbol">(</a> <a id="1219" class="Symbol">λ</a> <a id="1221" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1221" class="Bound">q≤p</a> <a id="1225" class="Symbol">→</a>
+          <a id="1237" class="Symbol">(</a> <a id="1239" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="1242" href="elementary-number-theory.rational-numbers.html#4065" class="Function">neg-ℚ</a> <a id="1248" class="Symbol">(</a><a id="1249" href="elementary-number-theory.minimum-rational-numbers.html#2630" class="Function">right-leq-left-min-ℚ</a> <a id="1270" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#948" class="Bound">p</a> <a id="1272" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#950" class="Bound">q</a> <a id="1274" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1221" class="Bound">q≤p</a><a id="1277" class="Symbol">))</a> <a id="1280" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+          <a id="1292" class="Symbol">(</a> <a id="1294" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="1298" class="Symbol">(</a><a id="1299" href="elementary-number-theory.maximum-rational-numbers.html#2517" class="Function">left-leq-right-max-ℚ</a> <a id="1320" class="Symbol">_</a> <a id="1322" class="Symbol">_</a> <a id="1324" class="Symbol">(</a><a id="1325" href="elementary-number-theory.inequality-rational-numbers.html#13306" class="Function">neg-leq-ℚ</a> <a id="1335" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1221" class="Bound">q≤p</a><a id="1338" class="Symbol">))))</a>
+        <a id="1351" class="Symbol">(</a> <a id="1353" href="elementary-number-theory.inequality-rational-numbers.html#4657" class="Function">linear-leq-ℚ</a> <a id="1366" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#948" class="Bound">p</a> <a id="1368" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#950" class="Bound">q</a><a id="1369" class="Symbol">)</a>
+</pre>
+<h3 id="the-negation-of-the-maximum-of-rational-numbers-is-the-minimum-of-the-negations">The negation of the maximum of rational numbers is the minimum of the negations</h3>
+<pre class="Agda"><a id="1469" class="Keyword">module</a> <a id="1476" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1476" class="Module">_</a>
+  <a id="1480" class="Symbol">(</a><a id="1481" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1481" class="Bound">p</a> <a id="1483" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1483" class="Bound">q</a> <a id="1485" class="Symbol">:</a> <a id="1487" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a><a id="1488" class="Symbol">)</a>
+  <a id="1492" class="Keyword">where</a>
+
+  <a id="1501" class="Keyword">abstract</a>
+    <a id="1514" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1514" class="Function">neg-max-ℚ</a> <a id="1524" class="Symbol">:</a> <a id="1526" href="elementary-number-theory.rational-numbers.html#4065" class="Function">neg-ℚ</a> <a id="1532" class="Symbol">(</a><a id="1533" href="elementary-number-theory.maximum-rational-numbers.html#1261" class="Function">max-ℚ</a> <a id="1539" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1481" class="Bound">p</a> <a id="1541" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1483" class="Bound">q</a><a id="1542" class="Symbol">)</a> <a id="1544" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1546" href="elementary-number-theory.minimum-rational-numbers.html#1217" class="Function">min-ℚ</a> <a id="1552" class="Symbol">(</a><a id="1553" href="elementary-number-theory.rational-numbers.html#4065" class="Function">neg-ℚ</a> <a id="1559" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1481" class="Bound">p</a><a id="1560" class="Symbol">)</a> <a id="1562" class="Symbol">(</a><a id="1563" href="elementary-number-theory.rational-numbers.html#4065" class="Function">neg-ℚ</a> <a id="1569" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1483" class="Bound">q</a><a id="1570" class="Symbol">)</a>
+    <a id="1576" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1514" class="Function">neg-max-ℚ</a> <a id="1586" class="Symbol">=</a>
+      <a id="1594" href="foundation-core.coproduct-types.html#837" class="Function">rec-coproduct</a>
+        <a id="1616" class="Symbol">(</a> <a id="1618" class="Symbol">λ</a> <a id="1620" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1620" class="Bound">p≤q</a> <a id="1624" class="Symbol">→</a>
+          <a id="1636" class="Symbol">(</a> <a id="1638" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="1641" href="elementary-number-theory.rational-numbers.html#4065" class="Function">neg-ℚ</a> <a id="1647" class="Symbol">(</a><a id="1648" href="elementary-number-theory.maximum-rational-numbers.html#2517" class="Function">left-leq-right-max-ℚ</a> <a id="1669" class="Symbol">_</a> <a id="1671" class="Symbol">_</a> <a id="1673" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1620" class="Bound">p≤q</a><a id="1676" class="Symbol">))</a> <a id="1679" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+          <a id="1691" class="Symbol">(</a> <a id="1693" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="1697" class="Symbol">(</a><a id="1698" href="elementary-number-theory.minimum-rational-numbers.html#2630" class="Function">right-leq-left-min-ℚ</a> <a id="1719" class="Symbol">_</a> <a id="1721" class="Symbol">_</a> <a id="1723" class="Symbol">(</a><a id="1724" href="elementary-number-theory.inequality-rational-numbers.html#13306" class="Function">neg-leq-ℚ</a> <a id="1734" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1620" class="Bound">p≤q</a><a id="1737" class="Symbol">))))</a>
+        <a id="1750" class="Symbol">(</a> <a id="1752" class="Symbol">λ</a> <a id="1754" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1754" class="Bound">q≤p</a> <a id="1758" class="Symbol">→</a>
+          <a id="1770" class="Symbol">(</a> <a id="1772" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="1775" href="elementary-number-theory.rational-numbers.html#4065" class="Function">neg-ℚ</a> <a id="1781" class="Symbol">(</a><a id="1782" href="elementary-number-theory.maximum-rational-numbers.html#2675" class="Function">right-leq-left-max-ℚ</a> <a id="1803" class="Symbol">_</a> <a id="1805" class="Symbol">_</a> <a id="1807" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1754" class="Bound">q≤p</a><a id="1810" class="Symbol">))</a> <a id="1813" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+          <a id="1825" class="Symbol">(</a> <a id="1827" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="1831" class="Symbol">(</a><a id="1832" href="elementary-number-theory.minimum-rational-numbers.html#2472" class="Function">left-leq-right-min-ℚ</a> <a id="1853" class="Symbol">_</a> <a id="1855" class="Symbol">_</a> <a id="1857" class="Symbol">(</a><a id="1858" href="elementary-number-theory.inequality-rational-numbers.html#13306" class="Function">neg-leq-ℚ</a> <a id="1868" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1754" class="Bound">q≤p</a><a id="1871" class="Symbol">))))</a>
+        <a id="1884" class="Symbol">(</a> <a id="1886" href="elementary-number-theory.inequality-rational-numbers.html#4657" class="Function">linear-leq-ℚ</a> <a id="1899" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1481" class="Bound">p</a> <a id="1901" href="elementary-number-theory.minima-and-maxima-rational-numbers.html#1483" class="Bound">q</a><a id="1902" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

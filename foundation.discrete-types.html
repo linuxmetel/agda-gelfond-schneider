@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discrete types</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="discrete-types">Discrete types</h1>
+<pre class="Agda"><a id="27" class="Keyword">module</a> <a id="34" href="foundation.discrete-types.html" class="Module">foundation.discrete-types</a> <a id="60" class="Keyword">where</a>
+
+<a id="67" class="Keyword">open</a> <a id="72" class="Keyword">import</a> <a id="79" href="foundation-core.discrete-types.html" class="Module">foundation-core.discrete-types</a> <a id="110" class="Keyword">public</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="167" class="Keyword">open</a> <a id="172" class="Keyword">import</a> <a id="179" href="foundation.apartness-relations.html" class="Module">foundation.apartness-relations</a>
+<a id="210" class="Keyword">open</a> <a id="215" class="Keyword">import</a> <a id="222" href="foundation.binary-relations.html" class="Module">foundation.binary-relations</a>
+<a id="250" class="Keyword">open</a> <a id="255" class="Keyword">import</a> <a id="262" href="foundation.decidable-types.html" class="Module">foundation.decidable-types</a>
+<a id="289" class="Keyword">open</a> <a id="294" class="Keyword">import</a> <a id="301" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="333" class="Keyword">open</a> <a id="338" class="Keyword">import</a> <a id="345" href="foundation.negation.html" class="Module">foundation.negation</a>
+<a id="365" class="Keyword">open</a> <a id="370" class="Keyword">import</a> <a id="377" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="414" class="Keyword">open</a> <a id="419" class="Keyword">import</a> <a id="426" href="foundation.tight-apartness-relations.html" class="Module">foundation.tight-apartness-relations</a>
+<a id="463" class="Keyword">open</a> <a id="468" class="Keyword">import</a> <a id="475" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="503" class="Keyword">open</a> <a id="508" class="Keyword">import</a> <a id="515" href="foundation-core.coproduct-types.html" class="Module">foundation-core.coproduct-types</a>
+<a id="547" class="Keyword">open</a> <a id="552" class="Keyword">import</a> <a id="559" href="foundation-core.identity-types.html" class="Module">foundation-core.identity-types</a>
+<a id="590" class="Keyword">open</a> <a id="595" class="Keyword">import</a> <a id="602" href="foundation-core.propositions.html" class="Module">foundation-core.propositions</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>discrete type</strong> is a type that has
+<a href="foundation.decidable-equality.html">decidable equality</a>. Consequently, discrete
+types are <a href="foundation-core.sets.html">sets</a> by Hedberg's theorem.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="the-apartness-relation-on-a-discrete-type-is-negated-equality">The apartness relation on a discrete type is negated equality</h3>
+<pre class="Agda"><a id="941" class="Keyword">module</a> <a id="948" href="foundation.discrete-types.html#948" class="Module">_</a>
+  <a id="952" class="Symbol">{</a><a id="953" href="foundation.discrete-types.html#953" class="Bound">l</a> <a id="955" class="Symbol">:</a> <a id="957" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="962" class="Symbol">}</a> <a id="964" class="Symbol">(</a><a id="965" href="foundation.discrete-types.html#965" class="Bound">X</a> <a id="967" class="Symbol">:</a> <a id="969" href="foundation-core.discrete-types.html#542" class="Function">Discrete-Type</a> <a id="983" href="foundation.discrete-types.html#953" class="Bound">l</a><a id="984" class="Symbol">)</a>
+  <a id="988" class="Keyword">where</a>
+
+  <a id="997" href="foundation.discrete-types.html#997" class="Function">rel-apart-Discrete-Type</a> <a id="1021" class="Symbol">:</a> <a id="1023" href="foundation.binary-relations.html#1600" class="Function">Relation-Prop</a> <a id="1037" href="foundation.discrete-types.html#953" class="Bound">l</a> <a id="1039" class="Symbol">(</a><a id="1040" href="foundation-core.discrete-types.html#691" class="Function">type-Discrete-Type</a> <a id="1059" href="foundation.discrete-types.html#965" class="Bound">X</a><a id="1060" class="Symbol">)</a>
+  <a id="1064" href="foundation.discrete-types.html#997" class="Function">rel-apart-Discrete-Type</a> <a id="1088" href="foundation.discrete-types.html#1088" class="Bound">x</a> <a id="1090" href="foundation.discrete-types.html#1090" class="Bound">y</a> <a id="1092" class="Symbol">=</a> <a id="1094" href="foundation.negation.html#952" class="Function">neg-type-Prop</a> <a id="1108" class="Symbol">(</a><a id="1109" href="foundation.discrete-types.html#1088" class="Bound">x</a> <a id="1111" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1113" href="foundation.discrete-types.html#1090" class="Bound">y</a><a id="1114" class="Symbol">)</a>
+
+  <a id="1119" href="foundation.discrete-types.html#1119" class="Function">apart-Discrete-Type</a> <a id="1139" class="Symbol">:</a> <a id="1141" class="Symbol">(</a><a id="1142" href="foundation.discrete-types.html#1142" class="Bound">x</a> <a id="1144" href="foundation.discrete-types.html#1144" class="Bound">y</a> <a id="1146" class="Symbol">:</a> <a id="1148" href="foundation-core.discrete-types.html#691" class="Function">type-Discrete-Type</a> <a id="1167" href="foundation.discrete-types.html#965" class="Bound">X</a><a id="1168" class="Symbol">)</a> <a id="1170" class="Symbol">→</a> <a id="1172" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1175" href="foundation.discrete-types.html#953" class="Bound">l</a>
+  <a id="1179" href="foundation.discrete-types.html#1119" class="Function">apart-Discrete-Type</a> <a id="1199" href="foundation.discrete-types.html#1199" class="Bound">x</a> <a id="1201" href="foundation.discrete-types.html#1201" class="Bound">y</a> <a id="1203" class="Symbol">=</a> <a id="1205" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1215" class="Symbol">(</a><a id="1216" href="foundation.discrete-types.html#997" class="Function">rel-apart-Discrete-Type</a> <a id="1240" href="foundation.discrete-types.html#1199" class="Bound">x</a> <a id="1242" href="foundation.discrete-types.html#1201" class="Bound">y</a><a id="1243" class="Symbol">)</a>
+
+  <a id="1248" href="foundation.discrete-types.html#1248" class="Function">antireflexive-apart-Discrete-Type</a> <a id="1282" class="Symbol">:</a> <a id="1284" href="foundation.apartness-relations.html#1467" class="Function">is-antireflexive</a> <a id="1301" href="foundation.discrete-types.html#997" class="Function">rel-apart-Discrete-Type</a>
+  <a id="1327" href="foundation.discrete-types.html#1248" class="Function">antireflexive-apart-Discrete-Type</a> <a id="1361" href="foundation.discrete-types.html#1361" class="Bound">x</a> <a id="1363" href="foundation.discrete-types.html#1363" class="Bound">r</a> <a id="1365" class="Symbol">=</a> <a id="1367" href="foundation.discrete-types.html#1363" class="Bound">r</a> <a id="1369" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+
+  <a id="1377" href="foundation.discrete-types.html#1377" class="Function">symmetric-apart-Discrete-Type</a> <a id="1407" class="Symbol">:</a> <a id="1409" href="foundation.binary-relations.html#3491" class="Function">is-symmetric</a> <a id="1422" href="foundation.discrete-types.html#1119" class="Function">apart-Discrete-Type</a>
+  <a id="1444" href="foundation.discrete-types.html#1377" class="Function">symmetric-apart-Discrete-Type</a> <a id="1474" href="foundation.discrete-types.html#1474" class="Bound">x</a> <a id="1476" href="foundation.discrete-types.html#1476" class="Bound">y</a> <a id="1478" href="foundation.discrete-types.html#1478" class="Bound">H</a> <a id="1480" href="foundation.discrete-types.html#1480" class="Bound">p</a> <a id="1482" class="Symbol">=</a> <a id="1484" href="foundation.discrete-types.html#1478" class="Bound">H</a> <a id="1486" class="Symbol">(</a><a id="1487" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="1491" href="foundation.discrete-types.html#1480" class="Bound">p</a><a id="1492" class="Symbol">)</a>
+
+  <a id="1497" href="foundation.discrete-types.html#1497" class="Function">cotransitive-apart-Discrete-Type</a> <a id="1530" class="Symbol">:</a> <a id="1532" href="foundation.apartness-relations.html#1784" class="Function">is-cotransitive</a> <a id="1548" href="foundation.discrete-types.html#997" class="Function">rel-apart-Discrete-Type</a>
+  <a id="1574" href="foundation.discrete-types.html#1497" class="Function">cotransitive-apart-Discrete-Type</a> <a id="1607" href="foundation.discrete-types.html#1607" class="Bound">x</a> <a id="1609" href="foundation.discrete-types.html#1609" class="Bound">y</a> <a id="1611" href="foundation.discrete-types.html#1611" class="Bound">z</a> <a id="1613" href="foundation.discrete-types.html#1613" class="Bound">r</a>
+    <a id="1619" class="Keyword">with</a> <a id="1624" href="foundation-core.discrete-types.html#749" class="Function">has-decidable-equality-type-Discrete-Type</a> <a id="1666" href="foundation.discrete-types.html#965" class="Bound">X</a> <a id="1668" href="foundation.discrete-types.html#1607" class="Bound">x</a> <a id="1670" href="foundation.discrete-types.html#1609" class="Bound">y</a>
+  <a id="1674" class="Symbol">...</a> <a id="1678" class="Symbol">|</a> <a id="1680" href="foundation-core.coproduct-types.html#458" class="InductiveConstructor">inl</a> <a id="1684" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a> <a id="1689" class="Symbol">=</a> <a id="1691" href="foundation.propositional-truncations.html#1825" class="Function">unit-trunc-Prop</a> <a id="1707" class="Symbol">(</a><a id="1708" href="foundation-core.coproduct-types.html#476" class="InductiveConstructor">inr</a> <a id="1712" class="Bound">r</a><a id="1713" class="Symbol">)</a>
+  <a id="1717" class="Symbol">...</a> <a id="1721" class="Symbol">|</a> <a id="1723" href="foundation-core.coproduct-types.html#476" class="InductiveConstructor">inr</a> <a id="1727" href="foundation.discrete-types.html#1727" class="Bound">np</a> <a id="1730" class="Symbol">=</a> <a id="1732" href="foundation.propositional-truncations.html#1825" class="Function">unit-trunc-Prop</a> <a id="1748" class="Symbol">(</a><a id="1749" href="foundation-core.coproduct-types.html#458" class="InductiveConstructor">inl</a> <a id="1753" href="foundation.discrete-types.html#1727" class="Bound">np</a><a id="1755" class="Symbol">)</a>
+
+  <a id="1760" href="foundation.discrete-types.html#1760" class="Function">is-tight-apart-Discrete-Type</a> <a id="1789" class="Symbol">:</a>
+    <a id="1795" href="foundation.tight-apartness-relations.html#1127" class="Function">is-tight</a> <a id="1804" href="foundation.discrete-types.html#997" class="Function">rel-apart-Discrete-Type</a>
+  <a id="1830" href="foundation.discrete-types.html#1760" class="Function">is-tight-apart-Discrete-Type</a> <a id="1859" href="foundation.discrete-types.html#1859" class="Bound">x</a> <a id="1861" href="foundation.discrete-types.html#1861" class="Bound">y</a> <a id="1863" class="Symbol">=</a>
+    <a id="1869" href="foundation.decidable-types.html#7852" class="Function">double-negation-elim-is-decidable</a>
+      <a id="1909" class="Symbol">(</a> <a id="1911" href="foundation-core.discrete-types.html#749" class="Function">has-decidable-equality-type-Discrete-Type</a> <a id="1953" href="foundation.discrete-types.html#965" class="Bound">X</a> <a id="1955" href="foundation.discrete-types.html#1859" class="Bound">x</a> <a id="1957" href="foundation.discrete-types.html#1861" class="Bound">y</a><a id="1958" class="Symbol">)</a>
+
+  <a id="1963" href="foundation.discrete-types.html#1963" class="Function">apartness-relation-Discrete-Type</a> <a id="1996" class="Symbol">:</a>
+    <a id="2002" href="foundation.apartness-relations.html#2032" class="Function">Apartness-Relation</a> <a id="2021" href="foundation.discrete-types.html#953" class="Bound">l</a> <a id="2023" class="Symbol">(</a><a id="2024" href="foundation-core.discrete-types.html#691" class="Function">type-Discrete-Type</a> <a id="2043" href="foundation.discrete-types.html#965" class="Bound">X</a><a id="2044" class="Symbol">)</a>
+  <a id="2048" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2052" href="foundation.discrete-types.html#1963" class="Function">apartness-relation-Discrete-Type</a> <a id="2085" class="Symbol">=</a> <a id="2087" href="foundation.discrete-types.html#997" class="Function">rel-apart-Discrete-Type</a>
+  <a id="2113" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2117" class="Symbol">(</a><a id="2118" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2122" href="foundation.discrete-types.html#1963" class="Function">apartness-relation-Discrete-Type</a><a id="2154" class="Symbol">)</a> <a id="2156" class="Symbol">=</a> <a id="2158" href="foundation.discrete-types.html#1248" class="Function">antireflexive-apart-Discrete-Type</a>
+  <a id="2194" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2198" class="Symbol">(</a><a id="2199" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2203" class="Symbol">(</a><a id="2204" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2208" href="foundation.discrete-types.html#1963" class="Function">apartness-relation-Discrete-Type</a><a id="2240" class="Symbol">))</a> <a id="2243" class="Symbol">=</a>
+    <a id="2249" href="foundation.discrete-types.html#1377" class="Function">symmetric-apart-Discrete-Type</a>
+  <a id="2281" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2285" class="Symbol">(</a><a id="2286" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2290" class="Symbol">(</a><a id="2291" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2295" href="foundation.discrete-types.html#1963" class="Function">apartness-relation-Discrete-Type</a><a id="2327" class="Symbol">))</a> <a id="2330" class="Symbol">=</a>
+    <a id="2336" href="foundation.discrete-types.html#1497" class="Function">cotransitive-apart-Discrete-Type</a>
+
+  <a id="2372" href="foundation.discrete-types.html#2372" class="Function">type-with-apartness-Discrete-Type</a> <a id="2406" class="Symbol">:</a> <a id="2408" href="foundation.apartness-relations.html#3158" class="Function">Type-With-Apartness</a> <a id="2428" href="foundation.discrete-types.html#953" class="Bound">l</a> <a id="2430" href="foundation.discrete-types.html#953" class="Bound">l</a>
+  <a id="2434" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2438" href="foundation.discrete-types.html#2372" class="Function">type-with-apartness-Discrete-Type</a> <a id="2472" class="Symbol">=</a> <a id="2474" href="foundation-core.discrete-types.html#691" class="Function">type-Discrete-Type</a> <a id="2493" href="foundation.discrete-types.html#965" class="Bound">X</a>
+  <a id="2497" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2501" href="foundation.discrete-types.html#2372" class="Function">type-with-apartness-Discrete-Type</a> <a id="2535" class="Symbol">=</a> <a id="2537" href="foundation.discrete-types.html#1963" class="Function">apartness-relation-Discrete-Type</a>
+
+  <a id="2573" href="foundation.discrete-types.html#2573" class="Function">tight-apartness-relation-Discrete-Type</a> <a id="2612" class="Symbol">:</a>
+    <a id="2618" href="foundation.tight-apartness-relations.html#1498" class="Function">Tight-Apartness-Relation</a> <a id="2643" href="foundation.discrete-types.html#953" class="Bound">l</a> <a id="2645" class="Symbol">(</a><a id="2646" href="foundation-core.discrete-types.html#691" class="Function">type-Discrete-Type</a> <a id="2665" href="foundation.discrete-types.html#965" class="Bound">X</a><a id="2666" class="Symbol">)</a>
+  <a id="2670" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2674" href="foundation.discrete-types.html#2573" class="Function">tight-apartness-relation-Discrete-Type</a> <a id="2713" class="Symbol">=</a>
+    <a id="2719" href="foundation.discrete-types.html#1963" class="Function">apartness-relation-Discrete-Type</a>
+  <a id="2754" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2758" href="foundation.discrete-types.html#2573" class="Function">tight-apartness-relation-Discrete-Type</a> <a id="2797" class="Symbol">=</a>
+    <a id="2803" href="foundation.discrete-types.html#1760" class="Function">is-tight-apart-Discrete-Type</a>
+
+  <a id="2835" href="foundation.discrete-types.html#2835" class="Function">type-with-tight-apartness-Discrete-Type</a> <a id="2875" class="Symbol">:</a> <a id="2877" href="foundation.tight-apartness-relations.html#3095" class="Function">Type-With-Tight-Apartness</a> <a id="2903" href="foundation.discrete-types.html#953" class="Bound">l</a> <a id="2905" href="foundation.discrete-types.html#953" class="Bound">l</a>
+  <a id="2909" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2913" href="foundation.discrete-types.html#2835" class="Function">type-with-tight-apartness-Discrete-Type</a> <a id="2953" class="Symbol">=</a>
+    <a id="2959" href="foundation.discrete-types.html#2372" class="Function">type-with-apartness-Discrete-Type</a>
+  <a id="2995" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2999" href="foundation.discrete-types.html#2835" class="Function">type-with-tight-apartness-Discrete-Type</a> <a id="3039" class="Symbol">=</a>
+    <a id="3045" href="foundation.discrete-types.html#1760" class="Function">is-tight-apart-Discrete-Type</a>
+</pre>
+<h2 id="external-links">External links</h2>
+<ul>
+<li><a href="https://ncatlab.org/nlab/show/classical+set">classical set</a> at $n$Lab</li>
+<li><a href="https://ncatlab.org/nlab/show/decidable+object">decidable object</a> at $n$Lab</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

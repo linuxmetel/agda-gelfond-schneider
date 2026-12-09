@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subuniverses</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="subuniverses">Subuniverses</h1>
+<pre class="Agda"><a id="25" class="Keyword">module</a> <a id="32" href="foundation-core.subuniverses.html" class="Module">foundation-core.subuniverses</a> <a id="61" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="117" class="Keyword">open</a> <a id="122" class="Keyword">import</a> <a id="129" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="161" class="Keyword">open</a> <a id="166" class="Keyword">import</a> <a id="173" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="201" class="Keyword">open</a> <a id="206" class="Keyword">import</a> <a id="213" href="foundation-core.propositions.html" class="Module">foundation-core.propositions</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p><strong>Subuniverses</strong> are <a href="foundation-core.subtypes.html">subtypes</a> of the universe.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="subuniverses_1">Subuniverses</h3>
+<pre class="Agda"><a id="is-subuniverse"></a><a id="389" href="foundation-core.subuniverses.html#389" class="Function">is-subuniverse</a> <a id="404" class="Symbol">:</a>
+  <a id="408" class="Symbol">{</a><a id="409" href="foundation-core.subuniverses.html#409" class="Bound">l1</a> <a id="412" href="foundation-core.subuniverses.html#412" class="Bound">l2</a> <a id="415" class="Symbol">:</a> <a id="417" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="422" class="Symbol">}</a> <a id="424" class="Symbol">(</a><a id="425" href="foundation-core.subuniverses.html#425" class="Bound">P</a> <a id="427" class="Symbol">:</a> <a id="429" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="432" href="foundation-core.subuniverses.html#409" class="Bound">l1</a> <a id="435" class="Symbol">→</a> <a id="437" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="440" href="foundation-core.subuniverses.html#412" class="Bound">l2</a><a id="442" class="Symbol">)</a> <a id="444" class="Symbol">→</a> <a id="446" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="449" class="Symbol">(</a><a id="450" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="455" href="foundation-core.subuniverses.html#409" class="Bound">l1</a> <a id="458" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="460" href="foundation-core.subuniverses.html#412" class="Bound">l2</a><a id="462" class="Symbol">)</a>
+<a id="464" href="foundation-core.subuniverses.html#389" class="Function">is-subuniverse</a> <a id="479" href="foundation-core.subuniverses.html#479" class="Bound">P</a> <a id="481" class="Symbol">=</a> <a id="483" class="Symbol">(</a><a id="484" href="foundation-core.subuniverses.html#484" class="Bound">X</a> <a id="486" class="Symbol">:</a> <a id="488" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="491" class="Symbol">_)</a> <a id="494" class="Symbol">→</a> <a id="496" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="504" class="Symbol">(</a><a id="505" href="foundation-core.subuniverses.html#479" class="Bound">P</a> <a id="507" href="foundation-core.subuniverses.html#484" class="Bound">X</a><a id="508" class="Symbol">)</a>
+
+<a id="subuniverse"></a><a id="511" href="foundation-core.subuniverses.html#511" class="Function">subuniverse</a> <a id="523" class="Symbol">:</a>
+  <a id="527" class="Symbol">(</a><a id="528" href="foundation-core.subuniverses.html#528" class="Bound">l1</a> <a id="531" href="foundation-core.subuniverses.html#531" class="Bound">l2</a> <a id="534" class="Symbol">:</a> <a id="536" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="541" class="Symbol">)</a> <a id="543" class="Symbol">→</a> <a id="545" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="548" class="Symbol">(</a><a id="549" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="554" href="foundation-core.subuniverses.html#528" class="Bound">l1</a> <a id="557" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="559" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="564" href="foundation-core.subuniverses.html#531" class="Bound">l2</a><a id="566" class="Symbol">)</a>
+<a id="568" href="foundation-core.subuniverses.html#511" class="Function">subuniverse</a> <a id="580" href="foundation-core.subuniverses.html#580" class="Bound">l1</a> <a id="583" href="foundation-core.subuniverses.html#583" class="Bound">l2</a> <a id="586" class="Symbol">=</a> <a id="588" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="591" href="foundation-core.subuniverses.html#580" class="Bound">l1</a> <a id="594" class="Symbol">→</a> <a id="596" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="601" href="foundation-core.subuniverses.html#583" class="Bound">l2</a>
+
+<a id="is-subtype-subuniverse"></a><a id="605" href="foundation-core.subuniverses.html#605" class="Function">is-subtype-subuniverse</a> <a id="628" class="Symbol">:</a>
+  <a id="632" class="Symbol">{</a><a id="633" href="foundation-core.subuniverses.html#633" class="Bound">l1</a> <a id="636" href="foundation-core.subuniverses.html#636" class="Bound">l2</a> <a id="639" class="Symbol">:</a> <a id="641" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="646" class="Symbol">}</a> <a id="648" class="Symbol">(</a><a id="649" href="foundation-core.subuniverses.html#649" class="Bound">P</a> <a id="651" class="Symbol">:</a> <a id="653" href="foundation-core.subuniverses.html#511" class="Function">subuniverse</a> <a id="665" href="foundation-core.subuniverses.html#633" class="Bound">l1</a> <a id="668" href="foundation-core.subuniverses.html#636" class="Bound">l2</a><a id="670" class="Symbol">)</a> <a id="672" class="Symbol">(</a><a id="673" href="foundation-core.subuniverses.html#673" class="Bound">X</a> <a id="675" class="Symbol">:</a> <a id="677" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="680" href="foundation-core.subuniverses.html#633" class="Bound">l1</a><a id="682" class="Symbol">)</a> <a id="684" class="Symbol">→</a>
+  <a id="688" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="696" class="Symbol">(</a><a id="697" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="707" class="Symbol">(</a><a id="708" href="foundation-core.subuniverses.html#649" class="Bound">P</a> <a id="710" href="foundation-core.subuniverses.html#673" class="Bound">X</a><a id="711" class="Symbol">))</a>
+<a id="714" href="foundation-core.subuniverses.html#605" class="Function">is-subtype-subuniverse</a> <a id="737" href="foundation-core.subuniverses.html#737" class="Bound">P</a> <a id="739" href="foundation-core.subuniverses.html#739" class="Bound">X</a> <a id="741" class="Symbol">=</a> <a id="743" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="761" class="Symbol">(</a><a id="762" href="foundation-core.subuniverses.html#737" class="Bound">P</a> <a id="764" href="foundation-core.subuniverses.html#739" class="Bound">X</a><a id="765" class="Symbol">)</a>
+
+<a id="768" class="Keyword">module</a> <a id="775" href="foundation-core.subuniverses.html#775" class="Module">_</a>
+  <a id="779" class="Symbol">{</a><a id="780" href="foundation-core.subuniverses.html#780" class="Bound">l1</a> <a id="783" href="foundation-core.subuniverses.html#783" class="Bound">l2</a> <a id="786" class="Symbol">:</a> <a id="788" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="793" class="Symbol">}</a> <a id="795" class="Symbol">(</a><a id="796" href="foundation-core.subuniverses.html#796" class="Bound">P</a> <a id="798" class="Symbol">:</a> <a id="800" href="foundation-core.subuniverses.html#511" class="Function">subuniverse</a> <a id="812" href="foundation-core.subuniverses.html#780" class="Bound">l1</a> <a id="815" href="foundation-core.subuniverses.html#783" class="Bound">l2</a><a id="817" class="Symbol">)</a>
+  <a id="821" class="Keyword">where</a>
+
+  <a id="830" href="foundation-core.subuniverses.html#830" class="Function">is-in-subuniverse</a> <a id="848" class="Symbol">:</a> <a id="850" class="Symbol">(</a><a id="851" href="foundation-core.subuniverses.html#851" class="Bound">X</a> <a id="853" class="Symbol">:</a> <a id="855" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="858" href="foundation-core.subuniverses.html#780" class="Bound">l1</a><a id="860" class="Symbol">)</a> <a id="862" class="Symbol">→</a> <a id="864" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="867" href="foundation-core.subuniverses.html#783" class="Bound">l2</a>
+  <a id="872" href="foundation-core.subuniverses.html#830" class="Function">is-in-subuniverse</a> <a id="890" href="foundation-core.subuniverses.html#890" class="Bound">X</a> <a id="892" class="Symbol">=</a> <a id="894" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="904" class="Symbol">(</a><a id="905" href="foundation-core.subuniverses.html#796" class="Bound">P</a> <a id="907" href="foundation-core.subuniverses.html#890" class="Bound">X</a><a id="908" class="Symbol">)</a>
+
+  <a id="913" href="foundation-core.subuniverses.html#913" class="Function">is-prop-is-in-subuniverse</a> <a id="939" class="Symbol">:</a> <a id="941" class="Symbol">(</a><a id="942" href="foundation-core.subuniverses.html#942" class="Bound">X</a> <a id="944" class="Symbol">:</a> <a id="946" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="949" href="foundation-core.subuniverses.html#780" class="Bound">l1</a><a id="951" class="Symbol">)</a> <a id="953" class="Symbol">→</a> <a id="955" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="963" class="Symbol">(</a><a id="964" href="foundation-core.subuniverses.html#830" class="Function">is-in-subuniverse</a> <a id="982" href="foundation-core.subuniverses.html#942" class="Bound">X</a><a id="983" class="Symbol">)</a>
+  <a id="987" href="foundation-core.subuniverses.html#913" class="Function">is-prop-is-in-subuniverse</a> <a id="1013" href="foundation-core.subuniverses.html#1013" class="Bound">X</a> <a id="1015" class="Symbol">=</a> <a id="1017" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="1035" class="Symbol">(</a><a id="1036" href="foundation-core.subuniverses.html#796" class="Bound">P</a> <a id="1038" href="foundation-core.subuniverses.html#1013" class="Bound">X</a><a id="1039" class="Symbol">)</a>
+
+  <a id="1044" href="foundation-core.subuniverses.html#1044" class="Function">type-subuniverse</a> <a id="1061" class="Symbol">:</a> <a id="1063" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1066" class="Symbol">(</a><a id="1067" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1072" href="foundation-core.subuniverses.html#780" class="Bound">l1</a> <a id="1075" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1077" href="foundation-core.subuniverses.html#783" class="Bound">l2</a><a id="1079" class="Symbol">)</a>
+  <a id="1083" href="foundation-core.subuniverses.html#1044" class="Function">type-subuniverse</a> <a id="1100" class="Symbol">=</a> <a id="1102" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1104" class="Symbol">(</a><a id="1105" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1108" href="foundation-core.subuniverses.html#780" class="Bound">l1</a><a id="1110" class="Symbol">)</a> <a id="1112" href="foundation-core.subuniverses.html#830" class="Function">is-in-subuniverse</a>
+
+  <a id="1133" href="foundation-core.subuniverses.html#1133" class="Function">inclusion-subuniverse</a> <a id="1155" class="Symbol">:</a> <a id="1157" href="foundation-core.subuniverses.html#1044" class="Function">type-subuniverse</a> <a id="1174" class="Symbol">→</a> <a id="1176" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1179" href="foundation-core.subuniverses.html#780" class="Bound">l1</a>
+  <a id="1184" href="foundation-core.subuniverses.html#1133" class="Function">inclusion-subuniverse</a> <a id="1206" class="Symbol">=</a> <a id="1208" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a>
+
+  <a id="1215" href="foundation-core.subuniverses.html#1215" class="Function">is-in-subuniverse-inclusion-subuniverse</a> <a id="1255" class="Symbol">:</a>
+    <a id="1261" class="Symbol">(</a><a id="1262" href="foundation-core.subuniverses.html#1262" class="Bound">X</a> <a id="1264" class="Symbol">:</a> <a id="1266" href="foundation-core.subuniverses.html#1044" class="Function">type-subuniverse</a><a id="1282" class="Symbol">)</a> <a id="1284" class="Symbol">→</a> <a id="1286" href="foundation-core.subuniverses.html#830" class="Function">is-in-subuniverse</a> <a id="1304" class="Symbol">(</a><a id="1305" href="foundation-core.subuniverses.html#1133" class="Function">inclusion-subuniverse</a> <a id="1327" href="foundation-core.subuniverses.html#1262" class="Bound">X</a><a id="1328" class="Symbol">)</a>
+  <a id="1332" href="foundation-core.subuniverses.html#1215" class="Function">is-in-subuniverse-inclusion-subuniverse</a> <a id="1372" class="Symbol">=</a> <a id="1374" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

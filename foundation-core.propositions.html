@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propositions</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="propositions">Propositions</h1>
+<pre class="Agda"><a id="25" class="Keyword">module</a> <a id="32" href="foundation-core.propositions.html" class="Module">foundation-core.propositions</a> <a id="61" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="117" class="Keyword">open</a> <a id="122" class="Keyword">import</a> <a id="129" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="161" class="Keyword">open</a> <a id="166" class="Keyword">import</a> <a id="173" href="foundation.equivalences-contractible-types.html" class="Module">foundation.equivalences-contractible-types</a>
+<a id="216" class="Keyword">open</a> <a id="221" class="Keyword">import</a> <a id="228" href="foundation.function-extensionality-axiom.html" class="Module">foundation.function-extensionality-axiom</a>
+<a id="269" class="Keyword">open</a> <a id="274" class="Keyword">import</a> <a id="281" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="309" class="Keyword">open</a> <a id="314" class="Keyword">import</a> <a id="321" href="foundation-core.cartesian-product-types.html" class="Module">foundation-core.cartesian-product-types</a>
+<a id="361" class="Keyword">open</a> <a id="366" class="Keyword">import</a> <a id="373" href="foundation-core.contractible-types.html" class="Module">foundation-core.contractible-types</a>
+<a id="408" class="Keyword">open</a> <a id="413" class="Keyword">import</a> <a id="420" href="foundation-core.equality-dependent-pair-types.html" class="Module">foundation-core.equality-dependent-pair-types</a>
+<a id="466" class="Keyword">open</a> <a id="471" class="Keyword">import</a> <a id="478" href="foundation-core.equivalences.html" class="Module">foundation-core.equivalences</a>
+<a id="507" class="Keyword">open</a> <a id="512" class="Keyword">import</a> <a id="519" href="foundation-core.function-types.html" class="Module">foundation-core.function-types</a>
+<a id="550" class="Keyword">open</a> <a id="555" class="Keyword">import</a> <a id="562" href="foundation-core.identity-types.html" class="Module">foundation-core.identity-types</a>
+<a id="593" class="Keyword">open</a> <a id="598" class="Keyword">import</a> <a id="605" href="foundation-core.transport-along-identifications.html" class="Module">foundation-core.transport-along-identifications</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A type is a <strong>proposition</strong> if its
+<a href="foundation-core.identity-types.html">identity types</a> are
+<a href="foundation-core.contractible-types.html">contractible</a>. This condition is
+<a href="foundation-core.equivalences.html">equivalent</a> to the condition that it has up to
+identification at most one element.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-predicate-of-being-a-proposition">The predicate of being a proposition</h3>
+<pre class="Agda"><a id="is-prop"></a><a id="1051" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1059" class="Symbol">:</a> <a id="1061" class="Symbol">{</a><a id="1062" href="foundation-core.propositions.html#1062" class="Bound">l</a> <a id="1064" class="Symbol">:</a> <a id="1066" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1071" class="Symbol">}</a> <a id="1073" class="Symbol">(</a><a id="1074" href="foundation-core.propositions.html#1074" class="Bound">A</a> <a id="1076" class="Symbol">:</a> <a id="1078" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1081" href="foundation-core.propositions.html#1062" class="Bound">l</a><a id="1082" class="Symbol">)</a> <a id="1084" class="Symbol">→</a> <a id="1086" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1089" href="foundation-core.propositions.html#1062" class="Bound">l</a>
+<a id="1091" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1099" href="foundation-core.propositions.html#1099" class="Bound">A</a> <a id="1101" class="Symbol">=</a> <a id="1103" class="Symbol">(</a><a id="1104" href="foundation-core.propositions.html#1104" class="Bound">x</a> <a id="1106" href="foundation-core.propositions.html#1106" class="Bound">y</a> <a id="1108" class="Symbol">:</a> <a id="1110" href="foundation-core.propositions.html#1099" class="Bound">A</a><a id="1111" class="Symbol">)</a> <a id="1113" class="Symbol">→</a> <a id="1115" href="foundation-core.contractible-types.html#866" class="Function">is-contr</a> <a id="1124" class="Symbol">(</a><a id="1125" href="foundation-core.propositions.html#1104" class="Bound">x</a> <a id="1127" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1129" href="foundation-core.propositions.html#1106" class="Bound">y</a><a id="1130" class="Symbol">)</a>
+</pre>
+<h3 id="the-type-of-propositions">The type of propositions</h3>
+<pre class="Agda"><a id="Prop"></a><a id="1175" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1180" class="Symbol">:</a>
+  <a id="1184" class="Symbol">(</a><a id="1185" href="foundation-core.propositions.html#1185" class="Bound">l</a> <a id="1187" class="Symbol">:</a> <a id="1189" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1194" class="Symbol">)</a> <a id="1196" class="Symbol">→</a> <a id="1198" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1201" class="Symbol">(</a><a id="1202" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1207" href="foundation-core.propositions.html#1185" class="Bound">l</a><a id="1208" class="Symbol">)</a>
+<a id="1210" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1215" href="foundation-core.propositions.html#1215" class="Bound">l</a> <a id="1217" class="Symbol">=</a> <a id="1219" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="1221" class="Symbol">(</a><a id="1222" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1225" href="foundation-core.propositions.html#1215" class="Bound">l</a><a id="1226" class="Symbol">)</a> <a id="1228" href="foundation-core.propositions.html#1051" class="Function">is-prop</a>
+
+<a id="1237" class="Keyword">module</a> <a id="1244" href="foundation-core.propositions.html#1244" class="Module">_</a>
+  <a id="1248" class="Symbol">{</a><a id="1249" href="foundation-core.propositions.html#1249" class="Bound">l</a> <a id="1251" class="Symbol">:</a> <a id="1253" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1258" class="Symbol">}</a>
+  <a id="1262" class="Keyword">where</a>
+
+  <a id="1271" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1281" class="Symbol">:</a> <a id="1283" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1288" href="foundation-core.propositions.html#1249" class="Bound">l</a> <a id="1290" class="Symbol">→</a> <a id="1292" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1295" href="foundation-core.propositions.html#1249" class="Bound">l</a>
+  <a id="1299" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1309" href="foundation-core.propositions.html#1309" class="Bound">P</a> <a id="1311" class="Symbol">=</a> <a id="1313" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1317" href="foundation-core.propositions.html#1309" class="Bound">P</a>
+
+  <a id="1322" class="Keyword">abstract</a>
+    <a id="1335" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="1353" class="Symbol">:</a> <a id="1355" class="Symbol">(</a><a id="1356" href="foundation-core.propositions.html#1356" class="Bound">P</a> <a id="1358" class="Symbol">:</a> <a id="1360" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1365" href="foundation-core.propositions.html#1249" class="Bound">l</a><a id="1366" class="Symbol">)</a> <a id="1368" class="Symbol">→</a> <a id="1370" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1378" class="Symbol">(</a><a id="1379" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1389" href="foundation-core.propositions.html#1356" class="Bound">P</a><a id="1390" class="Symbol">)</a>
+    <a id="1396" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="1414" href="foundation-core.propositions.html#1414" class="Bound">P</a> <a id="1416" class="Symbol">=</a> <a id="1418" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="1422" href="foundation-core.propositions.html#1414" class="Bound">P</a>
+</pre>
+<h2 id="examples">Examples</h2>
+<p>We prove here only that any contractible type is a proposition. The fact that
+the empty type and the unit type are propositions can be found in</p>
+<ul>
+<li><a href="foundation.empty-types.html"><code>foundation.empty-types</code></a>, and</li>
+<li><a href="foundation.unit-type.html"><code>foundation.unit-type</code></a>.</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<h3 id="to-show-that-a-type-is-a-proposition-we-may-assume-it-has-an-element">To show that a type is a proposition we may assume it has an element</h3>
+<pre class="Agda"><a id="1799" class="Keyword">abstract</a>
+  <a id="is-prop-has-element"></a><a id="1810" href="foundation-core.propositions.html#1810" class="Function">is-prop-has-element</a> <a id="1830" class="Symbol">:</a>
+    <a id="1836" class="Symbol">{</a><a id="1837" href="foundation-core.propositions.html#1837" class="Bound">l1</a> <a id="1840" class="Symbol">:</a> <a id="1842" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1847" class="Symbol">}</a> <a id="1849" class="Symbol">{</a><a id="1850" href="foundation-core.propositions.html#1850" class="Bound">X</a> <a id="1852" class="Symbol">:</a> <a id="1854" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1857" href="foundation-core.propositions.html#1837" class="Bound">l1</a><a id="1859" class="Symbol">}</a> <a id="1861" class="Symbol">→</a> <a id="1863" class="Symbol">(</a><a id="1864" href="foundation-core.propositions.html#1850" class="Bound">X</a> <a id="1866" class="Symbol">→</a> <a id="1868" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1876" href="foundation-core.propositions.html#1850" class="Bound">X</a><a id="1877" class="Symbol">)</a> <a id="1879" class="Symbol">→</a> <a id="1881" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="1889" href="foundation-core.propositions.html#1850" class="Bound">X</a>
+  <a id="1893" href="foundation-core.propositions.html#1810" class="Function">is-prop-has-element</a> <a id="1913" href="foundation-core.propositions.html#1913" class="Bound">f</a> <a id="1915" href="foundation-core.propositions.html#1915" class="Bound">x</a> <a id="1917" href="foundation-core.propositions.html#1917" class="Bound">y</a> <a id="1919" class="Symbol">=</a> <a id="1921" href="foundation-core.propositions.html#1913" class="Bound">f</a> <a id="1923" href="foundation-core.propositions.html#1915" class="Bound">x</a> <a id="1925" href="foundation-core.propositions.html#1915" class="Bound">x</a> <a id="1927" href="foundation-core.propositions.html#1917" class="Bound">y</a>
+</pre>
+<h3 id="equivalent-characterizations-of-propositions">Equivalent characterizations of propositions</h3>
+<pre class="Agda"><a id="1992" class="Keyword">module</a> <a id="1999" href="foundation-core.propositions.html#1999" class="Module">_</a>
+  <a id="2003" class="Symbol">{</a><a id="2004" href="foundation-core.propositions.html#2004" class="Bound">l</a> <a id="2006" class="Symbol">:</a> <a id="2008" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2013" class="Symbol">}</a> <a id="2015" class="Symbol">(</a><a id="2016" href="foundation-core.propositions.html#2016" class="Bound">A</a> <a id="2018" class="Symbol">:</a> <a id="2020" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2023" href="foundation-core.propositions.html#2004" class="Bound">l</a><a id="2024" class="Symbol">)</a>
+  <a id="2028" class="Keyword">where</a>
+
+  <a id="2037" href="foundation-core.propositions.html#2037" class="Function">all-elements-equal</a> <a id="2056" class="Symbol">:</a> <a id="2058" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2061" href="foundation-core.propositions.html#2004" class="Bound">l</a>
+  <a id="2065" href="foundation-core.propositions.html#2037" class="Function">all-elements-equal</a> <a id="2084" class="Symbol">=</a> <a id="2086" class="Symbol">(</a><a id="2087" href="foundation-core.propositions.html#2087" class="Bound">x</a> <a id="2089" href="foundation-core.propositions.html#2089" class="Bound">y</a> <a id="2091" class="Symbol">:</a> <a id="2093" href="foundation-core.propositions.html#2016" class="Bound">A</a><a id="2094" class="Symbol">)</a> <a id="2096" class="Symbol">→</a> <a id="2098" href="foundation-core.propositions.html#2087" class="Bound">x</a> <a id="2100" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2102" href="foundation-core.propositions.html#2089" class="Bound">y</a>
+
+  <a id="2107" href="foundation-core.propositions.html#2107" class="Function">is-proof-irrelevant</a> <a id="2127" class="Symbol">:</a> <a id="2129" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2132" href="foundation-core.propositions.html#2004" class="Bound">l</a>
+  <a id="2136" href="foundation-core.propositions.html#2107" class="Function">is-proof-irrelevant</a> <a id="2156" class="Symbol">=</a> <a id="2158" href="foundation-core.propositions.html#2016" class="Bound">A</a> <a id="2160" class="Symbol">→</a> <a id="2162" href="foundation-core.contractible-types.html#866" class="Function">is-contr</a> <a id="2171" href="foundation-core.propositions.html#2016" class="Bound">A</a>
+
+<a id="2174" class="Keyword">module</a> <a id="2181" href="foundation-core.propositions.html#2181" class="Module">_</a>
+  <a id="2185" class="Symbol">{</a><a id="2186" href="foundation-core.propositions.html#2186" class="Bound">l</a> <a id="2188" class="Symbol">:</a> <a id="2190" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2195" class="Symbol">}</a> <a id="2197" class="Symbol">{</a><a id="2198" href="foundation-core.propositions.html#2198" class="Bound">A</a> <a id="2200" class="Symbol">:</a> <a id="2202" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2205" href="foundation-core.propositions.html#2186" class="Bound">l</a><a id="2206" class="Symbol">}</a>
+  <a id="2210" class="Keyword">where</a>
+
+  <a id="2219" class="Keyword">abstract</a>
+    <a id="2232" href="foundation-core.propositions.html#2232" class="Function">is-prop-all-elements-equal</a> <a id="2259" class="Symbol">:</a> <a id="2261" href="foundation-core.propositions.html#2037" class="Function">all-elements-equal</a> <a id="2280" href="foundation-core.propositions.html#2198" class="Bound">A</a> <a id="2282" class="Symbol">→</a> <a id="2284" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="2292" href="foundation-core.propositions.html#2198" class="Bound">A</a>
+    <a id="2298" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2302" class="Symbol">(</a><a id="2303" href="foundation-core.propositions.html#2232" class="Function">is-prop-all-elements-equal</a> <a id="2330" href="foundation-core.propositions.html#2330" class="Bound">H</a> <a id="2332" href="foundation-core.propositions.html#2332" class="Bound">x</a> <a id="2334" href="foundation-core.propositions.html#2334" class="Bound">y</a><a id="2335" class="Symbol">)</a> <a id="2337" class="Symbol">=</a> <a id="2339" class="Symbol">(</a><a id="2340" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="2344" class="Symbol">(</a><a id="2345" href="foundation-core.propositions.html#2330" class="Bound">H</a> <a id="2347" href="foundation-core.propositions.html#2332" class="Bound">x</a> <a id="2349" href="foundation-core.propositions.html#2332" class="Bound">x</a><a id="2350" class="Symbol">))</a> <a id="2353" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a> <a id="2355" class="Symbol">(</a><a id="2356" href="foundation-core.propositions.html#2330" class="Bound">H</a> <a id="2358" href="foundation-core.propositions.html#2332" class="Bound">x</a> <a id="2360" href="foundation-core.propositions.html#2334" class="Bound">y</a><a id="2361" class="Symbol">)</a>
+    <a id="2367" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2371" class="Symbol">(</a><a id="2372" href="foundation-core.propositions.html#2232" class="Function">is-prop-all-elements-equal</a> <a id="2399" href="foundation-core.propositions.html#2399" class="Bound">H</a> <a id="2401" href="foundation-core.propositions.html#2401" class="Bound">x</a> <a id="2403" class="DottedPattern Symbol">.</a><a id="2404" href="foundation-core.propositions.html#2401" class="DottedPattern Bound">x</a><a id="2405" class="Symbol">)</a> <a id="2407" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a> <a id="2412" class="Symbol">=</a> <a id="2414" href="foundation-core.identity-types.html#8756" class="Function">left-inv</a> <a id="2423" class="Symbol">(</a><a id="2424" href="foundation-core.propositions.html#2399" class="Bound">H</a> <a id="2426" href="foundation-core.propositions.html#2401" class="Bound">x</a> <a id="2428" href="foundation-core.propositions.html#2401" class="Bound">x</a><a id="2429" class="Symbol">)</a>
+
+  <a id="2434" class="Keyword">abstract</a>
+    <a id="2447" href="foundation-core.propositions.html#2447" class="Function">eq-is-prop&#39;</a> <a id="2459" class="Symbol">:</a> <a id="2461" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="2469" href="foundation-core.propositions.html#2198" class="Bound">A</a> <a id="2471" class="Symbol">→</a> <a id="2473" href="foundation-core.propositions.html#2037" class="Function">all-elements-equal</a> <a id="2492" href="foundation-core.propositions.html#2198" class="Bound">A</a>
+    <a id="2498" href="foundation-core.propositions.html#2447" class="Function">eq-is-prop&#39;</a> <a id="2510" href="foundation-core.propositions.html#2510" class="Bound">H</a> <a id="2512" href="foundation-core.propositions.html#2512" class="Bound">x</a> <a id="2514" href="foundation-core.propositions.html#2514" class="Bound">y</a> <a id="2516" class="Symbol">=</a> <a id="2518" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2522" class="Symbol">(</a><a id="2523" href="foundation-core.propositions.html#2510" class="Bound">H</a> <a id="2525" href="foundation-core.propositions.html#2512" class="Bound">x</a> <a id="2527" href="foundation-core.propositions.html#2514" class="Bound">y</a><a id="2528" class="Symbol">)</a>
+
+  <a id="2533" class="Keyword">abstract</a>
+    <a id="2546" href="foundation-core.propositions.html#2546" class="Function">eq-is-prop</a> <a id="2557" class="Symbol">:</a> <a id="2559" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="2567" href="foundation-core.propositions.html#2198" class="Bound">A</a> <a id="2569" class="Symbol">→</a> <a id="2571" class="Symbol">{</a><a id="2572" href="foundation-core.propositions.html#2572" class="Bound">x</a> <a id="2574" href="foundation-core.propositions.html#2574" class="Bound">y</a> <a id="2576" class="Symbol">:</a> <a id="2578" href="foundation-core.propositions.html#2198" class="Bound">A</a><a id="2579" class="Symbol">}</a> <a id="2581" class="Symbol">→</a> <a id="2583" href="foundation-core.propositions.html#2572" class="Bound">x</a> <a id="2585" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2587" href="foundation-core.propositions.html#2574" class="Bound">y</a>
+    <a id="2593" href="foundation-core.propositions.html#2546" class="Function">eq-is-prop</a> <a id="2604" href="foundation-core.propositions.html#2604" class="Bound">H</a> <a id="2606" class="Symbol">{</a><a id="2607" href="foundation-core.propositions.html#2607" class="Bound">x</a><a id="2608" class="Symbol">}</a> <a id="2610" class="Symbol">{</a><a id="2611" href="foundation-core.propositions.html#2611" class="Bound">y</a><a id="2612" class="Symbol">}</a> <a id="2614" class="Symbol">=</a> <a id="2616" href="foundation-core.propositions.html#2447" class="Function">eq-is-prop&#39;</a> <a id="2628" href="foundation-core.propositions.html#2604" class="Bound">H</a> <a id="2630" href="foundation-core.propositions.html#2607" class="Bound">x</a> <a id="2632" href="foundation-core.propositions.html#2611" class="Bound">y</a>
+
+  <a id="2637" class="Keyword">abstract</a>
+    <a id="2650" href="foundation-core.propositions.html#2650" class="Function">is-proof-irrelevant-all-elements-equal</a> <a id="2689" class="Symbol">:</a>
+      <a id="2697" href="foundation-core.propositions.html#2037" class="Function">all-elements-equal</a> <a id="2716" href="foundation-core.propositions.html#2198" class="Bound">A</a> <a id="2718" class="Symbol">→</a> <a id="2720" href="foundation-core.propositions.html#2107" class="Function">is-proof-irrelevant</a> <a id="2740" href="foundation-core.propositions.html#2198" class="Bound">A</a>
+    <a id="2746" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2750" class="Symbol">(</a><a id="2751" href="foundation-core.propositions.html#2650" class="Function">is-proof-irrelevant-all-elements-equal</a> <a id="2790" href="foundation-core.propositions.html#2790" class="Bound">H</a> <a id="2792" href="foundation-core.propositions.html#2792" class="Bound">a</a><a id="2793" class="Symbol">)</a> <a id="2795" class="Symbol">=</a> <a id="2797" href="foundation-core.propositions.html#2792" class="Bound">a</a>
+    <a id="2803" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="2807" class="Symbol">(</a><a id="2808" href="foundation-core.propositions.html#2650" class="Function">is-proof-irrelevant-all-elements-equal</a> <a id="2847" href="foundation-core.propositions.html#2847" class="Bound">H</a> <a id="2849" href="foundation-core.propositions.html#2849" class="Bound">a</a><a id="2850" class="Symbol">)</a> <a id="2852" class="Symbol">=</a> <a id="2854" href="foundation-core.propositions.html#2847" class="Bound">H</a> <a id="2856" href="foundation-core.propositions.html#2849" class="Bound">a</a>
+
+  <a id="2861" class="Keyword">abstract</a>
+    <a id="2874" href="foundation-core.propositions.html#2874" class="Function">is-proof-irrelevant-is-prop</a> <a id="2902" class="Symbol">:</a> <a id="2904" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="2912" href="foundation-core.propositions.html#2198" class="Bound">A</a> <a id="2914" class="Symbol">→</a> <a id="2916" href="foundation-core.propositions.html#2107" class="Function">is-proof-irrelevant</a> <a id="2936" href="foundation-core.propositions.html#2198" class="Bound">A</a>
+    <a id="2942" href="foundation-core.propositions.html#2874" class="Function">is-proof-irrelevant-is-prop</a> <a id="2970" class="Symbol">=</a>
+      <a id="2978" href="foundation-core.propositions.html#2650" class="Function">is-proof-irrelevant-all-elements-equal</a> <a id="3017" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="3019" href="foundation-core.propositions.html#2447" class="Function">eq-is-prop&#39;</a>
+
+  <a id="3034" class="Keyword">abstract</a>
+    <a id="3047" href="foundation-core.propositions.html#3047" class="Function">is-prop-is-proof-irrelevant</a> <a id="3075" class="Symbol">:</a> <a id="3077" href="foundation-core.propositions.html#2107" class="Function">is-proof-irrelevant</a> <a id="3097" href="foundation-core.propositions.html#2198" class="Bound">A</a> <a id="3099" class="Symbol">→</a> <a id="3101" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="3109" href="foundation-core.propositions.html#2198" class="Bound">A</a>
+    <a id="3115" href="foundation-core.propositions.html#3047" class="Function">is-prop-is-proof-irrelevant</a> <a id="3143" href="foundation-core.propositions.html#3143" class="Bound">H</a> <a id="3145" href="foundation-core.propositions.html#3145" class="Bound">x</a> <a id="3147" href="foundation-core.propositions.html#3147" class="Bound">y</a> <a id="3149" class="Symbol">=</a> <a id="3151" href="foundation-core.contractible-types.html#6046" class="Function">is-prop-is-contr</a> <a id="3168" class="Symbol">(</a><a id="3169" href="foundation-core.propositions.html#3143" class="Bound">H</a> <a id="3171" href="foundation-core.propositions.html#3145" class="Bound">x</a><a id="3172" class="Symbol">)</a> <a id="3174" href="foundation-core.propositions.html#3145" class="Bound">x</a> <a id="3176" href="foundation-core.propositions.html#3147" class="Bound">y</a>
+
+  <a id="3181" class="Keyword">abstract</a>
+    <a id="3194" href="foundation-core.propositions.html#3194" class="Function">eq-is-proof-irrelevant</a> <a id="3217" class="Symbol">:</a> <a id="3219" href="foundation-core.propositions.html#2107" class="Function">is-proof-irrelevant</a> <a id="3239" href="foundation-core.propositions.html#2198" class="Bound">A</a> <a id="3241" class="Symbol">→</a> <a id="3243" href="foundation-core.propositions.html#2037" class="Function">all-elements-equal</a> <a id="3262" href="foundation-core.propositions.html#2198" class="Bound">A</a>
+    <a id="3268" href="foundation-core.propositions.html#3194" class="Function">eq-is-proof-irrelevant</a> <a id="3291" class="Symbol">=</a> <a id="3293" href="foundation-core.propositions.html#2447" class="Function">eq-is-prop&#39;</a> <a id="3305" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="3307" href="foundation-core.propositions.html#3047" class="Function">is-prop-is-proof-irrelevant</a>
+
+<a id="3336" class="Keyword">abstract</a>
+  <a id="eq-type-Prop"></a><a id="3347" href="foundation-core.propositions.html#3347" class="Function">eq-type-Prop</a> <a id="3360" class="Symbol">:</a> <a id="3362" class="Symbol">{</a><a id="3363" href="foundation-core.propositions.html#3363" class="Bound">l</a> <a id="3365" class="Symbol">:</a> <a id="3367" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3372" class="Symbol">}</a> <a id="3374" class="Symbol">(</a><a id="3375" href="foundation-core.propositions.html#3375" class="Bound">P</a> <a id="3377" class="Symbol">:</a> <a id="3379" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="3384" href="foundation-core.propositions.html#3363" class="Bound">l</a><a id="3385" class="Symbol">)</a> <a id="3387" class="Symbol">→</a> <a id="3389" class="Symbol">{</a><a id="3390" href="foundation-core.propositions.html#3390" class="Bound">x</a> <a id="3392" href="foundation-core.propositions.html#3392" class="Bound">y</a> <a id="3394" class="Symbol">:</a> <a id="3396" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="3406" href="foundation-core.propositions.html#3375" class="Bound">P</a><a id="3407" class="Symbol">}</a> <a id="3409" class="Symbol">→</a> <a id="3411" href="foundation-core.propositions.html#3390" class="Bound">x</a> <a id="3413" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="3415" href="foundation-core.propositions.html#3392" class="Bound">y</a>
+  <a id="3419" href="foundation-core.propositions.html#3347" class="Function">eq-type-Prop</a> <a id="3432" href="foundation-core.propositions.html#3432" class="Bound">P</a> <a id="3434" class="Symbol">=</a> <a id="3436" href="foundation-core.propositions.html#2546" class="Function">eq-is-prop</a> <a id="3447" class="Symbol">(</a><a id="3448" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="3466" href="foundation-core.propositions.html#3432" class="Bound">P</a><a id="3467" class="Symbol">)</a>
+
+<a id="3470" class="Keyword">abstract</a>
+  <a id="is-proof-irrelevant-type-Prop"></a><a id="3481" href="foundation-core.propositions.html#3481" class="Function">is-proof-irrelevant-type-Prop</a> <a id="3511" class="Symbol">:</a>
+    <a id="3517" class="Symbol">{</a><a id="3518" href="foundation-core.propositions.html#3518" class="Bound">l</a> <a id="3520" class="Symbol">:</a> <a id="3522" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3527" class="Symbol">}</a> <a id="3529" class="Symbol">(</a><a id="3530" href="foundation-core.propositions.html#3530" class="Bound">P</a> <a id="3532" class="Symbol">:</a> <a id="3534" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="3539" href="foundation-core.propositions.html#3518" class="Bound">l</a><a id="3540" class="Symbol">)</a> <a id="3542" class="Symbol">→</a> <a id="3544" href="foundation-core.propositions.html#2107" class="Function">is-proof-irrelevant</a> <a id="3564" class="Symbol">(</a><a id="3565" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="3575" href="foundation-core.propositions.html#3530" class="Bound">P</a><a id="3576" class="Symbol">)</a>
+  <a id="3580" href="foundation-core.propositions.html#3481" class="Function">is-proof-irrelevant-type-Prop</a> <a id="3610" href="foundation-core.propositions.html#3610" class="Bound">P</a> <a id="3612" class="Symbol">=</a>
+    <a id="3618" href="foundation-core.propositions.html#2874" class="Function">is-proof-irrelevant-is-prop</a> <a id="3646" class="Symbol">(</a><a id="3647" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="3665" href="foundation-core.propositions.html#3610" class="Bound">P</a><a id="3666" class="Symbol">)</a>
+</pre>
+<h3 id="propositions-are-closed-under-equivalences">Propositions are closed under equivalences</h3>
+<pre class="Agda"><a id="3729" class="Keyword">module</a> <a id="3736" href="foundation-core.propositions.html#3736" class="Module">_</a>
+  <a id="3740" class="Symbol">{</a><a id="3741" href="foundation-core.propositions.html#3741" class="Bound">l1</a> <a id="3744" href="foundation-core.propositions.html#3744" class="Bound">l2</a> <a id="3747" class="Symbol">:</a> <a id="3749" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3754" class="Symbol">}</a> <a id="3756" class="Symbol">{</a><a id="3757" href="foundation-core.propositions.html#3757" class="Bound">A</a> <a id="3759" class="Symbol">:</a> <a id="3761" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3764" href="foundation-core.propositions.html#3741" class="Bound">l1</a><a id="3766" class="Symbol">}</a> <a id="3768" class="Symbol">{</a><a id="3769" href="foundation-core.propositions.html#3769" class="Bound">B</a> <a id="3771" class="Symbol">:</a> <a id="3773" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3776" href="foundation-core.propositions.html#3744" class="Bound">l2</a><a id="3778" class="Symbol">}</a>
+  <a id="3782" class="Keyword">where</a>
+
+  <a id="3791" class="Keyword">abstract</a>
+    <a id="3804" href="foundation-core.propositions.html#3804" class="Function">is-prop-is-equiv</a> <a id="3821" class="Symbol">:</a> <a id="3823" class="Symbol">{</a><a id="3824" href="foundation-core.propositions.html#3824" class="Bound">f</a> <a id="3826" class="Symbol">:</a> <a id="3828" href="foundation-core.propositions.html#3757" class="Bound">A</a> <a id="3830" class="Symbol">→</a> <a id="3832" href="foundation-core.propositions.html#3769" class="Bound">B</a><a id="3833" class="Symbol">}</a> <a id="3835" class="Symbol">→</a> <a id="3837" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="3846" href="foundation-core.propositions.html#3824" class="Bound">f</a> <a id="3848" class="Symbol">→</a> <a id="3850" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="3858" href="foundation-core.propositions.html#3769" class="Bound">B</a> <a id="3860" class="Symbol">→</a> <a id="3862" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="3870" href="foundation-core.propositions.html#3757" class="Bound">A</a>
+    <a id="3876" href="foundation-core.propositions.html#3804" class="Function">is-prop-is-equiv</a> <a id="3893" class="Symbol">{</a><a id="3894" href="foundation-core.propositions.html#3894" class="Bound">f</a><a id="3895" class="Symbol">}</a> <a id="3897" href="foundation-core.propositions.html#3897" class="Bound">E</a> <a id="3899" href="foundation-core.propositions.html#3899" class="Bound">H</a> <a id="3901" class="Symbol">=</a>
+      <a id="3909" href="foundation-core.propositions.html#3047" class="Function">is-prop-is-proof-irrelevant</a>
+        <a id="3945" class="Symbol">(</a> <a id="3947" class="Symbol">λ</a> <a id="3949" href="foundation-core.propositions.html#3949" class="Bound">a</a> <a id="3951" class="Symbol">→</a> <a id="3953" href="foundation.equivalences-contractible-types.html#1056" class="Function">is-contr-is-equiv</a> <a id="3971" href="foundation-core.propositions.html#3769" class="Bound">B</a> <a id="3973" href="foundation-core.propositions.html#3894" class="Bound">f</a> <a id="3975" href="foundation-core.propositions.html#3897" class="Bound">E</a> <a id="3977" class="Symbol">(</a><a id="3978" href="foundation-core.propositions.html#2874" class="Function">is-proof-irrelevant-is-prop</a> <a id="4006" href="foundation-core.propositions.html#3899" class="Bound">H</a> <a id="4008" class="Symbol">(</a><a id="4009" href="foundation-core.propositions.html#3894" class="Bound">f</a> <a id="4011" href="foundation-core.propositions.html#3949" class="Bound">a</a><a id="4012" class="Symbol">)))</a>
+
+  <a id="4019" class="Keyword">abstract</a>
+    <a id="4032" href="foundation-core.propositions.html#4032" class="Function">is-prop-equiv</a> <a id="4046" class="Symbol">:</a> <a id="4048" href="foundation-core.propositions.html#3757" class="Bound">A</a> <a id="4050" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="4052" href="foundation-core.propositions.html#3769" class="Bound">B</a> <a id="4054" class="Symbol">→</a> <a id="4056" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="4064" href="foundation-core.propositions.html#3769" class="Bound">B</a> <a id="4066" class="Symbol">→</a> <a id="4068" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="4076" href="foundation-core.propositions.html#3757" class="Bound">A</a>
+    <a id="4082" href="foundation-core.propositions.html#4032" class="Function">is-prop-equiv</a> <a id="4096" class="Symbol">(</a><a id="4097" href="foundation-core.propositions.html#4097" class="Bound">f</a> <a id="4099" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="4101" href="foundation-core.propositions.html#4101" class="Bound">is-equiv-f</a><a id="4111" class="Symbol">)</a> <a id="4113" class="Symbol">=</a> <a id="4115" href="foundation-core.propositions.html#3804" class="Function">is-prop-is-equiv</a> <a id="4132" href="foundation-core.propositions.html#4101" class="Bound">is-equiv-f</a>
+
+<a id="4144" class="Keyword">module</a> <a id="4151" href="foundation-core.propositions.html#4151" class="Module">_</a>
+  <a id="4155" class="Symbol">{</a><a id="4156" href="foundation-core.propositions.html#4156" class="Bound">l1</a> <a id="4159" href="foundation-core.propositions.html#4159" class="Bound">l2</a> <a id="4162" class="Symbol">:</a> <a id="4164" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="4169" class="Symbol">}</a> <a id="4171" class="Symbol">{</a><a id="4172" href="foundation-core.propositions.html#4172" class="Bound">A</a> <a id="4174" class="Symbol">:</a> <a id="4176" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="4179" href="foundation-core.propositions.html#4156" class="Bound">l1</a><a id="4181" class="Symbol">}</a> <a id="4183" class="Symbol">{</a><a id="4184" href="foundation-core.propositions.html#4184" class="Bound">B</a> <a id="4186" class="Symbol">:</a> <a id="4188" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="4191" href="foundation-core.propositions.html#4159" class="Bound">l2</a><a id="4193" class="Symbol">}</a>
+  <a id="4197" class="Keyword">where</a>
+
+  <a id="4206" class="Keyword">abstract</a>
+    <a id="4219" href="foundation-core.propositions.html#4219" class="Function">is-prop-is-equiv&#39;</a> <a id="4237" class="Symbol">:</a> <a id="4239" class="Symbol">{</a><a id="4240" href="foundation-core.propositions.html#4240" class="Bound">f</a> <a id="4242" class="Symbol">:</a> <a id="4244" href="foundation-core.propositions.html#4172" class="Bound">A</a> <a id="4246" class="Symbol">→</a> <a id="4248" href="foundation-core.propositions.html#4184" class="Bound">B</a><a id="4249" class="Symbol">}</a> <a id="4251" class="Symbol">→</a> <a id="4253" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="4262" href="foundation-core.propositions.html#4240" class="Bound">f</a> <a id="4264" class="Symbol">→</a> <a id="4266" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="4274" href="foundation-core.propositions.html#4172" class="Bound">A</a> <a id="4276" class="Symbol">→</a> <a id="4278" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="4286" href="foundation-core.propositions.html#4184" class="Bound">B</a>
+    <a id="4292" href="foundation-core.propositions.html#4219" class="Function">is-prop-is-equiv&#39;</a> <a id="4310" href="foundation-core.propositions.html#4310" class="Bound">E</a> <a id="4312" href="foundation-core.propositions.html#4312" class="Bound">H</a> <a id="4314" class="Symbol">=</a>
+      <a id="4322" href="foundation-core.propositions.html#3804" class="Function">is-prop-is-equiv</a> <a id="4339" class="Symbol">(</a><a id="4340" href="foundation-core.equivalences.html#7740" class="Function">is-equiv-map-inv-is-equiv</a> <a id="4366" href="foundation-core.propositions.html#4310" class="Bound">E</a><a id="4367" class="Symbol">)</a> <a id="4369" href="foundation-core.propositions.html#4312" class="Bound">H</a>
+
+  <a id="4374" class="Keyword">abstract</a>
+    <a id="4387" href="foundation-core.propositions.html#4387" class="Function">is-prop-equiv&#39;</a> <a id="4402" class="Symbol">:</a> <a id="4404" href="foundation-core.propositions.html#4172" class="Bound">A</a> <a id="4406" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="4408" href="foundation-core.propositions.html#4184" class="Bound">B</a> <a id="4410" class="Symbol">→</a> <a id="4412" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="4420" href="foundation-core.propositions.html#4172" class="Bound">A</a> <a id="4422" class="Symbol">→</a> <a id="4424" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="4432" href="foundation-core.propositions.html#4184" class="Bound">B</a>
+    <a id="4438" href="foundation-core.propositions.html#4387" class="Function">is-prop-equiv&#39;</a> <a id="4453" class="Symbol">(</a><a id="4454" href="foundation-core.propositions.html#4454" class="Bound">f</a> <a id="4456" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="4458" href="foundation-core.propositions.html#4458" class="Bound">is-equiv-f</a><a id="4468" class="Symbol">)</a> <a id="4470" class="Symbol">=</a> <a id="4472" href="foundation-core.propositions.html#4219" class="Function">is-prop-is-equiv&#39;</a> <a id="4490" href="foundation-core.propositions.html#4458" class="Bound">is-equiv-f</a>
+</pre>
+<h3 id="propositions-are-closed-under-dependent-pair-types">Propositions are closed under dependent pair types</h3>
+<pre class="Agda"><a id="4570" class="Keyword">abstract</a>
+  <a id="is-prop-Σ"></a><a id="4581" href="foundation-core.propositions.html#4581" class="Function">is-prop-Σ</a> <a id="4591" class="Symbol">:</a>
+    <a id="4597" class="Symbol">{</a><a id="4598" href="foundation-core.propositions.html#4598" class="Bound">l1</a> <a id="4601" href="foundation-core.propositions.html#4601" class="Bound">l2</a> <a id="4604" class="Symbol">:</a> <a id="4606" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="4611" class="Symbol">}</a> <a id="4613" class="Symbol">{</a><a id="4614" href="foundation-core.propositions.html#4614" class="Bound">A</a> <a id="4616" class="Symbol">:</a> <a id="4618" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="4621" href="foundation-core.propositions.html#4598" class="Bound">l1</a><a id="4623" class="Symbol">}</a> <a id="4625" class="Symbol">{</a><a id="4626" href="foundation-core.propositions.html#4626" class="Bound">B</a> <a id="4628" class="Symbol">:</a> <a id="4630" href="foundation-core.propositions.html#4614" class="Bound">A</a> <a id="4632" class="Symbol">→</a> <a id="4634" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="4637" href="foundation-core.propositions.html#4601" class="Bound">l2</a><a id="4639" class="Symbol">}</a> <a id="4641" class="Symbol">→</a>
+    <a id="4647" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="4655" href="foundation-core.propositions.html#4614" class="Bound">A</a> <a id="4657" class="Symbol">→</a> <a id="4659" class="Symbol">((</a><a id="4661" href="foundation-core.propositions.html#4661" class="Bound">x</a> <a id="4663" class="Symbol">:</a> <a id="4665" href="foundation-core.propositions.html#4614" class="Bound">A</a><a id="4666" class="Symbol">)</a> <a id="4668" class="Symbol">→</a> <a id="4670" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="4678" class="Symbol">(</a><a id="4679" href="foundation-core.propositions.html#4626" class="Bound">B</a> <a id="4681" href="foundation-core.propositions.html#4661" class="Bound">x</a><a id="4682" class="Symbol">))</a> <a id="4685" class="Symbol">→</a> <a id="4687" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="4695" class="Symbol">(</a><a id="4696" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="4698" href="foundation-core.propositions.html#4614" class="Bound">A</a> <a id="4700" href="foundation-core.propositions.html#4626" class="Bound">B</a><a id="4701" class="Symbol">)</a>
+  <a id="4705" href="foundation-core.propositions.html#4581" class="Function">is-prop-Σ</a> <a id="4715" href="foundation-core.propositions.html#4715" class="Bound">H</a> <a id="4717" href="foundation-core.propositions.html#4717" class="Bound">K</a> <a id="4719" href="foundation-core.propositions.html#4719" class="Bound">x</a> <a id="4721" href="foundation-core.propositions.html#4721" class="Bound">y</a> <a id="4723" class="Symbol">=</a>
+    <a id="4729" href="foundation.equivalences-contractible-types.html#1639" class="Function">is-contr-equiv&#39;</a>
+      <a id="4751" class="Symbol">(</a> <a id="4753" href="foundation-core.equality-dependent-pair-types.html#955" class="Function">Eq-Σ</a> <a id="4758" href="foundation-core.propositions.html#4719" class="Bound">x</a> <a id="4760" href="foundation-core.propositions.html#4721" class="Bound">y</a><a id="4761" class="Symbol">)</a>
+      <a id="4769" class="Symbol">(</a> <a id="4771" href="foundation-core.equality-dependent-pair-types.html#2964" class="Function">equiv-eq-pair-Σ</a> <a id="4787" href="foundation-core.propositions.html#4719" class="Bound">x</a> <a id="4789" href="foundation-core.propositions.html#4721" class="Bound">y</a><a id="4790" class="Symbol">)</a>
+      <a id="4798" class="Symbol">(</a> <a id="4800" href="foundation-core.contractible-types.html#3400" class="Function">is-contr-Σ&#39;</a>
+        <a id="4820" class="Symbol">(</a> <a id="4822" href="foundation-core.propositions.html#4715" class="Bound">H</a> <a id="4824" class="Symbol">(</a><a id="4825" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="4829" href="foundation-core.propositions.html#4719" class="Bound">x</a><a id="4830" class="Symbol">)</a> <a id="4832" class="Symbol">(</a><a id="4833" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="4837" href="foundation-core.propositions.html#4721" class="Bound">y</a><a id="4838" class="Symbol">))</a>
+        <a id="4849" class="Symbol">(</a> <a id="4851" class="Symbol">λ</a> <a id="4853" href="foundation-core.propositions.html#4853" class="Bound">p</a> <a id="4855" class="Symbol">→</a> <a id="4857" href="foundation-core.propositions.html#4717" class="Bound">K</a> <a id="4859" class="Symbol">(</a><a id="4860" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="4864" href="foundation-core.propositions.html#4721" class="Bound">y</a><a id="4865" class="Symbol">)</a> <a id="4867" class="Symbol">(</a><a id="4868" href="foundation-core.transport-along-identifications.html#908" class="Function">tr</a> <a id="4871" class="Symbol">_</a> <a id="4873" href="foundation-core.propositions.html#4853" class="Bound">p</a> <a id="4875" class="Symbol">(</a><a id="4876" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="4880" href="foundation-core.propositions.html#4719" class="Bound">x</a><a id="4881" class="Symbol">))</a> <a id="4884" class="Symbol">(</a><a id="4885" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="4889" href="foundation-core.propositions.html#4721" class="Bound">y</a><a id="4890" class="Symbol">)))</a>
+
+<a id="Σ-Prop"></a><a id="4895" href="foundation-core.propositions.html#4895" class="Function">Σ-Prop</a> <a id="4902" class="Symbol">:</a>
+  <a id="4906" class="Symbol">{</a><a id="4907" href="foundation-core.propositions.html#4907" class="Bound">l1</a> <a id="4910" href="foundation-core.propositions.html#4910" class="Bound">l2</a> <a id="4913" class="Symbol">:</a> <a id="4915" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="4920" class="Symbol">}</a> <a id="4922" class="Symbol">(</a><a id="4923" href="foundation-core.propositions.html#4923" class="Bound">P</a> <a id="4925" class="Symbol">:</a> <a id="4927" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="4932" href="foundation-core.propositions.html#4907" class="Bound">l1</a><a id="4934" class="Symbol">)</a> <a id="4936" class="Symbol">(</a><a id="4937" href="foundation-core.propositions.html#4937" class="Bound">Q</a> <a id="4939" class="Symbol">:</a> <a id="4941" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="4951" href="foundation-core.propositions.html#4923" class="Bound">P</a> <a id="4953" class="Symbol">→</a> <a id="4955" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="4960" href="foundation-core.propositions.html#4910" class="Bound">l2</a><a id="4962" class="Symbol">)</a> <a id="4964" class="Symbol">→</a> <a id="4966" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="4971" class="Symbol">(</a><a id="4972" href="foundation-core.propositions.html#4907" class="Bound">l1</a> <a id="4975" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="4977" href="foundation-core.propositions.html#4910" class="Bound">l2</a><a id="4979" class="Symbol">)</a>
+<a id="4981" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="4985" class="Symbol">(</a><a id="4986" href="foundation-core.propositions.html#4895" class="Function">Σ-Prop</a> <a id="4993" href="foundation-core.propositions.html#4993" class="Bound">P</a> <a id="4995" href="foundation-core.propositions.html#4995" class="Bound">Q</a><a id="4996" class="Symbol">)</a> <a id="4998" class="Symbol">=</a> <a id="5000" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="5002" class="Symbol">(</a><a id="5003" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="5013" href="foundation-core.propositions.html#4993" class="Bound">P</a><a id="5014" class="Symbol">)</a> <a id="5016" class="Symbol">(λ</a> <a id="5019" href="foundation-core.propositions.html#5019" class="Bound">p</a> <a id="5021" class="Symbol">→</a> <a id="5023" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="5033" class="Symbol">(</a><a id="5034" href="foundation-core.propositions.html#4995" class="Bound">Q</a> <a id="5036" href="foundation-core.propositions.html#5019" class="Bound">p</a><a id="5037" class="Symbol">))</a>
+<a id="5040" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="5044" class="Symbol">(</a><a id="5045" href="foundation-core.propositions.html#4895" class="Function">Σ-Prop</a> <a id="5052" href="foundation-core.propositions.html#5052" class="Bound">P</a> <a id="5054" href="foundation-core.propositions.html#5054" class="Bound">Q</a><a id="5055" class="Symbol">)</a> <a id="5057" class="Symbol">=</a>
+  <a id="5061" href="foundation-core.propositions.html#4581" class="Function">is-prop-Σ</a>
+    <a id="5075" class="Symbol">(</a> <a id="5077" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="5095" href="foundation-core.propositions.html#5052" class="Bound">P</a><a id="5096" class="Symbol">)</a>
+    <a id="5102" class="Symbol">(</a> <a id="5104" class="Symbol">λ</a> <a id="5106" href="foundation-core.propositions.html#5106" class="Bound">p</a> <a id="5108" class="Symbol">→</a> <a id="5110" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="5128" class="Symbol">(</a><a id="5129" href="foundation-core.propositions.html#5054" class="Bound">Q</a> <a id="5131" href="foundation-core.propositions.html#5106" class="Bound">p</a><a id="5132" class="Symbol">))</a>
+</pre>
+<h3 id="if-σ-a-b-is-a-proposition-and-there-is-a-section-x-a-b-x-then-a-is-a-proposition">If <code>Σ A B</code> is a proposition and there is a section <code>(x : A) → B x</code> then <code>A</code> is a proposition</h3>
+<pre class="Agda"><a id="5246" class="Keyword">module</a> <a id="5253" href="foundation-core.propositions.html#5253" class="Module">_</a>
+  <a id="5257" class="Symbol">{</a><a id="5258" href="foundation-core.propositions.html#5258" class="Bound">l1</a> <a id="5261" href="foundation-core.propositions.html#5261" class="Bound">l2</a> <a id="5264" class="Symbol">:</a> <a id="5266" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="5271" class="Symbol">}</a> <a id="5273" class="Symbol">{</a><a id="5274" href="foundation-core.propositions.html#5274" class="Bound">A</a> <a id="5276" class="Symbol">:</a> <a id="5278" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="5281" href="foundation-core.propositions.html#5258" class="Bound">l1</a><a id="5283" class="Symbol">}</a> <a id="5285" class="Symbol">{</a><a id="5286" href="foundation-core.propositions.html#5286" class="Bound">B</a> <a id="5288" class="Symbol">:</a> <a id="5290" href="foundation-core.propositions.html#5274" class="Bound">A</a> <a id="5292" class="Symbol">→</a> <a id="5294" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="5297" href="foundation-core.propositions.html#5261" class="Bound">l2</a><a id="5299" class="Symbol">}</a> <a id="5301" class="Symbol">(</a><a id="5302" href="foundation-core.propositions.html#5302" class="Bound">s</a> <a id="5304" class="Symbol">:</a> <a id="5306" class="Symbol">(</a><a id="5307" href="foundation-core.propositions.html#5307" class="Bound">x</a> <a id="5309" class="Symbol">:</a> <a id="5311" href="foundation-core.propositions.html#5274" class="Bound">A</a><a id="5312" class="Symbol">)</a> <a id="5314" class="Symbol">→</a> <a id="5316" href="foundation-core.propositions.html#5286" class="Bound">B</a> <a id="5318" href="foundation-core.propositions.html#5307" class="Bound">x</a><a id="5319" class="Symbol">)</a>
+  <a id="5323" class="Keyword">where</a>
+
+  <a id="5332" href="foundation-core.propositions.html#5332" class="Function">is-proof-irrelevant-base-is-proof-irrelevant-Σ&#39;</a> <a id="5380" class="Symbol">:</a>
+    <a id="5386" href="foundation-core.propositions.html#2107" class="Function">is-proof-irrelevant</a> <a id="5406" class="Symbol">(</a><a id="5407" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="5409" href="foundation-core.propositions.html#5274" class="Bound">A</a> <a id="5411" href="foundation-core.propositions.html#5286" class="Bound">B</a><a id="5412" class="Symbol">)</a> <a id="5414" class="Symbol">→</a> <a id="5416" href="foundation-core.propositions.html#2107" class="Function">is-proof-irrelevant</a> <a id="5436" href="foundation-core.propositions.html#5274" class="Bound">A</a>
+  <a id="5440" href="foundation-core.propositions.html#5332" class="Function">is-proof-irrelevant-base-is-proof-irrelevant-Σ&#39;</a> <a id="5488" href="foundation-core.propositions.html#5488" class="Bound">H</a> <a id="5490" href="foundation-core.propositions.html#5490" class="Bound">a</a> <a id="5492" class="Symbol">=</a>
+    <a id="5498" href="foundation-core.contractible-types.html#5806" class="Function">is-contr-base-is-contr-Σ&#39;</a> <a id="5524" href="foundation-core.propositions.html#5274" class="Bound">A</a> <a id="5526" href="foundation-core.propositions.html#5286" class="Bound">B</a> <a id="5528" href="foundation-core.propositions.html#5302" class="Bound">s</a> <a id="5530" class="Symbol">(</a><a id="5531" href="foundation-core.propositions.html#5488" class="Bound">H</a> <a id="5533" class="Symbol">(</a><a id="5534" href="foundation-core.propositions.html#5490" class="Bound">a</a> <a id="5536" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="5538" href="foundation-core.propositions.html#5302" class="Bound">s</a> <a id="5540" href="foundation-core.propositions.html#5490" class="Bound">a</a><a id="5541" class="Symbol">))</a>
+
+  <a id="5547" href="foundation-core.propositions.html#5547" class="Function">is-prop-base-is-prop-Σ&#39;</a> <a id="5571" class="Symbol">:</a> <a id="5573" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="5581" class="Symbol">(</a><a id="5582" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="5584" href="foundation-core.propositions.html#5274" class="Bound">A</a> <a id="5586" href="foundation-core.propositions.html#5286" class="Bound">B</a><a id="5587" class="Symbol">)</a> <a id="5589" class="Symbol">→</a> <a id="5591" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="5599" href="foundation-core.propositions.html#5274" class="Bound">A</a>
+  <a id="5603" href="foundation-core.propositions.html#5547" class="Function">is-prop-base-is-prop-Σ&#39;</a> <a id="5627" href="foundation-core.propositions.html#5627" class="Bound">H</a> <a id="5629" class="Symbol">=</a>
+    <a id="5635" href="foundation-core.propositions.html#3047" class="Function">is-prop-is-proof-irrelevant</a>
+      <a id="5669" class="Symbol">(</a> <a id="5671" href="foundation-core.propositions.html#5332" class="Function">is-proof-irrelevant-base-is-proof-irrelevant-Σ&#39;</a>
+          <a id="5729" class="Symbol">(</a> <a id="5731" href="foundation-core.propositions.html#2874" class="Function">is-proof-irrelevant-is-prop</a> <a id="5759" href="foundation-core.propositions.html#5627" class="Bound">H</a><a id="5760" class="Symbol">))</a>
+</pre>
+<h3 id="propositions-are-closed-under-cartesian-product-types">Propositions are closed under cartesian product types</h3>
+<pre class="Agda"><a id="5835" class="Keyword">abstract</a>
+  <a id="is-prop-product"></a><a id="5846" href="foundation-core.propositions.html#5846" class="Function">is-prop-product</a> <a id="5862" class="Symbol">:</a>
+    <a id="5868" class="Symbol">{</a><a id="5869" href="foundation-core.propositions.html#5869" class="Bound">l1</a> <a id="5872" href="foundation-core.propositions.html#5872" class="Bound">l2</a> <a id="5875" class="Symbol">:</a> <a id="5877" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="5882" class="Symbol">}</a> <a id="5884" class="Symbol">{</a><a id="5885" href="foundation-core.propositions.html#5885" class="Bound">A</a> <a id="5887" class="Symbol">:</a> <a id="5889" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="5892" href="foundation-core.propositions.html#5869" class="Bound">l1</a><a id="5894" class="Symbol">}</a> <a id="5896" class="Symbol">{</a><a id="5897" href="foundation-core.propositions.html#5897" class="Bound">B</a> <a id="5899" class="Symbol">:</a> <a id="5901" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="5904" href="foundation-core.propositions.html#5872" class="Bound">l2</a><a id="5906" class="Symbol">}</a> <a id="5908" class="Symbol">→</a>
+    <a id="5914" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="5922" href="foundation-core.propositions.html#5885" class="Bound">A</a> <a id="5924" class="Symbol">→</a> <a id="5926" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="5934" href="foundation-core.propositions.html#5897" class="Bound">B</a> <a id="5936" class="Symbol">→</a> <a id="5938" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="5946" class="Symbol">(</a><a id="5947" href="foundation-core.propositions.html#5885" class="Bound">A</a> <a id="5949" href="foundation-core.cartesian-product-types.html#585" class="Function Operator">×</a> <a id="5951" href="foundation-core.propositions.html#5897" class="Bound">B</a><a id="5952" class="Symbol">)</a>
+  <a id="5956" href="foundation-core.propositions.html#5846" class="Function">is-prop-product</a> <a id="5972" href="foundation-core.propositions.html#5972" class="Bound">H</a> <a id="5974" href="foundation-core.propositions.html#5974" class="Bound">K</a> <a id="5976" class="Symbol">=</a> <a id="5978" href="foundation-core.propositions.html#4581" class="Function">is-prop-Σ</a> <a id="5988" href="foundation-core.propositions.html#5972" class="Bound">H</a> <a id="5990" class="Symbol">(λ</a> <a id="5993" href="foundation-core.propositions.html#5993" class="Bound">x</a> <a id="5995" class="Symbol">→</a> <a id="5997" href="foundation-core.propositions.html#5974" class="Bound">K</a><a id="5998" class="Symbol">)</a>
+
+<a id="6001" class="Keyword">module</a> <a id="6008" href="foundation-core.propositions.html#6008" class="Module">_</a>
+  <a id="6012" class="Symbol">{</a><a id="6013" href="foundation-core.propositions.html#6013" class="Bound">l1</a> <a id="6016" href="foundation-core.propositions.html#6016" class="Bound">l2</a> <a id="6019" class="Symbol">:</a> <a id="6021" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="6026" class="Symbol">}</a> <a id="6028" class="Symbol">(</a><a id="6029" href="foundation-core.propositions.html#6029" class="Bound">P</a> <a id="6031" class="Symbol">:</a> <a id="6033" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="6038" href="foundation-core.propositions.html#6013" class="Bound">l1</a><a id="6040" class="Symbol">)</a> <a id="6042" class="Symbol">(</a><a id="6043" href="foundation-core.propositions.html#6043" class="Bound">Q</a> <a id="6045" class="Symbol">:</a> <a id="6047" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="6052" href="foundation-core.propositions.html#6016" class="Bound">l2</a><a id="6054" class="Symbol">)</a>
+  <a id="6058" class="Keyword">where</a>
+
+  <a id="6067" href="foundation-core.propositions.html#6067" class="Function">type-product-Prop</a> <a id="6085" class="Symbol">:</a> <a id="6087" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="6090" class="Symbol">(</a><a id="6091" href="foundation-core.propositions.html#6013" class="Bound">l1</a> <a id="6094" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="6096" href="foundation-core.propositions.html#6016" class="Bound">l2</a><a id="6098" class="Symbol">)</a>
+  <a id="6102" href="foundation-core.propositions.html#6067" class="Function">type-product-Prop</a> <a id="6120" class="Symbol">=</a> <a id="6122" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="6132" href="foundation-core.propositions.html#6029" class="Bound">P</a> <a id="6134" href="foundation-core.cartesian-product-types.html#585" class="Function Operator">×</a> <a id="6136" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="6146" href="foundation-core.propositions.html#6043" class="Bound">Q</a>
+
+  <a id="6151" href="foundation-core.propositions.html#6151" class="Function">is-prop-product-Prop</a> <a id="6172" class="Symbol">:</a> <a id="6174" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="6182" href="foundation-core.propositions.html#6067" class="Function">type-product-Prop</a>
+  <a id="6202" href="foundation-core.propositions.html#6151" class="Function">is-prop-product-Prop</a> <a id="6223" class="Symbol">=</a>
+    <a id="6229" href="foundation-core.propositions.html#5846" class="Function">is-prop-product</a> <a id="6245" class="Symbol">(</a><a id="6246" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="6264" href="foundation-core.propositions.html#6029" class="Bound">P</a><a id="6265" class="Symbol">)</a> <a id="6267" class="Symbol">(</a><a id="6268" href="foundation-core.propositions.html#1335" class="Function">is-prop-type-Prop</a> <a id="6286" href="foundation-core.propositions.html#6043" class="Bound">Q</a><a id="6287" class="Symbol">)</a>
+
+  <a id="6292" href="foundation-core.propositions.html#6292" class="Function">product-Prop</a> <a id="6305" class="Symbol">:</a> <a id="6307" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="6312" class="Symbol">(</a><a id="6313" href="foundation-core.propositions.html#6013" class="Bound">l1</a> <a id="6316" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="6318" href="foundation-core.propositions.html#6016" class="Bound">l2</a><a id="6320" class="Symbol">)</a>
+  <a id="6324" href="foundation-core.propositions.html#6292" class="Function">product-Prop</a> <a id="6337" class="Symbol">=</a> <a id="6339" class="Symbol">(</a><a id="6340" href="foundation-core.propositions.html#6067" class="Function">type-product-Prop</a> <a id="6358" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="6360" href="foundation-core.propositions.html#6151" class="Function">is-prop-product-Prop</a><a id="6380" class="Symbol">)</a>
+</pre>
+<h3 id="a-type-is-a-proposition-if-the-type-of-its-endomaps-is-contractible">A type is a proposition if the type of its endomaps is contractible</h3>
+<pre class="Agda"><a id="6468" class="Keyword">abstract</a>
+  <a id="is-prop-is-contr-endomaps"></a><a id="6479" href="foundation-core.propositions.html#6479" class="Function">is-prop-is-contr-endomaps</a> <a id="6505" class="Symbol">:</a>
+    <a id="6511" class="Symbol">{</a><a id="6512" href="foundation-core.propositions.html#6512" class="Bound">l</a> <a id="6514" class="Symbol">:</a> <a id="6516" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="6521" class="Symbol">}</a> <a id="6523" class="Symbol">(</a><a id="6524" href="foundation-core.propositions.html#6524" class="Bound">P</a> <a id="6526" class="Symbol">:</a> <a id="6528" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="6531" href="foundation-core.propositions.html#6512" class="Bound">l</a><a id="6532" class="Symbol">)</a> <a id="6534" class="Symbol">→</a> <a id="6536" href="foundation-core.contractible-types.html#866" class="Function">is-contr</a> <a id="6545" class="Symbol">(</a><a id="6546" href="foundation-core.propositions.html#6524" class="Bound">P</a> <a id="6548" class="Symbol">→</a> <a id="6550" href="foundation-core.propositions.html#6524" class="Bound">P</a><a id="6551" class="Symbol">)</a> <a id="6553" class="Symbol">→</a> <a id="6555" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="6563" href="foundation-core.propositions.html#6524" class="Bound">P</a>
+  <a id="6567" href="foundation-core.propositions.html#6479" class="Function">is-prop-is-contr-endomaps</a> <a id="6593" href="foundation-core.propositions.html#6593" class="Bound">P</a> <a id="6595" href="foundation-core.propositions.html#6595" class="Bound">H</a> <a id="6597" class="Symbol">=</a>
+    <a id="6603" href="foundation-core.propositions.html#2232" class="Function">is-prop-all-elements-equal</a> <a id="6630" class="Symbol">(λ</a> <a id="6633" href="foundation-core.propositions.html#6633" class="Bound">x</a> <a id="6635" class="Symbol">→</a> <a id="6637" href="foundation.function-extensionality-axiom.html#1623" class="Function">htpy-eq</a> <a id="6645" class="Symbol">(</a><a id="6646" href="foundation-core.contractible-types.html#1169" class="Function">eq-is-contr</a> <a id="6658" href="foundation-core.propositions.html#6595" class="Bound">H</a><a id="6659" class="Symbol">))</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<h3 id="operations-on-propositions">Operations on propositions</h3>
+<p>There is a wide range of operations on propositions due to the rich structure of
+intuitionistic logic. Below we give a structured overview of a notable selection
+of such operations and their notation in the library.</p>
+<p>The list is split into two sections, the first consists of operations that
+generalize to arbitrary types and even sufficiently nice
+<a href="foundation.subuniverses.html">subuniverses</a>, such as
+$n$-<a href="foundation-core.truncated-types.html">types</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Operator on types</th>
+<th>Operator on propositions/subtypes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="foundation.dependent-pair-types.html">Dependent sum</a></td>
+<td><a href="foundation.dependent-pair-types.html#Σ"><code>Σ</code></a></td>
+<td><a href="foundation-core.propositions.html#Σ-Prop"><code>Σ-Prop</code></a></td>
+</tr>
+<tr>
+<td><a href="https://unimath.github.io/agda-unimath/foundation.dependent-function-types.html">Dependent product</a></td>
+<td><code>Π</code></td>
+<td><code>Π-Prop</code></td>
+</tr>
+<tr>
+<td><a href="foundation-core.function-types.html">Functions</a></td>
+<td><code>→</code></td>
+<td><code>⇒</code></td>
+</tr>
+<tr>
+<td><a href="foundation.logical-equivalences.html">Logical equivalence</a></td>
+<td><code>↔</code></td>
+<td><code>⇔</code></td>
+</tr>
+<tr>
+<td><a href="foundation-core.cartesian-product-types.html">Product</a></td>
+<td><code>×</code></td>
+<td><code>product-Prop</code></td>
+</tr>
+<tr>
+<td><a href="https://unimath.github.io/agda-unimath/synthetic-homotopy-theory.joins-of-types.html">Join</a></td>
+<td><code>*</code></td>
+<td><code>join-Prop</code></td>
+</tr>
+<tr>
+<td><a href="https://unimath.github.io/agda-unimath/foundation.exclusive-sum.html">Exclusive sum</a></td>
+<td><code>exclusive-sum</code></td>
+<td><code>exclusive-sum-Prop</code></td>
+</tr>
+<tr>
+<td><a href="foundation-core.coproduct-types.html">Coproduct</a></td>
+<td><code>+</code></td>
+<td><em>N/A</em></td>
+</tr>
+</tbody>
+</table>
+<p>Note that for many operations in the second section, there is an equivalent
+operation on propositions in the first.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Operator on types</th>
+<th>Operator on propositions/subtypes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="foundation-core.empty-types.html">Initial object</a></td>
+<td><a href="foundation-core.empty-types.html#empty"><code>empty</code></a></td>
+<td><a href="foundation-core.empty-types.html#empty-Prop"><code>empty-Prop</code></a></td>
+</tr>
+<tr>
+<td><a href="foundation.unit-type.html">Terminal object</a></td>
+<td><a href="foundation.unit-type.html#unit"><code>unit</code></a></td>
+<td><a href="foundation.unit-type.html#unit-Prop"><code>unit-Prop</code></a></td>
+</tr>
+<tr>
+<td><a href="foundation.existential-quantification.html">Existential quantification</a></td>
+<td><code>exists-structure</code></td>
+<td><code>∃</code></td>
+</tr>
+<tr>
+<td><a href="https://unimath.github.io/agda-unimath/foundation.uniqueness-quantification.html">Unique existential quantification</a></td>
+<td><code>uniquely-exists-structure</code></td>
+<td><code>∃!</code></td>
+</tr>
+<tr>
+<td><a href="foundation.universal-quantification.html">Universal quantification</a></td>
+<td></td>
+<td><code>∀'</code> (equivalent to <code>Π-Prop</code>)</td>
+</tr>
+<tr>
+<td><a href="foundation.conjunction.html">Conjunction</a></td>
+<td></td>
+<td><code>∧</code> (equivalent to <code>product-Prop</code>)</td>
+</tr>
+<tr>
+<td><a href="foundation.disjunction.html">Disjunction</a></td>
+<td><code>disjunction-type</code></td>
+<td><code>∨</code> (equivalent to <code>join-Prop</code>)</td>
+</tr>
+<tr>
+<td><a href="https://unimath.github.io/agda-unimath/foundation.exclusive-disjunction.html">Exclusive disjunction</a></td>
+<td><code>xor-type</code></td>
+<td><code>⊻</code> (equivalent to <code>exclusive-sum-Prop</code>)</td>
+</tr>
+<tr>
+<td><a href="foundation.negation.html">Negation</a></td>
+<td><code>¬</code></td>
+<td><code>¬'</code></td>
+</tr>
+<tr>
+<td><a href="foundation.double-negation.html">Double negation</a></td>
+<td><code>¬¬</code></td>
+<td><code>¬¬'</code></td>
+</tr>
+</tbody>
+</table>
+<p>We can also organize these operations by indexed and binary variants, giving us
+the following table:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Binary</th>
+<th>Indexed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product</td>
+<td><code>×</code></td>
+<td><code>Π</code></td>
+</tr>
+<tr>
+<td>Conjunction</td>
+<td><code>∧</code></td>
+<td><code>∀'</code></td>
+</tr>
+<tr>
+<td>Constructive existence</td>
+<td><code>+</code></td>
+<td><a href="foundation.dependent-pair-types.html#Σ"><code>Σ</code></a></td>
+</tr>
+<tr>
+<td>Existence</td>
+<td><code>∨</code></td>
+<td><code>∃</code></td>
+</tr>
+<tr>
+<td>Unique existence</td>
+<td><code>⊻</code></td>
+<td><code>∃!</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="table-of-files-about-propositional-logic">Table of files about propositional logic</h3>
+<p>The following table gives an overview of basic constructions in propositional
+logic and related considerations.</p>
+<h2 id="see-also_1">See also</h2>
+<ul>
+<li>It is shown that the subuniverse of propositions has decidable Σ-types in
+  <a href="https://unimath.github.io/agda-unimath/foundation.types-with-decidable-dependent-pair-types.html">Types with decidable Σ-types</a>.</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

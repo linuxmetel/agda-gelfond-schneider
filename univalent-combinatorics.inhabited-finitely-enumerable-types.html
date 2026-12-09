@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inhabited finitely enumerable types</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="inhabited-finitely-enumerable-types">Inhabited finitely enumerable types</h1>
+<pre class="Agda"><a id="48" class="Keyword">module</a> <a id="55" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html" class="Module">univalent-combinatorics.inhabited-finitely-enumerable-types</a> <a id="115" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="171" class="Keyword">open</a> <a id="176" class="Keyword">import</a> <a id="183" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="225" class="Keyword">open</a> <a id="230" class="Keyword">import</a> <a id="237" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="269" class="Keyword">open</a> <a id="274" class="Keyword">import</a> <a id="281" href="foundation.empty-types.html" class="Module">foundation.empty-types</a>
+<a id="304" class="Keyword">open</a> <a id="309" class="Keyword">import</a> <a id="316" href="foundation.existential-quantification.html" class="Module">foundation.existential-quantification</a>
+<a id="354" class="Keyword">open</a> <a id="359" class="Keyword">import</a> <a id="366" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="392" class="Keyword">open</a> <a id="397" class="Keyword">import</a> <a id="404" href="foundation.functoriality-propositional-truncation.html" class="Module">foundation.functoriality-propositional-truncation</a>
+<a id="454" class="Keyword">open</a> <a id="459" class="Keyword">import</a> <a id="466" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="492" class="Keyword">open</a> <a id="497" class="Keyword">import</a> <a id="504" href="foundation.images.html" class="Module">foundation.images</a>
+<a id="522" class="Keyword">open</a> <a id="527" class="Keyword">import</a> <a id="534" href="foundation.inhabited-types.html" class="Module">foundation.inhabited-types</a>
+<a id="561" class="Keyword">open</a> <a id="566" class="Keyword">import</a> <a id="573" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="610" class="Keyword">open</a> <a id="615" class="Keyword">import</a> <a id="622" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="646" class="Keyword">open</a> <a id="651" class="Keyword">import</a> <a id="658" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="678" class="Keyword">open</a> <a id="683" class="Keyword">import</a> <a id="690" href="foundation.surjective-maps.html" class="Module">foundation.surjective-maps</a>
+<a id="717" class="Keyword">open</a> <a id="722" class="Keyword">import</a> <a id="729" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="757" class="Keyword">open</a> <a id="762" class="Keyword">import</a> <a id="769" href="univalent-combinatorics.finitely-enumerable-types.html" class="Module">univalent-combinatorics.finitely-enumerable-types</a>
+<a id="819" class="Keyword">open</a> <a id="824" class="Keyword">import</a> <a id="831" href="univalent-combinatorics.standard-finite-types.html" class="Module">univalent-combinatorics.standard-finite-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>An
+<strong>inhabited finitely enumerable type</strong>
+is a
+<a href="univalent-combinatorics.finitely-enumerable-types.html">finitely enumerable type</a>
+that is <a href="foundation.inhabited-types.html">inhabited</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="Inhabited-Finitely-Enumerable-Type"></a><a id="1158" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1158" class="Function">Inhabited-Finitely-Enumerable-Type</a> <a id="1193" class="Symbol">:</a> <a id="1195" class="Symbol">(</a><a id="1196" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1196" class="Bound">l</a> <a id="1198" class="Symbol">:</a> <a id="1200" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1205" class="Symbol">)</a> <a id="1207" class="Symbol">→</a> <a id="1209" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1212" class="Symbol">(</a><a id="1213" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1218" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1196" class="Bound">l</a><a id="1219" class="Symbol">)</a>
+<a id="1221" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1158" class="Function">Inhabited-Finitely-Enumerable-Type</a> <a id="1256" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1256" class="Bound">l</a> <a id="1258" class="Symbol">=</a>
+  <a id="1262" href="foundation-core.subtypes.html#1831" class="Function">type-subtype</a>
+    <a id="1279" class="Symbol">(</a> <a id="1281" href="foundation.inhabited-types.html#1239" class="Function">is-inhabited-Prop</a> <a id="1299" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="1301" href="univalent-combinatorics.finitely-enumerable-types.html#3227" class="Function">type-Finitely-Enumerable-Type</a> <a id="1331" class="Symbol">{</a><a id="1332" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1256" class="Bound">l</a><a id="1333" class="Symbol">})</a>
+
+<a id="1337" class="Keyword">module</a> <a id="1344" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1344" class="Module">_</a>
+  <a id="1348" class="Symbol">{</a><a id="1349" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1349" class="Bound">l</a> <a id="1351" class="Symbol">:</a> <a id="1353" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1358" class="Symbol">}</a> <a id="1360" class="Symbol">(</a><a id="1361" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1361" class="Bound">X</a> <a id="1363" class="Symbol">:</a> <a id="1365" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1158" class="Function">Inhabited-Finitely-Enumerable-Type</a> <a id="1400" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1349" class="Bound">l</a><a id="1401" class="Symbol">)</a>
+  <a id="1405" class="Keyword">where</a>
+
+  <a id="1414" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1414" class="Function">finitely-enumerable-type-Inhabited-Finitely-Enumerable-Type</a> <a id="1474" class="Symbol">:</a>
+    <a id="1480" href="univalent-combinatorics.finitely-enumerable-types.html#3030" class="Function">Finitely-Enumerable-Type</a> <a id="1505" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1349" class="Bound">l</a>
+  <a id="1509" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1414" class="Function">finitely-enumerable-type-Inhabited-Finitely-Enumerable-Type</a> <a id="1569" class="Symbol">=</a> <a id="1571" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="1575" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1361" class="Bound">X</a>
+
+  <a id="1580" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1580" class="Function">type-Inhabited-Finitely-Enumerable-Type</a> <a id="1620" class="Symbol">:</a> <a id="1622" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1625" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1349" class="Bound">l</a>
+  <a id="1629" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1580" class="Function">type-Inhabited-Finitely-Enumerable-Type</a> <a id="1669" class="Symbol">=</a>
+    <a id="1675" href="univalent-combinatorics.finitely-enumerable-types.html#3227" class="Function">type-Finitely-Enumerable-Type</a>
+      <a id="1711" class="Symbol">(</a> <a id="1713" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1414" class="Function">finitely-enumerable-type-Inhabited-Finitely-Enumerable-Type</a><a id="1772" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-image-of-an-inhabited-finitely-enumerable-type-under-a-map-is-inhabited-finitely-enumerable">The image of an inhabited finitely enumerable type under a map is inhabited finitely enumerable</h3>
+<pre class="Agda"><a id="im-Inhabited-Finitely-Enumerable-Type"></a><a id="1903" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1903" class="Function">im-Inhabited-Finitely-Enumerable-Type</a> <a id="1941" class="Symbol">:</a>
+  <a id="1945" class="Symbol">{</a><a id="1946" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1946" class="Bound">l1</a> <a id="1949" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1949" class="Bound">l2</a> <a id="1952" class="Symbol">:</a> <a id="1954" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1959" class="Symbol">}</a> <a id="1961" class="Symbol">(</a><a id="1962" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1962" class="Bound">X</a> <a id="1964" class="Symbol">:</a> <a id="1966" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1158" class="Function">Inhabited-Finitely-Enumerable-Type</a> <a id="2001" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1946" class="Bound">l1</a><a id="2003" class="Symbol">)</a> <a id="2005" class="Symbol">→</a>
+  <a id="2009" class="Symbol">{</a><a id="2010" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2010" class="Bound">Y</a> <a id="2012" class="Symbol">:</a> <a id="2014" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2017" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1949" class="Bound">l2</a><a id="2019" class="Symbol">}</a> <a id="2021" class="Symbol">→</a> <a id="2023" class="Symbol">(</a><a id="2024" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2024" class="Bound">f</a> <a id="2026" class="Symbol">:</a> <a id="2028" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1580" class="Function">type-Inhabited-Finitely-Enumerable-Type</a> <a id="2068" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1962" class="Bound">X</a> <a id="2070" class="Symbol">→</a> <a id="2072" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2010" class="Bound">Y</a><a id="2073" class="Symbol">)</a> <a id="2075" class="Symbol">→</a>
+  <a id="2079" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1158" class="Function">Inhabited-Finitely-Enumerable-Type</a> <a id="2114" class="Symbol">(</a><a id="2115" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1946" class="Bound">l1</a> <a id="2118" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2120" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1949" class="Bound">l2</a><a id="2122" class="Symbol">)</a>
+<a id="2124" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1903" class="Function">im-Inhabited-Finitely-Enumerable-Type</a> <a id="2162" class="Symbol">(</a><a id="2163" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2163" class="Bound">X</a> <a id="2165" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2167" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2167" class="Bound">|X|</a><a id="2170" class="Symbol">)</a> <a id="2172" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2172" class="Bound">f</a> <a id="2174" class="Symbol">=</a>
+  <a id="2178" class="Symbol">(</a> <a id="2180" href="univalent-combinatorics.finitely-enumerable-types.html#15344" class="Function">im-Finitely-Enumerable-Type</a> <a id="2208" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2163" class="Bound">X</a> <a id="2210" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2172" class="Bound">f</a> <a id="2212" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+    <a id="2218" href="foundation.inhabited-types.html#6140" class="Function">map-is-inhabited</a> <a id="2235" class="Symbol">(</a><a id="2236" href="foundation.images.html#1894" class="Function">map-unit-im</a> <a id="2248" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2172" class="Bound">f</a><a id="2249" class="Symbol">)</a> <a id="2251" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2167" class="Bound">|X|</a><a id="2254" class="Symbol">)</a>
+</pre>
+<h3 id="for-an-inhabited-finitely-enumerable-type-x-there-exists-n-ℕ-such-that-fin-succ-ℕ-n-surjects-onto-x">For an inhabited finitely enumerable type <code>X</code>, there exists <code>n : ℕ</code> such that <code>Fin (succ-ℕ n)</code> surjects onto <code>X</code></h3>
+<pre class="Agda"><a id="2387" class="Keyword">abstract</a>
+  <a id="exists-enumeration-Inhabited-Finitely-Enumerable-Type"></a><a id="2398" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2398" class="Function">exists-enumeration-Inhabited-Finitely-Enumerable-Type</a> <a id="2452" class="Symbol">:</a>
+    <a id="2458" class="Symbol">{</a><a id="2459" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2459" class="Bound">l</a> <a id="2461" class="Symbol">:</a> <a id="2463" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2468" class="Symbol">}</a> <a id="2470" class="Symbol">(</a><a id="2471" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2471" class="Bound">X</a> <a id="2473" class="Symbol">:</a> <a id="2475" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1158" class="Function">Inhabited-Finitely-Enumerable-Type</a> <a id="2510" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2459" class="Bound">l</a><a id="2511" class="Symbol">)</a> <a id="2513" class="Symbol">→</a>
+    <a id="2519" href="foundation.inhabited-types.html#1323" class="Function">is-inhabited</a>
+      <a id="2538" class="Symbol">(</a> <a id="2540" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="2542" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="2544" class="Symbol">(λ</a> <a id="2547" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2547" class="Bound">n</a> <a id="2549" class="Symbol">→</a> <a id="2551" href="univalent-combinatorics.standard-finite-types.html#2581" class="Function">Fin</a> <a id="2555" class="Symbol">(</a><a id="2556" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="2563" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2547" class="Bound">n</a><a id="2564" class="Symbol">)</a> <a id="2566" href="foundation.surjective-maps.html#3426" class="Function Operator">↠</a> <a id="2568" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#1580" class="Function">type-Inhabited-Finitely-Enumerable-Type</a> <a id="2608" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2471" class="Bound">X</a><a id="2609" class="Symbol">))</a>
+  <a id="2614" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2398" class="Function">exists-enumeration-Inhabited-Finitely-Enumerable-Type</a> <a id="2668" class="Symbol">((</a><a id="2670" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2670" class="Bound">X</a> <a id="2672" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2674" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2674" class="Bound">∃eX</a><a id="2677" class="Symbol">)</a> <a id="2679" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2681" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2681" class="Bound">|X|</a><a id="2684" class="Symbol">)</a> <a id="2686" class="Symbol">=</a>
+    <a id="2692" href="foundation.functoriality-propositional-truncation.html#1317" class="Function">map-trunc-Prop</a>
+      <a id="2713" class="Symbol">(</a> <a id="2715" class="Symbol">λ</a> <a id="2717" class="Keyword">where</a>
+        <a id="2731" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2731" class="Bound">eX</a><a id="2733" class="Symbol">@(</a><a id="2735" href="elementary-number-theory.natural-numbers.html#846" class="InductiveConstructor">zero-ℕ</a> <a id="2742" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2744" class="Symbol">_)</a> <a id="2747" class="Symbol">→</a>
+          <a id="2759" href="foundation-core.empty-types.html#904" class="Function">ex-falso</a>
+            <a id="2780" class="Symbol">(</a> <a id="2782" href="foundation.empty-types.html#3837" class="Function">is-nonempty-is-inhabited</a>
+              <a id="2821" class="Symbol">(</a> <a id="2823" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2681" class="Bound">|X|</a><a id="2826" class="Symbol">)</a>
+              <a id="2842" class="Symbol">(</a> <a id="2844" href="univalent-combinatorics.finitely-enumerable-types.html#3589" class="Function">is-empty-is-zero-finite-enumeration</a> <a id="2880" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2731" class="Bound">eX</a> <a id="2883" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a><a id="2887" class="Symbol">))</a>
+        <a id="2898" class="Symbol">(</a><a id="2899" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="2906" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2906" class="Bound">n</a> <a id="2908" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2910" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2910" class="Bound">Fin-sn↠X</a><a id="2918" class="Symbol">)</a> <a id="2920" class="Symbol">→</a> <a id="2922" class="Symbol">(</a><a id="2923" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2906" class="Bound">n</a> <a id="2925" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2927" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2910" class="Bound">Fin-sn↠X</a><a id="2935" class="Symbol">))</a>
+      <a id="2944" class="Symbol">(</a> <a id="2946" href="univalent-combinatorics.inhabited-finitely-enumerable-types.html#2674" class="Bound">∃eX</a><a id="2949" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

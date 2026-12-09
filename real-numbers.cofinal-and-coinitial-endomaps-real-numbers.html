@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cofinal and coinitial endomaps on the real numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="cofinal-and-coinitial-endomaps-on-the-real-numbers">Cofinal and coinitial endomaps on the real numbers</h1>
+<pre class="Agda"><a id="63" class="Keyword">module</a> <a id="70" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html" class="Module">real-numbers.cofinal-and-coinitial-endomaps-real-numbers</a> <a id="127" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="183" class="Keyword">open</a> <a id="188" class="Keyword">import</a> <a id="195" href="elementary-number-theory.rational-numbers.html" class="Module">elementary-number-theory.rational-numbers</a>
+
+<a id="238" class="Keyword">open</a> <a id="243" class="Keyword">import</a> <a id="250" href="foundation.conjunction.html" class="Module">foundation.conjunction</a>
+<a id="273" class="Keyword">open</a> <a id="278" class="Keyword">import</a> <a id="285" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="328" class="Keyword">open</a> <a id="333" class="Keyword">import</a> <a id="340" href="foundation.existential-quantification.html" class="Module">foundation.existential-quantification</a>
+<a id="378" class="Keyword">open</a> <a id="383" class="Keyword">import</a> <a id="390" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="414" class="Keyword">open</a> <a id="419" class="Keyword">import</a> <a id="426" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="454" class="Keyword">open</a> <a id="459" class="Keyword">import</a> <a id="466" href="real-numbers.dedekind-real-numbers.html" class="Module">real-numbers.dedekind-real-numbers</a>
+<a id="501" class="Keyword">open</a> <a id="506" class="Keyword">import</a> <a id="513" href="real-numbers.inequality-real-numbers.html" class="Module">real-numbers.inequality-real-numbers</a>
+<a id="550" class="Keyword">open</a> <a id="555" class="Keyword">import</a> <a id="562" href="real-numbers.rational-real-numbers.html" class="Module">real-numbers.rational-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>An <a href="foundation.endomorphisms.html">endomap</a> <code>f</code> on the
+<a href="real-numbers.dedekind-real-numbers.html">real numbers</a> is</p>
+<ul>
+<li>
+<p><strong>cofinal</strong>
+  if for every <a href="elementary-number-theory.rational-numbers.html">rational</a> <code>q</code>,
+  there <a href="foundation.existential-quantification.html">exists</a> <code>x</code> such that
+  <code>q ≤ f x</code></p>
+</li>
+<li>
+<p><strong>coinitial</strong>
+  if for every rational <code>q</code>, there exists <code>x</code> such that <code>f x ≤ q</code></p>
+</li>
+</ul>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="1152" class="Keyword">module</a> <a id="1159" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1159" class="Module">_</a>
+  <a id="1163" class="Symbol">{</a><a id="1164" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1164" class="Bound">l1</a> <a id="1167" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1167" class="Bound">l2</a> <a id="1170" class="Symbol">:</a> <a id="1172" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1177" class="Symbol">}</a>
+  <a id="1181" class="Symbol">(</a><a id="1182" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1182" class="Bound">f</a> <a id="1184" class="Symbol">:</a> <a id="1186" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="1188" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1164" class="Bound">l1</a> <a id="1191" class="Symbol">→</a> <a id="1193" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="1195" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1167" class="Bound">l2</a><a id="1197" class="Symbol">)</a>
+  <a id="1201" class="Keyword">where</a>
+
+  <a id="1210" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1210" class="Function">is-cofinal-prop-endomap-ℝ</a> <a id="1236" class="Symbol">:</a> <a id="1238" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1243" class="Symbol">(</a><a id="1244" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1249" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1164" class="Bound">l1</a> <a id="1252" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1254" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1167" class="Bound">l2</a><a id="1256" class="Symbol">)</a>
+  <a id="1260" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1210" class="Function">is-cofinal-prop-endomap-ℝ</a> <a id="1286" class="Symbol">=</a>
+    <a id="1292" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a> <a id="1299" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a> <a id="1301" class="Symbol">(λ</a> <a id="1304" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1304" class="Bound">q</a> <a id="1306" class="Symbol">→</a> <a id="1308" href="foundation.existential-quantification.html#4238" class="Function">∃</a> <a id="1310" class="Symbol">(</a><a id="1311" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="1313" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1164" class="Bound">l1</a><a id="1315" class="Symbol">)</a> <a id="1317" class="Symbol">(λ</a> <a id="1320" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1320" class="Bound">x</a> <a id="1322" class="Symbol">→</a> <a id="1324" href="real-numbers.inequality-real-numbers.html#2980" class="Function">leq-prop-ℝ</a> <a id="1335" class="Symbol">(</a><a id="1336" href="real-numbers.rational-real-numbers.html#2408" class="Function">real-ℚ</a> <a id="1343" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1304" class="Bound">q</a><a id="1344" class="Symbol">)</a> <a id="1346" class="Symbol">(</a><a id="1347" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1182" class="Bound">f</a> <a id="1349" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1320" class="Bound">x</a><a id="1350" class="Symbol">)))</a>
+
+  <a id="1357" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1357" class="Function">is-cofinal-endomap-ℝ</a> <a id="1378" class="Symbol">:</a> <a id="1380" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1383" class="Symbol">(</a><a id="1384" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1389" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1164" class="Bound">l1</a> <a id="1392" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1394" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1167" class="Bound">l2</a><a id="1396" class="Symbol">)</a>
+  <a id="1400" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1357" class="Function">is-cofinal-endomap-ℝ</a> <a id="1421" class="Symbol">=</a> <a id="1423" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1433" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1210" class="Function">is-cofinal-prop-endomap-ℝ</a>
+
+  <a id="1462" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1462" class="Function">is-coinitial-prop-endomap-ℝ</a> <a id="1490" class="Symbol">:</a> <a id="1492" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1497" class="Symbol">(</a><a id="1498" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1503" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1164" class="Bound">l1</a> <a id="1506" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1508" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1167" class="Bound">l2</a><a id="1510" class="Symbol">)</a>
+  <a id="1514" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1462" class="Function">is-coinitial-prop-endomap-ℝ</a> <a id="1542" class="Symbol">=</a>
+    <a id="1548" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a> <a id="1555" href="elementary-number-theory.rational-numbers.html#2472" class="Function">ℚ</a> <a id="1557" class="Symbol">(λ</a> <a id="1560" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1560" class="Bound">q</a> <a id="1562" class="Symbol">→</a> <a id="1564" href="foundation.existential-quantification.html#4238" class="Function">∃</a> <a id="1566" class="Symbol">(</a><a id="1567" href="real-numbers.dedekind-real-numbers.html#4029" class="Function">ℝ</a> <a id="1569" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1164" class="Bound">l1</a><a id="1571" class="Symbol">)</a> <a id="1573" class="Symbol">(λ</a> <a id="1576" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1576" class="Bound">x</a> <a id="1578" class="Symbol">→</a> <a id="1580" href="real-numbers.inequality-real-numbers.html#2980" class="Function">leq-prop-ℝ</a> <a id="1591" class="Symbol">(</a><a id="1592" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1182" class="Bound">f</a> <a id="1594" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1576" class="Bound">x</a><a id="1595" class="Symbol">)</a> <a id="1597" class="Symbol">(</a><a id="1598" href="real-numbers.rational-real-numbers.html#2408" class="Function">real-ℚ</a> <a id="1605" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1560" class="Bound">q</a><a id="1606" class="Symbol">)))</a>
+
+  <a id="1613" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1613" class="Function">is-coinitial-endomap-ℝ</a> <a id="1636" class="Symbol">:</a> <a id="1638" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1641" class="Symbol">(</a><a id="1642" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1647" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1164" class="Bound">l1</a> <a id="1650" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1652" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1167" class="Bound">l2</a><a id="1654" class="Symbol">)</a>
+  <a id="1658" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1613" class="Function">is-coinitial-endomap-ℝ</a> <a id="1681" class="Symbol">=</a> <a id="1683" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="1693" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1462" class="Function">is-coinitial-prop-endomap-ℝ</a>
+
+  <a id="1724" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1724" class="Function">is-cofinal-and-coinitial-prop-endomap-ℝ</a> <a id="1764" class="Symbol">:</a> <a id="1766" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1771" class="Symbol">(</a><a id="1772" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1777" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1164" class="Bound">l1</a> <a id="1780" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1782" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1167" class="Bound">l2</a><a id="1784" class="Symbol">)</a>
+  <a id="1788" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1724" class="Function">is-cofinal-and-coinitial-prop-endomap-ℝ</a> <a id="1828" class="Symbol">=</a>
+    <a id="1834" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1210" class="Function">is-cofinal-prop-endomap-ℝ</a> <a id="1860" href="foundation.conjunction.html#2432" class="Function Operator">∧</a> <a id="1862" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1462" class="Function">is-coinitial-prop-endomap-ℝ</a>
+
+  <a id="1893" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1893" class="Function">is-cofinal-and-coinitial-endomap-ℝ</a> <a id="1928" class="Symbol">:</a> <a id="1930" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1933" class="Symbol">(</a><a id="1934" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1939" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1164" class="Bound">l1</a> <a id="1942" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1944" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1167" class="Bound">l2</a><a id="1946" class="Symbol">)</a>
+  <a id="1950" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1893" class="Function">is-cofinal-and-coinitial-endomap-ℝ</a> <a id="1985" class="Symbol">=</a>
+    <a id="1991" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="2001" href="real-numbers.cofinal-and-coinitial-endomaps-real-numbers.html#1724" class="Function">is-cofinal-and-coinitial-prop-endomap-ℝ</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

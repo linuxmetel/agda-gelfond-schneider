@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基底の場合 $(\mathrm{II}&#x27;)^{\Delta}$ の補助</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="基底の場合-4-の補助">基底の場合 $(\mathrm{II}')^{\Delta}$ の補助</h1>
+<p><a href="GelfondSchneider.Gelfond.Approximate.Siegel.html"><code>Gelfond.Approximate.Siegel</code></a> の基底の場合（<a href="GelfondSchneider.Gelfond.Approximate.Siegel.html#approximately-vanishes-siegel-approximate"><code>approximately-vanishes-siegel-approximate</code></a>）で使う補題．</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>leq-one-denominator-auxiliary-coordinate-data</code></td>
+<td>$D_{t,h} = c_\beta^{\,t}(c_\alpha c_\gamma)^{Lh} \ge 1$（データ版）</td>
+</tr>
+<tr>
+<td><a href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#linear-combination-zero-ℂ"><code>linear-combination-zero-ℂ</code></a></td>
+<td>$\sum_l 0\cdot e_l = 0$（零ベクトルの値は $0$）</td>
+</tr>
+<tr>
+<td><a href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#leq-mul-magnitude-leq-one-ℕ"><code>leq-mul-magnitude-leq-one-ℕ</code></a></td>
+<td>$1 \le D \Rightarrow \lvert z\rvert \le D\lvert z\rvert$</td>
+</tr>
+</tbody>
+</table>
+<pre class="Agda"><a id="440" class="Keyword">module</a> <a id="447" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html" class="Module">GelfondSchneider.Gelfond.Approximate.Siegel.Base</a> <a id="496" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="552" class="Keyword">open</a> <a id="557" class="Keyword">import</a> <a id="564" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+<a id="591" class="Keyword">open</a> <a id="596" class="Keyword">import</a> <a id="603" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="629" class="Keyword">open</a> <a id="634" class="Keyword">import</a> <a id="641" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="688" class="Keyword">open</a> <a id="693" class="Keyword">import</a> <a id="700" href="foundation.transport-along-identifications.html" class="Module">foundation.transport-along-identifications</a>
+<a id="743" class="Keyword">open</a> <a id="748" class="Keyword">import</a> <a id="755" href="foundation.function-extensionality.html" class="Module">foundation.function-extensionality</a>
+
+<a id="791" class="Keyword">open</a> <a id="796" class="Keyword">import</a> <a id="803" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+<a id="844" class="Keyword">open</a> <a id="849" class="Keyword">import</a> <a id="856" href="elementary-number-theory.multiplication-natural-numbers.html" class="Module">elementary-number-theory.multiplication-natural-numbers</a>
+<a id="912" class="Keyword">open</a> <a id="917" class="Keyword">import</a> <a id="924" href="elementary-number-theory.exponentiation-natural-numbers.html" class="Module">elementary-number-theory.exponentiation-natural-numbers</a>
+<a id="980" class="Keyword">open</a> <a id="985" class="Keyword">import</a> <a id="992" href="elementary-number-theory.inequality-natural-numbers.html" class="Module">elementary-number-theory.inequality-natural-numbers</a>
+<a id="1044" class="Keyword">open</a> <a id="1049" class="Keyword">import</a> <a id="1056" href="elementary-number-theory.strict-inequality-natural-numbers.html" class="Module">elementary-number-theory.strict-inequality-natural-numbers</a>
+<a id="1115" class="Keyword">open</a> <a id="1120" class="Keyword">import</a> <a id="1127" href="elementary-number-theory.integers.html" class="Module">elementary-number-theory.integers</a>
+
+<a id="1162" class="Keyword">open</a> <a id="1167" class="Keyword">import</a> <a id="1174" href="commutative-algebra.commutative-rings.html" class="Module">commutative-algebra.commutative-rings</a>
+<a id="1212" class="Keyword">open</a> <a id="1217" class="Keyword">import</a> <a id="1224" href="commutative-algebra.sums-of-finite-sequences-of-elements-commutative-rings.html" class="Module">commutative-algebra.sums-of-finite-sequences-of-elements-commutative-rings</a>
+
+<a id="1300" class="Keyword">open</a> <a id="1305" class="Keyword">import</a> <a id="1312" href="real-numbers.dedekind-real-numbers.html" class="Module">real-numbers.dedekind-real-numbers</a>
+<a id="1347" class="Keyword">open</a> <a id="1352" class="Keyword">import</a> <a id="1359" href="real-numbers.rational-real-numbers.html" class="Module">real-numbers.rational-real-numbers</a>
+<a id="1394" class="Keyword">open</a> <a id="1399" class="Keyword">import</a> <a id="1406" href="real-numbers.inequality-real-numbers.html" class="Module">real-numbers.inequality-real-numbers</a>
+<a id="1443" class="Keyword">open</a> <a id="1448" class="Keyword">import</a> <a id="1455" href="real-numbers.multiplication-real-numbers.html" class="Module">real-numbers.multiplication-real-numbers</a>
+<a id="1496" class="Keyword">open</a> <a id="1501" class="Keyword">import</a> <a id="1508" href="real-numbers.nonnegative-real-numbers.html" class="Module">real-numbers.nonnegative-real-numbers</a>
+<a id="1546" class="Keyword">open</a> <a id="1551" class="Keyword">import</a> <a id="1558" href="real-numbers.multiplication-nonnegative-real-numbers.html" class="Module">real-numbers.multiplication-nonnegative-real-numbers</a>
+
+<a id="1612" class="Keyword">open</a> <a id="1617" class="Keyword">import</a> <a id="1624" href="complex-numbers.complex-numbers.html" class="Module">complex-numbers.complex-numbers</a>
+<a id="1656" class="Keyword">open</a> <a id="1661" class="Keyword">import</a> <a id="1668" href="complex-numbers.addition-complex-numbers.html" class="Module">complex-numbers.addition-complex-numbers</a>
+<a id="1709" class="Keyword">open</a> <a id="1714" class="Keyword">import</a> <a id="1721" href="complex-numbers.multiplication-complex-numbers.html" class="Module">complex-numbers.multiplication-complex-numbers</a>
+<a id="1768" class="Keyword">open</a> <a id="1773" class="Keyword">import</a> <a id="1780" href="complex-numbers.magnitude-complex-numbers.html" class="Module">complex-numbers.magnitude-complex-numbers</a>
+
+<a id="1823" class="Keyword">open</a> <a id="1828" class="Keyword">import</a> <a id="1835" href="univalent-combinatorics.standard-finite-types.html" class="Module">univalent-combinatorics.standard-finite-types</a>
+
+<a id="1882" class="Keyword">open</a> <a id="1887" class="Keyword">import</a> <a id="1894" href="GelfondSchneider.Analysis.Exponential.Definitions.html" class="Module">GelfondSchneider.Analysis.Exponential.Definitions</a> <a id="1944" class="Keyword">using</a> <a id="1950" class="Symbol">(</a><a id="1951" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a><a id="1970" class="Symbol">)</a>
+<a id="1972" class="Keyword">open</a> <a id="1977" class="Keyword">import</a> <a id="1984" href="GelfondSchneider.Gelfond.Definitions.html" class="Module">GelfondSchneider.Gelfond.Definitions</a>
+<a id="2021" class="Keyword">open</a> <a id="2026" class="Keyword">import</a> <a id="2033" href="GelfondSchneider.Gelfond.Approximate.Definitions.html" class="Module">GelfondSchneider.Gelfond.Approximate.Definitions</a>
+<a id="2082" class="Keyword">open</a> <a id="2087" class="Keyword">import</a> <a id="2094" href="GelfondSchneider.Gelfond.CoordinateArithmetic.html" class="Module">GelfondSchneider.Gelfond.CoordinateArithmetic</a>
+  <a id="2142" class="Keyword">using</a> <a id="2148" class="Symbol">(</a><a id="2149" href="GelfondSchneider.Gelfond.CoordinateArithmetic.html#4111" class="Function">eq-zero-commutative-ring-ℂ₀</a> <a id="2177" class="Symbol">;</a> <a id="2179" href="GelfondSchneider.Gelfond.CoordinateArithmetic.html#5175" class="Function">zero-complex-ℤ</a><a id="2193" class="Symbol">)</a>
+<a id="2195" class="Keyword">open</a> <a id="2200" class="Keyword">import</a> <a id="2207" href="GelfondSchneider.Gelfond.Parameters.Inequalities.html" class="Module">GelfondSchneider.Gelfond.Parameters.Inequalities</a>
+  <a id="2258" class="Keyword">using</a> <a id="2264" class="Symbol">(</a><a id="2265" href="GelfondSchneider.Gelfond.Parameters.Inequalities.html#2834" class="Function">leq-one-exp-ℕ</a><a id="2278" class="Symbol">)</a>
+<a id="2280" class="Keyword">open</a> <a id="2285" class="Keyword">import</a> <a id="2292" href="GelfondSchneider.Gelfond.Extrapolation.Arithmetic.html" class="Module">GelfondSchneider.Gelfond.Extrapolation.Arithmetic</a>
+  <a id="2344" class="Keyword">using</a> <a id="2350" class="Symbol">(</a><a id="2351" href="GelfondSchneider.Gelfond.Extrapolation.Arithmetic.html#4848" class="Function">eq-mul-real-ℕ</a> <a id="2365" class="Symbol">;</a> <a id="2367" href="GelfondSchneider.Gelfond.Extrapolation.Arithmetic.html#7520" class="Function">magnitude-mul-complex-ℕ</a><a id="2390" class="Symbol">)</a>
+</pre>
+
+
+</details>
+
+<h2 id="分母は-9-以上">分母は $1$ 以上</h2>
+<p>段階 A の <code>leq-one-denominator-auxiliary</code>（<a href="GelfondSchneider.Gelfond.Siegel.html"><code>Gelfond/Siegel</code></a>）のデータ版．</p>
+<pre class="Agda"><a id="2496" class="Keyword">module</a> <a id="2503" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2503" class="Module">_</a>
+  <a id="2507" class="Symbol">(</a><a id="2508" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2508" class="Bound">𝒟</a> <a id="2510" class="Symbol">:</a> <a id="2512" href="GelfondSchneider.Gelfond.Approximate.Definitions.html#3417" class="Record">coordinate-data</a> <a id="2528" class="Number">3</a><a id="2529" class="Symbol">)</a>
+  <a id="2533" class="Keyword">where</a>
+
+  <a id="2542" class="Keyword">abstract</a>
+    <a id="2555" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2555" class="Function">leq-one-denominator-auxiliary-coordinate-data</a> <a id="2601" class="Symbol">:</a>
+      <a id="2609" class="Symbol">(</a><a id="2610" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2610" class="Bound">L</a> <a id="2612" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2612" class="Bound">t</a> <a id="2614" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2614" class="Bound">h</a> <a id="2616" class="Symbol">:</a> <a id="2618" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="2619" class="Symbol">)</a> <a id="2621" class="Symbol">→</a> <a id="2623" class="Number">1</a> <a id="2625" href="elementary-number-theory.inequality-natural-numbers.html#1466" class="Function Operator">≤-ℕ</a> <a id="2629" href="GelfondSchneider.Gelfond.Approximate.Definitions.html#8342" class="Function">denominator-auxiliary-coordinate-data</a> <a id="2667" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2508" class="Bound">𝒟</a> <a id="2669" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2610" class="Bound">L</a> <a id="2671" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2612" class="Bound">t</a> <a id="2673" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2614" class="Bound">h</a>
+    <a id="2679" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2555" class="Function">leq-one-denominator-auxiliary-coordinate-data</a> <a id="2725" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2725" class="Bound">L</a> <a id="2727" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2727" class="Bound">t</a> <a id="2729" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2729" class="Bound">h</a> <a id="2731" class="Symbol">=</a>
+      <a id="2739" href="elementary-number-theory.inequality-natural-numbers.html#10973" class="Function">preserves-leq-mul-ℕ</a> <a id="2759" class="Number">1</a> <a id="2761" class="Symbol">(</a><a id="2762" href="elementary-number-theory.exponentiation-natural-numbers.html#1017" class="Function">exp-ℕ</a> <a id="2768" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3154" class="Function">cβ</a> <a id="2771" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2727" class="Bound">t</a><a id="2772" class="Symbol">)</a> <a id="2774" class="Number">1</a> <a id="2776" class="Symbol">(</a><a id="2777" href="elementary-number-theory.exponentiation-natural-numbers.html#1017" class="Function">exp-ℕ</a> <a id="2783" class="Symbol">(</a><a id="2784" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3151" class="Function">cα</a> <a id="2787" href="elementary-number-theory.multiplication-natural-numbers.html#1383" class="Primitive Operator">*ℕ</a> <a id="2790" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3157" class="Function">cγ</a><a id="2792" class="Symbol">)</a> <a id="2794" class="Symbol">(</a><a id="2795" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2725" class="Bound">L</a> <a id="2797" href="elementary-number-theory.multiplication-natural-numbers.html#1383" class="Primitive Operator">*ℕ</a> <a id="2800" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2729" class="Bound">h</a><a id="2801" class="Symbol">))</a>
+        <a id="2812" class="Symbol">(</a> <a id="2814" href="GelfondSchneider.Gelfond.Parameters.Inequalities.html#2834" class="Function">leq-one-exp-ℕ</a> <a id="2828" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3154" class="Function">cβ</a> <a id="2831" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2727" class="Bound">t</a>
+          <a id="2843" class="Symbol">(</a> <a id="2845" href="GelfondSchneider.Gelfond.Approximate.Definitions.html#3771" class="Field">is-positive-denominator-coordinate-data</a> <a id="2885" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2508" class="Bound">𝒟</a> <a id="2887" href="GelfondSchneider.Gelfond.Definitions.html#10348" class="Function">index-β-Fin-3</a><a id="2900" class="Symbol">))</a>
+        <a id="2911" class="Symbol">(</a> <a id="2913" href="GelfondSchneider.Gelfond.Parameters.Inequalities.html#2834" class="Function">leq-one-exp-ℕ</a> <a id="2927" class="Symbol">(</a><a id="2928" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3151" class="Function">cα</a> <a id="2931" href="elementary-number-theory.multiplication-natural-numbers.html#1383" class="Primitive Operator">*ℕ</a> <a id="2934" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3157" class="Function">cγ</a><a id="2936" class="Symbol">)</a> <a id="2938" class="Symbol">(</a><a id="2939" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2725" class="Bound">L</a> <a id="2941" href="elementary-number-theory.multiplication-natural-numbers.html#1383" class="Primitive Operator">*ℕ</a> <a id="2944" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2729" class="Bound">h</a><a id="2945" class="Symbol">)</a>
+          <a id="2957" class="Symbol">(</a> <a id="2959" href="elementary-number-theory.inequality-natural-numbers.html#10973" class="Function">preserves-leq-mul-ℕ</a> <a id="2979" class="Number">1</a> <a id="2981" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3151" class="Function">cα</a> <a id="2984" class="Number">1</a> <a id="2986" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3157" class="Function">cγ</a>
+            <a id="3001" class="Symbol">(</a> <a id="3003" href="GelfondSchneider.Gelfond.Approximate.Definitions.html#3771" class="Field">is-positive-denominator-coordinate-data</a> <a id="3043" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2508" class="Bound">𝒟</a> <a id="3045" href="GelfondSchneider.Gelfond.Definitions.html#10288" class="Function">index-α-Fin-3</a><a id="3058" class="Symbol">)</a>
+            <a id="3072" class="Symbol">(</a> <a id="3074" href="GelfondSchneider.Gelfond.Approximate.Definitions.html#3771" class="Field">is-positive-denominator-coordinate-data</a> <a id="3114" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2508" class="Bound">𝒟</a> <a id="3116" href="GelfondSchneider.Gelfond.Definitions.html#10402" class="Function">index-γ-Fin-3</a><a id="3129" class="Symbol">)))</a>
+      <a id="3139" class="Keyword">where</a>
+      <a id="3151" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3151" class="Function">cα</a> <a id="3154" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3154" class="Function">cβ</a> <a id="3157" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3157" class="Function">cγ</a> <a id="3160" class="Symbol">:</a> <a id="3162" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a>
+      <a id="3170" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3151" class="Function">cα</a> <a id="3173" class="Symbol">=</a> <a id="3175" href="GelfondSchneider.Gelfond.Approximate.Definitions.html#7997" class="Function">denominator-α-coordinate-data</a> <a id="3205" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2508" class="Bound">𝒟</a>
+      <a id="3213" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3154" class="Function">cβ</a> <a id="3216" class="Symbol">=</a> <a id="3218" href="GelfondSchneider.Gelfond.Approximate.Definitions.html#8112" class="Function">denominator-β-coordinate-data</a> <a id="3248" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2508" class="Bound">𝒟</a>
+      <a id="3256" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3157" class="Function">cγ</a> <a id="3259" class="Symbol">=</a> <a id="3261" href="GelfondSchneider.Gelfond.Approximate.Definitions.html#8227" class="Function">denominator-γ-coordinate-data</a> <a id="3291" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#2508" class="Bound">𝒟</a>
+</pre>
+<h2 id="零ベクトルの値と実数の小さな補題">零ベクトルの値と，実数の小さな補題</h2>
+<pre class="Agda"><a id="3328" class="Keyword">abstract</a>
+  <a id="linear-combination-zero-ℂ"></a><a id="3339" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3339" class="Function">linear-combination-zero-ℂ</a> <a id="3365" class="Symbol">:</a>
+    <a id="3371" class="Symbol">(</a><a id="3372" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3372" class="Bound">d</a> <a id="3374" class="Symbol">:</a> <a id="3376" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="3377" class="Symbol">)</a> <a id="3379" class="Symbol">(</a><a id="3380" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3380" class="Bound">e</a> <a id="3382" class="Symbol">:</a> <a id="3384" href="univalent-combinatorics.standard-finite-types.html#2581" class="Function">Fin</a> <a id="3388" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3372" class="Bound">d</a> <a id="3390" class="Symbol">→</a> <a id="3392" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="3394" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="3399" class="Symbol">)</a> <a id="3401" class="Symbol">→</a>
+    <a id="3407" href="GelfondSchneider.Gelfond.Definitions.html#4731" class="Function">linear-combination-ℂ</a> <a id="3428" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3372" class="Bound">d</a> <a id="3430" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3380" class="Bound">e</a> <a id="3432" class="Symbol">(λ</a> <a id="3435" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3435" class="Bound">_</a> <a id="3437" class="Symbol">→</a> <a id="3439" href="elementary-number-theory.integers.html#1496" class="Function">zero-ℤ</a><a id="3445" class="Symbol">)</a> <a id="3447" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="3449" href="complex-numbers.complex-numbers.html#2234" class="Function">zero-ℂ</a>
+  <a id="3458" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3339" class="Function">linear-combination-zero-ℂ</a> <a id="3484" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3484" class="Bound">d</a> <a id="3486" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3486" class="Bound">e</a> <a id="3488" class="Symbol">=</a>
+    <a id="3494" class="Symbol">(</a> <a id="3496" href="commutative-algebra.sums-of-finite-sequences-of-elements-commutative-rings.html#2466" class="Function">htpy-sum-fin-sequence-type-Commutative-Ring</a> <a id="3540" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a> <a id="3560" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3484" class="Bound">d</a>
+      <a id="3568" class="Symbol">(</a> <a id="3570" class="Symbol">λ</a> <a id="3572" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3572" class="Bound">l</a> <a id="3574" class="Symbol">→</a>
+        <a id="3584" class="Symbol">(</a> <a id="3586" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="3589" class="Symbol">(λ</a> <a id="3592" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3592" class="Bound">z</a> <a id="3594" class="Symbol">→</a> <a id="3596" href="complex-numbers.multiplication-complex-numbers.html#1390" class="Function">mul-ℂ</a> <a id="3602" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3592" class="Bound">z</a> <a id="3604" class="Symbol">(</a><a id="3605" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3486" class="Bound">e</a> <a id="3607" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3572" class="Bound">l</a><a id="3608" class="Symbol">))</a> <a id="3611" href="GelfondSchneider.Gelfond.CoordinateArithmetic.html#5175" class="Function">zero-complex-ℤ</a><a id="3625" class="Symbol">)</a> <a id="3627" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+        <a id="3637" class="Symbol">(</a> <a id="3639" href="commutative-algebra.commutative-rings.html#16369" class="Function">left-zero-law-mul-Commutative-Ring</a> <a id="3674" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a> <a id="3694" class="Symbol">(</a><a id="3695" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3486" class="Bound">e</a> <a id="3697" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3572" class="Bound">l</a><a id="3698" class="Symbol">))))</a> <a id="3703" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+    <a id="3709" class="Symbol">(</a> <a id="3711" href="commutative-algebra.sums-of-finite-sequences-of-elements-commutative-rings.html#7324" class="Function">sum-zero-fin-sequence-type-Commutative-Ring</a> <a id="3755" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a> <a id="3775" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3484" class="Bound">d</a><a id="3776" class="Symbol">)</a> <a id="3778" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+    <a id="3784" class="Symbol">(</a> <a id="3786" href="GelfondSchneider.Gelfond.CoordinateArithmetic.html#4111" class="Function">eq-zero-commutative-ring-ℂ₀</a><a id="3813" class="Symbol">)</a>
+
+  <a id="leq-mul-magnitude-leq-one-ℕ"></a><a id="3818" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3818" class="Function">leq-mul-magnitude-leq-one-ℕ</a> <a id="3846" class="Symbol">:</a>
+    <a id="3852" class="Symbol">(</a><a id="3853" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3853" class="Bound">D</a> <a id="3855" class="Symbol">:</a> <a id="3857" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="3858" class="Symbol">)</a> <a id="3860" class="Symbol">→</a> <a id="3862" class="Number">1</a> <a id="3864" href="elementary-number-theory.inequality-natural-numbers.html#1466" class="Function Operator">≤-ℕ</a> <a id="3868" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3853" class="Bound">D</a> <a id="3870" class="Symbol">→</a> <a id="3872" class="Symbol">(</a><a id="3873" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3873" class="Bound">z</a> <a id="3875" class="Symbol">:</a> <a id="3877" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="3879" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="3884" class="Symbol">)</a> <a id="3886" class="Symbol">→</a>
+    <a id="3892" href="real-numbers.inequality-real-numbers.html#2789" class="Function">leq-ℝ</a> <a id="3898" class="Symbol">(</a><a id="3899" href="complex-numbers.magnitude-complex-numbers.html#2077" class="Function">magnitude-ℂ</a> <a id="3911" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3873" class="Bound">z</a><a id="3912" class="Symbol">)</a> <a id="3914" class="Symbol">(</a><a id="3915" href="real-numbers.rational-real-numbers.html#2807" class="Function">real-ℕ</a> <a id="3922" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3853" class="Bound">D</a> <a id="3924" href="real-numbers.multiplication-real-numbers.html#23799" class="Function Operator">*ℝ</a> <a id="3927" href="complex-numbers.magnitude-complex-numbers.html#2077" class="Function">magnitude-ℂ</a> <a id="3939" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3873" class="Bound">z</a><a id="3940" class="Symbol">)</a>
+  <a id="3944" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3818" class="Function">leq-mul-magnitude-leq-one-ℕ</a> <a id="3972" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3972" class="Bound">D</a> <a id="3974" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3974" class="Bound">H</a> <a id="3976" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3976" class="Bound">z</a> <a id="3978" class="Symbol">=</a>
+    <a id="3984" href="foundation-core.transport-along-identifications.html#908" class="Function">tr</a>
+      <a id="3993" class="Symbol">(</a> <a id="3995" class="Symbol">λ</a> <a id="3997" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3997" class="Bound">y</a> <a id="3999" class="Symbol">→</a> <a id="4001" href="real-numbers.inequality-real-numbers.html#2789" class="Function">leq-ℝ</a> <a id="4007" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3997" class="Bound">y</a> <a id="4009" class="Symbol">(</a><a id="4010" href="real-numbers.rational-real-numbers.html#2807" class="Function">real-ℕ</a> <a id="4017" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3972" class="Bound">D</a> <a id="4019" href="real-numbers.multiplication-real-numbers.html#23799" class="Function Operator">*ℝ</a> <a id="4022" href="complex-numbers.magnitude-complex-numbers.html#2077" class="Function">magnitude-ℂ</a> <a id="4034" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3976" class="Bound">z</a><a id="4035" class="Symbol">))</a>
+      <a id="4044" class="Symbol">(</a> <a id="4046" href="real-numbers.multiplication-real-numbers.html#33258" class="Function">left-unit-law-mul-ℝ</a> <a id="4066" class="Symbol">(</a><a id="4067" href="complex-numbers.magnitude-complex-numbers.html#2077" class="Function">magnitude-ℂ</a> <a id="4079" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3976" class="Bound">z</a><a id="4080" class="Symbol">))</a>
+      <a id="4089" class="Symbol">(</a> <a id="4091" href="real-numbers.multiplication-nonnegative-real-numbers.html#3588" class="Function">preserves-leq-right-mul-ℝ⁰⁺</a>
+        <a id="4127" class="Symbol">(</a> <a id="4129" href="complex-numbers.magnitude-complex-numbers.html#1951" class="Function">nonnegative-magnitude-ℂ</a> <a id="4153" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3976" class="Bound">z</a><a id="4154" class="Symbol">)</a>
+        <a id="4164" class="Symbol">(</a> <a id="4166" href="real-numbers.inequality-real-numbers.html#9027" class="Function">preserves-leq-real-ℕ</a> <a id="4187" class="Symbol">{</a><a id="4188" class="Argument">x</a> <a id="4190" class="Symbol">=</a> <a id="4192" class="Number">1</a><a id="4193" class="Symbol">}</a> <a id="4195" class="Symbol">{</a><a id="4196" class="Argument">y</a> <a id="4198" class="Symbol">=</a> <a id="4200" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3972" class="Bound">D</a><a id="4201" class="Symbol">}</a> <a id="4203" href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html#3974" class="Bound">H</a><a id="4204" class="Symbol">))</a>
+</pre>
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>自前の構成で，特定の文献には依っていない．</li>
+<li>
+<p>段階 A の <a href="GelfondSchneider.Gelfond.Siegel.html"><code>Gelfond/Siegel</code></a> の <code>leq-one-denominator-auxiliary</code> と，<a href="GelfondSchneider.Gelfond.Liouville.html"><code>Gelfond/Liouville</code></a> の
+  <code>ev-zero-vector-coordinate-system-ℂ</code> — データ版・近似座標系版に移した元．</p>
+</li>
+<li>
+<p>agda-unimath のソース（使った版は HTML 版のドキュメントに含まれている）：
+  <a href="real-numbers.multiplication-nonnegative-real-numbers.html"><code>real-numbers/multiplication-nonnegative-real-numbers</code></a>（<a href="real-numbers.multiplication-nonnegative-real-numbers.html#preserves-leq-left-mul-ℝ⁰⁺"><code>preserves-leq-left-mul-ℝ⁰⁺</code></a>，<a href="real-numbers.multiplication-nonnegative-real-numbers.html#preserves-leq-right-mul-ℝ⁰⁺"><code>preserves-leq-right-mul-ℝ⁰⁺</code></a>），
+  <a href="real-numbers.inequality-real-numbers.html"><code>real-numbers/inequality-real-numbers</code></a>（<code>transitive-leq-ℝ</code>，<code>preserves-leq-real-ℕ</code>），
+  <a href="complex-numbers.magnitude-complex-numbers.html"><code>complex-numbers/magnitude-complex-numbers</code></a>（<a href="complex-numbers.magnitude-complex-numbers.html#magnitude-neg-ℂ"><code>magnitude-neg-ℂ</code></a>，<a href="complex-numbers.magnitude-complex-numbers.html#nonnegative-magnitude-ℂ"><code>nonnegative-magnitude-ℂ</code></a>），
+  <a href="complex-numbers.addition-complex-numbers.html"><code>complex-numbers/addition-complex-numbers</code></a>（<a href="complex-numbers.addition-complex-numbers.html#left-unit-law-add-ℂ"><code>left-unit-law-add-ℂ</code></a>），
+  <a href="commutative-algebra.sums-of-finite-sequences-of-elements-commutative-rings.html"><code>commutative-algebra/sums-of-finite-sequences-of-elements-commutative-rings</code></a>（<code>sum-zero-fin-sequence-type-Commutative-Ring</code>）．</p>
+</li>
+</ul>
+<footer>Gelfond–Schneider の定理の構成的形式化．<a href="licenses.html#license-this-project">MIT License</a>．第三者の成果物については <a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

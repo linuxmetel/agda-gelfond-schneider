@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negative closed intervals in the rational numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="negative-closed-intervals-in-the-rational-numbers">Negative closed intervals in the rational numbers</h1>
+<pre class="Agda"><a id="62" class="Keyword">module</a> <a id="69" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html" class="Module">elementary-number-theory.negative-closed-intervals-rational-numbers</a> <a id="137" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="193" class="Keyword">open</a> <a id="198" class="Keyword">import</a> <a id="205" href="elementary-number-theory.closed-intervals-rational-numbers.html" class="Module">elementary-number-theory.closed-intervals-rational-numbers</a>
+<a id="264" class="Keyword">open</a> <a id="269" class="Keyword">import</a> <a id="276" href="elementary-number-theory.negative-rational-numbers.html" class="Module">elementary-number-theory.negative-rational-numbers</a>
+
+<a id="328" class="Keyword">open</a> <a id="333" class="Keyword">import</a> <a id="340" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="372" class="Keyword">open</a> <a id="377" class="Keyword">import</a> <a id="384" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="408" class="Keyword">open</a> <a id="413" class="Keyword">import</a> <a id="420" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A
+<a href="elementary-number-theory.closed-intervals-rational-numbers.html">closed interval</a>
+of <a href="elementary-number-theory.rational-numbers.html">rational numbers</a> is
+<strong>negative</strong>
+if every element in it is
+<a href="elementary-number-theory.negative-rational-numbers.html">negative</a>, or
+equivalently, its upper bound is negative.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="is-negative-prop-closed-interval-ℚ"></a><a id="888" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#888" class="Function">is-negative-prop-closed-interval-ℚ</a> <a id="923" class="Symbol">:</a> <a id="925" href="elementary-number-theory.closed-intervals-rational-numbers.html#1930" class="Function">closed-interval-ℚ</a> <a id="943" class="Symbol">→</a> <a id="945" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="950" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="956" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#888" class="Function">is-negative-prop-closed-interval-ℚ</a> <a id="991" class="Symbol">((</a><a id="993" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#993" class="Bound">a</a> <a id="995" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="997" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#997" class="Bound">b</a><a id="998" class="Symbol">)</a> <a id="1000" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1002" class="Symbol">_)</a> <a id="1005" class="Symbol">=</a> <a id="1007" href="elementary-number-theory.negative-rational-numbers.html#2017" class="Function">is-negative-prop-ℚ</a> <a id="1026" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#997" class="Bound">b</a>
+
+<a id="is-negative-closed-interval-ℚ"></a><a id="1029" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1029" class="Function">is-negative-closed-interval-ℚ</a> <a id="1059" class="Symbol">:</a> <a id="1061" href="elementary-number-theory.closed-intervals-rational-numbers.html#1930" class="Function">closed-interval-ℚ</a> <a id="1079" class="Symbol">→</a> <a id="1081" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1084" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="1090" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1029" class="Function">is-negative-closed-interval-ℚ</a> <a id="1120" class="Symbol">((</a><a id="1122" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1122" class="Bound">a</a> <a id="1124" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1126" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1126" class="Bound">b</a><a id="1127" class="Symbol">)</a> <a id="1129" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1131" class="Symbol">_)</a> <a id="1134" class="Symbol">=</a> <a id="1136" href="elementary-number-theory.negative-rational-numbers.html#1834" class="Function">is-negative-ℚ</a> <a id="1150" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1126" class="Bound">b</a>
+
+<a id="1153" class="Keyword">abstract</a>
+  <a id="is-negative-lower-bound-is-negative-closed-interval-ℚ"></a><a id="1164" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1164" class="Function">is-negative-lower-bound-is-negative-closed-interval-ℚ</a> <a id="1218" class="Symbol">:</a>
+    <a id="1224" class="Symbol">(</a><a id="1225" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1225" class="Bound">[a,b]</a> <a id="1231" class="Symbol">:</a> <a id="1233" href="elementary-number-theory.closed-intervals-rational-numbers.html#1930" class="Function">closed-interval-ℚ</a><a id="1250" class="Symbol">)</a> <a id="1252" class="Symbol">→</a> <a id="1254" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1029" class="Function">is-negative-closed-interval-ℚ</a> <a id="1284" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1225" class="Bound">[a,b]</a> <a id="1290" class="Symbol">→</a>
+    <a id="1296" href="elementary-number-theory.negative-rational-numbers.html#1834" class="Function">is-negative-ℚ</a> <a id="1310" class="Symbol">(</a><a id="1311" href="elementary-number-theory.closed-intervals-rational-numbers.html#2010" class="Function">lower-bound-closed-interval-ℚ</a> <a id="1341" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1225" class="Bound">[a,b]</a><a id="1346" class="Symbol">)</a>
+  <a id="1350" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1164" class="Function">is-negative-lower-bound-is-negative-closed-interval-ℚ</a> <a id="1404" class="Symbol">((</a><a id="1406" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1406" class="Bound">a</a> <a id="1408" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1410" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1410" class="Bound">b</a><a id="1411" class="Symbol">)</a> <a id="1413" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1415" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1415" class="Bound">a≤b</a><a id="1418" class="Symbol">)</a> <a id="1420" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1420" class="Bound">neg-b</a> <a id="1426" class="Symbol">=</a>
+    <a id="1432" href="elementary-number-theory.negative-rational-numbers.html#6397" class="Function">is-negative-leq-ℚ⁻</a> <a id="1451" class="Symbol">(</a><a id="1452" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1410" class="Bound">b</a> <a id="1454" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="1456" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1420" class="Bound">neg-b</a><a id="1461" class="Symbol">)</a> <a id="1463" href="elementary-number-theory.negative-closed-intervals-rational-numbers.html#1415" class="Bound">a≤b</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

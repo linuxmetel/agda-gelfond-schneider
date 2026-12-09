@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The large locale of propositions</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-large-locale-of-propositions">The large locale of propositions</h1>
+<pre class="Agda"><a id="45" class="Keyword">module</a> <a id="52" href="foundation.large-locale-of-propositions.html" class="Module">foundation.large-locale-of-propositions</a> <a id="92" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="148" class="Keyword">open</a> <a id="153" class="Keyword">import</a> <a id="160" href="foundation.conjunction.html" class="Module">foundation.conjunction</a>
+<a id="183" class="Keyword">open</a> <a id="188" class="Keyword">import</a> <a id="195" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="238" class="Keyword">open</a> <a id="243" class="Keyword">import</a> <a id="250" href="foundation.empty-types.html" class="Module">foundation.empty-types</a>
+<a id="273" class="Keyword">open</a> <a id="278" class="Keyword">import</a> <a id="285" href="foundation.existential-quantification.html" class="Module">foundation.existential-quantification</a>
+<a id="323" class="Keyword">open</a> <a id="328" class="Keyword">import</a> <a id="335" href="foundation.large-similarity-relations.html" class="Module">foundation.large-similarity-relations</a>
+<a id="373" class="Keyword">open</a> <a id="378" class="Keyword">import</a> <a id="385" href="foundation.logical-equivalences.html" class="Module">foundation.logical-equivalences</a>
+<a id="417" class="Keyword">open</a> <a id="422" class="Keyword">import</a> <a id="429" href="foundation.propositional-extensionality.html" class="Module">foundation.propositional-extensionality</a>
+<a id="469" class="Keyword">open</a> <a id="474" class="Keyword">import</a> <a id="481" href="foundation.raising-universe-levels.html" class="Module">foundation.raising-universe-levels</a>
+<a id="516" class="Keyword">open</a> <a id="521" class="Keyword">import</a> <a id="528" href="foundation.unit-type.html" class="Module">foundation.unit-type</a>
+<a id="549" class="Keyword">open</a> <a id="554" class="Keyword">import</a> <a id="561" href="foundation.universal-property-cartesian-product-types.html" class="Module">foundation.universal-property-cartesian-product-types</a>
+<a id="615" class="Keyword">open</a> <a id="620" class="Keyword">import</a> <a id="627" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="655" class="Keyword">open</a> <a id="660" class="Keyword">import</a> <a id="667" href="foundation-core.function-types.html" class="Module">foundation-core.function-types</a>
+<a id="698" class="Keyword">open</a> <a id="703" class="Keyword">import</a> <a id="710" href="foundation-core.propositions.html" class="Module">foundation-core.propositions</a>
+
+<a id="740" class="Keyword">open</a> <a id="745" class="Keyword">import</a> <a id="752" href="order-theory.bottom-elements-large-posets.html" class="Module">order-theory.bottom-elements-large-posets</a>
+<a id="794" class="Keyword">open</a> <a id="799" class="Keyword">import</a> <a id="806" href="order-theory.large-frames.html" class="Module">order-theory.large-frames</a>
+<a id="832" class="Keyword">open</a> <a id="837" class="Keyword">import</a> <a id="844" href="order-theory.large-locales.html" class="Module">order-theory.large-locales</a>
+<a id="871" class="Keyword">open</a> <a id="876" class="Keyword">import</a> <a id="883" href="order-theory.large-meet-semilattices.html" class="Module">order-theory.large-meet-semilattices</a>
+<a id="920" class="Keyword">open</a> <a id="925" class="Keyword">import</a> <a id="932" href="order-theory.large-posets.html" class="Module">order-theory.large-posets</a>
+<a id="958" class="Keyword">open</a> <a id="963" class="Keyword">import</a> <a id="970" href="order-theory.large-preorders.html" class="Module">order-theory.large-preorders</a>
+<a id="999" class="Keyword">open</a> <a id="1004" class="Keyword">import</a> <a id="1011" href="order-theory.large-suplattices.html" class="Module">order-theory.large-suplattices</a>
+<a id="1042" class="Keyword">open</a> <a id="1047" class="Keyword">import</a> <a id="1054" href="order-theory.least-upper-bounds-large-posets.html" class="Module">order-theory.least-upper-bounds-large-posets</a>
+<a id="1099" class="Keyword">open</a> <a id="1104" class="Keyword">import</a> <a id="1111" href="order-theory.similarity-of-elements-large-posets.html" class="Module">order-theory.similarity-of-elements-large-posets</a>
+<a id="1160" class="Keyword">open</a> <a id="1165" class="Keyword">import</a> <a id="1172" href="order-theory.top-elements-large-posets.html" class="Module">order-theory.top-elements-large-posets</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The <a href="order-theory.large-locales.html">large locale</a> of
+<a href="foundation-core.propositions.html">propositions</a> consists of all the propositions
+of any <a href="foundation.universe-levels.html">universe level</a> and is ordered by the
+implications between them. <a href="foundation.conjunction.html">Conjunction</a> gives this
+<a href="order-theory.large-posets.html">large poset</a> the structure of a
+<a href="order-theory.large-meet-semilattices.html">large meet-semilattice</a>, and
+<a href="foundation.existential-quantification.html">existential quantification</a> gives it
+the structure of a <a href="order-theory.large-suplattices.html">large suplattice</a>.</p>
+<p><strong>Note.</strong> The collection of all propositions is large because we do not assume
+<a href="https://unimath.github.io/agda-unimath/foundation.propositional-resizing.html">propositional resizing</a>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-large-preorder-of-propositions">The large preorder of propositions</h3>
+<pre class="Agda"><a id="Prop-Large-Preorder"></a><a id="2024" href="foundation.large-locale-of-propositions.html#2024" class="Function">Prop-Large-Preorder</a> <a id="2044" class="Symbol">:</a> <a id="2046" href="order-theory.large-preorders.html#981" class="Record">Large-Preorder</a> <a id="2061" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="2066" class="Symbol">(</a><a id="2067" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="2070" class="Symbol">)</a>
+<a id="2072" href="order-theory.large-preorders.html#1106" class="Field">type-Large-Preorder</a> <a id="2092" href="foundation.large-locale-of-propositions.html#2024" class="Function">Prop-Large-Preorder</a> <a id="2112" class="Symbol">=</a> <a id="2114" href="foundation-core.propositions.html#1175" class="Function">Prop</a>
+<a id="2119" href="order-theory.large-preorders.html#1155" class="Field">leq-prop-Large-Preorder</a> <a id="2143" href="foundation.large-locale-of-propositions.html#2024" class="Function">Prop-Large-Preorder</a> <a id="2163" class="Symbol">=</a> <a id="2165" href="foundation.dependent-products-propositions.html#3090" class="Function">hom-Prop</a>
+<a id="2174" href="order-theory.large-preorders.html#1227" class="Field">refl-leq-Large-Preorder</a> <a id="2198" href="foundation.large-locale-of-propositions.html#2024" class="Function">Prop-Large-Preorder</a> <a id="2218" href="foundation.large-locale-of-propositions.html#2218" class="Bound">P</a> <a id="2220" class="Symbol">=</a> <a id="2222" href="foundation-core.function-types.html#307" class="Function">id</a>
+<a id="2225" href="order-theory.large-preorders.html#1362" class="Field">transitive-leq-Large-Preorder</a> <a id="2255" href="foundation.large-locale-of-propositions.html#2024" class="Function">Prop-Large-Preorder</a> <a id="2275" href="foundation.large-locale-of-propositions.html#2275" class="Bound">P</a> <a id="2277" href="foundation.large-locale-of-propositions.html#2277" class="Bound">Q</a> <a id="2279" href="foundation.large-locale-of-propositions.html#2279" class="Bound">R</a> <a id="2281" href="foundation.large-locale-of-propositions.html#2281" class="Bound">g</a> <a id="2283" href="foundation.large-locale-of-propositions.html#2283" class="Bound">f</a> <a id="2285" class="Symbol">=</a> <a id="2287" href="foundation.large-locale-of-propositions.html#2281" class="Bound">g</a> <a id="2289" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="2291" href="foundation.large-locale-of-propositions.html#2283" class="Bound">f</a>
+</pre>
+<h3 id="the-large-poset-of-propositions">The large poset of propositions</h3>
+<pre class="Agda"><a id="Prop-Large-Poset"></a><a id="2343" href="foundation.large-locale-of-propositions.html#2343" class="Function">Prop-Large-Poset</a> <a id="2360" class="Symbol">:</a> <a id="2362" href="order-theory.large-posets.html#1115" class="Record">Large-Poset</a> <a id="2374" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="2379" class="Symbol">(</a><a id="2380" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="2383" class="Symbol">)</a>
+<a id="2385" href="order-theory.large-posets.html#1234" class="Field">large-preorder-Large-Poset</a> <a id="2412" href="foundation.large-locale-of-propositions.html#2343" class="Function">Prop-Large-Poset</a> <a id="2429" class="Symbol">=</a> <a id="2431" href="foundation.large-locale-of-propositions.html#2024" class="Function">Prop-Large-Preorder</a>
+<a id="2451" href="order-theory.large-posets.html#1286" class="Field">antisymmetric-leq-Large-Poset</a> <a id="2481" href="foundation.large-locale-of-propositions.html#2343" class="Function">Prop-Large-Poset</a> <a id="2498" href="foundation.large-locale-of-propositions.html#2498" class="Bound">P</a> <a id="2500" href="foundation.large-locale-of-propositions.html#2500" class="Bound">Q</a> <a id="2502" class="Symbol">=</a> <a id="2504" href="foundation.propositional-extensionality.html#3217" class="Function">eq-iff</a>
+</pre>
+<h3 id="similarity-in-the-large-poset-of-propositions">Similarity in the large poset of propositions</h3>
+<pre class="Agda"><a id="large-similarity-relation-Prop"></a><a id="2575" href="foundation.large-locale-of-propositions.html#2575" class="Function">large-similarity-relation-Prop</a> <a id="2606" class="Symbol">:</a> <a id="2608" href="foundation.large-similarity-relations.html#1320" class="Record">Large-Similarity-Relation</a> <a id="2634" class="Symbol">(</a><a id="2635" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="2638" class="Symbol">)</a> <a id="2640" href="foundation-core.propositions.html#1175" class="Function">Prop</a>
+<a id="2645" href="foundation.large-locale-of-propositions.html#2575" class="Function">large-similarity-relation-Prop</a> <a id="2676" class="Symbol">=</a>
+  <a id="2680" href="order-theory.similarity-of-elements-large-posets.html#5923" class="Function">large-similarity-relation-Large-Poset</a> <a id="2718" href="foundation.large-locale-of-propositions.html#2343" class="Function">Prop-Large-Poset</a>
+</pre>
+<h3 id="meets-in-the-large-poset-of-propositions">Meets in the large poset of propositions</h3>
+<pre class="Agda"><a id="has-meets-Prop-Large-Locale"></a><a id="2794" href="foundation.large-locale-of-propositions.html#2794" class="Function">has-meets-Prop-Large-Locale</a> <a id="2822" class="Symbol">:</a>
+  <a id="2826" href="order-theory.large-meet-semilattices.html#852" class="Record">has-meets-Large-Poset</a> <a id="2848" href="foundation.large-locale-of-propositions.html#2343" class="Function">Prop-Large-Poset</a>
+<a id="2865" href="order-theory.large-meet-semilattices.html#1034" class="Field">meet-has-meets-Large-Poset</a> <a id="2892" href="foundation.large-locale-of-propositions.html#2794" class="Function">has-meets-Prop-Large-Locale</a> <a id="2920" class="Symbol">=</a> <a id="2922" href="foundation.conjunction.html#2120" class="Function">conjunction-Prop</a>
+<a id="2939" href="order-theory.large-meet-semilattices.html#1188" class="Field">is-greatest-binary-lower-bound-meet-has-meets-Large-Poset</a>
+  <a id="2999" href="foundation.large-locale-of-propositions.html#2794" class="Function">has-meets-Prop-Large-Locale</a> <a id="3027" href="foundation.large-locale-of-propositions.html#3027" class="Bound">P</a> <a id="3029" href="foundation.large-locale-of-propositions.html#3029" class="Bound">Q</a> <a id="3031" href="foundation.large-locale-of-propositions.html#3031" class="Bound">R</a> <a id="3033" class="Symbol">=</a>
+  <a id="3037" href="foundation.conjunction.html#5950" class="Function">is-greatest-binary-lower-bound-conjunction-Prop</a> <a id="3085" href="foundation.large-locale-of-propositions.html#3027" class="Bound">P</a> <a id="3087" href="foundation.large-locale-of-propositions.html#3029" class="Bound">Q</a> <a id="3089" href="foundation.large-locale-of-propositions.html#3031" class="Bound">R</a>
+</pre>
+<h3 id="the-largest-element-in-the-large-poset-of-propositions">The largest element in the large poset of propositions</h3>
+<pre class="Agda"><a id="has-top-element-Prop-Large-Locale"></a><a id="3164" href="foundation.large-locale-of-propositions.html#3164" class="Function">has-top-element-Prop-Large-Locale</a> <a id="3198" class="Symbol">:</a>
+  <a id="3202" href="order-theory.top-elements-large-posets.html#1154" class="Record">has-top-element-Large-Poset</a> <a id="3230" href="foundation.large-locale-of-propositions.html#2343" class="Function">Prop-Large-Poset</a>
+<a id="3247" href="order-theory.top-elements-large-posets.html#1214" class="Field">top-has-top-element-Large-Poset</a>
+  <a id="3281" href="foundation.large-locale-of-propositions.html#3164" class="Function">has-top-element-Prop-Large-Locale</a> <a id="3315" class="Symbol">=</a> <a id="3317" href="foundation.unit-type.html#2659" class="Function">unit-Prop</a>
+<a id="3327" href="order-theory.top-elements-large-posets.html#1287" class="Field">is-top-element-top-has-top-element-Large-Poset</a>
+  <a id="3376" href="foundation.large-locale-of-propositions.html#3164" class="Function">has-top-element-Prop-Large-Locale</a> <a id="3410" href="foundation.large-locale-of-propositions.html#3410" class="Bound">P</a> <a id="3412" href="foundation.large-locale-of-propositions.html#3412" class="Bound">p</a> <a id="3414" class="Symbol">=</a>
+  <a id="3418" href="foundation.unit-type.html#894" class="InductiveConstructor">star</a>
+</pre>
+<h3 id="the-smallest-element-in-the-large-poset-of-propositions">The smallest element in the large poset of propositions</h3>
+<pre class="Agda"><a id="has-bottom-element-Prop-Large-Locale"></a><a id="3497" href="foundation.large-locale-of-propositions.html#3497" class="Function">has-bottom-element-Prop-Large-Locale</a> <a id="3534" class="Symbol">:</a>
+  <a id="3538" href="order-theory.bottom-elements-large-posets.html#1259" class="Record">has-bottom-element-Large-Poset</a> <a id="3569" href="foundation.large-locale-of-propositions.html#2343" class="Function">Prop-Large-Poset</a>
+<a id="3586" href="order-theory.bottom-elements-large-posets.html#1322" class="Field">bottom-has-bottom-element-Large-Poset</a>
+  <a id="3626" href="foundation.large-locale-of-propositions.html#3497" class="Function">has-bottom-element-Prop-Large-Locale</a> <a id="3663" class="Symbol">=</a> <a id="3665" href="foundation.empty-types.html#4273" class="Function">raise-empty-Prop</a>
+<a id="3682" href="order-theory.bottom-elements-large-posets.html#1411" class="Field">is-bottom-element-bottom-has-bottom-element-Large-Poset</a>
+  <a id="3740" href="foundation.large-locale-of-propositions.html#3497" class="Function">has-bottom-element-Prop-Large-Locale</a> <a id="3777" href="foundation.large-locale-of-propositions.html#3777" class="Bound">l</a> <a id="3779" href="foundation.large-locale-of-propositions.html#3779" class="Bound">P</a> <a id="3781" class="Symbol">=</a> <a id="3783" href="foundation-core.empty-types.html#904" class="Function">ex-falso</a> <a id="3792" href="foundation-core.function-types.html#504" class="Function Operator">∘</a> <a id="3794" href="foundation-core.raising-universe-levels.html#1082" class="Function">map-inv-raise</a>
+</pre>
+<h3 id="the-large-poset-of-propositions-is-a-large-meet-semilattice">The large poset of propositions is a large meet-semilattice</h3>
+<pre class="Agda"><a id="is-large-meet-semilattice-Prop-Large-Locale"></a><a id="3886" href="foundation.large-locale-of-propositions.html#3886" class="Function">is-large-meet-semilattice-Prop-Large-Locale</a> <a id="3930" class="Symbol">:</a>
+  <a id="3934" href="order-theory.large-meet-semilattices.html#1541" class="Record">is-large-meet-semilattice-Large-Poset</a> <a id="3972" href="foundation.large-locale-of-propositions.html#2343" class="Function">Prop-Large-Poset</a>
+<a id="3989" href="order-theory.large-meet-semilattices.html#1694" class="Field">has-meets-is-large-meet-semilattice-Large-Poset</a>
+  <a id="4039" href="foundation.large-locale-of-propositions.html#3886" class="Function">is-large-meet-semilattice-Prop-Large-Locale</a> <a id="4083" class="Symbol">=</a>
+  <a id="4087" href="foundation.large-locale-of-propositions.html#2794" class="Function">has-meets-Prop-Large-Locale</a>
+<a id="4115" href="order-theory.large-meet-semilattices.html#1778" class="Field">has-top-element-is-large-meet-semilattice-Large-Poset</a>
+  <a id="4171" href="foundation.large-locale-of-propositions.html#3886" class="Function">is-large-meet-semilattice-Prop-Large-Locale</a> <a id="4215" class="Symbol">=</a>
+  <a id="4219" href="foundation.large-locale-of-propositions.html#3164" class="Function">has-top-element-Prop-Large-Locale</a>
+
+<a id="Prop-Large-Meet-Semilattice"></a><a id="4254" href="foundation.large-locale-of-propositions.html#4254" class="Function">Prop-Large-Meet-Semilattice</a> <a id="4282" class="Symbol">:</a> <a id="4284" href="order-theory.large-meet-semilattices.html#3450" class="Record">Large-Meet-Semilattice</a> <a id="4307" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="4312" class="Symbol">(</a><a id="4313" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="4316" class="Symbol">)</a>
+<a id="4318" href="foundation.large-locale-of-propositions.html#4254" class="Function">Prop-Large-Meet-Semilattice</a> <a id="4346" class="Symbol">=</a>
+  <a id="4350" href="order-theory.large-meet-semilattices.html#3567" class="InductiveConstructor">make-Large-Meet-Semilattice</a>
+    <a id="4382" class="Symbol">(</a> <a id="4384" href="foundation.large-locale-of-propositions.html#2343" class="Function">Prop-Large-Poset</a><a id="4400" class="Symbol">)</a>
+    <a id="4406" class="Symbol">(</a> <a id="4408" href="foundation.large-locale-of-propositions.html#3886" class="Function">is-large-meet-semilattice-Prop-Large-Locale</a><a id="4451" class="Symbol">)</a>
+</pre>
+<h3 id="suprema-in-the-large-poset-of-propositions">Suprema in the large poset of propositions</h3>
+<pre class="Agda"><a id="is-large-suplattice-Prop-Large-Locale"></a><a id="4514" href="foundation.large-locale-of-propositions.html#4514" class="Function">is-large-suplattice-Prop-Large-Locale</a> <a id="4552" class="Symbol">:</a>
+  <a id="4556" href="order-theory.large-suplattices.html#1313" class="Function">is-large-suplattice-Large-Poset</a> <a id="4588" href="Agda.Primitive.html#973" class="Primitive">lzero</a> <a id="4594" href="foundation.large-locale-of-propositions.html#2343" class="Function">Prop-Large-Poset</a>
+<a id="4611" href="order-theory.least-upper-bounds-large-posets.html#3523" class="Field">sup-has-least-upper-bound-family-of-elements-Large-Poset</a>
+  <a id="4670" class="Symbol">(</a> <a id="4672" href="foundation.large-locale-of-propositions.html#4514" class="Function">is-large-suplattice-Prop-Large-Locale</a> <a id="4710" class="Symbol">{</a><a id="4711" class="Argument">I</a> <a id="4713" class="Symbol">=</a> <a id="4715" href="foundation.large-locale-of-propositions.html#4715" class="Bound">I</a><a id="4716" class="Symbol">}</a> <a id="4718" href="foundation.large-locale-of-propositions.html#4718" class="Bound">P</a><a id="4719" class="Symbol">)</a> <a id="4721" class="Symbol">=</a>
+  <a id="4725" href="foundation.existential-quantification.html#4238" class="Function">∃</a> <a id="4727" href="foundation.large-locale-of-propositions.html#4715" class="Bound">I</a> <a id="4729" href="foundation.large-locale-of-propositions.html#4718" class="Bound">P</a>
+<a id="4731" href="order-theory.least-upper-bounds-large-posets.html#3629" class="Field">is-least-upper-bound-sup-has-least-upper-bound-family-of-elements-Large-Poset</a>
+  <a id="4811" class="Symbol">(</a> <a id="4813" href="foundation.large-locale-of-propositions.html#4514" class="Function">is-large-suplattice-Prop-Large-Locale</a> <a id="4851" class="Symbol">{</a><a id="4852" class="Argument">I</a> <a id="4854" class="Symbol">=</a> <a id="4856" href="foundation.large-locale-of-propositions.html#4856" class="Bound">I</a><a id="4857" class="Symbol">}</a> <a id="4859" href="foundation.large-locale-of-propositions.html#4859" class="Bound">P</a><a id="4860" class="Symbol">)</a> <a id="4862" href="foundation.large-locale-of-propositions.html#4862" class="Bound">R</a> <a id="4864" class="Symbol">=</a>
+  <a id="4868" href="foundation-core.logical-equivalences.html#2171" class="Function">inv-iff</a> <a id="4876" class="Symbol">(</a><a id="4877" href="foundation.existential-quantification.html#6755" class="Function">up-exists</a> <a id="4887" href="foundation.large-locale-of-propositions.html#4862" class="Bound">R</a><a id="4888" class="Symbol">)</a>
+
+<a id="Prop-Large-Suplattice"></a><a id="4891" href="foundation.large-locale-of-propositions.html#4891" class="Function">Prop-Large-Suplattice</a> <a id="4913" class="Symbol">:</a> <a id="4915" href="order-theory.large-suplattices.html#2208" class="Record">Large-Suplattice</a> <a id="4932" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="4937" class="Symbol">(</a><a id="4938" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="4941" class="Symbol">)</a> <a id="4943" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="4949" href="foundation.large-locale-of-propositions.html#4891" class="Function">Prop-Large-Suplattice</a> <a id="4971" class="Symbol">=</a>
+  <a id="4975" href="order-theory.large-suplattices.html#2321" class="InductiveConstructor">make-Large-Suplattice</a> <a id="4997" href="foundation.large-locale-of-propositions.html#2343" class="Function">Prop-Large-Poset</a> <a id="5014" href="foundation.large-locale-of-propositions.html#4514" class="Function">is-large-suplattice-Prop-Large-Locale</a>
+</pre>
+<h3 id="the-large-frame-of-propositions">The large frame of propositions</h3>
+<pre class="Agda"><a id="Prop-Large-Frame"></a><a id="5102" href="foundation.large-locale-of-propositions.html#5102" class="Function">Prop-Large-Frame</a> <a id="5119" class="Symbol">:</a> <a id="5121" href="order-theory.large-frames.html#1062" class="Record">Large-Frame</a> <a id="5133" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="5138" class="Symbol">(</a><a id="5139" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="5142" class="Symbol">)</a> <a id="5144" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="5150" href="order-theory.large-frames.html#1195" class="Field">large-poset-Large-Frame</a> <a id="5174" href="foundation.large-locale-of-propositions.html#5102" class="Function">Prop-Large-Frame</a> <a id="5191" class="Symbol">=</a>
+  <a id="5195" href="foundation.large-locale-of-propositions.html#2343" class="Function">Prop-Large-Poset</a>
+<a id="5212" href="order-theory.large-frames.html#1247" class="Field">is-large-meet-semilattice-Large-Frame</a> <a id="5250" href="foundation.large-locale-of-propositions.html#5102" class="Function">Prop-Large-Frame</a> <a id="5267" class="Symbol">=</a>
+  <a id="5271" href="foundation.large-locale-of-propositions.html#3886" class="Function">is-large-meet-semilattice-Prop-Large-Locale</a>
+<a id="5315" href="order-theory.large-frames.html#1359" class="Field">is-large-suplattice-Large-Frame</a> <a id="5347" href="foundation.large-locale-of-propositions.html#5102" class="Function">Prop-Large-Frame</a> <a id="5364" class="Symbol">=</a>
+  <a id="5368" href="foundation.large-locale-of-propositions.html#4514" class="Function">is-large-suplattice-Prop-Large-Locale</a>
+<a id="5406" href="order-theory.large-frames.html#1461" class="Field">distributive-meet-sup-Large-Frame</a> <a id="5440" href="foundation.large-locale-of-propositions.html#5102" class="Function">Prop-Large-Frame</a> <a id="5457" class="Symbol">=</a>
+  <a id="5461" href="foundation.existential-quantification.html#10833" class="Function">eq-distributive-conjunction-exists</a>
+</pre>
+<h3 id="the-large-locale-of-propositions_1">The large locale of propositions</h3>
+<pre class="Agda"><a id="Prop-Large-Locale"></a><a id="5547" href="foundation.large-locale-of-propositions.html#5547" class="Function">Prop-Large-Locale</a> <a id="5565" class="Symbol">:</a> <a id="5567" href="order-theory.large-locales.html#1051" class="Function">Large-Locale</a> <a id="5580" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="5585" class="Symbol">(</a><a id="5586" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="5589" class="Symbol">)</a> <a id="5591" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="5597" href="foundation.large-locale-of-propositions.html#5547" class="Function">Prop-Large-Locale</a> <a id="5615" class="Symbol">=</a> <a id="5617" href="foundation.large-locale-of-propositions.html#5102" class="Function">Prop-Large-Frame</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="https://unimath.github.io/agda-unimath/foundation.propositional-resizing.html">Propositional resizing</a></li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

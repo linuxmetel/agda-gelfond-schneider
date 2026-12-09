@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effective maps for equivalence relations</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="effective-maps-for-equivalence-relations">Effective maps for equivalence relations</h1>
+<pre class="Agda"><a id="53" class="Keyword">module</a> <a id="60" href="foundation.effective-maps-equivalence-relations.html" class="Module">foundation.effective-maps-equivalence-relations</a> <a id="108" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="164" class="Keyword">open</a> <a id="169" class="Keyword">import</a> <a id="176" href="foundation.surjective-maps.html" class="Module">foundation.surjective-maps</a>
+<a id="203" class="Keyword">open</a> <a id="208" class="Keyword">import</a> <a id="215" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="243" class="Keyword">open</a> <a id="248" class="Keyword">import</a> <a id="255" href="foundation-core.cartesian-product-types.html" class="Module">foundation-core.cartesian-product-types</a>
+<a id="295" class="Keyword">open</a> <a id="300" class="Keyword">import</a> <a id="307" href="foundation-core.equivalence-relations.html" class="Module">foundation-core.equivalence-relations</a>
+<a id="345" class="Keyword">open</a> <a id="350" class="Keyword">import</a> <a id="357" href="foundation-core.equivalences.html" class="Module">foundation-core.equivalences</a>
+<a id="386" class="Keyword">open</a> <a id="391" class="Keyword">import</a> <a id="398" href="foundation-core.identity-types.html" class="Module">foundation-core.identity-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>Consider a type <code>A</code> equipped with an equivalence relation <a href="GelfondSchneider.Gelfond.Conclusion.Nodes.html#R"><code>R</code></a>, and let
+<code>f : A → X</code> be a map. Then <code>f</code> is effective if <code>R x y ≃ (f x ＝ f y)</code> for all
+<code>x y : A</code>. If <code>f</code> is both effective and surjective, then it follows that <code>X</code>
+satisfies the universal property of the quotient <code>A/R</code>.</p>
+<h2 id="definition">Definition</h2>
+<h3 id="effective-maps">Effective maps</h3>
+<pre class="Agda"><a id="is-effective"></a><a id="780" href="foundation.effective-maps-equivalence-relations.html#780" class="Function">is-effective</a> <a id="793" class="Symbol">:</a>
+  <a id="797" class="Symbol">{</a><a id="798" href="foundation.effective-maps-equivalence-relations.html#798" class="Bound">l1</a> <a id="801" href="foundation.effective-maps-equivalence-relations.html#801" class="Bound">l2</a> <a id="804" href="foundation.effective-maps-equivalence-relations.html#804" class="Bound">l3</a> <a id="807" class="Symbol">:</a> <a id="809" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="814" class="Symbol">}</a> <a id="816" class="Symbol">{</a><a id="817" href="foundation.effective-maps-equivalence-relations.html#817" class="Bound">A</a> <a id="819" class="Symbol">:</a> <a id="821" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="824" href="foundation.effective-maps-equivalence-relations.html#798" class="Bound">l1</a><a id="826" class="Symbol">}</a> <a id="828" class="Symbol">(</a><a id="829" href="foundation.effective-maps-equivalence-relations.html#829" class="Bound">R</a> <a id="831" class="Symbol">:</a> <a id="833" href="foundation-core.equivalence-relations.html#1205" class="Function">equivalence-relation</a> <a id="854" href="foundation.effective-maps-equivalence-relations.html#801" class="Bound">l2</a> <a id="857" href="foundation.effective-maps-equivalence-relations.html#817" class="Bound">A</a><a id="858" class="Symbol">)</a> <a id="860" class="Symbol">{</a><a id="861" href="foundation.effective-maps-equivalence-relations.html#861" class="Bound">B</a> <a id="863" class="Symbol">:</a> <a id="865" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="868" href="foundation.effective-maps-equivalence-relations.html#804" class="Bound">l3</a><a id="870" class="Symbol">}</a>
+  <a id="874" class="Symbol">(</a><a id="875" href="foundation.effective-maps-equivalence-relations.html#875" class="Bound">f</a> <a id="877" class="Symbol">:</a> <a id="879" href="foundation.effective-maps-equivalence-relations.html#817" class="Bound">A</a> <a id="881" class="Symbol">→</a> <a id="883" href="foundation.effective-maps-equivalence-relations.html#861" class="Bound">B</a><a id="884" class="Symbol">)</a> <a id="886" class="Symbol">→</a> <a id="888" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="891" class="Symbol">(</a><a id="892" href="foundation.effective-maps-equivalence-relations.html#798" class="Bound">l1</a> <a id="895" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="897" href="foundation.effective-maps-equivalence-relations.html#801" class="Bound">l2</a> <a id="900" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="902" href="foundation.effective-maps-equivalence-relations.html#804" class="Bound">l3</a><a id="904" class="Symbol">)</a>
+<a id="906" href="foundation.effective-maps-equivalence-relations.html#780" class="Function">is-effective</a> <a id="919" class="Symbol">{</a><a id="920" class="Argument">A</a> <a id="922" class="Symbol">=</a> <a id="924" href="foundation.effective-maps-equivalence-relations.html#924" class="Bound">A</a><a id="925" class="Symbol">}</a> <a id="927" href="foundation.effective-maps-equivalence-relations.html#927" class="Bound">R</a> <a id="929" href="foundation.effective-maps-equivalence-relations.html#929" class="Bound">f</a> <a id="931" class="Symbol">=</a>
+  <a id="935" class="Symbol">(</a><a id="936" href="foundation.effective-maps-equivalence-relations.html#936" class="Bound">x</a> <a id="938" href="foundation.effective-maps-equivalence-relations.html#938" class="Bound">y</a> <a id="940" class="Symbol">:</a> <a id="942" href="foundation.effective-maps-equivalence-relations.html#924" class="Bound">A</a><a id="943" class="Symbol">)</a> <a id="945" class="Symbol">→</a> <a id="947" class="Symbol">(</a><a id="948" href="foundation.effective-maps-equivalence-relations.html#929" class="Bound">f</a> <a id="950" href="foundation.effective-maps-equivalence-relations.html#936" class="Bound">x</a> <a id="952" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="954" href="foundation.effective-maps-equivalence-relations.html#929" class="Bound">f</a> <a id="956" href="foundation.effective-maps-equivalence-relations.html#938" class="Bound">y</a><a id="957" class="Symbol">)</a> <a id="959" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="961" href="foundation-core.equivalence-relations.html#1500" class="Function">sim-equivalence-relation</a> <a id="986" href="foundation.effective-maps-equivalence-relations.html#927" class="Bound">R</a> <a id="988" href="foundation.effective-maps-equivalence-relations.html#936" class="Bound">x</a> <a id="990" href="foundation.effective-maps-equivalence-relations.html#938" class="Bound">y</a>
+</pre>
+<h3 id="maps-that-are-effective-and-surjective">Maps that are effective and surjective</h3>
+<pre class="Agda"><a id="1049" class="Keyword">module</a> <a id="1056" href="foundation.effective-maps-equivalence-relations.html#1056" class="Module">_</a>
+  <a id="1060" class="Symbol">{</a><a id="1061" href="foundation.effective-maps-equivalence-relations.html#1061" class="Bound">l1</a> <a id="1064" href="foundation.effective-maps-equivalence-relations.html#1064" class="Bound">l2</a> <a id="1067" class="Symbol">:</a> <a id="1069" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1074" class="Symbol">}</a> <a id="1076" class="Symbol">{</a><a id="1077" href="foundation.effective-maps-equivalence-relations.html#1077" class="Bound">A</a> <a id="1079" class="Symbol">:</a> <a id="1081" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1084" href="foundation.effective-maps-equivalence-relations.html#1061" class="Bound">l1</a><a id="1086" class="Symbol">}</a> <a id="1088" class="Symbol">(</a><a id="1089" href="foundation.effective-maps-equivalence-relations.html#1089" class="Bound">R</a> <a id="1091" class="Symbol">:</a> <a id="1093" href="foundation-core.equivalence-relations.html#1205" class="Function">equivalence-relation</a> <a id="1114" href="foundation.effective-maps-equivalence-relations.html#1064" class="Bound">l2</a> <a id="1117" href="foundation.effective-maps-equivalence-relations.html#1077" class="Bound">A</a><a id="1118" class="Symbol">)</a>
+  <a id="1122" class="Keyword">where</a>
+
+  <a id="1131" href="foundation.effective-maps-equivalence-relations.html#1131" class="Function">is-surjective-and-effective</a> <a id="1159" class="Symbol">:</a>
+    <a id="1165" class="Symbol">{</a><a id="1166" href="foundation.effective-maps-equivalence-relations.html#1166" class="Bound">l3</a> <a id="1169" class="Symbol">:</a> <a id="1171" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1176" class="Symbol">}</a> <a id="1178" class="Symbol">{</a><a id="1179" href="foundation.effective-maps-equivalence-relations.html#1179" class="Bound">B</a> <a id="1181" class="Symbol">:</a> <a id="1183" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1186" href="foundation.effective-maps-equivalence-relations.html#1166" class="Bound">l3</a><a id="1188" class="Symbol">}</a> <a id="1190" class="Symbol">(</a><a id="1191" href="foundation.effective-maps-equivalence-relations.html#1191" class="Bound">f</a> <a id="1193" class="Symbol">:</a> <a id="1195" href="foundation.effective-maps-equivalence-relations.html#1077" class="Bound">A</a> <a id="1197" class="Symbol">→</a> <a id="1199" href="foundation.effective-maps-equivalence-relations.html#1179" class="Bound">B</a><a id="1200" class="Symbol">)</a> <a id="1202" class="Symbol">→</a> <a id="1204" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1207" class="Symbol">(</a><a id="1208" href="foundation.effective-maps-equivalence-relations.html#1061" class="Bound">l1</a> <a id="1211" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1213" href="foundation.effective-maps-equivalence-relations.html#1064" class="Bound">l2</a> <a id="1216" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1218" href="foundation.effective-maps-equivalence-relations.html#1166" class="Bound">l3</a><a id="1220" class="Symbol">)</a>
+  <a id="1224" href="foundation.effective-maps-equivalence-relations.html#1131" class="Function">is-surjective-and-effective</a> <a id="1252" href="foundation.effective-maps-equivalence-relations.html#1252" class="Bound">f</a> <a id="1254" class="Symbol">=</a> <a id="1256" href="foundation.surjective-maps.html#3103" class="Function">is-surjective</a> <a id="1270" href="foundation.effective-maps-equivalence-relations.html#1252" class="Bound">f</a> <a id="1272" href="foundation-core.cartesian-product-types.html#585" class="Function Operator">×</a> <a id="1274" href="foundation.effective-maps-equivalence-relations.html#780" class="Function">is-effective</a> <a id="1287" href="foundation.effective-maps-equivalence-relations.html#1089" class="Bound">R</a> <a id="1289" href="foundation.effective-maps-equivalence-relations.html#1252" class="Bound">f</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An involution on the standard finite types</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="an-involution-on-the-standard-finite-types">An involution on the standard finite types</h1>
+<pre class="Agda"><a id="55" class="Keyword">module</a> <a id="62" href="univalent-combinatorics.involution-standard-finite-types.html" class="Module">univalent-combinatorics.involution-standard-finite-types</a> <a id="119" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="175" class="Keyword">open</a> <a id="180" class="Keyword">import</a> <a id="187" href="elementary-number-theory.modular-arithmetic-standard-finite-types.html" class="Module">elementary-number-theory.modular-arithmetic-standard-finite-types</a>
+<a id="253" class="Keyword">open</a> <a id="258" class="Keyword">import</a> <a id="265" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="307" class="Keyword">open</a> <a id="312" class="Keyword">import</a> <a id="319" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="366" class="Keyword">open</a> <a id="371" class="Keyword">import</a> <a id="378" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="404" class="Keyword">open</a> <a id="409" class="Keyword">import</a> <a id="416" href="foundation.involutions.html" class="Module">foundation.involutions</a>
+
+<a id="440" class="Keyword">open</a> <a id="445" class="Keyword">import</a> <a id="452" href="univalent-combinatorics.standard-finite-types.html" class="Module">univalent-combinatorics.standard-finite-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>Every standard finite type <code>Fin k</code> has an involution operation given by
+<code>x ↦ -x - 1</code>, using the group operations on <code>Fin k</code>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="opposite-Fin"></a><a id="673" href="univalent-combinatorics.involution-standard-finite-types.html#673" class="Function">opposite-Fin</a> <a id="686" class="Symbol">:</a> <a id="688" class="Symbol">(</a><a id="689" href="univalent-combinatorics.involution-standard-finite-types.html#689" class="Bound">k</a> <a id="691" class="Symbol">:</a> <a id="693" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="694" class="Symbol">)</a> <a id="696" class="Symbol">→</a> <a id="698" href="univalent-combinatorics.standard-finite-types.html#2581" class="Function">Fin</a> <a id="702" href="univalent-combinatorics.involution-standard-finite-types.html#689" class="Bound">k</a> <a id="704" class="Symbol">→</a> <a id="706" href="univalent-combinatorics.standard-finite-types.html#2581" class="Function">Fin</a> <a id="710" href="univalent-combinatorics.involution-standard-finite-types.html#689" class="Bound">k</a>
+<a id="712" href="univalent-combinatorics.involution-standard-finite-types.html#673" class="Function">opposite-Fin</a> <a id="725" href="univalent-combinatorics.involution-standard-finite-types.html#725" class="Bound">k</a> <a id="727" href="univalent-combinatorics.involution-standard-finite-types.html#727" class="Bound">x</a> <a id="729" class="Symbol">=</a> <a id="731" href="univalent-combinatorics.standard-finite-types.html#11993" class="Function">pred-Fin</a> <a id="740" href="univalent-combinatorics.involution-standard-finite-types.html#725" class="Bound">k</a> <a id="742" class="Symbol">(</a><a id="743" href="elementary-number-theory.modular-arithmetic-standard-finite-types.html#9810" class="Function">neg-Fin</a> <a id="751" href="univalent-combinatorics.involution-standard-finite-types.html#725" class="Bound">k</a> <a id="753" href="univalent-combinatorics.involution-standard-finite-types.html#727" class="Bound">x</a><a id="754" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-opposite-function-on-fin-k-is-an-involution">The opposite function on <code>Fin k</code> is an involution</h3>
+<pre class="Agda"><a id="is-involution-opposite-Fin"></a><a id="839" href="univalent-combinatorics.involution-standard-finite-types.html#839" class="Function">is-involution-opposite-Fin</a> <a id="866" class="Symbol">:</a> <a id="868" class="Symbol">(</a><a id="869" href="univalent-combinatorics.involution-standard-finite-types.html#869" class="Bound">k</a> <a id="871" class="Symbol">:</a> <a id="873" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="874" class="Symbol">)</a> <a id="876" class="Symbol">→</a> <a id="878" href="foundation.involutions.html#1261" class="Function">is-involution</a> <a id="892" class="Symbol">(</a><a id="893" href="univalent-combinatorics.involution-standard-finite-types.html#673" class="Function">opposite-Fin</a> <a id="906" href="univalent-combinatorics.involution-standard-finite-types.html#869" class="Bound">k</a><a id="907" class="Symbol">)</a>
+<a id="909" href="univalent-combinatorics.involution-standard-finite-types.html#839" class="Function">is-involution-opposite-Fin</a> <a id="936" href="univalent-combinatorics.involution-standard-finite-types.html#936" class="Bound">k</a> <a id="938" href="univalent-combinatorics.involution-standard-finite-types.html#938" class="Bound">x</a> <a id="940" class="Symbol">=</a>
+  <a id="944" class="Symbol">(</a> <a id="946" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="949" class="Symbol">(</a><a id="950" href="univalent-combinatorics.standard-finite-types.html#11993" class="Function">pred-Fin</a> <a id="959" href="univalent-combinatorics.involution-standard-finite-types.html#936" class="Bound">k</a><a id="960" class="Symbol">)</a> <a id="962" class="Symbol">(</a><a id="963" href="elementary-number-theory.modular-arithmetic-standard-finite-types.html#29595" class="Function">neg-pred-Fin</a> <a id="976" href="univalent-combinatorics.involution-standard-finite-types.html#936" class="Bound">k</a> <a id="978" class="Symbol">(</a><a id="979" href="elementary-number-theory.modular-arithmetic-standard-finite-types.html#9810" class="Function">neg-Fin</a> <a id="987" href="univalent-combinatorics.involution-standard-finite-types.html#936" class="Bound">k</a> <a id="989" href="univalent-combinatorics.involution-standard-finite-types.html#938" class="Bound">x</a><a id="990" class="Symbol">)))</a> <a id="994" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+  <a id="998" class="Symbol">(</a> <a id="1000" class="Symbol">(</a> <a id="1002" href="univalent-combinatorics.standard-finite-types.html#13017" class="Function">is-retraction-pred-Fin</a> <a id="1025" href="univalent-combinatorics.involution-standard-finite-types.html#936" class="Bound">k</a> <a id="1027" class="Symbol">(</a><a id="1028" href="elementary-number-theory.modular-arithmetic-standard-finite-types.html#9810" class="Function">neg-Fin</a> <a id="1036" href="univalent-combinatorics.involution-standard-finite-types.html#936" class="Bound">k</a> <a id="1038" class="Symbol">(</a><a id="1039" href="elementary-number-theory.modular-arithmetic-standard-finite-types.html#9810" class="Function">neg-Fin</a> <a id="1047" href="univalent-combinatorics.involution-standard-finite-types.html#936" class="Bound">k</a> <a id="1049" href="univalent-combinatorics.involution-standard-finite-types.html#938" class="Bound">x</a><a id="1050" class="Symbol">)))</a> <a id="1054" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+    <a id="1060" class="Symbol">(</a> <a id="1062" href="elementary-number-theory.modular-arithmetic-standard-finite-types.html#33962" class="Function">neg-neg-Fin</a> <a id="1074" href="univalent-combinatorics.involution-standard-finite-types.html#936" class="Bound">k</a> <a id="1076" href="univalent-combinatorics.involution-standard-finite-types.html#938" class="Bound">x</a><a id="1077" class="Symbol">))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products of elements in a monoid</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="products-of-elements-in-a-monoid">Products of elements in a monoid</h1>
+<pre class="Agda"><a id="45" class="Keyword">module</a> <a id="52" href="group-theory.products-of-elements-monoids.html" class="Module">group-theory.products-of-elements-monoids</a> <a id="94" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="150" class="Keyword">open</a> <a id="155" class="Keyword">import</a> <a id="162" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="209" class="Keyword">open</a> <a id="214" class="Keyword">import</a> <a id="221" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="247" class="Keyword">open</a> <a id="252" class="Keyword">import</a> <a id="259" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="287" class="Keyword">open</a> <a id="292" class="Keyword">import</a> <a id="299" href="group-theory.monoids.html" class="Module">group-theory.monoids</a>
+
+<a id="321" class="Keyword">open</a> <a id="326" class="Keyword">import</a> <a id="333" href="lists.concatenation-lists.html" class="Module">lists.concatenation-lists</a>
+<a id="359" class="Keyword">open</a> <a id="364" class="Keyword">import</a> <a id="371" href="lists.lists.html" class="Module">lists.lists</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>Given a list of elements in a monoid, the elements in that list can be
+multiplied.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="516" class="Keyword">module</a> <a id="523" href="group-theory.products-of-elements-monoids.html#523" class="Module">_</a>
+  <a id="527" class="Symbol">{</a><a id="528" href="group-theory.products-of-elements-monoids.html#528" class="Bound">l</a> <a id="530" class="Symbol">:</a> <a id="532" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="537" class="Symbol">}</a> <a id="539" class="Symbol">(</a><a id="540" href="group-theory.products-of-elements-monoids.html#540" class="Bound">M</a> <a id="542" class="Symbol">:</a> <a id="544" href="group-theory.monoids.html#890" class="Function">Monoid</a> <a id="551" href="group-theory.products-of-elements-monoids.html#528" class="Bound">l</a><a id="552" class="Symbol">)</a>
+  <a id="556" class="Keyword">where</a>
+
+  <a id="565" href="group-theory.products-of-elements-monoids.html#565" class="Function">mul-list-Monoid</a> <a id="581" class="Symbol">:</a> <a id="583" href="lists.lists.html#955" class="Datatype">list</a> <a id="588" class="Symbol">(</a><a id="589" href="group-theory.monoids.html#1171" class="Function">type-Monoid</a> <a id="601" href="group-theory.products-of-elements-monoids.html#540" class="Bound">M</a><a id="602" class="Symbol">)</a> <a id="604" class="Symbol">→</a> <a id="606" href="group-theory.monoids.html#1171" class="Function">type-Monoid</a> <a id="618" href="group-theory.products-of-elements-monoids.html#540" class="Bound">M</a>
+  <a id="622" href="group-theory.products-of-elements-monoids.html#565" class="Function">mul-list-Monoid</a> <a id="638" href="lists.lists.html#998" class="InductiveConstructor">nil</a> <a id="642" class="Symbol">=</a> <a id="644" href="group-theory.monoids.html#2027" class="Function">unit-Monoid</a> <a id="656" href="group-theory.products-of-elements-monoids.html#540" class="Bound">M</a>
+  <a id="660" href="group-theory.products-of-elements-monoids.html#565" class="Function">mul-list-Monoid</a> <a id="676" class="Symbol">(</a><a id="677" href="lists.lists.html#1013" class="InductiveConstructor">cons</a> <a id="682" href="group-theory.products-of-elements-monoids.html#682" class="Bound">x</a> <a id="684" href="group-theory.products-of-elements-monoids.html#684" class="Bound">l</a><a id="685" class="Symbol">)</a> <a id="687" class="Symbol">=</a> <a id="689" href="group-theory.monoids.html#1414" class="Function">mul-Monoid</a> <a id="700" href="group-theory.products-of-elements-monoids.html#540" class="Bound">M</a> <a id="702" href="group-theory.products-of-elements-monoids.html#682" class="Bound">x</a> <a id="704" class="Symbol">(</a><a id="705" href="group-theory.products-of-elements-monoids.html#565" class="Function">mul-list-Monoid</a> <a id="721" href="group-theory.products-of-elements-monoids.html#684" class="Bound">l</a><a id="722" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="distributivity-of-multiplication-over-concatenation">Distributivity of multiplication over concatenation</h3>
+<pre class="Agda"><a id="809" class="Keyword">module</a> <a id="816" href="group-theory.products-of-elements-monoids.html#816" class="Module">_</a>
+  <a id="820" class="Symbol">{</a><a id="821" href="group-theory.products-of-elements-monoids.html#821" class="Bound">l</a> <a id="823" class="Symbol">:</a> <a id="825" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="830" class="Symbol">}</a> <a id="832" class="Symbol">(</a><a id="833" href="group-theory.products-of-elements-monoids.html#833" class="Bound">M</a> <a id="835" class="Symbol">:</a> <a id="837" href="group-theory.monoids.html#890" class="Function">Monoid</a> <a id="844" href="group-theory.products-of-elements-monoids.html#821" class="Bound">l</a><a id="845" class="Symbol">)</a>
+  <a id="849" class="Keyword">where</a>
+
+  <a id="858" href="group-theory.products-of-elements-monoids.html#858" class="Function">distributive-mul-concat-list-Monoid</a> <a id="894" class="Symbol">:</a>
+    <a id="900" class="Symbol">(</a><a id="901" href="group-theory.products-of-elements-monoids.html#901" class="Bound">l1</a> <a id="904" href="group-theory.products-of-elements-monoids.html#904" class="Bound">l2</a> <a id="907" class="Symbol">:</a> <a id="909" href="lists.lists.html#955" class="Datatype">list</a> <a id="914" class="Symbol">(</a><a id="915" href="group-theory.monoids.html#1171" class="Function">type-Monoid</a> <a id="927" href="group-theory.products-of-elements-monoids.html#833" class="Bound">M</a><a id="928" class="Symbol">))</a> <a id="931" class="Symbol">→</a>
+    <a id="937" href="group-theory.products-of-elements-monoids.html#565" class="Function">mul-list-Monoid</a> <a id="953" href="group-theory.products-of-elements-monoids.html#833" class="Bound">M</a> <a id="955" class="Symbol">(</a><a id="956" href="lists.concatenation-lists.html#763" class="Function">concat-list</a> <a id="968" href="group-theory.products-of-elements-monoids.html#901" class="Bound">l1</a> <a id="971" href="group-theory.products-of-elements-monoids.html#904" class="Bound">l2</a><a id="973" class="Symbol">)</a> <a id="975" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+    <a id="981" href="group-theory.monoids.html#1414" class="Function">mul-Monoid</a> <a id="992" href="group-theory.products-of-elements-monoids.html#833" class="Bound">M</a> <a id="994" class="Symbol">(</a><a id="995" href="group-theory.products-of-elements-monoids.html#565" class="Function">mul-list-Monoid</a> <a id="1011" href="group-theory.products-of-elements-monoids.html#833" class="Bound">M</a> <a id="1013" href="group-theory.products-of-elements-monoids.html#901" class="Bound">l1</a><a id="1015" class="Symbol">)</a> <a id="1017" class="Symbol">(</a><a id="1018" href="group-theory.products-of-elements-monoids.html#565" class="Function">mul-list-Monoid</a> <a id="1034" href="group-theory.products-of-elements-monoids.html#833" class="Bound">M</a> <a id="1036" href="group-theory.products-of-elements-monoids.html#904" class="Bound">l2</a><a id="1038" class="Symbol">)</a>
+  <a id="1042" href="group-theory.products-of-elements-monoids.html#858" class="Function">distributive-mul-concat-list-Monoid</a> <a id="1078" href="lists.lists.html#998" class="InductiveConstructor">nil</a> <a id="1082" href="group-theory.products-of-elements-monoids.html#1082" class="Bound">l2</a> <a id="1085" class="Symbol">=</a>
+    <a id="1091" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="1095" class="Symbol">(</a><a id="1096" href="group-theory.monoids.html#2273" class="Function">left-unit-law-mul-Monoid</a> <a id="1121" href="group-theory.products-of-elements-monoids.html#833" class="Bound">M</a> <a id="1123" class="Symbol">(</a><a id="1124" href="group-theory.products-of-elements-monoids.html#565" class="Function">mul-list-Monoid</a> <a id="1140" href="group-theory.products-of-elements-monoids.html#833" class="Bound">M</a> <a id="1142" href="group-theory.products-of-elements-monoids.html#1082" class="Bound">l2</a><a id="1144" class="Symbol">))</a>
+  <a id="1149" href="group-theory.products-of-elements-monoids.html#858" class="Function">distributive-mul-concat-list-Monoid</a> <a id="1185" class="Symbol">(</a><a id="1186" href="lists.lists.html#1013" class="InductiveConstructor">cons</a> <a id="1191" href="group-theory.products-of-elements-monoids.html#1191" class="Bound">x</a> <a id="1193" href="group-theory.products-of-elements-monoids.html#1193" class="Bound">l1</a><a id="1195" class="Symbol">)</a> <a id="1197" href="group-theory.products-of-elements-monoids.html#1197" class="Bound">l2</a> <a id="1200" class="Symbol">=</a>
+    <a id="1206" class="Symbol">(</a> <a id="1208" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="1211" class="Symbol">(</a><a id="1212" href="group-theory.monoids.html#1414" class="Function">mul-Monoid</a> <a id="1223" href="group-theory.products-of-elements-monoids.html#833" class="Bound">M</a> <a id="1225" href="group-theory.products-of-elements-monoids.html#1191" class="Bound">x</a><a id="1226" class="Symbol">)</a> <a id="1228" class="Symbol">(</a><a id="1229" href="group-theory.products-of-elements-monoids.html#858" class="Function">distributive-mul-concat-list-Monoid</a> <a id="1265" href="group-theory.products-of-elements-monoids.html#1193" class="Bound">l1</a> <a id="1268" href="group-theory.products-of-elements-monoids.html#1197" class="Bound">l2</a><a id="1270" class="Symbol">))</a> <a id="1273" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+    <a id="1279" class="Symbol">(</a> <a id="1281" href="foundation-core.identity-types.html#6356" class="Function">inv</a>
+      <a id="1291" class="Symbol">(</a> <a id="1293" href="group-theory.monoids.html#1767" class="Function">associative-mul-Monoid</a> <a id="1316" href="group-theory.products-of-elements-monoids.html#833" class="Bound">M</a> <a id="1318" href="group-theory.products-of-elements-monoids.html#1191" class="Bound">x</a>
+        <a id="1328" class="Symbol">(</a> <a id="1330" href="group-theory.products-of-elements-monoids.html#565" class="Function">mul-list-Monoid</a> <a id="1346" href="group-theory.products-of-elements-monoids.html#833" class="Bound">M</a> <a id="1348" href="group-theory.products-of-elements-monoids.html#1193" class="Bound">l1</a><a id="1350" class="Symbol">)</a>
+        <a id="1360" class="Symbol">(</a> <a id="1362" href="group-theory.products-of-elements-monoids.html#565" class="Function">mul-list-Monoid</a> <a id="1378" href="group-theory.products-of-elements-monoids.html#833" class="Bound">M</a> <a id="1380" href="group-theory.products-of-elements-monoids.html#1197" class="Bound">l2</a><a id="1382" class="Symbol">)))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

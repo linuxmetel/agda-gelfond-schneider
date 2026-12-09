@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subsets of semigroups</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="subsets-of-semigroups">Subsets of semigroups</h1>
+<pre class="Agda"><a id="34" class="Keyword">module</a> <a id="41" href="group-theory.subsets-semigroups.html" class="Module">group-theory.subsets-semigroups</a> <a id="73" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="129" class="Keyword">open</a> <a id="134" class="Keyword">import</a> <a id="141" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="184" class="Keyword">open</a> <a id="189" class="Keyword">import</a> <a id="196" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="222" class="Keyword">open</a> <a id="227" class="Keyword">import</a> <a id="234" href="foundation.large-locale-of-subtypes.html" class="Module">foundation.large-locale-of-subtypes</a>
+<a id="270" class="Keyword">open</a> <a id="275" class="Keyword">import</a> <a id="282" href="foundation.powersets.html" class="Module">foundation.powersets</a>
+<a id="303" class="Keyword">open</a> <a id="308" class="Keyword">import</a> <a id="315" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="339" class="Keyword">open</a> <a id="344" class="Keyword">import</a> <a id="351" href="foundation.sets.html" class="Module">foundation.sets</a>
+<a id="367" class="Keyword">open</a> <a id="372" class="Keyword">import</a> <a id="379" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="399" class="Keyword">open</a> <a id="404" class="Keyword">import</a> <a id="411" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="439" class="Keyword">open</a> <a id="444" class="Keyword">import</a> <a id="451" href="group-theory.semigroups.html" class="Module">group-theory.semigroups</a>
+
+<a id="476" class="Keyword">open</a> <a id="481" class="Keyword">import</a> <a id="488" href="order-theory.large-locales.html" class="Module">order-theory.large-locales</a>
+<a id="515" class="Keyword">open</a> <a id="520" class="Keyword">import</a> <a id="527" href="order-theory.large-posets.html" class="Module">order-theory.large-posets</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>subset of a semigroup</strong> <code>G</code> is a <a href="foundation.subtypes.html">subtype</a> of the
+underlying type of the <a href="group-theory.semigroups.html">semigroup</a> <code>G</code>. The
+<strong>powerset</strong> of a semigroup is the <a href="order-theory.large-posets.html">large poset</a>
+of all subsets of <code>G</code>, i.e., it is the <a href="foundation.powersets.html">powerset</a> of
+the underlying <a href="foundation.sets.html">set</a> of <code>G</code>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="the-large-locale-of-subsets-of-a-semigroup">The large locale of subsets of a semigroup</h3>
+<pre class="Agda"><a id="1008" class="Keyword">module</a> <a id="1015" href="group-theory.subsets-semigroups.html#1015" class="Module">_</a>
+  <a id="1019" class="Symbol">{</a><a id="1020" href="group-theory.subsets-semigroups.html#1020" class="Bound">l1</a> <a id="1023" class="Symbol">:</a> <a id="1025" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1030" class="Symbol">}</a> <a id="1032" class="Symbol">(</a><a id="1033" href="group-theory.subsets-semigroups.html#1033" class="Bound">G</a> <a id="1035" class="Symbol">:</a> <a id="1037" href="group-theory.semigroups.html#878" class="Function">Semigroup</a> <a id="1047" href="group-theory.subsets-semigroups.html#1020" class="Bound">l1</a><a id="1049" class="Symbol">)</a>
+  <a id="1053" class="Keyword">where</a>
+
+  <a id="1062" href="group-theory.subsets-semigroups.html#1062" class="Function">powerset-large-locale-Semigroup</a> <a id="1094" class="Symbol">:</a>
+    <a id="1100" href="order-theory.large-locales.html#1051" class="Function">Large-Locale</a> <a id="1113" class="Symbol">(λ</a> <a id="1116" href="group-theory.subsets-semigroups.html#1116" class="Bound">l2</a> <a id="1119" class="Symbol">→</a> <a id="1121" href="group-theory.subsets-semigroups.html#1020" class="Bound">l1</a> <a id="1124" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1126" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1131" href="group-theory.subsets-semigroups.html#1116" class="Bound">l2</a><a id="1133" class="Symbol">)</a> <a id="1135" class="Symbol">(λ</a> <a id="1138" href="group-theory.subsets-semigroups.html#1138" class="Bound">l2</a> <a id="1141" href="group-theory.subsets-semigroups.html#1141" class="Bound">l3</a> <a id="1144" class="Symbol">→</a> <a id="1146" href="group-theory.subsets-semigroups.html#1020" class="Bound">l1</a> <a id="1149" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1151" href="group-theory.subsets-semigroups.html#1138" class="Bound">l2</a> <a id="1154" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1156" href="group-theory.subsets-semigroups.html#1141" class="Bound">l3</a><a id="1158" class="Symbol">)</a> <a id="1160" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+  <a id="1168" href="group-theory.subsets-semigroups.html#1062" class="Function">powerset-large-locale-Semigroup</a> <a id="1200" class="Symbol">=</a>
+    <a id="1206" href="foundation.large-locale-of-subtypes.html#1106" class="Function">powerset-Large-Locale</a> <a id="1228" class="Symbol">(</a><a id="1229" href="group-theory.semigroups.html#1068" class="Function">type-Semigroup</a> <a id="1244" href="group-theory.subsets-semigroups.html#1033" class="Bound">G</a><a id="1245" class="Symbol">)</a>
+</pre>
+<h3 id="the-large-poset-of-subsets-of-a-semigroup">The large poset of subsets of a semigroup</h3>
+<pre class="Agda"><a id="1307" class="Keyword">module</a> <a id="1314" href="group-theory.subsets-semigroups.html#1314" class="Module">_</a>
+  <a id="1318" class="Symbol">{</a><a id="1319" href="group-theory.subsets-semigroups.html#1319" class="Bound">l1</a> <a id="1322" class="Symbol">:</a> <a id="1324" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1329" class="Symbol">}</a> <a id="1331" class="Symbol">(</a><a id="1332" href="group-theory.subsets-semigroups.html#1332" class="Bound">G</a> <a id="1334" class="Symbol">:</a> <a id="1336" href="group-theory.semigroups.html#878" class="Function">Semigroup</a> <a id="1346" href="group-theory.subsets-semigroups.html#1319" class="Bound">l1</a><a id="1348" class="Symbol">)</a>
+  <a id="1352" class="Keyword">where</a>
+
+  <a id="1361" href="group-theory.subsets-semigroups.html#1361" class="Function">powerset-large-poset-Semigroup</a> <a id="1392" class="Symbol">:</a>
+    <a id="1398" href="order-theory.large-posets.html#1115" class="Record">Large-Poset</a> <a id="1410" class="Symbol">(λ</a> <a id="1413" href="group-theory.subsets-semigroups.html#1413" class="Bound">l</a> <a id="1415" class="Symbol">→</a> <a id="1417" href="group-theory.subsets-semigroups.html#1319" class="Bound">l1</a> <a id="1420" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1422" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1427" href="group-theory.subsets-semigroups.html#1413" class="Bound">l</a><a id="1428" class="Symbol">)</a> <a id="1430" class="Symbol">(λ</a> <a id="1433" href="group-theory.subsets-semigroups.html#1433" class="Bound">l2</a> <a id="1436" href="group-theory.subsets-semigroups.html#1436" class="Bound">l3</a> <a id="1439" class="Symbol">→</a> <a id="1441" href="group-theory.subsets-semigroups.html#1319" class="Bound">l1</a> <a id="1444" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1446" href="group-theory.subsets-semigroups.html#1433" class="Bound">l2</a> <a id="1449" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1451" href="group-theory.subsets-semigroups.html#1436" class="Bound">l3</a><a id="1453" class="Symbol">)</a>
+  <a id="1457" href="group-theory.subsets-semigroups.html#1361" class="Function">powerset-large-poset-Semigroup</a> <a id="1488" class="Symbol">=</a> <a id="1490" href="foundation.powersets.html#2594" class="Function">powerset-Large-Poset</a> <a id="1511" class="Symbol">(</a><a id="1512" href="group-theory.semigroups.html#1068" class="Function">type-Semigroup</a> <a id="1527" href="group-theory.subsets-semigroups.html#1332" class="Bound">G</a><a id="1528" class="Symbol">)</a>
+</pre>
+<h3 id="subsets-of-semigroups_1">Subsets of semigroups</h3>
+<pre class="Agda"><a id="subset-Semigroup"></a><a id="1570" href="group-theory.subsets-semigroups.html#1570" class="Function">subset-Semigroup</a> <a id="1587" class="Symbol">:</a>
+  <a id="1591" class="Symbol">{</a><a id="1592" href="group-theory.subsets-semigroups.html#1592" class="Bound">l1</a> <a id="1595" class="Symbol">:</a> <a id="1597" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1602" class="Symbol">}</a> <a id="1604" class="Symbol">(</a><a id="1605" href="group-theory.subsets-semigroups.html#1605" class="Bound">l2</a> <a id="1608" class="Symbol">:</a> <a id="1610" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1615" class="Symbol">)</a> <a id="1617" class="Symbol">(</a><a id="1618" href="group-theory.subsets-semigroups.html#1618" class="Bound">G</a> <a id="1620" class="Symbol">:</a> <a id="1622" href="group-theory.semigroups.html#878" class="Function">Semigroup</a> <a id="1632" href="group-theory.subsets-semigroups.html#1592" class="Bound">l1</a><a id="1634" class="Symbol">)</a> <a id="1636" class="Symbol">→</a> <a id="1638" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1641" class="Symbol">(</a><a id="1642" href="group-theory.subsets-semigroups.html#1592" class="Bound">l1</a> <a id="1645" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1647" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1652" href="group-theory.subsets-semigroups.html#1605" class="Bound">l2</a><a id="1654" class="Symbol">)</a>
+<a id="1656" href="group-theory.subsets-semigroups.html#1570" class="Function">subset-Semigroup</a> <a id="1673" href="group-theory.subsets-semigroups.html#1673" class="Bound">l2</a> <a id="1676" href="group-theory.subsets-semigroups.html#1676" class="Bound">G</a> <a id="1678" class="Symbol">=</a> <a id="1680" href="foundation-core.subtypes.html#1490" class="Function">subtype</a> <a id="1688" href="group-theory.subsets-semigroups.html#1673" class="Bound">l2</a> <a id="1691" class="Symbol">(</a><a id="1692" href="group-theory.semigroups.html#1068" class="Function">type-Semigroup</a> <a id="1707" href="group-theory.subsets-semigroups.html#1676" class="Bound">G</a><a id="1708" class="Symbol">)</a>
+
+<a id="1711" class="Keyword">module</a> <a id="1718" href="group-theory.subsets-semigroups.html#1718" class="Module">_</a>
+  <a id="1722" class="Symbol">{</a><a id="1723" href="group-theory.subsets-semigroups.html#1723" class="Bound">l1</a> <a id="1726" href="group-theory.subsets-semigroups.html#1726" class="Bound">l2</a> <a id="1729" class="Symbol">:</a> <a id="1731" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1736" class="Symbol">}</a> <a id="1738" class="Symbol">(</a><a id="1739" href="group-theory.subsets-semigroups.html#1739" class="Bound">G</a> <a id="1741" class="Symbol">:</a> <a id="1743" href="group-theory.semigroups.html#878" class="Function">Semigroup</a> <a id="1753" href="group-theory.subsets-semigroups.html#1723" class="Bound">l1</a><a id="1755" class="Symbol">)</a> <a id="1757" class="Symbol">(</a><a id="1758" href="group-theory.subsets-semigroups.html#1758" class="Bound">P</a> <a id="1760" class="Symbol">:</a> <a id="1762" href="group-theory.subsets-semigroups.html#1570" class="Function">subset-Semigroup</a> <a id="1779" href="group-theory.subsets-semigroups.html#1726" class="Bound">l2</a> <a id="1782" href="group-theory.subsets-semigroups.html#1739" class="Bound">G</a><a id="1783" class="Symbol">)</a>
+  <a id="1787" class="Keyword">where</a>
+
+  <a id="1796" href="group-theory.subsets-semigroups.html#1796" class="Function">is-in-subset-Semigroup</a> <a id="1819" class="Symbol">:</a> <a id="1821" href="group-theory.semigroups.html#1068" class="Function">type-Semigroup</a> <a id="1836" href="group-theory.subsets-semigroups.html#1739" class="Bound">G</a> <a id="1838" class="Symbol">→</a> <a id="1840" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1843" href="group-theory.subsets-semigroups.html#1726" class="Bound">l2</a>
+  <a id="1848" href="group-theory.subsets-semigroups.html#1796" class="Function">is-in-subset-Semigroup</a> <a id="1871" class="Symbol">=</a> <a id="1873" href="foundation-core.subtypes.html#1651" class="Function">is-in-subtype</a> <a id="1887" href="group-theory.subsets-semigroups.html#1758" class="Bound">P</a>
+
+  <a id="1892" href="group-theory.subsets-semigroups.html#1892" class="Function">is-closed-under-eq-subset-Semigroup</a> <a id="1928" class="Symbol">:</a>
+    <a id="1934" class="Symbol">{</a><a id="1935" href="group-theory.subsets-semigroups.html#1935" class="Bound">x</a> <a id="1937" href="group-theory.subsets-semigroups.html#1937" class="Bound">y</a> <a id="1939" class="Symbol">:</a> <a id="1941" href="group-theory.semigroups.html#1068" class="Function">type-Semigroup</a> <a id="1956" href="group-theory.subsets-semigroups.html#1739" class="Bound">G</a><a id="1957" class="Symbol">}</a> <a id="1959" class="Symbol">→</a>
+    <a id="1965" href="group-theory.subsets-semigroups.html#1796" class="Function">is-in-subset-Semigroup</a> <a id="1988" href="group-theory.subsets-semigroups.html#1935" class="Bound">x</a> <a id="1990" class="Symbol">→</a> <a id="1992" class="Symbol">(</a><a id="1993" href="group-theory.subsets-semigroups.html#1935" class="Bound">x</a> <a id="1995" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="1997" href="group-theory.subsets-semigroups.html#1937" class="Bound">y</a><a id="1998" class="Symbol">)</a> <a id="2000" class="Symbol">→</a> <a id="2002" href="group-theory.subsets-semigroups.html#1796" class="Function">is-in-subset-Semigroup</a> <a id="2025" href="group-theory.subsets-semigroups.html#1937" class="Bound">y</a>
+  <a id="2029" href="group-theory.subsets-semigroups.html#1892" class="Function">is-closed-under-eq-subset-Semigroup</a> <a id="2065" class="Symbol">=</a>
+    <a id="2071" href="foundation-core.subtypes.html#2392" class="Function">is-closed-under-eq-subtype</a> <a id="2098" href="group-theory.subsets-semigroups.html#1758" class="Bound">P</a>
+
+  <a id="2103" href="group-theory.subsets-semigroups.html#2103" class="Function">is-closed-under-eq-subset-Semigroup&#39;</a> <a id="2140" class="Symbol">:</a>
+    <a id="2146" class="Symbol">{</a><a id="2147" href="group-theory.subsets-semigroups.html#2147" class="Bound">x</a> <a id="2149" href="group-theory.subsets-semigroups.html#2149" class="Bound">y</a> <a id="2151" class="Symbol">:</a> <a id="2153" href="group-theory.semigroups.html#1068" class="Function">type-Semigroup</a> <a id="2168" href="group-theory.subsets-semigroups.html#1739" class="Bound">G</a><a id="2169" class="Symbol">}</a> <a id="2171" class="Symbol">→</a>
+    <a id="2177" href="group-theory.subsets-semigroups.html#1796" class="Function">is-in-subset-Semigroup</a> <a id="2200" href="group-theory.subsets-semigroups.html#2149" class="Bound">y</a> <a id="2202" class="Symbol">→</a> <a id="2204" class="Symbol">(</a><a id="2205" href="group-theory.subsets-semigroups.html#2147" class="Bound">x</a> <a id="2207" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2209" href="group-theory.subsets-semigroups.html#2149" class="Bound">y</a><a id="2210" class="Symbol">)</a> <a id="2212" class="Symbol">→</a> <a id="2214" href="group-theory.subsets-semigroups.html#1796" class="Function">is-in-subset-Semigroup</a> <a id="2237" href="group-theory.subsets-semigroups.html#2147" class="Bound">x</a>
+  <a id="2241" href="group-theory.subsets-semigroups.html#2103" class="Function">is-closed-under-eq-subset-Semigroup&#39;</a> <a id="2278" class="Symbol">=</a>
+    <a id="2284" href="foundation-core.subtypes.html#2524" class="Function">is-closed-under-eq-subtype&#39;</a> <a id="2312" href="group-theory.subsets-semigroups.html#1758" class="Bound">P</a>
+
+  <a id="2317" href="group-theory.subsets-semigroups.html#2317" class="Function">is-prop-is-in-subset-Semigroup</a> <a id="2348" class="Symbol">:</a>
+    <a id="2354" class="Symbol">(</a><a id="2355" href="group-theory.subsets-semigroups.html#2355" class="Bound">x</a> <a id="2357" class="Symbol">:</a> <a id="2359" href="group-theory.semigroups.html#1068" class="Function">type-Semigroup</a> <a id="2374" href="group-theory.subsets-semigroups.html#1739" class="Bound">G</a><a id="2375" class="Symbol">)</a> <a id="2377" class="Symbol">→</a> <a id="2379" href="foundation-core.propositions.html#1051" class="Function">is-prop</a> <a id="2387" class="Symbol">(</a><a id="2388" href="group-theory.subsets-semigroups.html#1796" class="Function">is-in-subset-Semigroup</a> <a id="2411" href="group-theory.subsets-semigroups.html#2355" class="Bound">x</a><a id="2412" class="Symbol">)</a>
+  <a id="2416" href="group-theory.subsets-semigroups.html#2317" class="Function">is-prop-is-in-subset-Semigroup</a> <a id="2447" class="Symbol">=</a> <a id="2449" href="foundation-core.subtypes.html#1716" class="Function">is-prop-is-in-subtype</a> <a id="2471" href="group-theory.subsets-semigroups.html#1758" class="Bound">P</a>
+
+  <a id="2476" href="group-theory.subsets-semigroups.html#2476" class="Function">type-subset-Semigroup</a> <a id="2498" class="Symbol">:</a> <a id="2500" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2503" class="Symbol">(</a><a id="2504" href="group-theory.subsets-semigroups.html#1723" class="Bound">l1</a> <a id="2507" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2509" href="group-theory.subsets-semigroups.html#1726" class="Bound">l2</a><a id="2511" class="Symbol">)</a>
+  <a id="2515" href="group-theory.subsets-semigroups.html#2476" class="Function">type-subset-Semigroup</a> <a id="2537" class="Symbol">=</a> <a id="2539" href="foundation-core.subtypes.html#1831" class="Function">type-subtype</a> <a id="2552" href="group-theory.subsets-semigroups.html#1758" class="Bound">P</a>
+
+  <a id="2557" href="group-theory.subsets-semigroups.html#2557" class="Function">is-set-type-subset-Semigroup</a> <a id="2586" class="Symbol">:</a> <a id="2588" href="foundation-core.sets.html#808" class="Function">is-set</a> <a id="2595" href="group-theory.subsets-semigroups.html#2476" class="Function">type-subset-Semigroup</a>
+  <a id="2619" href="group-theory.subsets-semigroups.html#2557" class="Function">is-set-type-subset-Semigroup</a> <a id="2648" class="Symbol">=</a>
+    <a id="2654" href="foundation-core.subtypes.html#8110" class="Function">is-set-type-subtype</a> <a id="2674" href="group-theory.subsets-semigroups.html#1758" class="Bound">P</a> <a id="2676" class="Symbol">(</a><a id="2677" href="group-theory.semigroups.html#1135" class="Function">is-set-type-Semigroup</a> <a id="2699" href="group-theory.subsets-semigroups.html#1739" class="Bound">G</a><a id="2700" class="Symbol">)</a>
+
+  <a id="2705" href="group-theory.subsets-semigroups.html#2705" class="Function">set-subset-Semigroup</a> <a id="2726" class="Symbol">:</a> <a id="2728" href="foundation-core.sets.html#883" class="Function">Set</a> <a id="2732" class="Symbol">(</a><a id="2733" href="group-theory.subsets-semigroups.html#1723" class="Bound">l1</a> <a id="2736" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2738" href="group-theory.subsets-semigroups.html#1726" class="Bound">l2</a><a id="2740" class="Symbol">)</a>
+  <a id="2744" href="group-theory.subsets-semigroups.html#2705" class="Function">set-subset-Semigroup</a> <a id="2765" class="Symbol">=</a> <a id="2767" href="foundation-core.subtypes.html#8434" class="Function">set-subset</a> <a id="2778" class="Symbol">(</a><a id="2779" href="group-theory.semigroups.html#1019" class="Function">set-Semigroup</a> <a id="2793" href="group-theory.subsets-semigroups.html#1739" class="Bound">G</a><a id="2794" class="Symbol">)</a> <a id="2796" href="group-theory.subsets-semigroups.html#1758" class="Bound">P</a>
+
+  <a id="2801" href="group-theory.subsets-semigroups.html#2801" class="Function">inclusion-subset-Semigroup</a> <a id="2828" class="Symbol">:</a> <a id="2830" href="group-theory.subsets-semigroups.html#2476" class="Function">type-subset-Semigroup</a> <a id="2852" class="Symbol">→</a> <a id="2854" href="group-theory.semigroups.html#1068" class="Function">type-Semigroup</a> <a id="2869" href="group-theory.subsets-semigroups.html#1739" class="Bound">G</a>
+  <a id="2873" href="group-theory.subsets-semigroups.html#2801" class="Function">inclusion-subset-Semigroup</a> <a id="2900" class="Symbol">=</a> <a id="2902" href="foundation-core.subtypes.html#1897" class="Function">inclusion-subtype</a> <a id="2920" href="group-theory.subsets-semigroups.html#1758" class="Bound">P</a>
+
+  <a id="2925" href="group-theory.subsets-semigroups.html#2925" class="Function">ap-inclusion-subset-Semigroup</a> <a id="2955" class="Symbol">:</a>
+    <a id="2961" class="Symbol">(</a><a id="2962" href="group-theory.subsets-semigroups.html#2962" class="Bound">x</a> <a id="2964" href="group-theory.subsets-semigroups.html#2964" class="Bound">y</a> <a id="2966" class="Symbol">:</a> <a id="2968" href="group-theory.subsets-semigroups.html#2476" class="Function">type-subset-Semigroup</a><a id="2989" class="Symbol">)</a> <a id="2991" class="Symbol">→</a>
+    <a id="2997" href="group-theory.subsets-semigroups.html#2962" class="Bound">x</a> <a id="2999" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="3001" href="group-theory.subsets-semigroups.html#2964" class="Bound">y</a> <a id="3003" class="Symbol">→</a> <a id="3005" class="Symbol">(</a><a id="3006" href="group-theory.subsets-semigroups.html#2801" class="Function">inclusion-subset-Semigroup</a> <a id="3033" href="group-theory.subsets-semigroups.html#2962" class="Bound">x</a> <a id="3035" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="3037" href="group-theory.subsets-semigroups.html#2801" class="Function">inclusion-subset-Semigroup</a> <a id="3064" href="group-theory.subsets-semigroups.html#2964" class="Bound">y</a><a id="3065" class="Symbol">)</a>
+  <a id="3069" href="group-theory.subsets-semigroups.html#2925" class="Function">ap-inclusion-subset-Semigroup</a> <a id="3099" class="Symbol">=</a> <a id="3101" href="foundation-core.subtypes.html#1963" class="Function">ap-inclusion-subtype</a> <a id="3122" href="group-theory.subsets-semigroups.html#1758" class="Bound">P</a>
+
+  <a id="3127" href="group-theory.subsets-semigroups.html#3127" class="Function">is-in-subset-inclusion-subset-Semigroup</a> <a id="3167" class="Symbol">:</a>
+    <a id="3173" class="Symbol">(</a><a id="3174" href="group-theory.subsets-semigroups.html#3174" class="Bound">x</a> <a id="3176" class="Symbol">:</a> <a id="3178" href="group-theory.subsets-semigroups.html#2476" class="Function">type-subset-Semigroup</a><a id="3199" class="Symbol">)</a> <a id="3201" class="Symbol">→</a>
+    <a id="3207" href="group-theory.subsets-semigroups.html#1796" class="Function">is-in-subset-Semigroup</a> <a id="3230" class="Symbol">(</a><a id="3231" href="group-theory.subsets-semigroups.html#2801" class="Function">inclusion-subset-Semigroup</a> <a id="3258" href="group-theory.subsets-semigroups.html#3174" class="Bound">x</a><a id="3259" class="Symbol">)</a>
+  <a id="3263" href="group-theory.subsets-semigroups.html#3127" class="Function">is-in-subset-inclusion-subset-Semigroup</a> <a id="3303" class="Symbol">=</a>
+    <a id="3309" href="foundation-core.subtypes.html#2126" class="Function">is-in-subtype-inclusion-subtype</a> <a id="3341" href="group-theory.subsets-semigroups.html#1758" class="Bound">P</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

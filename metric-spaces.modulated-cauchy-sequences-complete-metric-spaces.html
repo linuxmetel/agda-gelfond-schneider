@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modulated Cauchy sequences in complete metric spaces</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="modulated-cauchy-sequences-in-complete-metric-spaces">Modulated Cauchy sequences in complete metric spaces</h1>
+<pre class="Agda"><a id="65" class="Symbol">{-#</a> <a id="69" class="Keyword">OPTIONS</a> <a id="77" class="Pragma">--lossy-unification</a> <a id="97" class="Symbol">#-}</a>
+
+<a id="102" class="Keyword">module</a> <a id="109" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html" class="Module">metric-spaces.modulated-cauchy-sequences-complete-metric-spaces</a> <a id="173" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="229" class="Keyword">open</a> <a id="234" class="Keyword">import</a> <a id="241" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="273" class="Keyword">open</a> <a id="278" class="Keyword">import</a> <a id="285" href="foundation.functoriality-dependent-pair-types.html" class="Module">foundation.functoriality-dependent-pair-types</a>
+<a id="331" class="Keyword">open</a> <a id="336" class="Keyword">import</a> <a id="343" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="380" class="Keyword">open</a> <a id="385" class="Keyword">import</a> <a id="392" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="420" class="Keyword">open</a> <a id="425" class="Keyword">import</a> <a id="432" href="metric-spaces.complete-metric-spaces.html" class="Module">metric-spaces.complete-metric-spaces</a>
+<a id="469" class="Keyword">open</a> <a id="474" class="Keyword">import</a> <a id="481" href="metric-spaces.limits-of-modulated-cauchy-sequences-metric-spaces.html" class="Module">metric-spaces.limits-of-modulated-cauchy-sequences-metric-spaces</a>
+<a id="546" class="Keyword">open</a> <a id="551" class="Keyword">import</a> <a id="558" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+<a id="586" class="Keyword">open</a> <a id="591" class="Keyword">import</a> <a id="598" href="metric-spaces.modulated-cauchy-sequences-metric-spaces.html" class="Module">metric-spaces.modulated-cauchy-sequences-metric-spaces</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A
+<a href="metric-spaces.modulated-cauchy-sequences-metric-spaces.html">modulated Cauchy sequence</a>
+in a <a href="metric-spaces.complete-metric-spaces.html">complete metric space</a> is a
+Cauchy sequence in the underlying
+<a href="metric-spaces.metric-spaces.html">metric space</a>. Modulated Cauchy sequences in
+complete metric spaces always have a
+<a href="metric-spaces.limits-of-modulated-cauchy-sequences-metric-spaces.html">limit</a>.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="1094" class="Keyword">module</a> <a id="1101" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1101" class="Module">_</a>
+  <a id="1105" class="Symbol">{</a><a id="1106" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1106" class="Bound">l1</a> <a id="1109" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1109" class="Bound">l2</a> <a id="1112" class="Symbol">:</a> <a id="1114" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1119" class="Symbol">}</a> <a id="1121" class="Symbol">(</a><a id="1122" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1122" class="Bound">M</a> <a id="1124" class="Symbol">:</a> <a id="1126" href="metric-spaces.complete-metric-spaces.html#2620" class="Function">Complete-Metric-Space</a> <a id="1148" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1106" class="Bound">l1</a> <a id="1151" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1109" class="Bound">l2</a><a id="1153" class="Symbol">)</a>
+  <a id="1157" class="Keyword">where</a>
+
+  <a id="1166" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1166" class="Function">modulated-cauchy-sequence-Complete-Metric-Space</a> <a id="1214" class="Symbol">:</a> <a id="1216" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1219" class="Symbol">(</a><a id="1220" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1106" class="Bound">l1</a> <a id="1223" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1225" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1109" class="Bound">l2</a><a id="1227" class="Symbol">)</a>
+  <a id="1231" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1166" class="Function">modulated-cauchy-sequence-Complete-Metric-Space</a> <a id="1279" class="Symbol">=</a>
+    <a id="1285" href="metric-spaces.modulated-cauchy-sequences-metric-spaces.html#3150" class="Function">modulated-cauchy-sequence-Metric-Space</a>
+      <a id="1330" class="Symbol">(</a> <a id="1332" href="metric-spaces.complete-metric-spaces.html#2839" class="Function">metric-space-Complete-Metric-Space</a> <a id="1367" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1122" class="Bound">M</a><a id="1368" class="Symbol">)</a>
+
+  <a id="1373" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1373" class="Function">is-limit-modulated-cauchy-sequence-Complete-Metric-Space</a> <a id="1430" class="Symbol">:</a>
+    <a id="1436" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1166" class="Function">modulated-cauchy-sequence-Complete-Metric-Space</a> <a id="1484" class="Symbol">→</a>
+    <a id="1490" href="metric-spaces.complete-metric-spaces.html#3124" class="Function">type-Complete-Metric-Space</a> <a id="1517" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1122" class="Bound">M</a> <a id="1519" class="Symbol">→</a>
+    <a id="1525" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1528" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1109" class="Bound">l2</a>
+  <a id="1533" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1373" class="Function">is-limit-modulated-cauchy-sequence-Complete-Metric-Space</a> <a id="1590" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1590" class="Bound">x</a> <a id="1592" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1592" class="Bound">l</a> <a id="1594" class="Symbol">=</a>
+    <a id="1600" href="metric-spaces.limits-of-modulated-cauchy-sequences-metric-spaces.html#3089" class="Function">is-limit-modulated-cauchy-sequence-Metric-Space</a>
+      <a id="1654" class="Symbol">(</a> <a id="1656" href="metric-spaces.complete-metric-spaces.html#2839" class="Function">metric-space-Complete-Metric-Space</a> <a id="1691" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1122" class="Bound">M</a><a id="1692" class="Symbol">)</a>
+      <a id="1700" class="Symbol">(</a> <a id="1702" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1590" class="Bound">x</a><a id="1703" class="Symbol">)</a>
+      <a id="1711" class="Symbol">(</a> <a id="1713" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1592" class="Bound">l</a><a id="1714" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="every-cauchy-sequence-in-a-complete-metric-space-has-a-limit">Every Cauchy sequence in a complete metric space has a limit</h3>
+<pre class="Agda"><a id="1810" class="Keyword">module</a> <a id="1817" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1817" class="Module">_</a>
+  <a id="1821" class="Symbol">{</a><a id="1822" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1822" class="Bound">l1</a> <a id="1825" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1825" class="Bound">l2</a> <a id="1828" class="Symbol">:</a> <a id="1830" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1835" class="Symbol">}</a>
+  <a id="1839" class="Symbol">(</a><a id="1840" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1840" class="Bound">M</a> <a id="1842" class="Symbol">:</a> <a id="1844" href="metric-spaces.complete-metric-spaces.html#2620" class="Function">Complete-Metric-Space</a> <a id="1866" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1822" class="Bound">l1</a> <a id="1869" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1825" class="Bound">l2</a><a id="1871" class="Symbol">)</a>
+  <a id="1875" class="Symbol">(</a><a id="1876" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1876" class="Bound">x</a> <a id="1878" class="Symbol">:</a> <a id="1880" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1166" class="Function">modulated-cauchy-sequence-Complete-Metric-Space</a> <a id="1928" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1840" class="Bound">M</a><a id="1929" class="Symbol">)</a>
+  <a id="1933" class="Keyword">where</a>
+
+  <a id="1942" class="Keyword">abstract</a>
+    <a id="1955" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1955" class="Function">has-limit-modulated-cauchy-sequence-Complete-Metric-Space</a> <a id="2013" class="Symbol">:</a>
+      <a id="2021" href="metric-spaces.limits-of-modulated-cauchy-sequences-metric-spaces.html#3544" class="Function">has-limit-modulated-cauchy-sequence-Metric-Space</a>
+        <a id="2078" class="Symbol">(</a> <a id="2080" href="metric-spaces.complete-metric-spaces.html#2839" class="Function">metric-space-Complete-Metric-Space</a> <a id="2115" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1840" class="Bound">M</a><a id="2116" class="Symbol">)</a>
+        <a id="2126" class="Symbol">(</a> <a id="2128" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1876" class="Bound">x</a><a id="2129" class="Symbol">)</a>
+    <a id="2135" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1955" class="Function">has-limit-modulated-cauchy-sequence-Complete-Metric-Space</a> <a id="2193" class="Symbol">=</a>
+      <a id="2201" href="foundation.dependent-pair-types.html#873" class="Function">ind-Σ</a>
+        <a id="2215" class="Symbol">(</a> <a id="2217" href="metric-spaces.limits-of-modulated-cauchy-sequences-metric-spaces.html#6885" class="Function">has-limit-modulated-cauchy-sequence-is-limit-cauchy-approximation-modulated-cauchy-sequence-Metric-Space</a>
+          <a id="2332" class="Symbol">(</a> <a id="2334" href="metric-spaces.complete-metric-spaces.html#2839" class="Function">metric-space-Complete-Metric-Space</a> <a id="2369" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1840" class="Bound">M</a><a id="2370" class="Symbol">)</a>
+          <a id="2382" class="Symbol">(</a> <a id="2384" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1876" class="Bound">x</a><a id="2385" class="Symbol">))</a>
+        <a id="2396" class="Symbol">(</a> <a id="2398" href="metric-spaces.complete-metric-spaces.html#3250" class="Function">is-complete-metric-space-Complete-Metric-Space</a>
+          <a id="2455" class="Symbol">(</a> <a id="2457" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1840" class="Bound">M</a><a id="2458" class="Symbol">)</a>
+          <a id="2470" class="Symbol">(</a> <a id="2472" href="metric-spaces.modulated-cauchy-sequences-metric-spaces.html#9098" class="Function">cauchy-approximation-modulated-cauchy-sequence-Metric-Space</a>
+            <a id="2544" class="Symbol">(</a> <a id="2546" href="metric-spaces.complete-metric-spaces.html#2839" class="Function">metric-space-Complete-Metric-Space</a> <a id="2581" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1840" class="Bound">M</a><a id="2582" class="Symbol">)</a>
+            <a id="2596" class="Symbol">(</a> <a id="2598" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1876" class="Bound">x</a><a id="2599" class="Symbol">)))</a>
+
+    <a id="2608" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#2608" class="Function">lim-modulated-cauchy-sequence-Complete-Metric-Space</a> <a id="2660" class="Symbol">:</a>
+      <a id="2668" href="metric-spaces.complete-metric-spaces.html#3124" class="Function">type-Complete-Metric-Space</a> <a id="2695" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1840" class="Bound">M</a>
+    <a id="2701" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#2608" class="Function">lim-modulated-cauchy-sequence-Complete-Metric-Space</a> <a id="2753" class="Symbol">=</a>
+      <a id="2761" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="2765" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1955" class="Function">has-limit-modulated-cauchy-sequence-Complete-Metric-Space</a>
+
+    <a id="2828" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#2828" class="Function">is-limit-lim-modulated-cauchy-sequence-Complete-Metric-Space</a> <a id="2889" class="Symbol">:</a>
+      <a id="2897" href="metric-spaces.limits-of-modulated-cauchy-sequences-metric-spaces.html#3089" class="Function">is-limit-modulated-cauchy-sequence-Metric-Space</a>
+        <a id="2953" class="Symbol">(</a> <a id="2955" href="metric-spaces.complete-metric-spaces.html#2839" class="Function">metric-space-Complete-Metric-Space</a> <a id="2990" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1840" class="Bound">M</a><a id="2991" class="Symbol">)</a>
+        <a id="3001" class="Symbol">(</a> <a id="3003" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1876" class="Bound">x</a><a id="3004" class="Symbol">)</a>
+        <a id="3014" class="Symbol">(</a> <a id="3016" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#2608" class="Function">lim-modulated-cauchy-sequence-Complete-Metric-Space</a><a id="3067" class="Symbol">)</a>
+    <a id="3073" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#2828" class="Function">is-limit-lim-modulated-cauchy-sequence-Complete-Metric-Space</a> <a id="3134" class="Symbol">=</a>
+      <a id="3142" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="3146" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#1955" class="Function">has-limit-modulated-cauchy-sequence-Complete-Metric-Space</a>
+</pre>
+<h3 id="if-every-modulated-cauchy-sequence-has-a-limit-in-a-metric-space-the-metric-space-is-complete">If every modulated Cauchy sequence has a limit in a metric space, the metric space is complete</h3>
+<pre class="Agda"><a id="3317" class="Keyword">module</a> <a id="3324" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3324" class="Module">_</a>
+  <a id="3328" class="Symbol">{</a><a id="3329" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3329" class="Bound">l1</a> <a id="3332" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3332" class="Bound">l2</a> <a id="3335" class="Symbol">:</a> <a id="3337" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3342" class="Symbol">}</a> <a id="3344" class="Symbol">(</a><a id="3345" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3345" class="Bound">M</a> <a id="3347" class="Symbol">:</a> <a id="3349" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="3362" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3329" class="Bound">l1</a> <a id="3365" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3332" class="Bound">l2</a><a id="3367" class="Symbol">)</a>
+  <a id="3371" class="Keyword">where</a>
+
+  <a id="3380" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3380" class="Function">modulated-cauchy-sequences-have-limits-Metric-Space</a> <a id="3432" class="Symbol">:</a> <a id="3434" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3437" class="Symbol">(</a><a id="3438" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3329" class="Bound">l1</a> <a id="3441" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="3443" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3332" class="Bound">l2</a><a id="3445" class="Symbol">)</a>
+  <a id="3449" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3380" class="Function">modulated-cauchy-sequences-have-limits-Metric-Space</a> <a id="3501" class="Symbol">=</a>
+    <a id="3507" class="Symbol">(</a><a id="3508" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3508" class="Bound">x</a> <a id="3510" class="Symbol">:</a> <a id="3512" href="metric-spaces.modulated-cauchy-sequences-metric-spaces.html#3150" class="Function">modulated-cauchy-sequence-Metric-Space</a> <a id="3551" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3345" class="Bound">M</a><a id="3552" class="Symbol">)</a> <a id="3554" class="Symbol">→</a>
+    <a id="3560" href="metric-spaces.limits-of-modulated-cauchy-sequences-metric-spaces.html#3544" class="Function">has-limit-modulated-cauchy-sequence-Metric-Space</a> <a id="3609" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3345" class="Bound">M</a> <a id="3611" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3508" class="Bound">x</a>
+
+<a id="3614" class="Keyword">module</a> <a id="3621" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3621" class="Module">_</a>
+  <a id="3625" class="Symbol">{</a><a id="3626" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3626" class="Bound">l1</a> <a id="3629" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3629" class="Bound">l2</a> <a id="3632" class="Symbol">:</a> <a id="3634" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3639" class="Symbol">}</a> <a id="3641" class="Symbol">(</a><a id="3642" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3642" class="Bound">M</a> <a id="3644" class="Symbol">:</a> <a id="3646" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="3659" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3626" class="Bound">l1</a> <a id="3662" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3629" class="Bound">l2</a><a id="3664" class="Symbol">)</a>
+  <a id="3668" class="Symbol">(</a><a id="3669" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3669" class="Bound">H</a> <a id="3671" class="Symbol">:</a> <a id="3673" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3380" class="Function">modulated-cauchy-sequences-have-limits-Metric-Space</a> <a id="3725" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3642" class="Bound">M</a><a id="3726" class="Symbol">)</a>
+  <a id="3730" class="Keyword">where</a>
+
+  <a id="3739" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3739" class="Function">is-complete-metric-space-modulated-cauchy-sequences-have-limits-Metric-Space</a> <a id="3816" class="Symbol">:</a>
+    <a id="3822" href="metric-spaces.complete-metric-spaces.html#2260" class="Function">is-complete-Metric-Space</a> <a id="3847" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3642" class="Bound">M</a>
+  <a id="3851" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3739" class="Function">is-complete-metric-space-modulated-cauchy-sequences-have-limits-Metric-Space</a>
+    <a id="3932" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3932" class="Bound">x</a> <a id="3934" class="Symbol">=</a>
+    <a id="3940" href="foundation-core.functoriality-dependent-pair-types.html#1764" class="Function">tot</a>
+      <a id="3950" class="Symbol">(</a> <a id="3952" href="metric-spaces.limits-of-modulated-cauchy-sequences-metric-spaces.html#12767" class="Function">is-limit-cauchy-approximation-is-limit-modulated-cauchy-sequence-cauchy-approximation-Metric-Space</a>
+        <a id="4059" class="Symbol">(</a> <a id="4061" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3642" class="Bound">M</a><a id="4062" class="Symbol">)</a>
+        <a id="4072" class="Symbol">(</a> <a id="4074" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3932" class="Bound">x</a><a id="4075" class="Symbol">))</a>
+      <a id="4084" class="Symbol">(</a> <a id="4086" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3669" class="Bound">H</a> <a id="4088" class="Symbol">(</a><a id="4089" href="metric-spaces.modulated-cauchy-sequences-metric-spaces.html#12838" class="Function">modulated-cauchy-sequence-cauchy-approximation-Metric-Space</a> <a id="4149" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3642" class="Bound">M</a> <a id="4151" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3932" class="Bound">x</a><a id="4152" class="Symbol">))</a>
+
+  <a id="4158" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#4158" class="Function">complete-metric-space-modulated-cauchy-sequences-have-limits-Metric-Space</a> <a id="4232" class="Symbol">:</a>
+    <a id="4238" href="metric-spaces.complete-metric-spaces.html#2620" class="Function">Complete-Metric-Space</a> <a id="4260" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3626" class="Bound">l1</a> <a id="4263" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3629" class="Bound">l2</a>
+  <a id="4268" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#4158" class="Function">complete-metric-space-modulated-cauchy-sequences-have-limits-Metric-Space</a> <a id="4342" class="Symbol">=</a>
+    <a id="4348" class="Symbol">(</a> <a id="4350" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3642" class="Bound">M</a> <a id="4352" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+      <a id="4360" href="metric-spaces.modulated-cauchy-sequences-complete-metric-spaces.html#3739" class="Function">is-complete-metric-space-modulated-cauchy-sequences-have-limits-Metric-Space</a><a id="4436" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

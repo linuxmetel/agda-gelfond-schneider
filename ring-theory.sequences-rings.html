@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sequences in rings</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="sequences-in-rings">Sequences in rings</h1>
+<pre class="Agda"><a id="31" class="Keyword">module</a> <a id="38" href="ring-theory.sequences-rings.html" class="Module">ring-theory.sequences-rings</a> <a id="66" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="122" class="Keyword">open</a> <a id="127" class="Keyword">import</a> <a id="134" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+
+<a id="176" class="Keyword">open</a> <a id="181" class="Keyword">import</a> <a id="188" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="231" class="Keyword">open</a> <a id="236" class="Keyword">import</a> <a id="243" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="269" class="Keyword">open</a> <a id="274" class="Keyword">import</a> <a id="281" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="305" class="Keyword">open</a> <a id="310" class="Keyword">import</a> <a id="317" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="345" class="Keyword">open</a> <a id="350" class="Keyword">import</a> <a id="357" href="group-theory.abelian-groups.html" class="Module">group-theory.abelian-groups</a>
+<a id="385" class="Keyword">open</a> <a id="390" class="Keyword">import</a> <a id="397" href="group-theory.semigroups.html" class="Module">group-theory.semigroups</a>
+
+<a id="422" class="Keyword">open</a> <a id="427" class="Keyword">import</a> <a id="434" href="lists.sequences.html" class="Module">lists.sequences</a>
+
+<a id="451" class="Keyword">open</a> <a id="456" class="Keyword">import</a> <a id="463" href="ring-theory.commuting-elements-rings.html" class="Module">ring-theory.commuting-elements-rings</a>
+<a id="500" class="Keyword">open</a> <a id="505" class="Keyword">import</a> <a id="512" href="ring-theory.function-rings.html" class="Module">ring-theory.function-rings</a>
+<a id="539" class="Keyword">open</a> <a id="544" class="Keyword">import</a> <a id="551" href="ring-theory.rings.html" class="Module">ring-theory.rings</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The type of <a href="lists.sequences.html">sequences</a> in a <a href="ring-theory.rings.html">ring</a>
+inherits the <a href="ring-theory.function-rings.html">function</a> ring structure with
+pointwise addition and multiplication. This is the
+<strong>ring of sequences in a ring</strong>.</p>
+<h2 id="definition">Definition</h2>
+<h3 id="the-ring-of-sequences-in-a-ring-with-pointwise-operations">The ring of sequences in a ring with pointwise operations</h3>
+<pre class="Agda"><a id="949" class="Keyword">module</a> <a id="956" href="ring-theory.sequences-rings.html#956" class="Module">_</a>
+  <a id="960" class="Symbol">{</a><a id="961" href="ring-theory.sequences-rings.html#961" class="Bound">l</a> <a id="963" class="Symbol">:</a> <a id="965" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="970" class="Symbol">}</a> <a id="972" class="Symbol">(</a><a id="973" href="ring-theory.sequences-rings.html#973" class="Bound">R</a> <a id="975" class="Symbol">:</a> <a id="977" href="ring-theory.rings.html#2303" class="Function">Ring</a> <a id="982" href="ring-theory.sequences-rings.html#961" class="Bound">l</a><a id="983" class="Symbol">)</a>
+  <a id="987" class="Keyword">where</a>
+
+  <a id="996" href="ring-theory.sequences-rings.html#996" class="Function">sequence-Ring</a> <a id="1010" class="Symbol">:</a> <a id="1012" href="ring-theory.rings.html#2303" class="Function">Ring</a> <a id="1017" href="ring-theory.sequences-rings.html#961" class="Bound">l</a>
+  <a id="1021" href="ring-theory.sequences-rings.html#996" class="Function">sequence-Ring</a> <a id="1035" class="Symbol">=</a> <a id="1037" href="ring-theory.function-rings.html#991" class="Function">function-Ring</a> <a id="1051" href="ring-theory.sequences-rings.html#973" class="Bound">R</a> <a id="1053" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a>
+
+  <a id="1058" href="ring-theory.sequences-rings.html#1058" class="Function">type-sequence-Ring</a> <a id="1077" class="Symbol">:</a> <a id="1079" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1082" href="ring-theory.sequences-rings.html#961" class="Bound">l</a>
+  <a id="1086" href="ring-theory.sequences-rings.html#1058" class="Function">type-sequence-Ring</a> <a id="1105" class="Symbol">=</a> <a id="1107" href="ring-theory.rings.html#2851" class="Function">type-Ring</a> <a id="1117" href="ring-theory.sequences-rings.html#996" class="Function">sequence-Ring</a>
+
+  <a id="1134" href="ring-theory.sequences-rings.html#1134" class="Function">ab-sequence-Ring</a> <a id="1151" class="Symbol">:</a> <a id="1153" href="group-theory.abelian-groups.html#2585" class="Function">Ab</a> <a id="1156" href="ring-theory.sequences-rings.html#961" class="Bound">l</a>
+  <a id="1160" href="ring-theory.sequences-rings.html#1134" class="Function">ab-sequence-Ring</a> <a id="1177" class="Symbol">=</a> <a id="1179" href="ring-theory.rings.html#2417" class="Function">ab-Ring</a> <a id="1187" href="ring-theory.sequences-rings.html#996" class="Function">sequence-Ring</a>
+
+  <a id="1204" href="ring-theory.sequences-rings.html#1204" class="Function">zero-sequence-Ring</a> <a id="1223" class="Symbol">:</a> <a id="1225" href="ring-theory.sequences-rings.html#1058" class="Function">type-sequence-Ring</a>
+  <a id="1246" href="ring-theory.sequences-rings.html#1204" class="Function">zero-sequence-Ring</a> <a id="1265" class="Symbol">=</a> <a id="1267" href="ring-theory.rings.html#7859" class="Function">zero-Ring</a> <a id="1277" href="ring-theory.sequences-rings.html#996" class="Function">sequence-Ring</a>
+
+  <a id="1294" href="ring-theory.sequences-rings.html#1294" class="Function">add-sequence-Ring</a> <a id="1312" class="Symbol">:</a>
+    <a id="1318" href="ring-theory.sequences-rings.html#1058" class="Function">type-sequence-Ring</a> <a id="1337" class="Symbol">→</a> <a id="1339" href="ring-theory.sequences-rings.html#1058" class="Function">type-sequence-Ring</a> <a id="1358" class="Symbol">→</a> <a id="1360" href="ring-theory.sequences-rings.html#1058" class="Function">type-sequence-Ring</a>
+  <a id="1381" href="ring-theory.sequences-rings.html#1294" class="Function">add-sequence-Ring</a> <a id="1399" class="Symbol">=</a>
+    <a id="1405" href="ring-theory.rings.html#3196" class="Function">add-Ring</a> <a id="1414" href="ring-theory.sequences-rings.html#996" class="Function">sequence-Ring</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

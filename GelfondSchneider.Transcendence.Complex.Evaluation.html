@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一変数の整数係数多項式の複素数での値</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="一変数の整数係数多項式の複素数での値">一変数の整数係数多項式の複素数での値</h1>
+<p>$\mathbb{Z} \to \mathbb{C}$ の始準同型が <code>complex-ℝ ∘ real-ℤ</code> に一致すること，
+次数の上界 $N$ を持つ $f \in \mathbb{Z}[x]$ の値が $\sum_{k&lt;N} f_k z^k$（素朴な形）であることを示す．</p>
+<pre class="Agda"><a id="173" class="Keyword">module</a> <a id="180" href="GelfondSchneider.Transcendence.Complex.Evaluation.html" class="Module">GelfondSchneider.Transcendence.Complex.Evaluation</a> <a id="230" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="286" class="Keyword">open</a> <a id="291" class="Keyword">import</a> <a id="298" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+<a id="325" class="Keyword">open</a> <a id="330" class="Keyword">import</a> <a id="337" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="363" class="Keyword">open</a> <a id="368" class="Keyword">import</a> <a id="375" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="422" class="Keyword">open</a> <a id="427" class="Keyword">import</a> <a id="434" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="466" class="Keyword">open</a> <a id="471" class="Keyword">import</a> <a id="478" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="504" class="Keyword">open</a> <a id="509" class="Keyword">import</a> <a id="516" href="foundation.coproduct-types.html" class="Module">foundation.coproduct-types</a>
+<a id="543" class="Keyword">open</a> <a id="548" class="Keyword">import</a> <a id="555" href="foundation.unit-type.html" class="Module">foundation.unit-type</a>
+
+<a id="577" class="Keyword">open</a> <a id="582" class="Keyword">import</a> <a id="589" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+<a id="630" class="Keyword">open</a> <a id="635" class="Keyword">import</a> <a id="642" href="elementary-number-theory.inequality-natural-numbers.html" class="Module">elementary-number-theory.inequality-natural-numbers</a>
+<a id="694" class="Keyword">open</a> <a id="699" class="Keyword">import</a> <a id="706" href="elementary-number-theory.integers.html" class="Module">elementary-number-theory.integers</a>
+<a id="740" class="Keyword">open</a> <a id="745" class="Keyword">import</a> <a id="752" href="elementary-number-theory.ring-of-integers.html" class="Module">elementary-number-theory.ring-of-integers</a>
+<a id="794" class="Keyword">open</a> <a id="799" class="Keyword">import</a> <a id="806" href="elementary-number-theory.ring-of-rational-numbers.html" class="Module">elementary-number-theory.ring-of-rational-numbers</a>
+
+<a id="857" class="Keyword">open</a> <a id="862" class="Keyword">import</a> <a id="869" href="ring-theory.homomorphisms-rings.html" class="Module">ring-theory.homomorphisms-rings</a>
+
+<a id="902" class="Keyword">open</a> <a id="907" class="Keyword">import</a> <a id="914" href="commutative-algebra.commutative-rings.html" class="Module">commutative-algebra.commutative-rings</a>
+<a id="952" class="Keyword">open</a> <a id="957" class="Keyword">import</a> <a id="964" href="commutative-algebra.homomorphisms-commutative-rings.html" class="Module">commutative-algebra.homomorphisms-commutative-rings</a>
+<a id="1016" class="Keyword">open</a> <a id="1021" class="Keyword">import</a> <a id="1028" href="commutative-algebra.heyting-fields.html" class="Module">commutative-algebra.heyting-fields</a>
+<a id="1063" class="Keyword">open</a> <a id="1068" class="Keyword">import</a> <a id="1075" href="commutative-algebra.powers-of-elements-commutative-rings.html" class="Module">commutative-algebra.powers-of-elements-commutative-rings</a>
+<a id="1132" class="Keyword">open</a> <a id="1137" class="Keyword">import</a> <a id="1144" href="commutative-algebra.sums-of-finite-sequences-of-elements-commutative-rings.html" class="Module">commutative-algebra.sums-of-finite-sequences-of-elements-commutative-rings</a>
+<a id="1219" class="Keyword">open</a> <a id="1224" class="Keyword">import</a> <a id="1231" href="commutative-algebra.polynomials-commutative-semirings.html" class="Module">commutative-algebra.polynomials-commutative-semirings</a>
+<a id="1285" class="Keyword">open</a> <a id="1290" class="Keyword">import</a> <a id="1297" href="commutative-algebra.polynomials-commutative-rings.html" class="Module">commutative-algebra.polynomials-commutative-rings</a>
+
+<a id="1348" class="Keyword">open</a> <a id="1353" class="Keyword">import</a> <a id="1360" href="real-numbers.dedekind-real-numbers.html" class="Module">real-numbers.dedekind-real-numbers</a>
+<a id="1395" class="Keyword">open</a> <a id="1400" class="Keyword">import</a> <a id="1407" href="real-numbers.rational-real-numbers.html" class="Module">real-numbers.rational-real-numbers</a>
+<a id="1442" class="Keyword">open</a> <a id="1447" class="Keyword">import</a> <a id="1454" href="real-numbers.large-ring-of-real-numbers.html" class="Module">real-numbers.large-ring-of-real-numbers</a>
+
+<a id="1495" class="Keyword">open</a> <a id="1500" class="Keyword">import</a> <a id="1507" href="complex-numbers.complex-numbers.html" class="Module">complex-numbers.complex-numbers</a>
+<a id="1539" class="Keyword">open</a> <a id="1544" class="Keyword">import</a> <a id="1551" href="complex-numbers.multiplication-complex-numbers.html" class="Module">complex-numbers.multiplication-complex-numbers</a>
+<a id="1598" class="Keyword">open</a> <a id="1603" class="Keyword">import</a> <a id="1610" href="complex-numbers.large-ring-of-complex-numbers.html" class="Module">complex-numbers.large-ring-of-complex-numbers</a>
+<a id="1656" class="Keyword">open</a> <a id="1661" class="Keyword">import</a> <a id="1668" href="complex-numbers.field-of-complex-numbers.html" class="Module">complex-numbers.field-of-complex-numbers</a>
+
+<a id="1710" class="Keyword">open</a> <a id="1715" class="Keyword">import</a> <a id="1722" href="univalent-combinatorics.standard-finite-types.html" class="Module">univalent-combinatorics.standard-finite-types</a>
+
+<a id="1769" class="Keyword">open</a> <a id="1774" class="Keyword">import</a> <a id="1781" href="GelfondSchneider.Polynomials.MapCoefficients.html" class="Module">GelfondSchneider.Polynomials.MapCoefficients</a>
+<a id="1826" class="Keyword">open</a> <a id="1831" class="Keyword">import</a> <a id="1838" href="GelfondSchneider.Polynomials.Multivariate.html" class="Module">GelfondSchneider.Polynomials.Multivariate</a>
+<a id="1880" class="Keyword">open</a> <a id="1885" class="Keyword">import</a> <a id="1892" href="GelfondSchneider.Transcendence.Definitions.html" class="Module">GelfondSchneider.Transcendence.Definitions</a>
+<a id="1935" class="Keyword">open</a> <a id="1940" class="Keyword">import</a> <a id="1947" href="GelfondSchneider.Analysis.Exponential.Definitions.html" class="Module">GelfondSchneider.Analysis.Exponential.Definitions</a>
+</pre>
+
+
+</details>
+
+<h2 id="整数の像">整数の像</h2>
+<pre class="Agda"><a id="hom-ring-complex-ℤ"></a><a id="2031" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2031" class="Function">hom-ring-complex-ℤ</a> <a id="2050" class="Symbol">:</a>
+  <a id="2054" href="ring-theory.homomorphisms-rings.html#3789" class="Function">hom-Ring</a> <a id="2063" href="elementary-number-theory.ring-of-integers.html#1841" class="Function">ℤ-Ring</a> <a id="2070" class="Symbol">(</a><a id="2071" href="commutative-algebra.commutative-rings.html#2315" class="Function">ring-Commutative-Ring</a> <a id="2093" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a><a id="2112" class="Symbol">)</a>
+<a id="2114" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2031" class="Function">hom-ring-complex-ℤ</a> <a id="2133" class="Symbol">=</a>
+  <a id="2137" href="ring-theory.homomorphisms-rings.html#8393" class="Function">comp-hom-Ring</a> <a id="2151" href="elementary-number-theory.ring-of-integers.html#1841" class="Function">ℤ-Ring</a>
+    <a id="2162" class="Symbol">(</a> <a id="2164" href="commutative-algebra.commutative-rings.html#2315" class="Function">ring-Commutative-Ring</a> <a id="2186" class="Symbol">(</a><a id="2187" href="real-numbers.large-ring-of-real-numbers.html#1707" class="Function">commutative-ring-ℝ</a> <a id="2206" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="2211" class="Symbol">))</a>
+    <a id="2218" class="Symbol">(</a> <a id="2220" href="commutative-algebra.commutative-rings.html#2315" class="Function">ring-Commutative-Ring</a> <a id="2242" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a><a id="2261" class="Symbol">)</a>
+    <a id="2267" class="Symbol">(</a> <a id="2269" href="complex-numbers.large-ring-of-complex-numbers.html#1851" class="Function">hom-ring-complex-ℝ</a> <a id="2288" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="2293" class="Symbol">)</a>
+    <a id="2299" class="Symbol">(</a> <a id="2301" href="ring-theory.homomorphisms-rings.html#8393" class="Function">comp-hom-Ring</a> <a id="2315" href="elementary-number-theory.ring-of-integers.html#1841" class="Function">ℤ-Ring</a> <a id="2322" href="elementary-number-theory.ring-of-rational-numbers.html#1885" class="Function">ring-ℚ</a>
+      <a id="2335" class="Symbol">(</a> <a id="2337" href="commutative-algebra.commutative-rings.html#2315" class="Function">ring-Commutative-Ring</a> <a id="2359" class="Symbol">(</a><a id="2360" href="real-numbers.large-ring-of-real-numbers.html#1707" class="Function">commutative-ring-ℝ</a> <a id="2379" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="2384" class="Symbol">))</a>
+      <a id="2393" class="Symbol">(</a> <a id="2395" href="real-numbers.large-ring-of-real-numbers.html#1961" class="Function">hom-ring-real-ℚ</a><a id="2410" class="Symbol">)</a>
+      <a id="2418" class="Symbol">(</a> <a id="2420" href="elementary-number-theory.ring-of-rational-numbers.html#2269" class="Function">hom-ring-rational-ℤ</a><a id="2439" class="Symbol">))</a>
+
+<a id="compute-map-initial-hom-ring-ℂ"></a><a id="2443" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2443" class="Function">compute-map-initial-hom-ring-ℂ</a> <a id="2474" class="Symbol">:</a>
+  <a id="2478" class="Symbol">(</a><a id="2479" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2479" class="Bound">k</a> <a id="2481" class="Symbol">:</a> <a id="2483" href="elementary-number-theory.integers.html#1180" class="Function">ℤ</a><a id="2484" class="Symbol">)</a> <a id="2486" class="Symbol">→</a>
+  <a id="2490" href="elementary-number-theory.ring-of-integers.html#4663" class="Function">map-initial-hom-Ring</a> <a id="2511" class="Symbol">(</a><a id="2512" href="commutative-algebra.commutative-rings.html#2315" class="Function">ring-Commutative-Ring</a> <a id="2534" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a><a id="2553" class="Symbol">)</a> <a id="2555" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2479" class="Bound">k</a> <a id="2557" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+  <a id="2561" href="complex-numbers.complex-numbers.html#1573" class="Function">complex-ℝ</a> <a id="2571" class="Symbol">(</a><a id="2572" href="real-numbers.rational-real-numbers.html#2695" class="Function">real-ℤ</a> <a id="2579" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2479" class="Bound">k</a><a id="2580" class="Symbol">)</a>
+<a id="2582" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2443" class="Function">compute-map-initial-hom-ring-ℂ</a> <a id="2613" class="Symbol">=</a>
+  <a id="2617" href="elementary-number-theory.ring-of-integers.html#6154" class="Function">htpy-initial-hom-Ring</a>
+    <a id="2643" class="Symbol">(</a> <a id="2645" href="commutative-algebra.commutative-rings.html#2315" class="Function">ring-Commutative-Ring</a> <a id="2667" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a><a id="2686" class="Symbol">)</a>
+    <a id="2692" class="Symbol">(</a> <a id="2694" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2031" class="Function">hom-ring-complex-ℤ</a><a id="2712" class="Symbol">)</a>
+</pre>
+<h2 id="次数の上界があるときの値">次数の上界があるときの値</h2>
+<pre class="Agda"><a id="ev-integer-polynomial-degree-bound-ℂ"></a><a id="2744" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2744" class="Function">ev-integer-polynomial-degree-bound-ℂ</a> <a id="2781" class="Symbol">:</a>
+  <a id="2785" class="Symbol">(</a><a id="2786" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2786" class="Bound">p</a> <a id="2788" class="Symbol">:</a> <a id="2790" href="GelfondSchneider.Polynomials.Multivariate.html#1481" class="Function">integer-polynomial</a> <a id="2809" class="Number">1</a><a id="2810" class="Symbol">)</a> <a id="2812" class="Symbol">(</a><a id="2813" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2813" class="Bound">z</a> <a id="2815" class="Symbol">:</a> <a id="2817" href="complex-numbers.complex-numbers.html#1072" class="Function">ℂ</a> <a id="2819" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="2824" class="Symbol">)</a> <a id="2826" class="Symbol">(</a><a id="2827" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2827" class="Bound">N</a> <a id="2829" class="Symbol">:</a> <a id="2831" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="2832" class="Symbol">)</a> <a id="2834" class="Symbol">→</a>
+  <a id="2838" class="Symbol">(</a> <a id="2840" class="Symbol">(</a><a id="2841" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2841" class="Bound">n</a> <a id="2843" class="Symbol">:</a> <a id="2845" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="2846" class="Symbol">)</a> <a id="2848" class="Symbol">→</a> <a id="2850" href="elementary-number-theory.inequality-natural-numbers.html#1331" class="Function">leq-ℕ</a> <a id="2856" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2827" class="Bound">N</a> <a id="2858" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2841" class="Bound">n</a> <a id="2860" class="Symbol">→</a>
+    <a id="2866" href="commutative-algebra.polynomials-commutative-rings.html#2419" class="Function">coefficient-polynomial-Commutative-Ring</a> <a id="2906" href="elementary-number-theory.ring-of-integers.html#2225" class="Function">ℤ-Commutative-Ring</a> <a id="2925" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2786" class="Bound">p</a> <a id="2927" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2841" class="Bound">n</a> <a id="2929" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="2931" href="elementary-number-theory.integers.html#1496" class="Function">zero-ℤ</a><a id="2937" class="Symbol">)</a> <a id="2939" class="Symbol">→</a>
+  <a id="2943" href="GelfondSchneider.Transcendence.Definitions.html#1666" class="Function">ev-integer-polynomial-Heyting-Field</a> <a id="2979" class="Symbol">(</a><a id="2980" href="complex-numbers.field-of-complex-numbers.html#1873" class="Function">heyting-field-ℂ</a> <a id="2996" href="Agda.Primitive.html#973" class="Primitive">lzero</a><a id="3001" class="Symbol">)</a> <a id="3003" class="Number">1</a> <a id="3005" class="Symbol">(λ</a> <a id="3008" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3008" class="Bound">_</a> <a id="3010" class="Symbol">→</a> <a id="3012" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2813" class="Bound">z</a><a id="3013" class="Symbol">)</a> <a id="3015" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2786" class="Bound">p</a> <a id="3017" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a>
+  <a id="3021" href="commutative-algebra.sums-of-finite-sequences-of-elements-commutative-rings.html#1397" class="Function">sum-fin-sequence-type-Commutative-Ring</a> <a id="3060" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a> <a id="3080" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2827" class="Bound">N</a>
+    <a id="3086" class="Symbol">(</a> <a id="3088" class="Symbol">λ</a> <a id="3090" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3090" class="Bound">k</a> <a id="3092" class="Symbol">→</a>
+      <a id="3100" href="complex-numbers.multiplication-complex-numbers.html#1390" class="Function">mul-ℂ</a>
+        <a id="3114" class="Symbol">(</a> <a id="3116" href="complex-numbers.complex-numbers.html#1573" class="Function">complex-ℝ</a>
+          <a id="3136" class="Symbol">(</a> <a id="3138" href="real-numbers.rational-real-numbers.html#2695" class="Function">real-ℤ</a>
+            <a id="3157" class="Symbol">(</a> <a id="3159" href="commutative-algebra.polynomials-commutative-rings.html#2419" class="Function">coefficient-polynomial-Commutative-Ring</a> <a id="3199" href="elementary-number-theory.ring-of-integers.html#2225" class="Function">ℤ-Commutative-Ring</a> <a id="3218" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2786" class="Bound">p</a>
+              <a id="3234" class="Symbol">(</a> <a id="3236" href="univalent-combinatorics.standard-finite-types.html#7221" class="Function">nat-Fin</a> <a id="3244" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2827" class="Bound">N</a> <a id="3246" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3090" class="Bound">k</a><a id="3247" class="Symbol">))))</a>
+        <a id="3260" class="Symbol">(</a> <a id="3262" href="commutative-algebra.powers-of-elements-commutative-rings.html#848" class="Function">power-Commutative-Ring</a> <a id="3285" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a> <a id="3305" class="Symbol">(</a><a id="3306" href="univalent-combinatorics.standard-finite-types.html#7221" class="Function">nat-Fin</a> <a id="3314" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2827" class="Bound">N</a> <a id="3316" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3090" class="Bound">k</a><a id="3317" class="Symbol">)</a> <a id="3319" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2813" class="Bound">z</a><a id="3320" class="Symbol">))</a>
+<a id="3323" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2744" class="Function">ev-integer-polynomial-degree-bound-ℂ</a> <a id="3360" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3360" class="Bound">p</a> <a id="3362" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3362" class="Bound">z</a> <a id="3364" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3364" class="Bound">N</a> <a id="3366" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3366" class="Bound">H</a> <a id="3368" class="Symbol">=</a>
+  <a id="3372" class="Symbol">(</a> <a id="3374" href="commutative-algebra.polynomials-commutative-semirings.html#16129" class="Function">eq-ev-polynomial-degree-bound-Commutative-Semiring</a>
+    <a id="3429" class="Symbol">(</a> <a id="3431" href="GelfondSchneider.Polynomials.MapCoefficients.html#2148" class="Function">map-polynomial-Commutative-Ring</a>
+      <a id="3469" class="Symbol">(</a> <a id="3471" href="elementary-number-theory.ring-of-integers.html#2225" class="Function">ℤ-Commutative-Ring</a><a id="3489" class="Symbol">)</a>
+      <a id="3497" class="Symbol">(</a> <a id="3499" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a><a id="3518" class="Symbol">)</a>
+      <a id="3526" class="Symbol">(</a> <a id="3528" href="elementary-number-theory.ring-of-integers.html#4663" class="Function">map-initial-hom-Ring</a> <a id="3549" class="Symbol">(</a><a id="3550" href="commutative-algebra.commutative-rings.html#2315" class="Function">ring-Commutative-Ring</a> <a id="3572" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a><a id="3591" class="Symbol">))</a>
+      <a id="3600" class="Symbol">(</a> <a id="3602" href="GelfondSchneider.Polynomials.Multivariate.html#1995" class="Function">ev-zero-integer-polynomial</a> <a id="3629" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a> <a id="3649" class="Number">0</a> <a id="3651" class="Symbol">(λ</a> <a id="3654" class="Symbol">()))</a>
+      <a id="3665" class="Symbol">(</a> <a id="3667" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3360" class="Bound">p</a><a id="3668" class="Symbol">))</a>
+    <a id="3675" class="Symbol">(</a> <a id="3677" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3362" class="Bound">z</a><a id="3678" class="Symbol">)</a>
+    <a id="3684" class="Symbol">(</a> <a id="3686" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3364" class="Bound">N</a><a id="3687" class="Symbol">)</a>
+    <a id="3693" class="Symbol">(</a> <a id="3695" class="Symbol">λ</a> <a id="3697" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3697" class="Bound">n</a> <a id="3699" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3699" class="Bound">K</a> <a id="3701" class="Symbol">→</a>
+      <a id="3709" class="Symbol">(</a> <a id="3711" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="3714" class="Symbol">(</a><a id="3715" href="elementary-number-theory.ring-of-integers.html#4663" class="Function">map-initial-hom-Ring</a> <a id="3736" class="Symbol">(</a><a id="3737" href="commutative-algebra.commutative-rings.html#2315" class="Function">ring-Commutative-Ring</a> <a id="3759" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a><a id="3778" class="Symbol">))</a>
+        <a id="3789" class="Symbol">(</a> <a id="3791" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3366" class="Bound">H</a> <a id="3793" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3697" class="Bound">n</a> <a id="3795" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3699" class="Bound">K</a><a id="3796" class="Symbol">))</a> <a id="3799" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+      <a id="3807" class="Symbol">(</a> <a id="3809" href="GelfondSchneider.Polynomials.Multivariate.html#1995" class="Function">ev-zero-integer-polynomial</a> <a id="3836" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a> <a id="3856" class="Number">0</a> <a id="3858" class="Symbol">(λ</a> <a id="3861" class="Symbol">()))))</a> <a id="3868" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a>
+  <a id="3872" class="Symbol">(</a> <a id="3874" href="commutative-algebra.sums-of-finite-sequences-of-elements-commutative-rings.html#2466" class="Function">htpy-sum-fin-sequence-type-Commutative-Ring</a> <a id="3918" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a> <a id="3938" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3364" class="Bound">N</a>
+    <a id="3944" class="Symbol">(</a> <a id="3946" class="Symbol">λ</a> <a id="3948" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3948" class="Bound">k</a> <a id="3950" class="Symbol">→</a>
+      <a id="3958" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a>
+        <a id="3969" class="Symbol">(</a> <a id="3971" class="Symbol">λ</a> <a id="3973" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3973" class="Bound">w</a> <a id="3975" class="Symbol">→</a>
+          <a id="3987" href="complex-numbers.multiplication-complex-numbers.html#1390" class="Function">mul-ℂ</a> <a id="3993" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3973" class="Bound">w</a> <a id="3995" class="Symbol">(</a><a id="3996" href="commutative-algebra.powers-of-elements-commutative-rings.html#848" class="Function">power-Commutative-Ring</a> <a id="4019" href="GelfondSchneider.Analysis.Exponential.Definitions.html#1902" class="Function">commutative-ring-ℂ₀</a> <a id="4039" class="Symbol">(</a><a id="4040" href="univalent-combinatorics.standard-finite-types.html#7221" class="Function">nat-Fin</a> <a id="4048" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3364" class="Bound">N</a> <a id="4050" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3948" class="Bound">k</a><a id="4051" class="Symbol">)</a> <a id="4053" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3362" class="Bound">z</a><a id="4054" class="Symbol">))</a>
+        <a id="4065" class="Symbol">(</a> <a id="4067" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#2443" class="Function">compute-map-initial-hom-ring-ℂ</a>
+          <a id="4108" class="Symbol">(</a> <a id="4110" href="commutative-algebra.polynomials-commutative-rings.html#2419" class="Function">coefficient-polynomial-Commutative-Ring</a> <a id="4150" href="elementary-number-theory.ring-of-integers.html#2225" class="Function">ℤ-Commutative-Ring</a> <a id="4169" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3360" class="Bound">p</a>
+            <a id="4183" class="Symbol">(</a> <a id="4185" href="univalent-combinatorics.standard-finite-types.html#7221" class="Function">nat-Fin</a> <a id="4193" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3364" class="Bound">N</a> <a id="4195" href="GelfondSchneider.Transcendence.Complex.Evaluation.html#3948" class="Bound">k</a><a id="4196" class="Symbol">)))))</a>
+</pre>
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>
+<p>agda-unimath, <em>The ring of integers</em>,
+  <a href="elementary-number-theory.ring-of-integers.html">https://unimath.github.io/agda-unimath/elementary-number-theory.ring-of-integers.html</a>
+  （ソースを読んだ）— <code>htpy-initial-hom-Ring</code>（$\mathbb{Z}$ からの環準同型は始準同型 <code>initial-hom-Ring</code> に一致する）．
+  <a href="GelfondSchneider.Transcendence.Complex.Evaluation.html#compute-map-initial-hom-ring-ℂ"><code>compute-map-initial-hom-ring-ℂ</code></a> で使用．</p>
+</li>
+<li>
+<p>agda-unimath, <em>The ring of rational numbers</em>,
+  <a href="elementary-number-theory.ring-of-rational-numbers.html">https://unimath.github.io/agda-unimath/elementary-number-theory.ring-of-rational-numbers.html</a>
+  （ソースを読んだ）— <a href="elementary-number-theory.ring-of-rational-numbers.html#hom-ring-rational-ℤ"><code>hom-ring-rational-ℤ</code></a>．</p>
+</li>
+<li>
+<p>agda-unimath, <em>The large ring of real numbers</em>,
+  <a href="real-numbers.large-ring-of-real-numbers.html">https://unimath.github.io/agda-unimath/real-numbers.large-ring-of-real-numbers.html</a>
+  （ソースを読んだ）— <a href="real-numbers.large-ring-of-real-numbers.html#hom-ring-real-ℚ"><code>hom-ring-real-ℚ</code></a>．</p>
+</li>
+<li>
+<p>agda-unimath, <em>The large ring of complex numbers</em>,
+  <a href="complex-numbers.large-ring-of-complex-numbers.html">https://unimath.github.io/agda-unimath/complex-numbers.large-ring-of-complex-numbers.html</a>
+  （ソースを読んだ）— <a href="complex-numbers.large-ring-of-complex-numbers.html#hom-ring-complex-ℝ"><code>hom-ring-complex-ℝ</code></a>．これら三つを合成して <a href="GelfondSchneider.Transcendence.Complex.Evaluation.html#hom-ring-complex-ℤ"><code>hom-ring-complex-ℤ</code></a> を作った．</p>
+</li>
+<li>
+<p>agda-unimath, <em>Polynomials in commutative semirings</em>,
+  <a href="commutative-algebra.polynomials-commutative-semirings.html">https://unimath.github.io/agda-unimath/commutative-algebra.polynomials-commutative-semirings.html</a>
+  （ソースを読んだ）— <code>eq-ev-polynomial-degree-bound-Commutative-Semiring</code>（次数の上界 $N$ があれば値は $\sum_{k&lt;N} a_k x^k$）．
+  <a href="GelfondSchneider.Transcendence.Complex.Evaluation.html#ev-integer-polynomial-degree-bound-ℂ"><code>ev-integer-polynomial-degree-bound-ℂ</code></a> で使用．</p>
+</li>
+<li>
+<p>補題の組み立ては自前の構成で，特定の文献には依っていない．</p>
+</li>
+</ul>
+<footer>Gelfond–Schneider の定理の構成的形式化．<a href="licenses.html#license-this-project">MIT License</a>．第三者の成果物については <a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

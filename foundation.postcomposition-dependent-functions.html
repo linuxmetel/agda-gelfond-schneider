@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postcomposition of dependent functions</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="postcomposition-of-dependent-functions">Postcomposition of dependent functions</h1>
+<pre class="Agda"><a id="51" class="Keyword">module</a> <a id="58" href="foundation.postcomposition-dependent-functions.html" class="Module">foundation.postcomposition-dependent-functions</a> <a id="105" class="Keyword">where</a>
+
+<a id="112" class="Keyword">open</a> <a id="117" class="Keyword">import</a> <a id="124" href="foundation-core.postcomposition-dependent-functions.html" class="Module">foundation-core.postcomposition-dependent-functions</a> <a id="176" class="Keyword">public</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="233" class="Keyword">open</a> <a id="238" class="Keyword">import</a> <a id="245" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="292" class="Keyword">open</a> <a id="297" class="Keyword">import</a> <a id="304" href="foundation.function-extensionality.html" class="Module">foundation.function-extensionality</a>
+<a id="339" class="Keyword">open</a> <a id="344" class="Keyword">import</a> <a id="351" href="foundation.function-extensionality-axiom.html" class="Module">foundation.function-extensionality-axiom</a>
+<a id="392" class="Keyword">open</a> <a id="397" class="Keyword">import</a> <a id="404" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+<a id="431" class="Keyword">open</a> <a id="436" class="Keyword">import</a> <a id="443" href="foundation.whiskering-homotopies-composition.html" class="Module">foundation.whiskering-homotopies-composition</a>
+
+<a id="489" class="Keyword">open</a> <a id="494" class="Keyword">import</a> <a id="501" href="foundation-core.commuting-squares-of-maps.html" class="Module">foundation-core.commuting-squares-of-maps</a>
+<a id="543" class="Keyword">open</a> <a id="548" class="Keyword">import</a> <a id="555" href="foundation-core.identity-types.html" class="Module">foundation-core.identity-types</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>Given a type <code>A</code> and a family of maps <code>f : {a : A} → X a → Y a</code>, the
+<strong>postcomposition function</strong>
+of dependent functions <code>(a : A) → X a</code> by the family of maps <code>f</code></p>
+<pre><code class="language-text">  postcomp-Π A f : ((a : A) → X a) → ((a : A) → Y a)
+</code></pre>
+<p>is defined by <code>λ h x → f (h x)</code>.</p>
+<p>Note that, since the definition of the family of maps <code>f</code> depends on the base
+<code>A</code>, postcomposition of dependent functions does not generalize
+<a href="foundation-core.postcomposition-functions.html">postcomposition of functions</a> in
+the same way that
+<a href="foundation-core.precomposition-dependent-functions.html">precomposition of dependent functions</a>
+generalizes
+<a href="foundation-core.precomposition-functions.html">precomposition of functions</a>. If
+<code>A</code> can vary while keeping <code>f</code> fixed, we have necessarily reduced to the case of
+<a href="foundation-core.postcomposition-functions.html">postcomposition of functions</a>.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="the-action-on-identifications-of-postcomposition-by-a-family-map">The action on identifications of postcomposition by a family map</h3>
+<p>Consider a map <code>f : {x : A} → B x → C x</code> and two functions
+<code>g h : (x : A) → B x</code>. Then the
+<a href="foundation.action-on-identifications-functions.html">action on identifications</a>
+<code>ap (postcomp-Π A f)</code> fits in a
+<a href="foundation-core.commuting-squares-of-maps.html">commuting square</a></p>
+<pre><code class="language-text">                   ap (postcomp-Π A f)
+       (g ＝ h) -------------------------&gt; (f ∘ g ＝ f ∘ h)
+          |                                       |
+  htpy-eq |                                       | htpy-eq
+          ∨                                       ∨
+       (g ~ h) --------------------------&gt; (f ∘ g ~ f ∘ h).
+                          f ·l_
+</code></pre>
+<p>Similarly, the action on identifications <code>ap (postcomp-Π A f)</code> fits in a
+commuting square</p>
+<pre><code class="language-text">                    ap (postcomp-Π A f)
+       (g ＝ h) -------------------------&gt; (f ∘ g ＝ f ∘ h)
+          ∧                                       ∧
+  eq-htpy |                                       | eq-htpy
+          |                                       |
+       (g ~ h) --------------------------&gt; (f ∘ g ~ f ∘ h).
+                          f ·l_
+</code></pre>
+<pre class="Agda"><a id="2734" class="Keyword">module</a> <a id="2741" href="foundation.postcomposition-dependent-functions.html#2741" class="Module">_</a>
+  <a id="2745" class="Symbol">{</a><a id="2746" href="foundation.postcomposition-dependent-functions.html#2746" class="Bound">l1</a> <a id="2749" href="foundation.postcomposition-dependent-functions.html#2749" class="Bound">l2</a> <a id="2752" href="foundation.postcomposition-dependent-functions.html#2752" class="Bound">l3</a> <a id="2755" class="Symbol">:</a> <a id="2757" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2762" class="Symbol">}</a> <a id="2764" class="Symbol">{</a><a id="2765" href="foundation.postcomposition-dependent-functions.html#2765" class="Bound">A</a> <a id="2767" class="Symbol">:</a> <a id="2769" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2772" href="foundation.postcomposition-dependent-functions.html#2746" class="Bound">l1</a><a id="2774" class="Symbol">}</a> <a id="2776" class="Symbol">{</a><a id="2777" href="foundation.postcomposition-dependent-functions.html#2777" class="Bound">B</a> <a id="2779" class="Symbol">:</a> <a id="2781" href="foundation.postcomposition-dependent-functions.html#2765" class="Bound">A</a> <a id="2783" class="Symbol">→</a> <a id="2785" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2788" href="foundation.postcomposition-dependent-functions.html#2749" class="Bound">l2</a><a id="2790" class="Symbol">}</a> <a id="2792" class="Symbol">{</a><a id="2793" href="foundation.postcomposition-dependent-functions.html#2793" class="Bound">C</a> <a id="2795" class="Symbol">:</a> <a id="2797" href="foundation.postcomposition-dependent-functions.html#2765" class="Bound">A</a> <a id="2799" class="Symbol">→</a> <a id="2801" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2804" href="foundation.postcomposition-dependent-functions.html#2752" class="Bound">l3</a><a id="2806" class="Symbol">}</a>
+  <a id="2810" class="Symbol">(</a><a id="2811" href="foundation.postcomposition-dependent-functions.html#2811" class="Bound">f</a> <a id="2813" class="Symbol">:</a> <a id="2815" class="Symbol">{</a><a id="2816" href="foundation.postcomposition-dependent-functions.html#2816" class="Bound">x</a> <a id="2818" class="Symbol">:</a> <a id="2820" href="foundation.postcomposition-dependent-functions.html#2765" class="Bound">A</a><a id="2821" class="Symbol">}</a> <a id="2823" class="Symbol">→</a> <a id="2825" href="foundation.postcomposition-dependent-functions.html#2777" class="Bound">B</a> <a id="2827" href="foundation.postcomposition-dependent-functions.html#2816" class="Bound">x</a> <a id="2829" class="Symbol">→</a> <a id="2831" href="foundation.postcomposition-dependent-functions.html#2793" class="Bound">C</a> <a id="2833" href="foundation.postcomposition-dependent-functions.html#2816" class="Bound">x</a><a id="2834" class="Symbol">)</a> <a id="2836" class="Symbol">{</a><a id="2837" href="foundation.postcomposition-dependent-functions.html#2837" class="Bound">g</a> <a id="2839" href="foundation.postcomposition-dependent-functions.html#2839" class="Bound">h</a> <a id="2841" class="Symbol">:</a> <a id="2843" class="Symbol">(</a><a id="2844" href="foundation.postcomposition-dependent-functions.html#2844" class="Bound">x</a> <a id="2846" class="Symbol">:</a> <a id="2848" href="foundation.postcomposition-dependent-functions.html#2765" class="Bound">A</a><a id="2849" class="Symbol">)</a> <a id="2851" class="Symbol">→</a> <a id="2853" href="foundation.postcomposition-dependent-functions.html#2777" class="Bound">B</a> <a id="2855" href="foundation.postcomposition-dependent-functions.html#2844" class="Bound">x</a><a id="2856" class="Symbol">}</a>
+  <a id="2860" class="Keyword">where</a>
+
+  <a id="2869" href="foundation.postcomposition-dependent-functions.html#2869" class="Function">compute-htpy-eq-ap-postcomp-Π</a> <a id="2899" class="Symbol">:</a>
+    <a id="2905" href="foundation-core.commuting-squares-of-maps.html#1303" class="Function">coherence-square-maps</a>
+      <a id="2933" class="Symbol">(</a> <a id="2935" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="2938" class="Symbol">(</a><a id="2939" href="foundation-core.postcomposition-dependent-functions.html#1365" class="Function">postcomp-Π</a> <a id="2950" href="foundation.postcomposition-dependent-functions.html#2765" class="Bound">A</a> <a id="2952" href="foundation.postcomposition-dependent-functions.html#2811" class="Bound">f</a><a id="2953" class="Symbol">)</a> <a id="2955" class="Symbol">{</a><a id="2956" class="Argument">x</a> <a id="2958" class="Symbol">=</a> <a id="2960" href="foundation.postcomposition-dependent-functions.html#2837" class="Bound">g</a><a id="2961" class="Symbol">}</a> <a id="2963" class="Symbol">{</a><a id="2964" class="Argument">y</a> <a id="2966" class="Symbol">=</a> <a id="2968" href="foundation.postcomposition-dependent-functions.html#2839" class="Bound">h</a><a id="2969" class="Symbol">})</a>
+      <a id="2978" class="Symbol">(</a> <a id="2980" href="foundation.function-extensionality-axiom.html#1623" class="Function">htpy-eq</a><a id="2987" class="Symbol">)</a>
+      <a id="2995" class="Symbol">(</a> <a id="2997" href="foundation.function-extensionality-axiom.html#1623" class="Function">htpy-eq</a><a id="3004" class="Symbol">)</a>
+      <a id="3012" class="Symbol">(</a> <a id="3014" href="foundation.postcomposition-dependent-functions.html#2811" class="Bound">f</a> <a id="3016" href="foundation.whiskering-homotopies-composition.html#2364" class="Function Operator">·l_</a><a id="3019" class="Symbol">)</a>
+  <a id="3023" href="foundation.postcomposition-dependent-functions.html#2869" class="Function">compute-htpy-eq-ap-postcomp-Π</a> <a id="3053" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a> <a id="3058" class="Symbol">=</a> <a id="3060" href="foundation-core.identity-types.html#2680" class="InductiveConstructor">refl</a>
+
+  <a id="3068" href="foundation.postcomposition-dependent-functions.html#3068" class="Function">compute-eq-htpy-ap-postcomp-Π</a> <a id="3098" class="Symbol">:</a>
+    <a id="3104" href="foundation-core.commuting-squares-of-maps.html#1303" class="Function">coherence-square-maps</a>
+      <a id="3132" class="Symbol">(</a> <a id="3134" href="foundation.postcomposition-dependent-functions.html#2811" class="Bound">f</a> <a id="3136" href="foundation.whiskering-homotopies-composition.html#2364" class="Function Operator">·l_</a><a id="3139" class="Symbol">)</a>
+      <a id="3147" class="Symbol">(</a> <a id="3149" href="foundation.function-extensionality.html#2346" class="Postulate">eq-htpy</a><a id="3156" class="Symbol">)</a>
+      <a id="3164" class="Symbol">(</a> <a id="3166" href="foundation.function-extensionality.html#2346" class="Postulate">eq-htpy</a><a id="3173" class="Symbol">)</a>
+      <a id="3181" class="Symbol">(</a> <a id="3183" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="3186" class="Symbol">(</a><a id="3187" href="foundation-core.postcomposition-dependent-functions.html#1365" class="Function">postcomp-Π</a> <a id="3198" href="foundation.postcomposition-dependent-functions.html#2765" class="Bound">A</a> <a id="3200" href="foundation.postcomposition-dependent-functions.html#2811" class="Bound">f</a><a id="3201" class="Symbol">))</a>
+  <a id="3206" href="foundation.postcomposition-dependent-functions.html#3068" class="Function">compute-eq-htpy-ap-postcomp-Π</a> <a id="3236" class="Symbol">=</a>
+    <a id="3242" href="foundation-core.commuting-squares-of-maps.html#8030" class="Function">vertical-inv-equiv-coherence-square-maps</a>
+      <a id="3289" class="Symbol">(</a> <a id="3291" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="3294" class="Symbol">(</a><a id="3295" href="foundation-core.postcomposition-dependent-functions.html#1365" class="Function">postcomp-Π</a> <a id="3306" href="foundation.postcomposition-dependent-functions.html#2765" class="Bound">A</a> <a id="3308" href="foundation.postcomposition-dependent-functions.html#2811" class="Bound">f</a><a id="3309" class="Symbol">))</a>
+      <a id="3318" class="Symbol">(</a> <a id="3320" href="foundation.function-extensionality.html#2835" class="Function">equiv-funext</a><a id="3332" class="Symbol">)</a>
+      <a id="3340" class="Symbol">(</a> <a id="3342" href="foundation.function-extensionality.html#2835" class="Function">equiv-funext</a><a id="3354" class="Symbol">)</a>
+      <a id="3362" class="Symbol">(</a> <a id="3364" href="foundation.postcomposition-dependent-functions.html#2811" class="Bound">f</a> <a id="3366" href="foundation.whiskering-homotopies-composition.html#2364" class="Function Operator">·l_</a><a id="3369" class="Symbol">)</a>
+      <a id="3377" class="Symbol">(</a> <a id="3379" href="foundation.postcomposition-dependent-functions.html#2869" class="Function">compute-htpy-eq-ap-postcomp-Π</a><a id="3408" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

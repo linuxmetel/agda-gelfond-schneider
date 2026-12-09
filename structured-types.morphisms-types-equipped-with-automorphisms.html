@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morphisms of types equipped with automorphisms</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="morphisms-of-types-equipped-with-automorphisms">Morphisms of types equipped with automorphisms</h1>
+<pre class="Agda"><a id="59" class="Keyword">module</a> <a id="66" href="structured-types.morphisms-types-equipped-with-automorphisms.html" class="Module">structured-types.morphisms-types-equipped-with-automorphisms</a> <a id="127" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="183" class="Keyword">open</a> <a id="188" class="Keyword">import</a> <a id="195" href="foundation.commuting-squares-of-maps.html" class="Module">foundation.commuting-squares-of-maps</a>
+<a id="232" class="Keyword">open</a> <a id="237" class="Keyword">import</a> <a id="244" href="foundation.equivalences.html" class="Module">foundation.equivalences</a>
+<a id="268" class="Keyword">open</a> <a id="273" class="Keyword">import</a> <a id="280" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="306" class="Keyword">open</a> <a id="311" class="Keyword">import</a> <a id="318" href="foundation.torsorial-type-families.html" class="Module">foundation.torsorial-type-families</a>
+<a id="353" class="Keyword">open</a> <a id="358" class="Keyword">import</a> <a id="365" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="393" class="Keyword">open</a> <a id="398" class="Keyword">import</a> <a id="405" href="structured-types.morphisms-types-equipped-with-endomorphisms.html" class="Module">structured-types.morphisms-types-equipped-with-endomorphisms</a>
+<a id="466" class="Keyword">open</a> <a id="471" class="Keyword">import</a> <a id="478" href="structured-types.types-equipped-with-automorphisms.html" class="Module">structured-types.types-equipped-with-automorphisms</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>Consider two
+<a href="structured-types.types-equipped-with-automorphisms.html">types equipped with an automorphism</a>
+<code>(X, e)</code> and <code>(Y, f)</code>. A
+<strong>morphism</strong>
+from <code>(X, e)</code> to <code>(Y, f)</code> consists of a map <code>h : X → Y</code> equipped with a
+<a href="foundation-core.homotopies.html">homotopy</a> witnessing that the square</p>
+<pre><code class="language-text">      h
+  X -----&gt; Y
+  |        |
+ e|        |f
+  ∨        ∨
+  X -----&gt; Y
+      h
+</code></pre>
+<p><a href="foundation.commuting-squares-of-maps.html">commutes</a>.</p>
+<h2 id="definition">Definition</h2>
+<h3 id="morphisms-of-types-equipped-with-automorphisms_1">Morphisms of types equipped with automorphisms</h3>
+<pre class="Agda"><a id="1164" class="Keyword">module</a> <a id="1171" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1171" class="Module">_</a>
+  <a id="1175" class="Symbol">{</a><a id="1176" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1176" class="Bound">l1</a> <a id="1179" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1179" class="Bound">l2</a> <a id="1182" class="Symbol">:</a> <a id="1184" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1189" class="Symbol">}</a>
+  <a id="1193" class="Symbol">(</a><a id="1194" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1194" class="Bound">X</a> <a id="1196" class="Symbol">:</a> <a id="1198" href="structured-types.types-equipped-with-automorphisms.html#652" class="Function">Type-With-Automorphism</a> <a id="1221" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1176" class="Bound">l1</a><a id="1223" class="Symbol">)</a> <a id="1225" class="Symbol">(</a><a id="1226" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1226" class="Bound">Y</a> <a id="1228" class="Symbol">:</a> <a id="1230" href="structured-types.types-equipped-with-automorphisms.html#652" class="Function">Type-With-Automorphism</a> <a id="1253" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1179" class="Bound">l2</a><a id="1255" class="Symbol">)</a>
+  <a id="1259" class="Keyword">where</a>
+
+  <a id="1268" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1268" class="Function">hom-Type-With-Automorphism</a> <a id="1295" class="Symbol">:</a> <a id="1297" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1300" class="Symbol">(</a><a id="1301" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1176" class="Bound">l1</a> <a id="1304" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1306" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1179" class="Bound">l2</a><a id="1308" class="Symbol">)</a>
+  <a id="1312" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1268" class="Function">hom-Type-With-Automorphism</a> <a id="1339" class="Symbol">=</a>
+    <a id="1345" href="structured-types.morphisms-types-equipped-with-endomorphisms.html#1698" class="Function">hom-Type-With-Endomorphism</a>
+      <a id="1378" class="Symbol">(</a> <a id="1380" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="1426" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1194" class="Bound">X</a><a id="1427" class="Symbol">)</a>
+      <a id="1435" class="Symbol">(</a> <a id="1437" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="1483" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1226" class="Bound">Y</a><a id="1484" class="Symbol">)</a>
+
+  <a id="1489" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1489" class="Function">map-hom-Type-With-Automorphism</a> <a id="1520" class="Symbol">:</a>
+    <a id="1526" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1268" class="Function">hom-Type-With-Automorphism</a> <a id="1553" class="Symbol">→</a>
+    <a id="1559" href="structured-types.types-equipped-with-automorphisms.html#811" class="Function">type-Type-With-Automorphism</a> <a id="1587" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1194" class="Bound">X</a> <a id="1589" class="Symbol">→</a> <a id="1591" href="structured-types.types-equipped-with-automorphisms.html#811" class="Function">type-Type-With-Automorphism</a> <a id="1619" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1226" class="Bound">Y</a>
+  <a id="1623" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1489" class="Function">map-hom-Type-With-Automorphism</a> <a id="1654" class="Symbol">=</a>
+    <a id="1660" href="structured-types.morphisms-types-equipped-with-endomorphisms.html#2022" class="Function">map-hom-Type-With-Endomorphism</a>
+      <a id="1697" class="Symbol">(</a> <a id="1699" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="1745" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1194" class="Bound">X</a><a id="1746" class="Symbol">)</a>
+      <a id="1754" class="Symbol">(</a> <a id="1756" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="1802" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1226" class="Bound">Y</a><a id="1803" class="Symbol">)</a>
+
+  <a id="1808" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1808" class="Function">coherence-square-hom-Type-With-Automorphism</a> <a id="1852" class="Symbol">:</a>
+    <a id="1858" class="Symbol">(</a><a id="1859" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1859" class="Bound">f</a> <a id="1861" class="Symbol">:</a> <a id="1863" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1268" class="Function">hom-Type-With-Automorphism</a><a id="1889" class="Symbol">)</a> <a id="1891" class="Symbol">→</a>
+    <a id="1897" href="foundation-core.commuting-squares-of-maps.html#1303" class="Function">coherence-square-maps</a>
+      <a id="1925" class="Symbol">(</a> <a id="1927" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1489" class="Function">map-hom-Type-With-Automorphism</a> <a id="1958" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1859" class="Bound">f</a><a id="1959" class="Symbol">)</a>
+      <a id="1967" class="Symbol">(</a> <a id="1969" href="structured-types.types-equipped-with-automorphisms.html#1006" class="Function">map-Type-With-Automorphism</a> <a id="1996" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1194" class="Bound">X</a><a id="1997" class="Symbol">)</a>
+      <a id="2005" class="Symbol">(</a> <a id="2007" href="structured-types.types-equipped-with-automorphisms.html#1006" class="Function">map-Type-With-Automorphism</a> <a id="2034" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1226" class="Bound">Y</a><a id="2035" class="Symbol">)</a>
+      <a id="2043" class="Symbol">(</a> <a id="2045" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1489" class="Function">map-hom-Type-With-Automorphism</a> <a id="2076" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1859" class="Bound">f</a><a id="2077" class="Symbol">)</a>
+  <a id="2081" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1808" class="Function">coherence-square-hom-Type-With-Automorphism</a> <a id="2125" class="Symbol">=</a>
+    <a id="2131" href="structured-types.morphisms-types-equipped-with-endomorphisms.html#2196" class="Function">coherence-square-hom-Type-With-Endomorphism</a>
+      <a id="2181" class="Symbol">(</a> <a id="2183" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="2229" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1194" class="Bound">X</a><a id="2230" class="Symbol">)</a>
+      <a id="2238" class="Symbol">(</a> <a id="2240" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="2286" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1226" class="Bound">Y</a><a id="2287" class="Symbol">)</a>
+</pre>
+<h3 id="homotopies-of-morphisms-of-types-equipped-with-automorphisms">Homotopies of morphisms of types equipped with automorphisms</h3>
+<pre class="Agda"><a id="2368" class="Keyword">module</a> <a id="2375" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2375" class="Module">_</a>
+  <a id="2379" class="Symbol">{</a><a id="2380" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2380" class="Bound">l1</a> <a id="2383" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2383" class="Bound">l2</a> <a id="2386" class="Symbol">:</a> <a id="2388" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2393" class="Symbol">}</a>
+  <a id="2397" class="Symbol">(</a><a id="2398" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2398" class="Bound">X</a> <a id="2400" class="Symbol">:</a> <a id="2402" href="structured-types.types-equipped-with-automorphisms.html#652" class="Function">Type-With-Automorphism</a> <a id="2425" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2380" class="Bound">l1</a><a id="2427" class="Symbol">)</a> <a id="2429" class="Symbol">(</a><a id="2430" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2430" class="Bound">Y</a> <a id="2432" class="Symbol">:</a> <a id="2434" href="structured-types.types-equipped-with-automorphisms.html#652" class="Function">Type-With-Automorphism</a> <a id="2457" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2383" class="Bound">l2</a><a id="2459" class="Symbol">)</a>
+  <a id="2463" class="Keyword">where</a>
+
+  <a id="2472" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2472" class="Function">htpy-hom-Type-With-Automorphism</a> <a id="2504" class="Symbol">:</a>
+    <a id="2510" class="Symbol">(</a><a id="2511" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2511" class="Bound">f</a> <a id="2513" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2513" class="Bound">g</a> <a id="2515" class="Symbol">:</a> <a id="2517" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1268" class="Function">hom-Type-With-Automorphism</a> <a id="2544" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2398" class="Bound">X</a> <a id="2546" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2430" class="Bound">Y</a><a id="2547" class="Symbol">)</a> <a id="2549" class="Symbol">→</a> <a id="2551" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2554" class="Symbol">(</a><a id="2555" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2380" class="Bound">l1</a> <a id="2558" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2560" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2383" class="Bound">l2</a><a id="2562" class="Symbol">)</a>
+  <a id="2566" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2472" class="Function">htpy-hom-Type-With-Automorphism</a> <a id="2598" class="Symbol">=</a>
+    <a id="2604" href="structured-types.morphisms-types-equipped-with-endomorphisms.html#2720" class="Function">htpy-hom-Type-With-Endomorphism</a>
+      <a id="2642" class="Symbol">(</a> <a id="2644" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="2690" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2398" class="Bound">X</a><a id="2691" class="Symbol">)</a>
+      <a id="2699" class="Symbol">(</a> <a id="2701" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="2747" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2430" class="Bound">Y</a><a id="2748" class="Symbol">)</a>
+
+  <a id="2753" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2753" class="Function">refl-htpy-hom-Type-With-Automorphism</a> <a id="2790" class="Symbol">:</a>
+    <a id="2796" class="Symbol">(</a><a id="2797" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2797" class="Bound">f</a> <a id="2799" class="Symbol">:</a> <a id="2801" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1268" class="Function">hom-Type-With-Automorphism</a> <a id="2828" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2398" class="Bound">X</a> <a id="2830" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2430" class="Bound">Y</a><a id="2831" class="Symbol">)</a> <a id="2833" class="Symbol">→</a> <a id="2835" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2472" class="Function">htpy-hom-Type-With-Automorphism</a> <a id="2867" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2797" class="Bound">f</a> <a id="2869" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2797" class="Bound">f</a>
+  <a id="2873" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2753" class="Function">refl-htpy-hom-Type-With-Automorphism</a> <a id="2910" class="Symbol">=</a>
+    <a id="2916" href="structured-types.morphisms-types-equipped-with-endomorphisms.html#3211" class="Function">refl-htpy-hom-Type-With-Endomorphism</a>
+      <a id="2959" class="Symbol">(</a> <a id="2961" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="3007" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2398" class="Bound">X</a><a id="3008" class="Symbol">)</a>
+      <a id="3016" class="Symbol">(</a> <a id="3018" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="3064" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2430" class="Bound">Y</a><a id="3065" class="Symbol">)</a>
+
+  <a id="3070" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3070" class="Function">htpy-eq-hom-Type-With-Automorphism</a> <a id="3105" class="Symbol">:</a>
+    <a id="3111" class="Symbol">(</a><a id="3112" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3112" class="Bound">f</a> <a id="3114" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3114" class="Bound">g</a> <a id="3116" class="Symbol">:</a> <a id="3118" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1268" class="Function">hom-Type-With-Automorphism</a> <a id="3145" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2398" class="Bound">X</a> <a id="3147" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2430" class="Bound">Y</a><a id="3148" class="Symbol">)</a> <a id="3150" class="Symbol">→</a>
+    <a id="3156" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3112" class="Bound">f</a> <a id="3158" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="3160" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3114" class="Bound">g</a> <a id="3162" class="Symbol">→</a> <a id="3164" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2472" class="Function">htpy-hom-Type-With-Automorphism</a> <a id="3196" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3112" class="Bound">f</a> <a id="3198" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3114" class="Bound">g</a>
+  <a id="3202" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3070" class="Function">htpy-eq-hom-Type-With-Automorphism</a> <a id="3237" class="Symbol">=</a>
+    <a id="3243" href="structured-types.morphisms-types-equipped-with-endomorphisms.html#3465" class="Function">htpy-eq-hom-Type-With-Endomorphism</a>
+      <a id="3284" class="Symbol">(</a> <a id="3286" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="3332" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2398" class="Bound">X</a><a id="3333" class="Symbol">)</a>
+      <a id="3341" class="Symbol">(</a> <a id="3343" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="3389" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2430" class="Bound">Y</a><a id="3390" class="Symbol">)</a>
+
+  <a id="3395" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3395" class="Function">is-torsorial-htpy-hom-Type-With-Automorphism</a> <a id="3440" class="Symbol">:</a>
+    <a id="3446" class="Symbol">(</a><a id="3447" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3447" class="Bound">f</a> <a id="3449" class="Symbol">:</a> <a id="3451" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1268" class="Function">hom-Type-With-Automorphism</a> <a id="3478" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2398" class="Bound">X</a> <a id="3480" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2430" class="Bound">Y</a><a id="3481" class="Symbol">)</a> <a id="3483" class="Symbol">→</a>
+    <a id="3489" href="foundation-core.torsorial-type-families.html#2474" class="Function">is-torsorial</a> <a id="3502" class="Symbol">(</a><a id="3503" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2472" class="Function">htpy-hom-Type-With-Automorphism</a> <a id="3535" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3447" class="Bound">f</a><a id="3536" class="Symbol">)</a>
+  <a id="3540" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3395" class="Function">is-torsorial-htpy-hom-Type-With-Automorphism</a> <a id="3585" class="Symbol">=</a>
+    <a id="3591" href="structured-types.morphisms-types-equipped-with-endomorphisms.html#3690" class="Function">is-torsorial-htpy-hom-Type-With-Endomorphism</a>
+      <a id="3642" class="Symbol">(</a> <a id="3644" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="3690" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2398" class="Bound">X</a><a id="3691" class="Symbol">)</a>
+      <a id="3699" class="Symbol">(</a> <a id="3701" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="3747" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2430" class="Bound">Y</a><a id="3748" class="Symbol">)</a>
+
+  <a id="3753" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3753" class="Function">is-equiv-htpy-eq-hom-Type-With-Automorphism</a> <a id="3797" class="Symbol">:</a>
+    <a id="3803" class="Symbol">(</a><a id="3804" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3804" class="Bound">f</a> <a id="3806" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3806" class="Bound">g</a> <a id="3808" class="Symbol">:</a> <a id="3810" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1268" class="Function">hom-Type-With-Automorphism</a> <a id="3837" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2398" class="Bound">X</a> <a id="3839" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2430" class="Bound">Y</a><a id="3840" class="Symbol">)</a> <a id="3842" class="Symbol">→</a>
+    <a id="3848" href="foundation-core.equivalences.html#1532" class="Function">is-equiv</a> <a id="3857" class="Symbol">(</a><a id="3858" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3070" class="Function">htpy-eq-hom-Type-With-Automorphism</a> <a id="3893" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3804" class="Bound">f</a> <a id="3895" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3806" class="Bound">g</a><a id="3896" class="Symbol">)</a>
+  <a id="3900" href="structured-types.morphisms-types-equipped-with-automorphisms.html#3753" class="Function">is-equiv-htpy-eq-hom-Type-With-Automorphism</a> <a id="3944" class="Symbol">=</a>
+    <a id="3950" href="structured-types.morphisms-types-equipped-with-endomorphisms.html#4555" class="Function">is-equiv-htpy-eq-hom-Type-With-Endomorphism</a>
+      <a id="4000" class="Symbol">(</a> <a id="4002" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="4048" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2398" class="Bound">X</a><a id="4049" class="Symbol">)</a>
+      <a id="4057" class="Symbol">(</a> <a id="4059" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="4105" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2430" class="Bound">Y</a><a id="4106" class="Symbol">)</a>
+
+  <a id="4111" href="structured-types.morphisms-types-equipped-with-automorphisms.html#4111" class="Function">extensionality-hom-Type-With-Automorphism</a> <a id="4153" class="Symbol">:</a>
+    <a id="4159" class="Symbol">(</a><a id="4160" href="structured-types.morphisms-types-equipped-with-automorphisms.html#4160" class="Bound">f</a> <a id="4162" href="structured-types.morphisms-types-equipped-with-automorphisms.html#4162" class="Bound">g</a> <a id="4164" class="Symbol">:</a> <a id="4166" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1268" class="Function">hom-Type-With-Automorphism</a> <a id="4193" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2398" class="Bound">X</a> <a id="4195" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2430" class="Bound">Y</a><a id="4196" class="Symbol">)</a> <a id="4198" class="Symbol">→</a>
+    <a id="4204" class="Symbol">(</a><a id="4205" href="structured-types.morphisms-types-equipped-with-automorphisms.html#4160" class="Bound">f</a> <a id="4207" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="4209" href="structured-types.morphisms-types-equipped-with-automorphisms.html#4162" class="Bound">g</a><a id="4210" class="Symbol">)</a> <a id="4212" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="4214" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2472" class="Function">htpy-hom-Type-With-Automorphism</a> <a id="4246" href="structured-types.morphisms-types-equipped-with-automorphisms.html#4160" class="Bound">f</a> <a id="4248" href="structured-types.morphisms-types-equipped-with-automorphisms.html#4162" class="Bound">g</a>
+  <a id="4252" href="structured-types.morphisms-types-equipped-with-automorphisms.html#4111" class="Function">extensionality-hom-Type-With-Automorphism</a> <a id="4294" class="Symbol">=</a>
+    <a id="4300" href="structured-types.morphisms-types-equipped-with-endomorphisms.html#4882" class="Function">extensionality-hom-Type-With-Endomorphism</a>
+      <a id="4348" class="Symbol">(</a> <a id="4350" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="4396" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2398" class="Bound">X</a><a id="4397" class="Symbol">)</a>
+      <a id="4405" class="Symbol">(</a> <a id="4407" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="4453" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2430" class="Bound">Y</a><a id="4454" class="Symbol">)</a>
+
+  <a id="4459" href="structured-types.morphisms-types-equipped-with-automorphisms.html#4459" class="Function">eq-htpy-hom-Type-With-Automorphism</a> <a id="4494" class="Symbol">:</a>
+    <a id="4500" class="Symbol">(</a> <a id="4502" href="structured-types.morphisms-types-equipped-with-automorphisms.html#4502" class="Bound">f</a> <a id="4504" href="structured-types.morphisms-types-equipped-with-automorphisms.html#4504" class="Bound">g</a> <a id="4506" class="Symbol">:</a> <a id="4508" href="structured-types.morphisms-types-equipped-with-automorphisms.html#1268" class="Function">hom-Type-With-Automorphism</a> <a id="4535" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2398" class="Bound">X</a> <a id="4537" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2430" class="Bound">Y</a><a id="4538" class="Symbol">)</a> <a id="4540" class="Symbol">→</a>
+    <a id="4546" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2472" class="Function">htpy-hom-Type-With-Automorphism</a> <a id="4578" href="structured-types.morphisms-types-equipped-with-automorphisms.html#4502" class="Bound">f</a> <a id="4580" href="structured-types.morphisms-types-equipped-with-automorphisms.html#4504" class="Bound">g</a> <a id="4582" class="Symbol">→</a> <a id="4584" href="structured-types.morphisms-types-equipped-with-automorphisms.html#4502" class="Bound">f</a> <a id="4586" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="4588" href="structured-types.morphisms-types-equipped-with-automorphisms.html#4504" class="Bound">g</a>
+  <a id="4592" href="structured-types.morphisms-types-equipped-with-automorphisms.html#4459" class="Function">eq-htpy-hom-Type-With-Automorphism</a> <a id="4627" class="Symbol">=</a>
+    <a id="4633" href="structured-types.morphisms-types-equipped-with-endomorphisms.html#5231" class="Function">eq-htpy-hom-Type-With-Endomorphism</a>
+      <a id="4674" class="Symbol">(</a> <a id="4676" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="4722" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2398" class="Bound">X</a><a id="4723" class="Symbol">)</a>
+      <a id="4731" class="Symbol">(</a> <a id="4733" href="structured-types.types-equipped-with-automorphisms.html#1177" class="Function">type-with-endomorphism-Type-With-Automorphism</a> <a id="4779" href="structured-types.morphisms-types-equipped-with-automorphisms.html#2430" class="Bound">Y</a><a id="4780" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

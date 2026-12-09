@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double negation dense equality</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="double-negation-dense-equality">Double negation dense equality</h1>
+<pre class="Agda"><a id="43" class="Keyword">module</a> <a id="50" href="foundation.double-negation-dense-equality.html" class="Module">foundation.double-negation-dense-equality</a> <a id="92" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="148" class="Keyword">open</a> <a id="153" class="Keyword">import</a> <a id="160" href="foundation.action-on-identifications-functions.html" class="Module">foundation.action-on-identifications-functions</a>
+<a id="207" class="Keyword">open</a> <a id="212" class="Keyword">import</a> <a id="219" href="foundation.binary-relations.html" class="Module">foundation.binary-relations</a>
+<a id="247" class="Keyword">open</a> <a id="252" class="Keyword">import</a> <a id="259" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="291" class="Keyword">open</a> <a id="296" class="Keyword">import</a> <a id="303" href="foundation.double-negation.html" class="Module">foundation.double-negation</a>
+<a id="330" class="Keyword">open</a> <a id="335" class="Keyword">import</a> <a id="342" href="foundation.equality-dependent-pair-types.html" class="Module">foundation.equality-dependent-pair-types</a>
+<a id="383" class="Keyword">open</a> <a id="388" class="Keyword">import</a> <a id="395" href="foundation.equivalences.html" class="Module">foundation.equivalences</a>
+<a id="419" class="Keyword">open</a> <a id="424" class="Keyword">import</a> <a id="431" href="foundation.irrefutable-equality.html" class="Module">foundation.irrefutable-equality</a>
+<a id="463" class="Keyword">open</a> <a id="468" class="Keyword">import</a> <a id="475" href="foundation.retracts-of-types.html" class="Module">foundation.retracts-of-types</a>
+<a id="504" class="Keyword">open</a> <a id="509" class="Keyword">import</a> <a id="516" href="foundation.transport-along-identifications.html" class="Module">foundation.transport-along-identifications</a>
+<a id="559" class="Keyword">open</a> <a id="564" class="Keyword">import</a> <a id="571" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="599" class="Keyword">open</a> <a id="604" class="Keyword">import</a> <a id="611" href="foundation-core.equivalence-relations.html" class="Module">foundation-core.equivalence-relations</a>
+<a id="649" class="Keyword">open</a> <a id="654" class="Keyword">import</a> <a id="661" href="foundation-core.identity-types.html" class="Module">foundation-core.identity-types</a>
+<a id="692" class="Keyword">open</a> <a id="697" class="Keyword">import</a> <a id="704" href="foundation-core.propositions.html" class="Module">foundation-core.propositions</a>
+<a id="733" class="Keyword">open</a> <a id="738" class="Keyword">import</a> <a id="745" href="foundation-core.sets.html" class="Module">foundation-core.sets</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A type <code>A</code> is said to have
+<strong>double negation dense equality</strong>
+if for every two elements <code>x</code> and <code>y</code> in <code>A</code>, it is
+<a href="logic.irrefutable-types.html">irrefutable</a> that <code>x</code> and <code>y</code> are
+<a href="foundation-core.identity-types.html">equal</a>. In other words, if all elements of
+<code>A</code> are <a href="foundation.irrefutable-equality.html">irrefutably equal</a>.</p>
+<p><strong>Terminology.</strong> The term <em>dense</em> used here is in the sense of dense with
+respect to a
+<a href="https://unimath.github.io/agda-unimath/orthogonal-factorization-systems.reflective-global-subuniverses.html">reflective subuniverse</a>/<a href="https://unimath.github.io/agda-unimath/orthogonal-factorization-systems.higher-modalities.html">modality</a>,
+or connected. Here, it means that the double negation of the identity types of
+the relevant type are contractible. Since negations are propositions, it
+suffices that the double negation has an element.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="types-with-double-negation-dense-equality">Types with double negation dense equality</h3>
+<pre class="Agda"><a id="has-double-negation-dense-equality"></a><a id="1686" href="foundation.double-negation-dense-equality.html#1686" class="Function">has-double-negation-dense-equality</a> <a id="1721" class="Symbol">:</a> <a id="1723" class="Symbol">{</a><a id="1724" href="foundation.double-negation-dense-equality.html#1724" class="Bound">l</a> <a id="1726" class="Symbol">:</a> <a id="1728" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1733" class="Symbol">}</a> <a id="1735" class="Symbol">→</a> <a id="1737" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1740" href="foundation.double-negation-dense-equality.html#1724" class="Bound">l</a> <a id="1742" class="Symbol">→</a> <a id="1744" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1747" href="foundation.double-negation-dense-equality.html#1724" class="Bound">l</a>
+<a id="1749" href="foundation.double-negation-dense-equality.html#1686" class="Function">has-double-negation-dense-equality</a> <a id="1784" href="foundation.double-negation-dense-equality.html#1784" class="Bound">A</a> <a id="1786" class="Symbol">=</a> <a id="1788" class="Symbol">(</a><a id="1789" href="foundation.double-negation-dense-equality.html#1789" class="Bound">x</a> <a id="1791" href="foundation.double-negation-dense-equality.html#1791" class="Bound">y</a> <a id="1793" class="Symbol">:</a> <a id="1795" href="foundation.double-negation-dense-equality.html#1784" class="Bound">A</a><a id="1796" class="Symbol">)</a> <a id="1798" class="Symbol">→</a> <a id="1800" href="foundation.irrefutable-equality.html#1134" class="Function">irrefutable-eq</a> <a id="1815" href="foundation.double-negation-dense-equality.html#1789" class="Bound">x</a> <a id="1817" href="foundation.double-negation-dense-equality.html#1791" class="Bound">y</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="retracts-of-types-with-double-negation-dense-equality">Retracts of types with double negation dense equality</h3>
+<pre class="Agda"><a id="1906" class="Keyword">module</a> <a id="1913" href="foundation.double-negation-dense-equality.html#1913" class="Module">_</a>
+  <a id="1917" class="Symbol">{</a><a id="1918" href="foundation.double-negation-dense-equality.html#1918" class="Bound">l1</a> <a id="1921" href="foundation.double-negation-dense-equality.html#1921" class="Bound">l2</a> <a id="1924" class="Symbol">:</a> <a id="1926" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1931" class="Symbol">}</a> <a id="1933" class="Symbol">{</a><a id="1934" href="foundation.double-negation-dense-equality.html#1934" class="Bound">A</a> <a id="1936" class="Symbol">:</a> <a id="1938" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1941" href="foundation.double-negation-dense-equality.html#1918" class="Bound">l1</a><a id="1943" class="Symbol">}</a> <a id="1945" class="Symbol">{</a><a id="1946" href="foundation.double-negation-dense-equality.html#1946" class="Bound">B</a> <a id="1948" class="Symbol">:</a> <a id="1950" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1953" href="foundation.double-negation-dense-equality.html#1921" class="Bound">l2</a><a id="1955" class="Symbol">}</a>
+  <a id="1959" class="Keyword">where</a>
+
+  <a id="1968" href="foundation.double-negation-dense-equality.html#1968" class="Function">has-double-negation-dense-equality-retract-of</a> <a id="2014" class="Symbol">:</a>
+    <a id="2020" href="foundation.double-negation-dense-equality.html#1946" class="Bound">B</a> <a id="2022" href="foundation-core.retracts-of-types.html#1543" class="Function Operator">retract-of</a> <a id="2033" href="foundation.double-negation-dense-equality.html#1934" class="Bound">A</a> <a id="2035" class="Symbol">→</a>
+    <a id="2041" href="foundation.double-negation-dense-equality.html#1686" class="Function">has-double-negation-dense-equality</a> <a id="2076" href="foundation.double-negation-dense-equality.html#1934" class="Bound">A</a> <a id="2078" class="Symbol">→</a>
+    <a id="2084" href="foundation.double-negation-dense-equality.html#1686" class="Function">has-double-negation-dense-equality</a> <a id="2119" href="foundation.double-negation-dense-equality.html#1946" class="Bound">B</a>
+  <a id="2123" href="foundation.double-negation-dense-equality.html#1968" class="Function">has-double-negation-dense-equality-retract-of</a> <a id="2169" class="Symbol">(</a><a id="2170" href="foundation.double-negation-dense-equality.html#2170" class="Bound">i</a> <a id="2172" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2174" href="foundation.double-negation-dense-equality.html#2174" class="Bound">r</a> <a id="2176" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="2178" href="foundation.double-negation-dense-equality.html#2178" class="Bound">R</a><a id="2179" class="Symbol">)</a> <a id="2181" href="foundation.double-negation-dense-equality.html#2181" class="Bound">H</a> <a id="2183" href="foundation.double-negation-dense-equality.html#2183" class="Bound">x</a> <a id="2185" href="foundation.double-negation-dense-equality.html#2185" class="Bound">y</a> <a id="2187" class="Symbol">=</a>
+    <a id="2193" href="foundation.double-negation.html#873" class="Function">map-double-negation</a> <a id="2213" class="Symbol">(λ</a> <a id="2216" href="foundation.double-negation-dense-equality.html#2216" class="Bound">p</a> <a id="2218" class="Symbol">→</a> <a id="2220" href="foundation-core.identity-types.html#6356" class="Function">inv</a> <a id="2224" class="Symbol">(</a><a id="2225" href="foundation.double-negation-dense-equality.html#2178" class="Bound">R</a> <a id="2227" href="foundation.double-negation-dense-equality.html#2183" class="Bound">x</a><a id="2228" class="Symbol">)</a> <a id="2230" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a> <a id="2232" href="foundation.action-on-identifications-functions.html#730" class="Function">ap</a> <a id="2235" href="foundation.double-negation-dense-equality.html#2174" class="Bound">r</a> <a id="2237" href="foundation.double-negation-dense-equality.html#2216" class="Bound">p</a> <a id="2239" href="foundation-core.identity-types.html#6052" class="Function Operator">∙</a> <a id="2241" href="foundation.double-negation-dense-equality.html#2178" class="Bound">R</a> <a id="2243" href="foundation.double-negation-dense-equality.html#2185" class="Bound">y</a><a id="2244" class="Symbol">)</a> <a id="2246" class="Symbol">(</a><a id="2247" href="foundation.double-negation-dense-equality.html#2181" class="Bound">H</a> <a id="2249" class="Symbol">(</a><a id="2250" href="foundation.double-negation-dense-equality.html#2170" class="Bound">i</a> <a id="2252" href="foundation.double-negation-dense-equality.html#2183" class="Bound">x</a><a id="2253" class="Symbol">)</a> <a id="2255" class="Symbol">(</a><a id="2256" href="foundation.double-negation-dense-equality.html#2170" class="Bound">i</a> <a id="2258" href="foundation.double-negation-dense-equality.html#2185" class="Bound">y</a><a id="2259" class="Symbol">))</a>
+
+  <a id="2265" href="foundation.double-negation-dense-equality.html#2265" class="Function">has-double-negation-dense-equality-equiv</a> <a id="2306" class="Symbol">:</a>
+    <a id="2312" href="foundation.double-negation-dense-equality.html#1946" class="Bound">B</a> <a id="2314" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="2316" href="foundation.double-negation-dense-equality.html#1934" class="Bound">A</a> <a id="2318" class="Symbol">→</a>
+    <a id="2324" href="foundation.double-negation-dense-equality.html#1686" class="Function">has-double-negation-dense-equality</a> <a id="2359" href="foundation.double-negation-dense-equality.html#1934" class="Bound">A</a> <a id="2361" class="Symbol">→</a> <a id="2363" href="foundation.double-negation-dense-equality.html#1686" class="Function">has-double-negation-dense-equality</a> <a id="2398" href="foundation.double-negation-dense-equality.html#1946" class="Bound">B</a>
+  <a id="2402" href="foundation.double-negation-dense-equality.html#2265" class="Function">has-double-negation-dense-equality-equiv</a> <a id="2443" href="foundation.double-negation-dense-equality.html#2443" class="Bound">e</a> <a id="2445" class="Symbol">=</a>
+    <a id="2451" href="foundation.double-negation-dense-equality.html#1968" class="Function">has-double-negation-dense-equality-retract-of</a> <a id="2497" class="Symbol">(</a><a id="2498" href="foundation.equivalences.html#4392" class="Function">retract-equiv</a> <a id="2512" href="foundation.double-negation-dense-equality.html#2443" class="Bound">e</a><a id="2513" class="Symbol">)</a>
+
+  <a id="2518" href="foundation.double-negation-dense-equality.html#2518" class="Function">has-double-negation-dense-equality-equiv&#39;</a> <a id="2560" class="Symbol">:</a>
+    <a id="2566" href="foundation.double-negation-dense-equality.html#1934" class="Bound">A</a> <a id="2568" href="foundation-core.equivalences.html#2554" class="Function Operator">≃</a> <a id="2570" href="foundation.double-negation-dense-equality.html#1946" class="Bound">B</a> <a id="2572" class="Symbol">→</a>
+    <a id="2578" href="foundation.double-negation-dense-equality.html#1686" class="Function">has-double-negation-dense-equality</a> <a id="2613" href="foundation.double-negation-dense-equality.html#1934" class="Bound">A</a> <a id="2615" class="Symbol">→</a> <a id="2617" href="foundation.double-negation-dense-equality.html#1686" class="Function">has-double-negation-dense-equality</a> <a id="2652" href="foundation.double-negation-dense-equality.html#1946" class="Bound">B</a>
+  <a id="2656" href="foundation.double-negation-dense-equality.html#2518" class="Function">has-double-negation-dense-equality-equiv&#39;</a> <a id="2698" href="foundation.double-negation-dense-equality.html#2698" class="Bound">e</a> <a id="2700" class="Symbol">=</a>
+    <a id="2706" href="foundation.double-negation-dense-equality.html#1968" class="Function">has-double-negation-dense-equality-retract-of</a> <a id="2752" class="Symbol">(</a><a id="2753" href="foundation.equivalences.html#4523" class="Function">retract-inv-equiv</a> <a id="2771" href="foundation.double-negation-dense-equality.html#2698" class="Bound">e</a><a id="2772" class="Symbol">)</a>
+</pre>
+<h3 id="dependent-sums-of-types-with-double-negation-dense-equality">Dependent sums of types with double negation dense equality</h3>
+<pre class="Agda"><a id="2852" class="Keyword">module</a> <a id="2859" href="foundation.double-negation-dense-equality.html#2859" class="Module">_</a>
+  <a id="2863" class="Symbol">{</a><a id="2864" href="foundation.double-negation-dense-equality.html#2864" class="Bound">l1</a> <a id="2867" href="foundation.double-negation-dense-equality.html#2867" class="Bound">l2</a> <a id="2870" class="Symbol">:</a> <a id="2872" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2877" class="Symbol">}</a> <a id="2879" class="Symbol">{</a><a id="2880" href="foundation.double-negation-dense-equality.html#2880" class="Bound">A</a> <a id="2882" class="Symbol">:</a> <a id="2884" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2887" href="foundation.double-negation-dense-equality.html#2864" class="Bound">l1</a><a id="2889" class="Symbol">}</a> <a id="2891" class="Symbol">{</a><a id="2892" href="foundation.double-negation-dense-equality.html#2892" class="Bound">B</a> <a id="2894" class="Symbol">:</a> <a id="2896" href="foundation.double-negation-dense-equality.html#2880" class="Bound">A</a> <a id="2898" class="Symbol">→</a> <a id="2900" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2903" href="foundation.double-negation-dense-equality.html#2867" class="Bound">l2</a><a id="2905" class="Symbol">}</a>
+  <a id="2909" class="Symbol">(</a><a id="2910" href="foundation.double-negation-dense-equality.html#2910" class="Bound">mA</a> <a id="2913" class="Symbol">:</a> <a id="2915" href="foundation.double-negation-dense-equality.html#1686" class="Function">has-double-negation-dense-equality</a> <a id="2950" href="foundation.double-negation-dense-equality.html#2880" class="Bound">A</a><a id="2951" class="Symbol">)</a>
+  <a id="2955" class="Symbol">(</a><a id="2956" href="foundation.double-negation-dense-equality.html#2956" class="Bound">mB</a> <a id="2959" class="Symbol">:</a> <a id="2961" class="Symbol">(</a><a id="2962" href="foundation.double-negation-dense-equality.html#2962" class="Bound">x</a> <a id="2964" class="Symbol">:</a> <a id="2966" href="foundation.double-negation-dense-equality.html#2880" class="Bound">A</a><a id="2967" class="Symbol">)</a> <a id="2969" class="Symbol">→</a> <a id="2971" href="foundation.double-negation-dense-equality.html#1686" class="Function">has-double-negation-dense-equality</a> <a id="3006" class="Symbol">(</a><a id="3007" href="foundation.double-negation-dense-equality.html#2892" class="Bound">B</a> <a id="3009" href="foundation.double-negation-dense-equality.html#2962" class="Bound">x</a><a id="3010" class="Symbol">))</a>
+  <a id="3015" class="Keyword">where</a>
+
+  <a id="3024" href="foundation.double-negation-dense-equality.html#3024" class="Function">has-double-negation-dense-equality-Σ</a> <a id="3061" class="Symbol">:</a>
+    <a id="3067" href="foundation.double-negation-dense-equality.html#1686" class="Function">has-double-negation-dense-equality</a> <a id="3102" class="Symbol">(</a><a id="3103" href="foundation.dependent-pair-types.html#583" class="Record">Σ</a> <a id="3105" href="foundation.double-negation-dense-equality.html#2880" class="Bound">A</a> <a id="3107" href="foundation.double-negation-dense-equality.html#2892" class="Bound">B</a><a id="3108" class="Symbol">)</a>
+  <a id="3112" href="foundation.double-negation-dense-equality.html#3024" class="Function">has-double-negation-dense-equality-Σ</a> <a id="3149" href="foundation.double-negation-dense-equality.html#3149" class="Bound">x</a> <a id="3151" href="foundation.double-negation-dense-equality.html#3151" class="Bound">y</a> <a id="3153" class="Symbol">=</a>
+    <a id="3159" href="foundation.double-negation.html#2877" class="Function">extend-double-negation</a>
+      <a id="3188" class="Symbol">(</a> <a id="3190" class="Symbol">λ</a> <a id="3192" href="foundation.double-negation-dense-equality.html#3192" class="Bound">p</a> <a id="3194" class="Symbol">→</a>
+        <a id="3204" href="foundation.double-negation.html#873" class="Function">map-double-negation</a> <a id="3224" class="Symbol">(</a><a id="3225" href="foundation-core.equality-dependent-pair-types.html#2028" class="Function">eq-pair-Σ</a> <a id="3235" href="foundation.double-negation-dense-equality.html#3192" class="Bound">p</a><a id="3236" class="Symbol">)</a> <a id="3238" class="Symbol">(</a><a id="3239" href="foundation.double-negation-dense-equality.html#2956" class="Bound">mB</a> <a id="3242" class="Symbol">(</a><a id="3243" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="3247" href="foundation.double-negation-dense-equality.html#3151" class="Bound">y</a><a id="3248" class="Symbol">)</a> <a id="3250" class="Symbol">(</a><a id="3251" href="foundation-core.transport-along-identifications.html#908" class="Function">tr</a> <a id="3254" href="foundation.double-negation-dense-equality.html#2892" class="Bound">B</a> <a id="3256" href="foundation.double-negation-dense-equality.html#3192" class="Bound">p</a> <a id="3258" class="Symbol">(</a><a id="3259" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="3263" href="foundation.double-negation-dense-equality.html#3149" class="Bound">x</a><a id="3264" class="Symbol">))</a> <a id="3267" class="Symbol">(</a><a id="3268" href="foundation.dependent-pair-types.html#693" class="Field">pr2</a> <a id="3272" href="foundation.double-negation-dense-equality.html#3151" class="Bound">y</a><a id="3273" class="Symbol">)))</a>
+      <a id="3283" class="Symbol">(</a> <a id="3285" href="foundation.double-negation-dense-equality.html#2910" class="Bound">mA</a> <a id="3288" class="Symbol">(</a><a id="3289" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="3293" href="foundation.double-negation-dense-equality.html#3149" class="Bound">x</a><a id="3294" class="Symbol">)</a> <a id="3296" class="Symbol">(</a><a id="3297" href="foundation.dependent-pair-types.html#681" class="Field">pr1</a> <a id="3301" href="foundation.double-negation-dense-equality.html#3151" class="Bound">y</a><a id="3302" class="Symbol">))</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

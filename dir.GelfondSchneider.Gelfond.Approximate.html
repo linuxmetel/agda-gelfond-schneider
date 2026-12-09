@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GelfondSchneider/Gelfond/Approximate/</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1>GelfondSchneider/Gelfond/Approximate/</h1>
+<p><code>src/GelfondSchneider/Gelfond/Approximate/</code> の下のモジュール．</p>
+<ul>
+<li style="margin-left: 0.0em"><a href="GelfondSchneider.Gelfond.Approximate.CoordinateData.html"><code>GelfondSchneider.Gelfond.Approximate.CoordinateData</code></a>：データの上の補題（段階 B）</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.CoordinateData.Bound.html"><code>GelfondSchneider.Gelfond.Approximate.CoordinateData.Bound</code></a>：データの上の $A_0$ の上界と $W$ の sup ノルム</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.CoordinateData.Liouville.html"><code>GelfondSchneider.Gelfond.Approximate.CoordinateData.Liouville</code></a>：データの上の Liouville の Siegel の段</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.CoordinateData.Norms.html"><code>GelfondSchneider.Gelfond.Approximate.CoordinateData.Norms</code></a>：データの上の ℓ¹ ノルムと sup ノルム</li>
+<li style="margin-left: 0.0em"><a href="GelfondSchneider.Gelfond.Approximate.Coordinates.html"><code>GelfondSchneider.Gelfond.Approximate.Coordinates</code></a>：三つの数の近似座標系</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Coordinates.Bound.html"><code>GelfondSchneider.Gelfond.Approximate.Coordinates.Bound</code></a>：有限個の実数を上から抑える自然数</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Coordinates.Tensor.html"><code>GelfondSchneider.Gelfond.Approximate.Coordinates.Tensor</code></a>：厳密な座標系と近似座標系のテンソル積</li>
+<li style="margin-left: 0.0em"><a href="GelfondSchneider.Gelfond.Approximate.Core.html"><code>GelfondSchneider.Gelfond.Approximate.Core</code></a>：核の定理（段階 B）</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Core.Arithmetic.html"><code>GelfondSchneider.Gelfond.Approximate.Core.Arithmetic</code></a>：核の定理（段階 B）：実数の小さな補題</li>
+<li style="margin-left: 0.0em"><a href="GelfondSchneider.Gelfond.Approximate.Definitions.html"><code>GelfondSchneider.Gelfond.Approximate.Definitions</code></a>：近似座標系：定義（段階 B）</li>
+<li style="margin-left: 0.0em"><a href="GelfondSchneider.Gelfond.Approximate.Errors.html"><code>GelfondSchneider.Gelfond.Approximate.Errors</code></a>：近似座標系の値の誤差</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Errors.Arithmetic.html"><code>GelfondSchneider.Gelfond.Approximate.Errors.Arithmetic</code></a>：値の誤差（E）：自然数の不等式</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Errors.Real.html"><code>GelfondSchneider.Gelfond.Approximate.Errors.Real</code></a>：値の誤差（E）：複素数の差の評価</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Errors.Terms.html"><code>GelfondSchneider.Gelfond.Approximate.Errors.Terms</code></a>：値の誤差：項の座標と補助函数のベクトル</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Errors.Values.html"><code>GelfondSchneider.Gelfond.Approximate.Errors.Values</code></a>：値の誤差：近似座標系の値の算術</li>
+<li style="margin-left: 0.0em"><a href="GelfondSchneider.Gelfond.Approximate.Extrapolation.html"><code>GelfondSchneider.Gelfond.Approximate.Extrapolation</code></a>：外挿の一段（段階 B）</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Extrapolation.Arithmetic.html"><code>GelfondSchneider.Gelfond.Approximate.Extrapolation.Arithmetic</code></a>：外挿の一段（段階 B）：自然数の補題</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Extrapolation.Real.html"><code>GelfondSchneider.Gelfond.Approximate.Extrapolation.Real</code></a>：外挿の一段（段階 B）：実数の不等式の組み立て</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Extrapolation.Step.html"><code>GelfondSchneider.Gelfond.Approximate.Extrapolation.Step</code></a>：外挿の一段（段階 B）：精度が正の場合</li>
+<li style="margin-left: 0.0em"><a href="GelfondSchneider.Gelfond.Approximate.Liouville.html"><code>GelfondSchneider.Gelfond.Approximate.Liouville</code></a>：近似 Liouville</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Liouville.Arithmetic.html"><code>GelfondSchneider.Gelfond.Approximate.Liouville.Arithmetic</code></a>：近似 Liouville：定数の不等式</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Liouville.Linearity.html"><code>GelfondSchneider.Gelfond.Approximate.Liouville.Linearity</code></a>：近似 Liouville：値の線形性</li>
+<li style="margin-left: 0.0em"><a href="GelfondSchneider.Gelfond.Approximate.Precision.html"><code>GelfondSchneider.Gelfond.Approximate.Precision</code></a>：精度 $\Delta$ と予算 $\mathcal E$</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Precision.Monotonicity.html"><code>GelfondSchneider.Gelfond.Approximate.Precision.Monotonicity</code></a>：精度と予算の定数の単調性</li>
+<li style="margin-left: 0.0em"><a href="GelfondSchneider.Gelfond.Approximate.Schwarz.html"><code>GelfondSchneider.Gelfond.Approximate.Schwarz</code></a>：近似零点の Schwarz–Cauchy</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Schwarz.Iteration.html"><code>GelfondSchneider.Gelfond.Approximate.Schwarz.Iteration</code></a>：近似零点の Schwarz–Cauchy の補助：誤差つきの Schwarz の反復</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Schwarz.Newton.html"><code>GelfondSchneider.Gelfond.Approximate.Schwarz.Newton</code></a>：近似零点の Schwarz–Cauchy の補助：零点を仮定しない割り算（Newton の一段）</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Schwarz.Values.html"><code>GelfondSchneider.Gelfond.Approximate.Schwarz.Values</code></a>：近似零点の Schwarz–Cauchy の補助：割り算での既知の値の上界（差分商）</li>
+<li style="margin-left: 0.0em"><a href="GelfondSchneider.Gelfond.Approximate.Siegel.html"><code>GelfondSchneider.Gelfond.Approximate.Siegel</code></a>：Siegel の補題の適用（段階 B）</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Siegel.Base.html"><code>GelfondSchneider.Gelfond.Approximate.Siegel.Base</code></a>：基底の場合 $(\mathrm{II}')^{\Delta}$ の補助</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.Siegel.Data.html"><code>GelfondSchneider.Gelfond.Approximate.Siegel.Data</code></a>：Siegel の補題の適用（データだけ）：補助</li>
+<li style="margin-left: 0.0em"><a href="GelfondSchneider.Gelfond.Approximate.SingleCoordinates.html"><code>GelfondSchneider.Gelfond.Approximate.SingleCoordinates</code></a>：一つの数の近似座標系</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.SingleCoordinates.Defect.html"><code>GelfondSchneider.Gelfond.Approximate.SingleCoordinates.Defect</code></a>：主係数によるモニックな関係の欠損（根の仮定なし）</li>
+<li style="margin-left: 1.5em"><a href="GelfondSchneider.Gelfond.Approximate.SingleCoordinates.Reduction.html"><code>GelfondSchneider.Gelfond.Approximate.SingleCoordinates.Reduction</code></a>：欠損つきの関係による冪の簡約と，一つの数の近似座標系</li>
+<li style="margin-left: 0.0em"><a href="GelfondSchneider.Gelfond.Approximate.SmallRoots.html"><code>GelfondSchneider.Gelfond.Approximate.SmallRoots</code></a>：近似版の小さな根</li>
+<li style="margin-left: 0.0em"><a href="GelfondSchneider.Gelfond.Approximate.VanishingAtZero.html"><code>GelfondSchneider.Gelfond.Approximate.VanishingAtZero</code></a>：$h = 0$ での最終のスナップ</li>
+</ul>
+<footer>Gelfond–Schneider の定理の構成的形式化．<a href="licenses.html#license-this-project">MIT License</a>．第三者の成果物については <a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

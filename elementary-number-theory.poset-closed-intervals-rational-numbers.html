@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The poset of closed intervals of rational numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-poset-of-closed-intervals-of-rational-numbers">The poset of closed intervals of rational numbers</h1>
+<pre class="Agda"><a id="62" class="Keyword">module</a> <a id="69" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html" class="Module">elementary-number-theory.poset-closed-intervals-rational-numbers</a> <a id="134" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="190" class="Keyword">open</a> <a id="195" class="Keyword">import</a> <a id="202" href="elementary-number-theory.closed-intervals-rational-numbers.html" class="Module">elementary-number-theory.closed-intervals-rational-numbers</a>
+<a id="261" class="Keyword">open</a> <a id="266" class="Keyword">import</a> <a id="273" href="elementary-number-theory.decidable-total-order-rational-numbers.html" class="Module">elementary-number-theory.decidable-total-order-rational-numbers</a>
+
+<a id="338" class="Keyword">open</a> <a id="343" class="Keyword">import</a> <a id="350" href="foundation.binary-relations.html" class="Module">foundation.binary-relations</a>
+<a id="378" class="Keyword">open</a> <a id="383" class="Keyword">import</a> <a id="390" href="foundation.logical-equivalences.html" class="Module">foundation.logical-equivalences</a>
+<a id="422" class="Keyword">open</a> <a id="427" class="Keyword">import</a> <a id="434" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="454" class="Keyword">open</a> <a id="459" class="Keyword">import</a> <a id="466" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="494" class="Keyword">open</a> <a id="499" class="Keyword">import</a> <a id="506" href="order-theory.closed-intervals-total-orders.html" class="Module">order-theory.closed-intervals-total-orders</a>
+<a id="549" class="Keyword">open</a> <a id="554" class="Keyword">import</a> <a id="561" href="order-theory.poset-closed-intervals-total-orders.html" class="Module">order-theory.poset-closed-intervals-total-orders</a>
+<a id="610" class="Keyword">open</a> <a id="615" class="Keyword">import</a> <a id="622" href="order-theory.posets.html" class="Module">order-theory.posets</a>
+<a id="642" class="Keyword">open</a> <a id="647" class="Keyword">import</a> <a id="654" href="order-theory.preorders.html" class="Module">order-theory.preorders</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>The
+<a href="elementary-number-theory.closed-intervals-rational-numbers.html">closed intervals</a>
+of <a href="elementary-number-theory.rational-numbers.html">rational numbers</a> form a
+<a href="order-theory.posets.html">poset</a> under the containment relation.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="leq-prop-closed-interval-ℚ"></a><a id="952" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#952" class="Function">leq-prop-closed-interval-ℚ</a> <a id="979" class="Symbol">:</a> <a id="981" href="foundation.binary-relations.html#1600" class="Function">Relation-Prop</a> <a id="995" href="Agda.Primitive.html#973" class="Primitive">lzero</a> <a id="1001" href="elementary-number-theory.closed-intervals-rational-numbers.html#1930" class="Function">closed-interval-ℚ</a>
+<a id="1019" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#952" class="Function">leq-prop-closed-interval-ℚ</a> <a id="1046" class="Symbol">=</a>
+  <a id="1050" href="order-theory.poset-closed-intervals-total-orders.html#1008" class="Function">leq-prop-closed-interval-Total-Order</a> <a id="1087" href="elementary-number-theory.decidable-total-order-rational-numbers.html#898" class="Function">ℚ-Total-Order</a>
+
+<a id="leq-closed-interval-ℚ"></a><a id="1102" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#1102" class="Function">leq-closed-interval-ℚ</a> <a id="1124" class="Symbol">:</a> <a id="1126" href="foundation.binary-relations.html#1309" class="Function">Relation</a> <a id="1135" href="Agda.Primitive.html#973" class="Primitive">lzero</a> <a id="1141" href="elementary-number-theory.closed-intervals-rational-numbers.html#1930" class="Function">closed-interval-ℚ</a>
+<a id="1159" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#1102" class="Function">leq-closed-interval-ℚ</a> <a id="1181" class="Symbol">=</a> <a id="1183" href="order-theory.poset-closed-intervals-total-orders.html#1201" class="Function">leq-closed-interval-Total-Order</a> <a id="1215" href="elementary-number-theory.decidable-total-order-rational-numbers.html#898" class="Function">ℚ-Total-Order</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="the-containment-relation-is-a-partial-order">The containment relation is a partial order</h3>
+<pre class="Agda"><a id="1306" class="Keyword">abstract</a>
+  <a id="refl-leq-closed-interval-ℚ"></a><a id="1317" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#1317" class="Function">refl-leq-closed-interval-ℚ</a> <a id="1344" class="Symbol">:</a> <a id="1346" href="foundation.binary-relations.html#2457" class="Function">is-reflexive</a> <a id="1359" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#1102" class="Function">leq-closed-interval-ℚ</a>
+  <a id="1383" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#1317" class="Function">refl-leq-closed-interval-ℚ</a> <a id="1410" class="Symbol">=</a>
+    <a id="1416" href="order-theory.poset-closed-intervals-total-orders.html#1488" class="Function">refl-leq-closed-interval-Total-Order</a> <a id="1453" href="elementary-number-theory.decidable-total-order-rational-numbers.html#898" class="Function">ℚ-Total-Order</a>
+
+  <a id="transitive-leq-closed-interval-ℚ"></a><a id="1470" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#1470" class="Function">transitive-leq-closed-interval-ℚ</a> <a id="1503" class="Symbol">:</a> <a id="1505" href="foundation.binary-relations.html#4570" class="Function">is-transitive</a> <a id="1519" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#1102" class="Function">leq-closed-interval-ℚ</a>
+  <a id="1543" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#1470" class="Function">transitive-leq-closed-interval-ℚ</a> <a id="1576" class="Symbol">=</a>
+    <a id="1582" href="order-theory.poset-closed-intervals-total-orders.html#1681" class="Function">transitive-leq-closed-interval-Total-Order</a> <a id="1625" href="elementary-number-theory.decidable-total-order-rational-numbers.html#898" class="Function">ℚ-Total-Order</a>
+
+  <a id="antisymmetric-leq-closed-interval-ℚ"></a><a id="1642" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#1642" class="Function">antisymmetric-leq-closed-interval-ℚ</a> <a id="1678" class="Symbol">:</a> <a id="1680" href="foundation.binary-relations.html#6525" class="Function">is-antisymmetric</a> <a id="1697" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#1102" class="Function">leq-closed-interval-ℚ</a>
+  <a id="1721" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#1642" class="Function">antisymmetric-leq-closed-interval-ℚ</a> <a id="1757" class="Symbol">=</a>
+    <a id="1763" href="order-theory.poset-closed-intervals-total-orders.html#2225" class="Function">antisymmetric-leq-closed-interval-Total-Order</a> <a id="1809" href="elementary-number-theory.decidable-total-order-rational-numbers.html#898" class="Function">ℚ-Total-Order</a>
+
+<a id="poset-closed-interval-ℚ"></a><a id="1824" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#1824" class="Function">poset-closed-interval-ℚ</a> <a id="1848" class="Symbol">:</a> <a id="1850" href="order-theory.posets.html#1170" class="Function">Poset</a> <a id="1856" href="Agda.Primitive.html#973" class="Primitive">lzero</a> <a id="1862" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+<a id="1868" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#1824" class="Function">poset-closed-interval-ℚ</a> <a id="1892" class="Symbol">=</a> <a id="1894" href="order-theory.poset-closed-intervals-total-orders.html#2449" class="Function">poset-closed-interval-Total-Order</a> <a id="1928" href="elementary-number-theory.decidable-total-order-rational-numbers.html#898" class="Function">ℚ-Total-Order</a>
+</pre>
+<h3 id="containment-of-closed-intervals-is-equivalent-to-containment-of-subtypes">Containment of closed intervals is equivalent to containment of subtypes</h3>
+<pre class="Agda"><a id="2033" class="Keyword">abstract</a>
+  <a id="leq-subtype-iff-leq-closed-interval-ℚ"></a><a id="2044" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2044" class="Function">leq-subtype-iff-leq-closed-interval-ℚ</a> <a id="2082" class="Symbol">:</a>
+    <a id="2088" class="Symbol">(</a><a id="2089" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2089" class="Bound">[a,b]</a> <a id="2095" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2095" class="Bound">[c,d]</a> <a id="2101" class="Symbol">:</a> <a id="2103" href="elementary-number-theory.closed-intervals-rational-numbers.html#1930" class="Function">closed-interval-ℚ</a><a id="2120" class="Symbol">)</a> <a id="2122" class="Symbol">→</a>
+    <a id="2128" class="Symbol">(</a> <a id="2130" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#1102" class="Function">leq-closed-interval-ℚ</a> <a id="2152" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2089" class="Bound">[a,b]</a> <a id="2158" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2095" class="Bound">[c,d]</a> <a id="2164" href="foundation-core.logical-equivalences.html#1498" class="Function Operator">↔</a>
+      <a id="2172" class="Symbol">(</a> <a id="2174" href="elementary-number-theory.closed-intervals-rational-numbers.html#2350" class="Function">subtype-closed-interval-ℚ</a> <a id="2200" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2089" class="Bound">[a,b]</a> <a id="2206" href="foundation-core.subtypes.html#2932" class="Function Operator">⊆</a> <a id="2208" href="elementary-number-theory.closed-intervals-rational-numbers.html#2350" class="Function">subtype-closed-interval-ℚ</a> <a id="2234" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2095" class="Bound">[c,d]</a><a id="2239" class="Symbol">))</a>
+  <a id="2244" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2044" class="Function">leq-subtype-iff-leq-closed-interval-ℚ</a> <a id="2282" class="Symbol">=</a>
+    <a id="2288" href="order-theory.poset-closed-intervals-total-orders.html#3485" class="Function">leq-subtype-iff-leq-closed-interval-Total-Order</a> <a id="2336" href="elementary-number-theory.decidable-total-order-rational-numbers.html#898" class="Function">ℚ-Total-Order</a>
+
+  <a id="leq-subtype-leq-closed-interval-ℚ"></a><a id="2353" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2353" class="Function">leq-subtype-leq-closed-interval-ℚ</a> <a id="2387" class="Symbol">:</a>
+    <a id="2393" class="Symbol">(</a><a id="2394" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2394" class="Bound">[a,b]</a> <a id="2400" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2400" class="Bound">[c,d]</a> <a id="2406" class="Symbol">:</a> <a id="2408" href="elementary-number-theory.closed-intervals-rational-numbers.html#1930" class="Function">closed-interval-ℚ</a><a id="2425" class="Symbol">)</a> <a id="2427" class="Symbol">→</a> <a id="2429" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#1102" class="Function">leq-closed-interval-ℚ</a> <a id="2451" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2394" class="Bound">[a,b]</a> <a id="2457" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2400" class="Bound">[c,d]</a> <a id="2463" class="Symbol">→</a>
+    <a id="2469" href="elementary-number-theory.closed-intervals-rational-numbers.html#2350" class="Function">subtype-closed-interval-ℚ</a> <a id="2495" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2394" class="Bound">[a,b]</a> <a id="2501" href="foundation-core.subtypes.html#2932" class="Function Operator">⊆</a> <a id="2503" href="elementary-number-theory.closed-intervals-rational-numbers.html#2350" class="Function">subtype-closed-interval-ℚ</a> <a id="2529" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2400" class="Bound">[c,d]</a>
+  <a id="2537" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2353" class="Function">leq-subtype-leq-closed-interval-ℚ</a> <a id="2571" class="Symbol">=</a>
+    <a id="2577" href="order-theory.poset-closed-intervals-total-orders.html#2749" class="Function">leq-subtype-leq-closed-interval-Total-Order</a> <a id="2621" href="elementary-number-theory.decidable-total-order-rational-numbers.html#898" class="Function">ℚ-Total-Order</a>
+
+  <a id="leq-closed-interval-leq-subtype-ℚ"></a><a id="2638" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2638" class="Function">leq-closed-interval-leq-subtype-ℚ</a> <a id="2672" class="Symbol">:</a>
+    <a id="2678" class="Symbol">(</a><a id="2679" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2679" class="Bound">[a,b]</a> <a id="2685" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2685" class="Bound">[c,d]</a> <a id="2691" class="Symbol">:</a> <a id="2693" href="elementary-number-theory.closed-intervals-rational-numbers.html#1930" class="Function">closed-interval-ℚ</a><a id="2710" class="Symbol">)</a> <a id="2712" class="Symbol">→</a>
+    <a id="2718" href="elementary-number-theory.closed-intervals-rational-numbers.html#2350" class="Function">subtype-closed-interval-ℚ</a> <a id="2744" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2679" class="Bound">[a,b]</a> <a id="2750" href="foundation-core.subtypes.html#2932" class="Function Operator">⊆</a> <a id="2752" href="elementary-number-theory.closed-intervals-rational-numbers.html#2350" class="Function">subtype-closed-interval-ℚ</a> <a id="2778" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2685" class="Bound">[c,d]</a> <a id="2784" class="Symbol">→</a>
+    <a id="2790" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#1102" class="Function">leq-closed-interval-ℚ</a> <a id="2812" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2679" class="Bound">[a,b]</a> <a id="2818" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2685" class="Bound">[c,d]</a>
+  <a id="2826" href="elementary-number-theory.poset-closed-intervals-rational-numbers.html#2638" class="Function">leq-closed-interval-leq-subtype-ℚ</a> <a id="2860" class="Symbol">=</a>
+    <a id="2866" href="order-theory.poset-closed-intervals-total-orders.html#3117" class="Function">leq-closed-interval-leq-subtype-Total-Order</a> <a id="2910" href="elementary-number-theory.decidable-total-order-rational-numbers.html#898" class="Function">ℚ-Total-Order</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

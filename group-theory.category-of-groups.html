@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The category of groups</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="the-category-of-groups">The category of groups</h1>
+<pre class="Agda"><a id="35" class="Keyword">module</a> <a id="42" href="group-theory.category-of-groups.html" class="Module">group-theory.category-of-groups</a> <a id="74" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="130" class="Keyword">open</a> <a id="135" class="Keyword">import</a> <a id="142" href="category-theory.categories.html" class="Module">category-theory.categories</a>
+<a id="169" class="Keyword">open</a> <a id="174" class="Keyword">import</a> <a id="181" href="category-theory.large-categories.html" class="Module">category-theory.large-categories</a>
+
+<a id="215" class="Keyword">open</a> <a id="220" class="Keyword">import</a> <a id="227" href="foundation.1-types.html" class="Module">foundation.1-types</a>
+<a id="246" class="Keyword">open</a> <a id="251" class="Keyword">import</a> <a id="258" href="foundation.equivalences.html" class="Module">foundation.equivalences</a>
+<a id="282" class="Keyword">open</a> <a id="287" class="Keyword">import</a> <a id="294" href="foundation.fundamental-theorem-of-identity-types.html" class="Module">foundation.fundamental-theorem-of-identity-types</a>
+<a id="343" class="Keyword">open</a> <a id="348" class="Keyword">import</a> <a id="355" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="381" class="Keyword">open</a> <a id="386" class="Keyword">import</a> <a id="393" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="421" class="Keyword">open</a> <a id="426" class="Keyword">import</a> <a id="433" href="group-theory.groups.html" class="Module">group-theory.groups</a>
+<a id="453" class="Keyword">open</a> <a id="458" class="Keyword">import</a> <a id="465" href="group-theory.isomorphisms-groups.html" class="Module">group-theory.isomorphisms-groups</a>
+<a id="498" class="Keyword">open</a> <a id="503" class="Keyword">import</a> <a id="510" href="group-theory.precategory-of-groups.html" class="Module">group-theory.precategory-of-groups</a>
+</pre>
+
+
+</details>
+
+<h2 id="definitions">Definitions</h2>
+<pre class="Agda"><a id="is-large-category-Group"></a><a id="586" href="group-theory.category-of-groups.html#586" class="Function">is-large-category-Group</a> <a id="610" class="Symbol">:</a>
+  <a id="614" href="category-theory.large-categories.html#1350" class="Function">is-large-category-Large-Precategory</a> <a id="650" href="group-theory.precategory-of-groups.html#743" class="Function">Group-Large-Precategory</a>
+<a id="674" href="group-theory.category-of-groups.html#586" class="Function">is-large-category-Group</a> <a id="698" href="group-theory.category-of-groups.html#698" class="Bound">G</a> <a id="700" class="Symbol">=</a>
+  <a id="704" href="foundation.fundamental-theorem-of-identity-types.html#2094" class="Function">fundamental-theorem-id</a> <a id="727" class="Symbol">(</a><a id="728" href="group-theory.isomorphisms-groups.html#7289" class="Function">is-torsorial-iso-Group</a> <a id="751" href="group-theory.category-of-groups.html#698" class="Bound">G</a><a id="752" class="Symbol">)</a> <a id="754" class="Symbol">(</a><a id="755" href="group-theory.isomorphisms-groups.html#6889" class="Function">iso-eq-Group</a> <a id="768" href="group-theory.category-of-groups.html#698" class="Bound">G</a><a id="769" class="Symbol">)</a>
+
+<a id="eq-iso-Group"></a><a id="772" href="group-theory.category-of-groups.html#772" class="Function">eq-iso-Group</a> <a id="785" class="Symbol">:</a> <a id="787" class="Symbol">{</a><a id="788" href="group-theory.category-of-groups.html#788" class="Bound">l</a> <a id="790" class="Symbol">:</a> <a id="792" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="797" class="Symbol">}</a> <a id="799" class="Symbol">(</a><a id="800" href="group-theory.category-of-groups.html#800" class="Bound">G</a> <a id="802" href="group-theory.category-of-groups.html#802" class="Bound">H</a> <a id="804" class="Symbol">:</a> <a id="806" href="group-theory.groups.html#2391" class="Function">Group</a> <a id="812" href="group-theory.category-of-groups.html#788" class="Bound">l</a><a id="813" class="Symbol">)</a> <a id="815" class="Symbol">→</a> <a id="817" href="group-theory.isomorphisms-groups.html#3539" class="Function">iso-Group</a> <a id="827" href="group-theory.category-of-groups.html#800" class="Bound">G</a> <a id="829" href="group-theory.category-of-groups.html#802" class="Bound">H</a> <a id="831" class="Symbol">→</a> <a id="833" href="group-theory.category-of-groups.html#800" class="Bound">G</a> <a id="835" href="foundation-core.identity-types.html#2711" class="Function Operator">＝</a> <a id="837" href="group-theory.category-of-groups.html#802" class="Bound">H</a>
+<a id="839" href="group-theory.category-of-groups.html#772" class="Function">eq-iso-Group</a> <a id="852" href="group-theory.category-of-groups.html#852" class="Bound">G</a> <a id="854" href="group-theory.category-of-groups.html#854" class="Bound">H</a> <a id="856" class="Symbol">=</a> <a id="858" href="foundation-core.equivalences.html#6985" class="Function">map-inv-is-equiv</a> <a id="875" class="Symbol">(</a><a id="876" href="group-theory.category-of-groups.html#586" class="Function">is-large-category-Group</a> <a id="900" href="group-theory.category-of-groups.html#852" class="Bound">G</a> <a id="902" href="group-theory.category-of-groups.html#854" class="Bound">H</a><a id="903" class="Symbol">)</a>
+
+<a id="Group-Large-Category"></a><a id="906" href="group-theory.category-of-groups.html#906" class="Function">Group-Large-Category</a> <a id="927" class="Symbol">:</a> <a id="929" href="category-theory.large-categories.html#1672" class="Record">Large-Category</a> <a id="944" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="949" class="Symbol">(</a><a id="950" href="Agda.Primitive.html#1019" class="Primitive Operator">_⊔_</a><a id="953" class="Symbol">)</a>
+<a id="955" href="category-theory.large-categories.html#1800" class="Field">large-precategory-Large-Category</a> <a id="988" href="group-theory.category-of-groups.html#906" class="Function">Group-Large-Category</a> <a id="1009" class="Symbol">=</a> <a id="1011" href="group-theory.precategory-of-groups.html#743" class="Function">Group-Large-Precategory</a>
+<a id="1035" href="category-theory.large-categories.html#1868" class="Field">is-large-category-Large-Category</a> <a id="1068" href="group-theory.category-of-groups.html#906" class="Function">Group-Large-Category</a> <a id="1089" class="Symbol">=</a> <a id="1091" href="group-theory.category-of-groups.html#586" class="Function">is-large-category-Group</a>
+
+<a id="Group-Category"></a><a id="1116" href="group-theory.category-of-groups.html#1116" class="Function">Group-Category</a> <a id="1131" class="Symbol">:</a> <a id="1133" class="Symbol">(</a><a id="1134" href="group-theory.category-of-groups.html#1134" class="Bound">l</a> <a id="1136" class="Symbol">:</a> <a id="1138" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1143" class="Symbol">)</a> <a id="1145" class="Symbol">→</a> <a id="1147" href="category-theory.categories.html#2345" class="Function">Category</a> <a id="1156" class="Symbol">(</a><a id="1157" href="Agda.Primitive.html#989" class="Primitive">lsuc</a> <a id="1162" href="group-theory.category-of-groups.html#1134" class="Bound">l</a><a id="1163" class="Symbol">)</a> <a id="1165" href="group-theory.category-of-groups.html#1134" class="Bound">l</a>
+<a id="1167" href="group-theory.category-of-groups.html#1116" class="Function">Group-Category</a> <a id="1182" class="Symbol">=</a> <a id="1184" href="category-theory.large-categories.html#7051" class="Function">category-Large-Category</a> <a id="1208" href="group-theory.category-of-groups.html#906" class="Function">Group-Large-Category</a>
+</pre>
+<h2 id="corollaries">Corollaries</h2>
+<h3 id="the-type-of-groups-is-a-1-type">The type of groups is a 1-type</h3>
+<pre class="Agda"><a id="is-1-type-Group"></a><a id="1294" href="group-theory.category-of-groups.html#1294" class="Function">is-1-type-Group</a> <a id="1310" class="Symbol">:</a> <a id="1312" class="Symbol">{</a><a id="1313" href="group-theory.category-of-groups.html#1313" class="Bound">l</a> <a id="1315" class="Symbol">:</a> <a id="1317" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1322" class="Symbol">}</a> <a id="1324" class="Symbol">→</a> <a id="1326" href="foundation-core.1-types.html#678" class="Function">is-1-type</a> <a id="1336" class="Symbol">(</a><a id="1337" href="group-theory.groups.html#2391" class="Function">Group</a> <a id="1343" href="group-theory.category-of-groups.html#1313" class="Bound">l</a><a id="1344" class="Symbol">)</a>
+<a id="1346" href="group-theory.category-of-groups.html#1294" class="Function">is-1-type-Group</a> <a id="1362" class="Symbol">{</a><a id="1363" href="group-theory.category-of-groups.html#1363" class="Bound">l</a><a id="1364" class="Symbol">}</a> <a id="1366" class="Symbol">=</a> <a id="1368" href="category-theory.categories.html#7691" class="Function">is-1-type-obj-Category</a> <a id="1391" class="Symbol">(</a><a id="1392" href="group-theory.category-of-groups.html#1116" class="Function">Group-Category</a> <a id="1407" href="group-theory.category-of-groups.html#1363" class="Bound">l</a><a id="1408" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

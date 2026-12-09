@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saturation of inequality of nonnegative real numbers</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="saturation-of-inequality-of-nonnegative-real-numbers">Saturation of inequality of nonnegative real numbers</h1>
+<pre class="Agda"><a id="65" class="Symbol">{-#</a> <a id="69" class="Keyword">OPTIONS</a> <a id="77" class="Pragma">--lossy-unification</a> <a id="97" class="Symbol">#-}</a>
+
+<a id="102" class="Keyword">module</a> <a id="109" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html" class="Module">real-numbers.saturation-inequality-nonnegative-real-numbers</a> <a id="169" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="225" class="Keyword">open</a> <a id="230" class="Keyword">import</a> <a id="237" href="elementary-number-theory.positive-rational-numbers.html" class="Module">elementary-number-theory.positive-rational-numbers</a>
+
+<a id="289" class="Keyword">open</a> <a id="294" class="Keyword">import</a> <a id="301" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="333" class="Keyword">open</a> <a id="338" class="Keyword">import</a> <a id="345" href="foundation.transport-along-identifications.html" class="Module">foundation.transport-along-identifications</a>
+<a id="388" class="Keyword">open</a> <a id="393" class="Keyword">import</a> <a id="400" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="428" class="Keyword">open</a> <a id="433" class="Keyword">import</a> <a id="440" href="real-numbers.addition-nonnegative-real-numbers.html" class="Module">real-numbers.addition-nonnegative-real-numbers</a>
+<a id="487" class="Keyword">open</a> <a id="492" class="Keyword">import</a> <a id="499" href="real-numbers.inequality-nonnegative-real-numbers.html" class="Module">real-numbers.inequality-nonnegative-real-numbers</a>
+<a id="548" class="Keyword">open</a> <a id="553" class="Keyword">import</a> <a id="560" href="real-numbers.inequality-real-numbers.html" class="Module">real-numbers.inequality-real-numbers</a>
+<a id="597" class="Keyword">open</a> <a id="602" class="Keyword">import</a> <a id="609" href="real-numbers.nonnegative-real-numbers.html" class="Module">real-numbers.nonnegative-real-numbers</a>
+<a id="647" class="Keyword">open</a> <a id="652" class="Keyword">import</a> <a id="659" href="real-numbers.saturation-inequality-real-numbers.html" class="Module">real-numbers.saturation-inequality-real-numbers</a>
+<a id="707" class="Keyword">open</a> <a id="712" class="Keyword">import</a> <a id="719" href="real-numbers.zero-nonnegative-real-numbers.html" class="Module">real-numbers.zero-nonnegative-real-numbers</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>If <code>x ≤ y + ε</code> for <a href="real-numbers.nonnegative-real-numbers.html">nonnegative</a>
+<a href="real-numbers.dedekind-real-numbers.html">real numbers</a> <code>x</code> and <code>y</code> and every
+<a href="elementary-number-theory.positive-rational-numbers.html">positive rational</a> <code>ε</code>,
+then <code>x ≤ y</code>.</p>
+<p>Despite being a property of
+<a href="real-numbers.inequality-nonnegative-real-numbers.html">inequality of nonnegative real numbers</a>,
+this is much easier to prove via
+<a href="real-numbers.strict-inequality-nonnegative-real-numbers.html">strict inequality</a>,
+so this page is dedicated to just this property to prevent circular dependency.</p>
+<h2 id="definition">Definition</h2>
+<pre class="Agda"><a id="1375" class="Keyword">module</a> <a id="1382" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1382" class="Module">_</a>
+  <a id="1386" class="Symbol">{</a><a id="1387" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1387" class="Bound">l1</a> <a id="1390" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1390" class="Bound">l2</a> <a id="1393" class="Symbol">:</a> <a id="1395" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1400" class="Symbol">}</a> <a id="1402" class="Symbol">(</a><a id="1403" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1403" class="Bound">x</a> <a id="1405" class="Symbol">:</a> <a id="1407" href="real-numbers.nonnegative-real-numbers.html#2313" class="Function">ℝ⁰⁺</a> <a id="1411" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1387" class="Bound">l1</a><a id="1413" class="Symbol">)</a> <a id="1415" class="Symbol">(</a><a id="1416" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1416" class="Bound">y</a> <a id="1418" class="Symbol">:</a> <a id="1420" href="real-numbers.nonnegative-real-numbers.html#2313" class="Function">ℝ⁰⁺</a> <a id="1424" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1390" class="Bound">l2</a><a id="1426" class="Symbol">)</a>
+  <a id="1430" class="Keyword">where</a>
+
+  <a id="1439" class="Keyword">abstract</a>
+    <a id="1452" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1452" class="Function">saturated-leq-ℝ⁰⁺</a> <a id="1470" class="Symbol">:</a>
+      <a id="1478" class="Symbol">((</a><a id="1480" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1480" class="Bound">ε</a> <a id="1482" class="Symbol">:</a> <a id="1484" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a><a id="1486" class="Symbol">)</a> <a id="1488" class="Symbol">→</a> <a id="1490" href="real-numbers.inequality-nonnegative-real-numbers.html#1810" class="Function">leq-ℝ⁰⁺</a> <a id="1498" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1403" class="Bound">x</a> <a id="1500" class="Symbol">(</a><a id="1501" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1416" class="Bound">y</a> <a id="1503" href="real-numbers.addition-nonnegative-real-numbers.html#2163" class="Function Operator">+ℝ⁰⁺</a> <a id="1508" href="real-numbers.nonnegative-real-numbers.html#4558" class="Function">nonnegative-real-ℚ⁺</a> <a id="1528" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1480" class="Bound">ε</a><a id="1529" class="Symbol">))</a> <a id="1532" class="Symbol">→</a>
+      <a id="1540" href="real-numbers.inequality-nonnegative-real-numbers.html#1810" class="Function">leq-ℝ⁰⁺</a> <a id="1548" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1403" class="Bound">x</a> <a id="1550" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1416" class="Bound">y</a>
+    <a id="1556" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1452" class="Function">saturated-leq-ℝ⁰⁺</a> <a id="1574" class="Symbol">=</a> <a id="1576" href="real-numbers.saturation-inequality-real-numbers.html#2046" class="Function">saturated-leq-ℝ</a> <a id="1592" class="Symbol">(</a><a id="1593" href="real-numbers.nonnegative-real-numbers.html#2366" class="Function">real-ℝ⁰⁺</a> <a id="1602" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1403" class="Bound">x</a><a id="1603" class="Symbol">)</a> <a id="1605" class="Symbol">(</a><a id="1606" href="real-numbers.nonnegative-real-numbers.html#2366" class="Function">real-ℝ⁰⁺</a> <a id="1615" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1416" class="Bound">y</a><a id="1616" class="Symbol">)</a>
+</pre>
+<h2 id="corollaries">Corollaries</h2>
+<h3 id="if-a-nonnegative-real-number-is-less-than-or-equal-to-all-positive-rational-numbers-it-is-similar-to-zero">If a nonnegative real number is less than or equal to all positive rational numbers, it is similar to zero</h3>
+<pre class="Agda"><a id="1759" class="Keyword">abstract</a>
+  <a id="is-zero-leq-positive-rational-ℝ⁰⁺"></a><a id="1770" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1770" class="Function">is-zero-leq-positive-rational-ℝ⁰⁺</a> <a id="1804" class="Symbol">:</a>
+    <a id="1810" class="Symbol">{</a><a id="1811" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1811" class="Bound">l</a> <a id="1813" class="Symbol">:</a> <a id="1815" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1820" class="Symbol">}</a> <a id="1822" class="Symbol">(</a><a id="1823" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1823" class="Bound">x</a> <a id="1825" class="Symbol">:</a> <a id="1827" href="real-numbers.nonnegative-real-numbers.html#2313" class="Function">ℝ⁰⁺</a> <a id="1831" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1811" class="Bound">l</a><a id="1832" class="Symbol">)</a> <a id="1834" class="Symbol">→</a>
+    <a id="1840" class="Symbol">((</a><a id="1842" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1842" class="Bound">ε</a> <a id="1844" class="Symbol">:</a> <a id="1846" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a><a id="1848" class="Symbol">)</a> <a id="1850" class="Symbol">→</a> <a id="1852" href="real-numbers.inequality-nonnegative-real-numbers.html#1810" class="Function">leq-ℝ⁰⁺</a> <a id="1860" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1823" class="Bound">x</a> <a id="1862" class="Symbol">(</a><a id="1863" href="real-numbers.nonnegative-real-numbers.html#4558" class="Function">nonnegative-real-ℚ⁺</a> <a id="1883" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1842" class="Bound">ε</a><a id="1884" class="Symbol">))</a> <a id="1887" class="Symbol">→</a>
+    <a id="1893" href="real-numbers.zero-nonnegative-real-numbers.html#967" class="Function">is-zero-ℝ⁰⁺</a> <a id="1905" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1823" class="Bound">x</a>
+  <a id="1909" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1770" class="Function">is-zero-leq-positive-rational-ℝ⁰⁺</a> <a id="1943" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1943" class="Bound">x</a> <a id="1945" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1945" class="Bound">H</a> <a id="1947" class="Symbol">=</a>
+    <a id="1953" href="real-numbers.inequality-real-numbers.html#7211" class="Function">sim-sim-leq-ℝ</a>
+      <a id="1973" class="Symbol">(</a> <a id="1975" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1452" class="Function">saturated-leq-ℝ⁰⁺</a>
+          <a id="2003" class="Symbol">(</a> <a id="2005" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1943" class="Bound">x</a><a id="2006" class="Symbol">)</a>
+          <a id="2018" class="Symbol">(</a> <a id="2020" href="real-numbers.nonnegative-real-numbers.html#4911" class="Function">zero-ℝ⁰⁺</a><a id="2028" class="Symbol">)</a>
+          <a id="2040" class="Symbol">(</a> <a id="2042" class="Symbol">λ</a> <a id="2044" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#2044" class="Bound">ε</a> <a id="2046" class="Symbol">→</a> <a id="2048" href="foundation-core.transport-along-identifications.html#950" class="Function">inv-tr</a> <a id="2055" class="Symbol">(</a><a id="2056" href="real-numbers.inequality-nonnegative-real-numbers.html#1810" class="Function">leq-ℝ⁰⁺</a> <a id="2064" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1943" class="Bound">x</a><a id="2065" class="Symbol">)</a> <a id="2067" class="Symbol">(</a><a id="2068" href="real-numbers.addition-nonnegative-real-numbers.html#2354" class="Function">left-unit-law-add-ℝ⁰⁺</a> <a id="2090" class="Symbol">_)</a> <a id="2093" class="Symbol">(</a><a id="2094" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1945" class="Bound">H</a> <a id="2096" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#2044" class="Bound">ε</a><a id="2097" class="Symbol">))</a> <a id="2100" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a>
+        <a id="2110" href="real-numbers.inequality-nonnegative-real-numbers.html#1961" class="Function">leq-zero-ℝ⁰⁺</a> <a id="2123" href="real-numbers.saturation-inequality-nonnegative-real-numbers.html#1943" class="Bound">x</a><a id="2124" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

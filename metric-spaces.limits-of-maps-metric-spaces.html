@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limits of maps between metric spaces</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="limits-of-maps-between-metric-spaces">Limits of maps between metric spaces</h1>
+<pre class="Agda"><a id="49" class="Keyword">module</a> <a id="56" href="metric-spaces.limits-of-maps-metric-spaces.html" class="Module">metric-spaces.limits-of-maps-metric-spaces</a> <a id="99" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="155" class="Keyword">open</a> <a id="160" class="Keyword">import</a> <a id="167" href="elementary-number-theory.positive-rational-numbers.html" class="Module">elementary-number-theory.positive-rational-numbers</a>
+
+<a id="219" class="Keyword">open</a> <a id="224" class="Keyword">import</a> <a id="231" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="263" class="Keyword">open</a> <a id="268" class="Keyword">import</a> <a id="275" href="foundation.dependent-products-propositions.html" class="Module">foundation.dependent-products-propositions</a>
+<a id="318" class="Keyword">open</a> <a id="323" class="Keyword">import</a> <a id="330" href="foundation.existential-quantification.html" class="Module">foundation.existential-quantification</a>
+<a id="368" class="Keyword">open</a> <a id="373" class="Keyword">import</a> <a id="380" href="foundation.inhabited-subtypes.html" class="Module">foundation.inhabited-subtypes</a>
+<a id="410" class="Keyword">open</a> <a id="415" class="Keyword">import</a> <a id="422" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="459" class="Keyword">open</a> <a id="464" class="Keyword">import</a> <a id="471" href="foundation.propositions.html" class="Module">foundation.propositions</a>
+<a id="495" class="Keyword">open</a> <a id="500" class="Keyword">import</a> <a id="507" href="foundation.subtypes.html" class="Module">foundation.subtypes</a>
+<a id="527" class="Keyword">open</a> <a id="532" class="Keyword">import</a> <a id="539" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="567" class="Keyword">open</a> <a id="572" class="Keyword">import</a> <a id="579" href="metric-spaces.maps-metric-spaces.html" class="Module">metric-spaces.maps-metric-spaces</a>
+<a id="612" class="Keyword">open</a> <a id="617" class="Keyword">import</a> <a id="624" href="metric-spaces.metric-spaces.html" class="Module">metric-spaces.metric-spaces</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <a href="metric-spaces.maps-metric-spaces.html">map</a> <code>f</code> between
+<a href="metric-spaces.metric-spaces.html">metric spaces</a> <code>X</code> and <code>Y</code> has a
+<strong>limit</strong>
+<code>y : Y</code> at a point <code>x : X</code> if there
+<a href="foundation.existential-quantification.html">exists</a> a function <code>m : ℚ⁺ → ℚ⁺</code> such
+that whenever <code>x'</code> is in an <code>m ε</code>-neighborhood of <code>x</code>, <code>f x'</code> is in an
+<code>ε</code>-neighborhood of <code>y</code>. In this case <code>m</code> is called a
+<strong>limit modulus</strong>
+of <code>f</code> at <code>x</code>.</p>
+<h2 id="definitions">Definitions</h2>
+<pre class="Agda"><a id="1336" class="Keyword">module</a> <a id="1343" href="metric-spaces.limits-of-maps-metric-spaces.html#1343" class="Module">_</a>
+  <a id="1347" class="Symbol">{</a><a id="1348" href="metric-spaces.limits-of-maps-metric-spaces.html#1348" class="Bound">l1</a> <a id="1351" href="metric-spaces.limits-of-maps-metric-spaces.html#1351" class="Bound">l2</a> <a id="1354" href="metric-spaces.limits-of-maps-metric-spaces.html#1354" class="Bound">l3</a> <a id="1357" href="metric-spaces.limits-of-maps-metric-spaces.html#1357" class="Bound">l4</a> <a id="1360" class="Symbol">:</a> <a id="1362" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1367" class="Symbol">}</a>
+  <a id="1371" class="Symbol">(</a><a id="1372" href="metric-spaces.limits-of-maps-metric-spaces.html#1372" class="Bound">X</a> <a id="1374" class="Symbol">:</a> <a id="1376" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1389" href="metric-spaces.limits-of-maps-metric-spaces.html#1348" class="Bound">l1</a> <a id="1392" href="metric-spaces.limits-of-maps-metric-spaces.html#1351" class="Bound">l2</a><a id="1394" class="Symbol">)</a>
+  <a id="1398" class="Symbol">(</a><a id="1399" href="metric-spaces.limits-of-maps-metric-spaces.html#1399" class="Bound">Y</a> <a id="1401" class="Symbol">:</a> <a id="1403" href="metric-spaces.metric-spaces.html#4467" class="Function">Metric-Space</a> <a id="1416" href="metric-spaces.limits-of-maps-metric-spaces.html#1354" class="Bound">l3</a> <a id="1419" href="metric-spaces.limits-of-maps-metric-spaces.html#1357" class="Bound">l4</a><a id="1421" class="Symbol">)</a>
+  <a id="1425" class="Symbol">(</a><a id="1426" href="metric-spaces.limits-of-maps-metric-spaces.html#1426" class="Bound">f</a> <a id="1428" class="Symbol">:</a> <a id="1430" href="metric-spaces.maps-metric-spaces.html#859" class="Function">map-Metric-Space</a> <a id="1447" href="metric-spaces.limits-of-maps-metric-spaces.html#1372" class="Bound">X</a> <a id="1449" href="metric-spaces.limits-of-maps-metric-spaces.html#1399" class="Bound">Y</a><a id="1450" class="Symbol">)</a>
+  <a id="1454" class="Symbol">(</a><a id="1455" href="metric-spaces.limits-of-maps-metric-spaces.html#1455" class="Bound">x</a> <a id="1457" class="Symbol">:</a> <a id="1459" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="1477" href="metric-spaces.limits-of-maps-metric-spaces.html#1372" class="Bound">X</a><a id="1478" class="Symbol">)</a>
+  <a id="1482" class="Symbol">(</a><a id="1483" href="metric-spaces.limits-of-maps-metric-spaces.html#1483" class="Bound">y</a> <a id="1485" class="Symbol">:</a> <a id="1487" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="1505" href="metric-spaces.limits-of-maps-metric-spaces.html#1399" class="Bound">Y</a><a id="1506" class="Symbol">)</a>
+  <a id="1510" class="Keyword">where</a>
+
+  <a id="1519" href="metric-spaces.limits-of-maps-metric-spaces.html#1519" class="Function">is-modulus-of-point-limit-prop-map-Metric-Space</a> <a id="1567" class="Symbol">:</a>
+    <a id="1573" class="Symbol">(</a><a id="1574" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a> <a id="1577" class="Symbol">→</a> <a id="1579" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a><a id="1581" class="Symbol">)</a> <a id="1583" class="Symbol">→</a> <a id="1585" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="1590" class="Symbol">(</a><a id="1591" href="metric-spaces.limits-of-maps-metric-spaces.html#1348" class="Bound">l1</a> <a id="1594" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1596" href="metric-spaces.limits-of-maps-metric-spaces.html#1351" class="Bound">l2</a> <a id="1599" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1601" href="metric-spaces.limits-of-maps-metric-spaces.html#1357" class="Bound">l4</a><a id="1603" class="Symbol">)</a>
+  <a id="1607" href="metric-spaces.limits-of-maps-metric-spaces.html#1519" class="Function">is-modulus-of-point-limit-prop-map-Metric-Space</a> <a id="1655" href="metric-spaces.limits-of-maps-metric-spaces.html#1655" class="Bound">m</a> <a id="1657" class="Symbol">=</a>
+    <a id="1663" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a>
+      <a id="1676" class="Symbol">(</a> <a id="1678" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a><a id="1680" class="Symbol">)</a>
+      <a id="1688" class="Symbol">(</a> <a id="1690" class="Symbol">λ</a> <a id="1692" href="metric-spaces.limits-of-maps-metric-spaces.html#1692" class="Bound">ε</a> <a id="1694" class="Symbol">→</a>
+        <a id="1704" href="foundation.dependent-products-propositions.html#1250" class="Function">Π-Prop</a>
+        <a id="1719" class="Symbol">(</a> <a id="1721" href="metric-spaces.metric-spaces.html#5418" class="Function">type-Metric-Space</a> <a id="1739" href="metric-spaces.limits-of-maps-metric-spaces.html#1372" class="Bound">X</a><a id="1740" class="Symbol">)</a>
+        <a id="1750" class="Symbol">(</a> <a id="1752" class="Symbol">λ</a> <a id="1754" href="metric-spaces.limits-of-maps-metric-spaces.html#1754" class="Bound">x&#39;</a> <a id="1757" class="Symbol">→</a>
+          <a id="1769" href="metric-spaces.metric-spaces.html#5872" class="Function">neighborhood-prop-Metric-Space</a> <a id="1800" href="metric-spaces.limits-of-maps-metric-spaces.html#1372" class="Bound">X</a> <a id="1802" class="Symbol">(</a><a id="1803" href="metric-spaces.limits-of-maps-metric-spaces.html#1655" class="Bound">m</a> <a id="1805" href="metric-spaces.limits-of-maps-metric-spaces.html#1692" class="Bound">ε</a><a id="1806" class="Symbol">)</a> <a id="1808" href="metric-spaces.limits-of-maps-metric-spaces.html#1455" class="Bound">x</a> <a id="1810" href="metric-spaces.limits-of-maps-metric-spaces.html#1754" class="Bound">x&#39;</a> <a id="1813" href="foundation.dependent-products-propositions.html#3251" class="Function Operator">⇒</a>
+          <a id="1825" href="metric-spaces.metric-spaces.html#5872" class="Function">neighborhood-prop-Metric-Space</a> <a id="1856" href="metric-spaces.limits-of-maps-metric-spaces.html#1399" class="Bound">Y</a> <a id="1858" href="metric-spaces.limits-of-maps-metric-spaces.html#1692" class="Bound">ε</a> <a id="1860" href="metric-spaces.limits-of-maps-metric-spaces.html#1483" class="Bound">y</a> <a id="1862" class="Symbol">(</a><a id="1863" href="metric-spaces.limits-of-maps-metric-spaces.html#1426" class="Bound">f</a> <a id="1865" href="metric-spaces.limits-of-maps-metric-spaces.html#1754" class="Bound">x&#39;</a><a id="1867" class="Symbol">)))</a>
+
+  <a id="1874" href="metric-spaces.limits-of-maps-metric-spaces.html#1874" class="Function">is-modulus-of-point-limit-map-Metric-Space</a> <a id="1917" class="Symbol">:</a>
+    <a id="1923" class="Symbol">(</a><a id="1924" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a> <a id="1927" class="Symbol">→</a> <a id="1929" href="elementary-number-theory.positive-rational-numbers.html#3397" class="Function">ℚ⁺</a><a id="1931" class="Symbol">)</a> <a id="1933" class="Symbol">→</a> <a id="1935" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1938" class="Symbol">(</a><a id="1939" href="metric-spaces.limits-of-maps-metric-spaces.html#1348" class="Bound">l1</a> <a id="1942" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1944" href="metric-spaces.limits-of-maps-metric-spaces.html#1351" class="Bound">l2</a> <a id="1947" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="1949" href="metric-spaces.limits-of-maps-metric-spaces.html#1357" class="Bound">l4</a><a id="1951" class="Symbol">)</a>
+  <a id="1955" href="metric-spaces.limits-of-maps-metric-spaces.html#1874" class="Function">is-modulus-of-point-limit-map-Metric-Space</a> <a id="1998" href="metric-spaces.limits-of-maps-metric-spaces.html#1998" class="Bound">m</a> <a id="2000" class="Symbol">=</a>
+    <a id="2006" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="2016" class="Symbol">(</a><a id="2017" href="metric-spaces.limits-of-maps-metric-spaces.html#1519" class="Function">is-modulus-of-point-limit-prop-map-Metric-Space</a> <a id="2065" href="metric-spaces.limits-of-maps-metric-spaces.html#1998" class="Bound">m</a><a id="2066" class="Symbol">)</a>
+
+  <a id="2071" href="metric-spaces.limits-of-maps-metric-spaces.html#2071" class="Function">is-point-limit-prop-map-Metric-Space</a> <a id="2108" class="Symbol">:</a> <a id="2110" href="foundation-core.propositions.html#1175" class="Function">Prop</a> <a id="2115" class="Symbol">(</a><a id="2116" href="metric-spaces.limits-of-maps-metric-spaces.html#1348" class="Bound">l1</a> <a id="2119" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2121" href="metric-spaces.limits-of-maps-metric-spaces.html#1351" class="Bound">l2</a> <a id="2124" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2126" href="metric-spaces.limits-of-maps-metric-spaces.html#1357" class="Bound">l4</a><a id="2128" class="Symbol">)</a>
+  <a id="2132" href="metric-spaces.limits-of-maps-metric-spaces.html#2071" class="Function">is-point-limit-prop-map-Metric-Space</a> <a id="2169" class="Symbol">=</a>
+    <a id="2175" href="foundation.inhabited-subtypes.html#700" class="Function">is-inhabited-subtype-Prop</a>
+      <a id="2207" href="metric-spaces.limits-of-maps-metric-spaces.html#1519" class="Function">is-modulus-of-point-limit-prop-map-Metric-Space</a>
+
+  <a id="2258" href="metric-spaces.limits-of-maps-metric-spaces.html#2258" class="Function">is-point-limit-map-Metric-Space</a> <a id="2290" class="Symbol">:</a> <a id="2292" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2295" class="Symbol">(</a><a id="2296" href="metric-spaces.limits-of-maps-metric-spaces.html#1348" class="Bound">l1</a> <a id="2299" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2301" href="metric-spaces.limits-of-maps-metric-spaces.html#1351" class="Bound">l2</a> <a id="2304" href="Agda.Primitive.html#1019" class="Primitive Operator">⊔</a> <a id="2306" href="metric-spaces.limits-of-maps-metric-spaces.html#1357" class="Bound">l4</a><a id="2308" class="Symbol">)</a>
+  <a id="2312" href="metric-spaces.limits-of-maps-metric-spaces.html#2258" class="Function">is-point-limit-map-Metric-Space</a> <a id="2344" class="Symbol">=</a>
+    <a id="2350" href="foundation-core.propositions.html#1271" class="Function">type-Prop</a> <a id="2360" href="metric-spaces.limits-of-maps-metric-spaces.html#2071" class="Function">is-point-limit-prop-map-Metric-Space</a>
+</pre>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="metric-spaces.epsilon-delta-limits-of-maps-metric-spaces.html">ε-δ limits of functions in metric spaces</a></li>
+</ul>
+<h2 id="external-links">External links</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Limit_of_a_function#Functions_on_metric_spaces">Limit of a function</a>
+  at Wikipedia</li>
+</ul>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>

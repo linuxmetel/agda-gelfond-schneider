@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subsequences</title>
+<link rel="stylesheet" href="Agda.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}], ignoredTags: ['pre', 'code', 'script']});"></script>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem;
+       font-family: system-ui, "Noto Sans CJK JP", sans-serif; line-height: 1.7; }
+pre.Agda { overflow-x: auto; background: #fafafa; padding: .6rem; border-radius: 4px;
+           font-family: "JuliaMono", "DejaVu Sans Mono", monospace; line-height: 1.4; }
+pre:not(.Agda) { overflow-x: auto; background: #f4f4f4; padding: .6rem; border-radius: 4px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .2rem .5rem; vertical-align: top; }
+nav.top { font-size: .9rem; margin-bottom: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd;
+           display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+nav.top .repo { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; }
+nav.top .repo svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+footer { font-size: .85rem; color: #555; margin-top: 3rem; padding-top: .5rem; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">トップ</a>
+<a href="outline.html">証明のアウトライン</a>
+<a href="structure.html">全体の構造</a>
+<a href="GelfondSchneider.Theorem.html">主定理（否定形）</a>
+<a href="GelfondSchneider.StrongTheorem.html">主定理（肯定形）</a>
+<a href="GelfondSchneider.html">全モジュール</a><a class="repo" href="https://github.com/linuxmetel/agda-gelfond-schneider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+<h1 id="subsequences">Subsequences</h1>
+<pre class="Agda"><a id="25" class="Keyword">module</a> <a id="32" href="lists.subsequences.html" class="Module">lists.subsequences</a> <a id="51" class="Keyword">where</a>
+</pre>
+<details><summary>Imports</summary>
+
+
+
+<pre class="Agda"><a id="107" class="Keyword">open</a> <a id="112" class="Keyword">import</a> <a id="119" href="elementary-number-theory.inequality-natural-numbers.html" class="Module">elementary-number-theory.inequality-natural-numbers</a>
+<a id="171" class="Keyword">open</a> <a id="176" class="Keyword">import</a> <a id="183" href="elementary-number-theory.natural-numbers.html" class="Module">elementary-number-theory.natural-numbers</a>
+<a id="224" class="Keyword">open</a> <a id="229" class="Keyword">import</a> <a id="236" href="elementary-number-theory.strict-inequality-natural-numbers.html" class="Module">elementary-number-theory.strict-inequality-natural-numbers</a>
+
+<a id="296" class="Keyword">open</a> <a id="301" class="Keyword">import</a> <a id="308" href="foundation.dependent-pair-types.html" class="Module">foundation.dependent-pair-types</a>
+<a id="340" class="Keyword">open</a> <a id="345" class="Keyword">import</a> <a id="352" href="foundation.function-types.html" class="Module">foundation.function-types</a>
+<a id="378" class="Keyword">open</a> <a id="383" class="Keyword">import</a> <a id="390" href="foundation.functoriality-dependent-pair-types.html" class="Module">foundation.functoriality-dependent-pair-types</a>
+<a id="436" class="Keyword">open</a> <a id="441" class="Keyword">import</a> <a id="448" href="foundation.identity-types.html" class="Module">foundation.identity-types</a>
+<a id="474" class="Keyword">open</a> <a id="479" class="Keyword">import</a> <a id="486" href="foundation.propositional-truncations.html" class="Module">foundation.propositional-truncations</a>
+<a id="523" class="Keyword">open</a> <a id="528" class="Keyword">import</a> <a id="535" href="foundation.universe-levels.html" class="Module">foundation.universe-levels</a>
+
+<a id="563" class="Keyword">open</a> <a id="568" class="Keyword">import</a> <a id="575" href="lists.sequences.html" class="Module">lists.sequences</a>
+
+<a id="592" class="Keyword">open</a> <a id="597" class="Keyword">import</a> <a id="604" href="order-theory.strict-order-preserving-maps.html" class="Module">order-theory.strict-order-preserving-maps</a>
+<a id="646" class="Keyword">open</a> <a id="651" class="Keyword">import</a> <a id="658" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html" class="Module">order-theory.strictly-increasing-sequences-strictly-preordered-sets</a>
+</pre>
+
+
+</details>
+
+<h2 id="idea">Idea</h2>
+<p>A <strong>subsequence</strong> of
+a <a href="lists.sequences.html">sequence</a> <code>u : ℕ → A</code> is a sequence <code>u ∘ f</code> for some
+<a href="order-theory.strict-order-preserving-maps.html">strictly increasing</a> sequence
+<code>f : ℕ → ℕ</code>.</p>
+<h2 id="definitions">Definitions</h2>
+<h3 id="subsequences-of-a-sequence">Subsequences of a sequence</h3>
+<pre class="Agda"><a id="1055" class="Keyword">module</a> <a id="1062" href="lists.subsequences.html#1062" class="Module">_</a>
+  <a id="1066" class="Symbol">{</a><a id="1067" href="lists.subsequences.html#1067" class="Bound">l</a> <a id="1069" class="Symbol">:</a> <a id="1071" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="1076" class="Symbol">}</a> <a id="1078" class="Symbol">{</a><a id="1079" href="lists.subsequences.html#1079" class="Bound">A</a> <a id="1081" class="Symbol">:</a> <a id="1083" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1086" href="lists.subsequences.html#1067" class="Bound">l</a><a id="1087" class="Symbol">}</a> <a id="1089" class="Symbol">(</a><a id="1090" href="lists.subsequences.html#1090" class="Bound">u</a> <a id="1092" class="Symbol">:</a> <a id="1094" href="lists.sequences.html#865" class="Function">sequence</a> <a id="1103" href="lists.subsequences.html#1079" class="Bound">A</a><a id="1104" class="Symbol">)</a>
+  <a id="1108" class="Keyword">where</a>
+
+  <a id="1117" href="lists.subsequences.html#1117" class="Function">subsequence</a> <a id="1129" class="Symbol">:</a> <a id="1131" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="1134" href="Agda.Primitive.html#973" class="Primitive">lzero</a>
+  <a id="1142" href="lists.subsequences.html#1117" class="Function">subsequence</a> <a id="1154" class="Symbol">=</a>
+    <a id="1160" href="order-theory.strict-order-preserving-maps.html#4172" class="Function">hom-Strictly-Preordered-Set</a>
+      <a id="1194" href="elementary-number-theory.strict-inequality-natural-numbers.html#5068" class="Function">strictly-preordered-set-ℕ</a>
+      <a id="1226" href="elementary-number-theory.strict-inequality-natural-numbers.html#5068" class="Function">strictly-preordered-set-ℕ</a>
+
+  <a id="1255" href="lists.subsequences.html#1255" class="Function">extract-subsequence</a> <a id="1275" class="Symbol">:</a> <a id="1277" href="lists.subsequences.html#1117" class="Function">subsequence</a> <a id="1289" class="Symbol">→</a> <a id="1291" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a> <a id="1293" class="Symbol">→</a> <a id="1295" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a>
+  <a id="1299" href="lists.subsequences.html#1255" class="Function">extract-subsequence</a> <a id="1319" class="Symbol">=</a>
+    <a id="1325" href="order-theory.strict-order-preserving-maps.html#4495" class="Function">map-hom-Strictly-Preordered-Set</a>
+      <a id="1363" href="elementary-number-theory.strict-inequality-natural-numbers.html#5068" class="Function">strictly-preordered-set-ℕ</a>
+      <a id="1395" href="elementary-number-theory.strict-inequality-natural-numbers.html#5068" class="Function">strictly-preordered-set-ℕ</a>
+
+  <a id="1424" href="lists.subsequences.html#1424" class="Function">is-strictly-increasing-extract-subsequence</a> <a id="1467" class="Symbol">:</a>
+    <a id="1473" class="Symbol">(</a><a id="1474" href="lists.subsequences.html#1474" class="Bound">f</a> <a id="1476" class="Symbol">:</a> <a id="1478" href="lists.subsequences.html#1117" class="Function">subsequence</a><a id="1489" class="Symbol">)</a> <a id="1491" class="Symbol">→</a>
+    <a id="1497" href="order-theory.strict-order-preserving-maps.html#3314" class="Function">preserves-strict-order-map-Strictly-Preordered-Set</a>
+      <a id="1554" class="Symbol">(</a> <a id="1556" href="elementary-number-theory.strict-inequality-natural-numbers.html#5068" class="Function">strictly-preordered-set-ℕ</a><a id="1581" class="Symbol">)</a>
+      <a id="1589" class="Symbol">(</a> <a id="1591" href="elementary-number-theory.strict-inequality-natural-numbers.html#5068" class="Function">strictly-preordered-set-ℕ</a><a id="1616" class="Symbol">)</a>
+      <a id="1624" class="Symbol">(</a> <a id="1626" href="lists.subsequences.html#1255" class="Function">extract-subsequence</a> <a id="1646" href="lists.subsequences.html#1474" class="Bound">f</a><a id="1647" class="Symbol">)</a>
+  <a id="1651" href="lists.subsequences.html#1424" class="Function">is-strictly-increasing-extract-subsequence</a> <a id="1694" class="Symbol">=</a>
+    <a id="1700" href="order-theory.strict-order-preserving-maps.html#4646" class="Function">preserves-strict-order-hom-Strictly-Preordered-Set</a>
+      <a id="1757" href="elementary-number-theory.strict-inequality-natural-numbers.html#5068" class="Function">strictly-preordered-set-ℕ</a>
+      <a id="1789" href="elementary-number-theory.strict-inequality-natural-numbers.html#5068" class="Function">strictly-preordered-set-ℕ</a>
+
+  <a id="1818" href="lists.subsequences.html#1818" class="Function">seq-subsequence</a> <a id="1834" class="Symbol">:</a> <a id="1836" href="lists.subsequences.html#1117" class="Function">subsequence</a> <a id="1848" class="Symbol">→</a> <a id="1850" href="lists.sequences.html#865" class="Function">sequence</a> <a id="1859" href="lists.subsequences.html#1079" class="Bound">A</a>
+  <a id="1863" href="lists.subsequences.html#1818" class="Function">seq-subsequence</a> <a id="1879" href="lists.subsequences.html#1879" class="Bound">f</a> <a id="1881" href="lists.subsequences.html#1881" class="Bound">n</a> <a id="1883" class="Symbol">=</a> <a id="1885" href="lists.subsequences.html#1090" class="Bound">u</a> <a id="1887" class="Symbol">(</a><a id="1888" href="lists.subsequences.html#1255" class="Function">extract-subsequence</a> <a id="1908" href="lists.subsequences.html#1879" class="Bound">f</a> <a id="1910" href="lists.subsequences.html#1881" class="Bound">n</a><a id="1911" class="Symbol">)</a>
+</pre>
+<h2 id="properties">Properties</h2>
+<h3 id="any-sequence-is-a-subsequence-of-itself">Any sequence is a subsequence of itself</h3>
+<pre class="Agda"><a id="1986" class="Keyword">module</a> <a id="1993" href="lists.subsequences.html#1993" class="Module">_</a>
+  <a id="1997" class="Symbol">{</a><a id="1998" href="lists.subsequences.html#1998" class="Bound">l</a> <a id="2000" class="Symbol">:</a> <a id="2002" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2007" class="Symbol">}</a> <a id="2009" class="Symbol">{</a><a id="2010" href="lists.subsequences.html#2010" class="Bound">A</a> <a id="2012" class="Symbol">:</a> <a id="2014" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2017" href="lists.subsequences.html#1998" class="Bound">l</a><a id="2018" class="Symbol">}</a> <a id="2020" class="Symbol">(</a><a id="2021" href="lists.subsequences.html#2021" class="Bound">u</a> <a id="2023" class="Symbol">:</a> <a id="2025" href="lists.sequences.html#865" class="Function">sequence</a> <a id="2034" href="lists.subsequences.html#2010" class="Bound">A</a><a id="2035" class="Symbol">)</a>
+  <a id="2039" class="Keyword">where</a>
+
+  <a id="2048" href="lists.subsequences.html#2048" class="Function">refl-subsequence</a> <a id="2065" class="Symbol">:</a> <a id="2067" href="lists.subsequences.html#1117" class="Function">subsequence</a> <a id="2079" href="lists.subsequences.html#2021" class="Bound">u</a>
+  <a id="2083" href="lists.subsequences.html#2048" class="Function">refl-subsequence</a> <a id="2100" class="Symbol">=</a> <a id="2102" href="order-theory.strict-order-preserving-maps.html#5025" class="Function">id-hom-Strictly-Preordered-Set</a> <a id="2133" href="elementary-number-theory.strict-inequality-natural-numbers.html#5068" class="Function">strictly-preordered-set-ℕ</a>
+</pre>
+<h3 id="a-subsequence-of-a-subsequence-is-a-subsequence-of-the-original-sequence">A subsequence of a subsequence is a subsequence of the original sequence</h3>
+<pre class="Agda"><a id="2250" class="Keyword">module</a> <a id="2257" href="lists.subsequences.html#2257" class="Module">_</a>
+  <a id="2261" class="Symbol">{</a><a id="2262" href="lists.subsequences.html#2262" class="Bound">l</a> <a id="2264" class="Symbol">:</a> <a id="2266" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2271" class="Symbol">}</a> <a id="2273" class="Symbol">{</a><a id="2274" href="lists.subsequences.html#2274" class="Bound">A</a> <a id="2276" class="Symbol">:</a> <a id="2278" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2281" href="lists.subsequences.html#2262" class="Bound">l</a><a id="2282" class="Symbol">}</a> <a id="2284" class="Symbol">(</a><a id="2285" href="lists.subsequences.html#2285" class="Bound">u</a> <a id="2287" class="Symbol">:</a> <a id="2289" href="lists.sequences.html#865" class="Function">sequence</a> <a id="2298" href="lists.subsequences.html#2274" class="Bound">A</a><a id="2299" class="Symbol">)</a>
+  <a id="2303" class="Keyword">where</a>
+
+  <a id="2312" href="lists.subsequences.html#2312" class="Function">sub-subsequence</a> <a id="2328" class="Symbol">:</a>
+    <a id="2334" class="Symbol">(</a><a id="2335" href="lists.subsequences.html#2335" class="Bound">v</a> <a id="2337" class="Symbol">:</a> <a id="2339" href="lists.subsequences.html#1117" class="Function">subsequence</a> <a id="2351" href="lists.subsequences.html#2285" class="Bound">u</a><a id="2352" class="Symbol">)</a> <a id="2354" class="Symbol">→</a>
+    <a id="2360" class="Symbol">(</a><a id="2361" href="lists.subsequences.html#2361" class="Bound">w</a> <a id="2363" class="Symbol">:</a> <a id="2365" href="lists.subsequences.html#1117" class="Function">subsequence</a> <a id="2377" class="Symbol">(</a><a id="2378" href="lists.subsequences.html#1818" class="Function">seq-subsequence</a> <a id="2394" href="lists.subsequences.html#2285" class="Bound">u</a> <a id="2396" href="lists.subsequences.html#2335" class="Bound">v</a><a id="2397" class="Symbol">))</a> <a id="2400" class="Symbol">→</a>
+    <a id="2406" href="lists.subsequences.html#1117" class="Function">subsequence</a> <a id="2418" href="lists.subsequences.html#2285" class="Bound">u</a>
+  <a id="2422" href="lists.subsequences.html#2312" class="Function">sub-subsequence</a> <a id="2438" class="Symbol">=</a>
+    <a id="2444" href="order-theory.strict-order-preserving-maps.html#6971" class="Function">comp-hom-Strictly-Preordered-Set</a>
+      <a id="2483" href="elementary-number-theory.strict-inequality-natural-numbers.html#5068" class="Function">strictly-preordered-set-ℕ</a>
+      <a id="2515" href="elementary-number-theory.strict-inequality-natural-numbers.html#5068" class="Function">strictly-preordered-set-ℕ</a>
+      <a id="2547" href="elementary-number-theory.strict-inequality-natural-numbers.html#5068" class="Function">strictly-preordered-set-ℕ</a>
+</pre>
+<h3 id="the-extraction-sequence-of-a-subsequence-is-inflationary">The extraction sequence of a subsequence is inflationary</h3>
+<pre class="Agda"><a id="2648" class="Keyword">module</a> <a id="2655" href="lists.subsequences.html#2655" class="Module">_</a>
+  <a id="2659" class="Symbol">{</a><a id="2660" href="lists.subsequences.html#2660" class="Bound">l</a> <a id="2662" class="Symbol">:</a> <a id="2664" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="2669" class="Symbol">}</a> <a id="2671" class="Symbol">{</a><a id="2672" href="lists.subsequences.html#2672" class="Bound">A</a> <a id="2674" class="Symbol">:</a> <a id="2676" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="2679" href="lists.subsequences.html#2660" class="Bound">l</a><a id="2680" class="Symbol">}</a> <a id="2682" class="Symbol">(</a><a id="2683" href="lists.subsequences.html#2683" class="Bound">u</a> <a id="2685" class="Symbol">:</a> <a id="2687" href="lists.sequences.html#865" class="Function">sequence</a> <a id="2696" href="lists.subsequences.html#2672" class="Bound">A</a><a id="2697" class="Symbol">)</a> <a id="2699" class="Symbol">(</a><a id="2700" href="lists.subsequences.html#2700" class="Bound">v</a> <a id="2702" class="Symbol">:</a> <a id="2704" href="lists.subsequences.html#1117" class="Function">subsequence</a> <a id="2716" href="lists.subsequences.html#2683" class="Bound">u</a><a id="2717" class="Symbol">)</a>
+  <a id="2721" class="Keyword">where</a>
+
+  <a id="2730" class="Keyword">abstract</a>
+    <a id="2743" href="lists.subsequences.html#2743" class="Function">is-inflationary-extract-subsequence</a> <a id="2779" class="Symbol">:</a>
+      <a id="2787" class="Symbol">(</a><a id="2788" href="lists.subsequences.html#2788" class="Bound">n</a> <a id="2790" class="Symbol">:</a> <a id="2792" href="elementary-number-theory.natural-numbers.html#825" class="Datatype">ℕ</a><a id="2793" class="Symbol">)</a> <a id="2795" class="Symbol">→</a> <a id="2797" href="elementary-number-theory.inequality-natural-numbers.html#1331" class="Function">leq-ℕ</a> <a id="2803" href="lists.subsequences.html#2788" class="Bound">n</a> <a id="2805" class="Symbol">(</a><a id="2806" href="lists.subsequences.html#1255" class="Function">extract-subsequence</a> <a id="2826" href="lists.subsequences.html#2683" class="Bound">u</a> <a id="2828" href="lists.subsequences.html#2700" class="Bound">v</a> <a id="2830" href="lists.subsequences.html#2788" class="Bound">n</a><a id="2831" class="Symbol">)</a>
+    <a id="2837" href="lists.subsequences.html#2743" class="Function">is-inflationary-extract-subsequence</a> <a id="2873" href="elementary-number-theory.natural-numbers.html#846" class="InductiveConstructor">zero-ℕ</a> <a id="2880" class="Symbol">=</a>
+      <a id="2888" href="elementary-number-theory.inequality-natural-numbers.html#5775" class="Function">leq-zero-ℕ</a> <a id="2899" class="Symbol">(</a><a id="2900" href="lists.subsequences.html#1255" class="Function">extract-subsequence</a> <a id="2920" href="lists.subsequences.html#2683" class="Bound">u</a> <a id="2922" href="lists.subsequences.html#2700" class="Bound">v</a> <a id="2924" href="elementary-number-theory.natural-numbers.html#846" class="InductiveConstructor">zero-ℕ</a><a id="2930" class="Symbol">)</a>
+    <a id="2936" href="lists.subsequences.html#2743" class="Function">is-inflationary-extract-subsequence</a> <a id="2972" class="Symbol">(</a><a id="2973" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="2980" href="lists.subsequences.html#2980" class="Bound">n</a><a id="2981" class="Symbol">)</a> <a id="2983" class="Symbol">=</a>
+      <a id="2991" href="elementary-number-theory.strict-inequality-natural-numbers.html#9470" class="Function">leq-succ-le-ℕ</a>
+        <a id="3013" class="Symbol">(</a> <a id="3015" href="lists.subsequences.html#2980" class="Bound">n</a><a id="3016" class="Symbol">)</a>
+        <a id="3026" class="Symbol">(</a> <a id="3028" href="lists.subsequences.html#1255" class="Function">extract-subsequence</a> <a id="3048" href="lists.subsequences.html#2683" class="Bound">u</a> <a id="3050" href="lists.subsequences.html#2700" class="Bound">v</a> <a id="3052" class="Symbol">(</a><a id="3053" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="3060" href="lists.subsequences.html#2980" class="Bound">n</a><a id="3061" class="Symbol">))</a>
+        <a id="3072" class="Symbol">(</a> <a id="3074" href="elementary-number-theory.strict-inequality-natural-numbers.html#7461" class="Function">concatenate-leq-le-ℕ</a>
+          <a id="3105" class="Symbol">{</a> <a id="3107" href="lists.subsequences.html#2980" class="Bound">n</a><a id="3108" class="Symbol">}</a>
+          <a id="3120" class="Symbol">{</a> <a id="3122" href="lists.subsequences.html#1255" class="Function">extract-subsequence</a> <a id="3142" href="lists.subsequences.html#2683" class="Bound">u</a> <a id="3144" href="lists.subsequences.html#2700" class="Bound">v</a> <a id="3146" href="lists.subsequences.html#2980" class="Bound">n</a><a id="3147" class="Symbol">}</a>
+          <a id="3159" class="Symbol">{</a> <a id="3161" href="lists.subsequences.html#1255" class="Function">extract-subsequence</a> <a id="3181" href="lists.subsequences.html#2683" class="Bound">u</a> <a id="3183" href="lists.subsequences.html#2700" class="Bound">v</a> <a id="3185" class="Symbol">(</a><a id="3186" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="3193" href="lists.subsequences.html#2980" class="Bound">n</a><a id="3194" class="Symbol">)}</a>
+          <a id="3207" class="Symbol">(</a> <a id="3209" href="lists.subsequences.html#2743" class="Function">is-inflationary-extract-subsequence</a> <a id="3245" href="lists.subsequences.html#2980" class="Bound">n</a><a id="3246" class="Symbol">)</a>
+          <a id="3258" class="Symbol">(</a> <a id="3260" href="order-theory.strictly-increasing-sequences-strictly-preordered-sets.html#3496" class="Function">le-succ-is-strictly-increasing-sequence-Strictly-Preordered-Set</a>
+            <a id="3336" class="Symbol">(</a> <a id="3338" href="elementary-number-theory.strict-inequality-natural-numbers.html#5068" class="Function">strictly-preordered-set-ℕ</a><a id="3363" class="Symbol">)</a>
+            <a id="3377" class="Symbol">(</a> <a id="3379" href="lists.subsequences.html#1255" class="Function">extract-subsequence</a> <a id="3399" href="lists.subsequences.html#2683" class="Bound">u</a> <a id="3401" href="lists.subsequences.html#2700" class="Bound">v</a><a id="3402" class="Symbol">)</a>
+            <a id="3416" class="Symbol">(</a> <a id="3418" href="lists.subsequences.html#1424" class="Function">is-strictly-increasing-extract-subsequence</a> <a id="3461" href="lists.subsequences.html#2683" class="Bound">u</a> <a id="3463" href="lists.subsequences.html#2700" class="Bound">v</a><a id="3464" class="Symbol">)</a>
+            <a id="3478" class="Symbol">(</a> <a id="3480" href="lists.subsequences.html#2980" class="Bound">n</a><a id="3481" class="Symbol">)))</a>
+</pre>
+<h2 id="operations">Operations</h2>
+<h3 id="the-tail-subsequence">The tail subsequence</h3>
+<pre class="Agda"><a id="3539" class="Keyword">module</a> <a id="3546" href="lists.subsequences.html#3546" class="Module">_</a>
+  <a id="3550" class="Symbol">{</a><a id="3551" href="lists.subsequences.html#3551" class="Bound">l</a> <a id="3553" class="Symbol">:</a> <a id="3555" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="3560" class="Symbol">}</a> <a id="3562" class="Symbol">{</a><a id="3563" href="lists.subsequences.html#3563" class="Bound">A</a> <a id="3565" class="Symbol">:</a> <a id="3567" href="foundation.universe-levels.html#152" class="Primitive">UU</a> <a id="3570" href="lists.subsequences.html#3551" class="Bound">l</a><a id="3571" class="Symbol">}</a> <a id="3573" class="Symbol">(</a><a id="3574" href="lists.subsequences.html#3574" class="Bound">u</a> <a id="3576" class="Symbol">:</a> <a id="3578" href="lists.sequences.html#865" class="Function">sequence</a> <a id="3587" href="lists.subsequences.html#3563" class="Bound">A</a><a id="3588" class="Symbol">)</a>
+  <a id="3592" class="Keyword">where</a>
+
+  <a id="3601" href="lists.subsequences.html#3601" class="Function">tail-subsequence</a> <a id="3618" class="Symbol">:</a> <a id="3620" href="lists.subsequences.html#1117" class="Function">subsequence</a> <a id="3632" href="lists.subsequences.html#3574" class="Bound">u</a>
+  <a id="3636" href="lists.subsequences.html#3601" class="Function">tail-subsequence</a> <a id="3653" class="Symbol">=</a> <a id="3655" class="Symbol">(</a><a id="3656" href="elementary-number-theory.natural-numbers.html#859" class="InductiveConstructor">succ-ℕ</a> <a id="3663" href="foundation.dependent-pair-types.html#787" class="InductiveConstructor Operator">,</a> <a id="3665" class="Symbol">λ</a> <a id="3667" href="lists.subsequences.html#3667" class="Bound">_</a> <a id="3669" href="lists.subsequences.html#3669" class="Bound">_</a> <a id="3671" class="Symbol">→</a> <a id="3673" href="foundation-core.function-types.html#307" class="Function">id</a><a id="3675" class="Symbol">)</a>
+</pre>
+<footer>このページは <a href="https://github.com/UniMath/agda-unimath">agda-unimath</a> のソースを Agda で HTML にしたものである（Copyright (c) 2022 Egbert Maarten Rijke，<a href="licenses.html#license-agda-unimath">MIT License</a>）．<a href="licenses.html">ライセンスと表示</a> を参照．</footer>
+</body>
+</html>
