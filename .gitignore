@@ -1,0 +1,14 @@
+# git で管理しない作業用ファイル
+.tmp/
+
+# 自動生成されるドキュメント（make html の出力．別ブランチで公開する）
+docs/
+Agda.css
+
+# Agda の型検査結果と HTML 出力
+_build/
+*.agdai
+
+# Python
+__pycache__/
+*.pyc
